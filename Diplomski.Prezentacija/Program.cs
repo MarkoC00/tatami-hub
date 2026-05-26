@@ -1,5 +1,6 @@
 using Diplomski.Infrastruktura.Podaci;
 using Microsoft.EntityFrameworkCore;
+using System.IO;
 using Diplomski.Prezentacija.Endpoints;
 using FluentValidation;
 
@@ -10,11 +11,12 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-// Konfiguracija konekcije za LocalDB - promeniti po potrebi
-var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? "Server=(localdb)\\mssqllocaldb;Database=DiplomskiDemoDb;Trusted_Connection=True;MultipleActiveResultSets=true";
+// Konfiguracija konekcije: koristimo lokalnu SQLite bazu (datoteka u korenu aplikacije)
+var defaultSqlitePath = Path.Combine(builder.Environment.ContentRootPath, "diplomski.db");
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? $"Data Source={defaultSqlitePath}";
 
 // Dodavanje servisa: DbContext i FluentValidation
-builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseSqlServer(connectionString));
+builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseSqlite(connectionString));
 // Register validators from aplikacija assembly
 builder.Services.AddValidatorsFromAssembly(typeof(Diplomski.Aplikacija.Validacija.KlubValidator).Assembly);
 // Register repository implementations
