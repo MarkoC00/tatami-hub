@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Diplomski.Aplikacija/Diplomski.Aplikacija.csproj" />
+  <Project Path="Diplomski.Domen/Diplomski.Domen.csproj" />
+  <Project Path="Diplomski.Infrastruktura/Diplomski.Infrastruktura.csproj" />
+  <Project Path="Diplomski.Prezentacija/Diplomski.Prezentacija.csproj" />
+</Solution>

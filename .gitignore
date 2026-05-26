@@ -1,0 +1,91 @@
+## .gitignore tailored for .NET 10 projects (Visual Studio 2022/2026, VS Code)
+## See https://github.com/github/gitignore for reference templates
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.VC.db
+
+# Build output
+bin/
+obj/
+out/
+artifacts/
+
+# Publish output
+publish/
+*.Publish.xml
+*.pubxml.user
+
+# NuGet
+*.nupkg
+packages/
+.nuget/
+project.lock.json
+packages.config
+
+# Rider
+.idea/
+*.sln.iml
+
+# VS Code
+.vscode/
+
+# Test results
+TestResults/
+*.trx
+*.coverage
+coverage/
+
+# ASP.NET Core / EF
+appsettings.Development.json
+*.db
+*.mdf
+*.ldf
+
+# User secrets
+secrets.json
+secrets/*.json
+
+# Docker
+.docker/
+**/Dockerfile*
+
+# Logs
+*.log
+logs/
+
+# OS generated files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# npm / node
+node_modules/
+npm-debug.log
+
+# JetBrains / ReSharper
+_ReSharper*/
+*.DotSettings.user
+*.resharper
+
+# Temporary files
+*.tmp
+*.temp
+*.cache
+
+# Tooling
+dotnet_tool_restore.json
+
+# Coverage / profiler
+coverage/
+*.coverage
+
+# Ignore local secrets and environment files
+.env
+.env.*
+
+# End of .gitignore
