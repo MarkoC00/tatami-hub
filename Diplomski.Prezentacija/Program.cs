@@ -52,7 +52,7 @@ app.MapTakmicarEndpoints();
 app.MapTurnirEndpoints();
 app.MapEnrollmentEndpoints();
 
-// Takmicar endpoints
+// Takmicar endpointss
 // Takmicar endpoints are registered via MapTakmicarEndpoints()
 
 // Turnir endpoints
