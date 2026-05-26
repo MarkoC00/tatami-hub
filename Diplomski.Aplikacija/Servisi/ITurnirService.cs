@@ -1,5 +1,3 @@
-using System.Threading.Tasks;
-
 namespace Diplomski.Aplikacija.Servisi
 {
     public interface ITurnirService

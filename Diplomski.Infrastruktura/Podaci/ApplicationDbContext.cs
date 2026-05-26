@@ -1,4 +1,3 @@
-using Diplomski.Domen.Entiteti;
 using Microsoft.EntityFrameworkCore;
 
 namespace Diplomski.Infrastruktura.Podaci

@@ -1,5 +1,3 @@
-using System;
-
 namespace Diplomski.Domen.Entiteti
 {
     // Entitet Takmicar

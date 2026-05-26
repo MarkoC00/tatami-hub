@@ -2,7 +2,6 @@ using Xunit;
 using Moq;
 using Diplomski.Aplikacija.Interfejsi;
 using Diplomski.Aplikacija.Servisi;
-using System.Threading.Tasks;
 using Diplomski.Domen.Entiteti;
 
 namespace Diplomski.Tests.Services

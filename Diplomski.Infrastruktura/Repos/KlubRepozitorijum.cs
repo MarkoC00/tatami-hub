@@ -2,8 +2,6 @@ using Diplomski.Aplikacija.Interfejsi;
 using Diplomski.Domen.Entiteti;
 using Diplomski.Infrastruktura.Podaci;
 using Microsoft.EntityFrameworkCore;
-using System.Collections.Generic;
-using System.Threading.Tasks;
 
 namespace Diplomski.Infrastruktura.Repos
 {

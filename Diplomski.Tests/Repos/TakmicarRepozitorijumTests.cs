@@ -3,7 +3,6 @@ using Microsoft.EntityFrameworkCore;
 using Xunit;
 using Diplomski.Domen.Entiteti;
 using Diplomski.Infrastruktura.Repos;
-using System.Threading.Tasks;
 
 namespace Diplomski.Tests.Repos
 {

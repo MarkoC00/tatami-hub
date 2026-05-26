@@ -1,5 +1,4 @@
 using Diplomski.Aplikacija.Interfejsi;
-using System.Threading.Tasks;
 
 namespace Diplomski.Aplikacija.Servisi
 {

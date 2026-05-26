@@ -1,7 +1,6 @@
 using Xunit;
 using Diplomski.Prezentacija.Mapiranje;
 using Diplomski.Domen.Entiteti;
-using System;
 
 namespace Diplomski.Tests.Mapiranje
 {

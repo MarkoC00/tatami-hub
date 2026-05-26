@@ -1,6 +1,4 @@
 using Diplomski.Aplikacija.DTOs;
-using Diplomski.Infrastruktura.Podaci;
-using Microsoft.EntityFrameworkCore;
 
 namespace Diplomski.Prezentacija.Endpoints
 {

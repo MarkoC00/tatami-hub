@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-
 namespace Diplomski.Domen.Entiteti
 {
     // TipPrijave moved to separate file

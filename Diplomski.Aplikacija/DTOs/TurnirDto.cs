@@ -1,4 +1,3 @@
-using System;
 using Diplomski.Domen.Entiteti;
 
 namespace Diplomski.Aplikacija.DTOs

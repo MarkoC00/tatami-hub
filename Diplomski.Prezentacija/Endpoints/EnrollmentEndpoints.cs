@@ -1,6 +1,3 @@
-using Diplomski.Aplikacija.DTOs;
-using Microsoft.AspNetCore.Builder;
-
 namespace Diplomski.Prezentacija.Endpoints
 {
     public static class EnrollmentEndpoints

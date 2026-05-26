@@ -1,5 +1,5 @@
-using FluentValidation;
 using Diplomski.Aplikacija.DTOs;
+using FluentValidation;
 
 namespace Diplomski.Aplikacija.Validacija
 {

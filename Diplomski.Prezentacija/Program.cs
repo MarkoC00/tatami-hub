@@ -1,12 +1,7 @@
-using Diplomski.Aplikacija.DTOs;
-// AutoMapper uklonjen - koristi se manualno mapiranje
 using Diplomski.Infrastruktura.Podaci;
 using Microsoft.EntityFrameworkCore;
 using Diplomski.Prezentacija.Endpoints;
-using Diplomski.Aplikacija.Validacija;
 using FluentValidation;
-using System.Linq;
-using System.Net.Mail;
 
 
 var builder = WebApplication.CreateBuilder(args);
