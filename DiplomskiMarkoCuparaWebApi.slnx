@@ -3,4 +3,5 @@
   <Project Path="Diplomski.Domen/Diplomski.Domen.csproj" />
   <Project Path="Diplomski.Infrastruktura/Diplomski.Infrastruktura.csproj" />
   <Project Path="Diplomski.Prezentacija/Diplomski.Prezentacija.csproj" />
+  <Project Path="Diplomski.Tests/Diplomski.Tests.csproj" />
 </Solution>

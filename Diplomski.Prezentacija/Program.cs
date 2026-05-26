@@ -1,14 +1,13 @@
 using Diplomski.Aplikacija.DTOs;
-// AutoMapper uklonjen - koristi se manualno mapiranje navedeno ispod
-using Diplomski.Aplikacija.Validacija;
-using Diplomski.Aplikacija.Interfejsi;
+// AutoMapper uklonjen - koristi se manualno mapiranje
 using Diplomski.Infrastruktura.Podaci;
-using Diplomski.Infrastruktura.Repos;
 using Microsoft.EntityFrameworkCore;
+using Diplomski.Prezentacija.Endpoints;
+using Diplomski.Aplikacija.Validacija;
 using FluentValidation;
-// AutoMapper uklonjen
-using Diplomski.Prezentacija.Mapiranje;
 using System.Linq;
+using System.Net.Mail;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -19,10 +18,23 @@ builder.Services.AddSwaggerGen();
 // Konfiguracija konekcije za LocalDB - promeniti po potrebi
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? "Server=(localdb)\\mssqllocaldb;Database=DiplomskiDemoDb;Trusted_Connection=True;MultipleActiveResultSets=true";
 
-// Dodavanje servisa: DbContext, FluentValidation, repozitorijum
+// Dodavanje servisa: DbContext i FluentValidation
 builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseSqlServer(connectionString));
-builder.Services.AddScoped<IStudentRepozitorijum, StudentRepozitorijum>();
-builder.Services.AddValidatorsFromAssemblyContaining<StudentValidator>();
+// Register validators from aplikacija assembly
+builder.Services.AddValidatorsFromAssembly(typeof(Diplomski.Aplikacija.Validacija.KlubValidator).Assembly);
+// Register repository implementations
+builder.Services.AddScoped<Diplomski.Aplikacija.Interfejsi.IKlubRepozitorijum, Diplomski.Infrastruktura.Repos.KlubRepozitorijum>();
+builder.Services.AddScoped<Diplomski.Aplikacija.Interfejsi.ITakmicarRepozitorijum, Diplomski.Infrastruktura.Repos.TakmicarRepozitorijum>();
+builder.Services.AddScoped<Diplomski.Aplikacija.Interfejsi.ITurnirRepozitorijum, Diplomski.Infrastruktura.Repos.TurnirRepozitorijum>();
+builder.Services.AddScoped<Diplomski.Aplikacija.Interfejsi.ITurnirTakmicarRepozitorijum, Diplomski.Infrastruktura.Repos.TurnirTakmicarRepozitorijum>();
+// Application services
+builder.Services.AddScoped<Diplomski.Aplikacija.Servisi.ITurnirService, Diplomski.Aplikacija.Servisi.TurnirService>();
+// Register mappers
+builder.Services.AddSingleton<Diplomski.Prezentacija.Mapiranje.IMapper<Diplomski.Domen.Entiteti.Klub, Diplomski.Aplikacija.DTOs.KlubDto>, Diplomski.Prezentacija.Mapiranje.KlubMapiranje>();
+builder.Services.AddSingleton<Diplomski.Prezentacija.Mapiranje.IMapper<Diplomski.Domen.Entiteti.Takmicar, Diplomski.Aplikacija.DTOs.TakmicarDto>, Diplomski.Prezentacija.Mapiranje.TakmicarMapiranje>();
+builder.Services.AddSingleton<Diplomski.Prezentacija.Mapiranje.IMapper<Diplomski.Domen.Entiteti.Turnir, Diplomski.Aplikacija.DTOs.TurnirDto>, Diplomski.Prezentacija.Mapiranje.TurnirMapiranje>();
+
+
 
 var app = builder.Build();
 
@@ -37,35 +49,18 @@ if (app.Environment.IsDevelopment())
     });
 }
 
-// Minimalni API endpointi za entitet Student - imena varijabli i komentari na srpskom
-// Koristimo manuelne mape iz klase Mapiranja
+// Minimalni API endpointi za entitete: Klub, Takmicar, Turnir
 
-app.MapGet("/studenti", async (IStudentRepozitorijum repozitorijum) =>
-{
-    var studenti = await repozitorijum.DajSveAsync();
-    // Mapiranje liste entiteta u listu DTO-ova
-    var dto = studenti.Select(s => Mapiranja.StudentEntitetUDto(s));
-    return Results.Ok(dto);
-});
+// Register endpoints from modules
+app.MapKlubEndpoints();
+app.MapTakmicarEndpoints();
+app.MapTurnirEndpoints();
+app.MapEnrollmentEndpoints();
 
-app.MapGet("/studenti/{id:int}", async (int id, IStudentRepozitorijum repozitorijum) =>
-{
-    var student = await repozitorijum.DajPoIdAsync(id);
-    if (student == null) return Results.NotFound();
-    var dto = Mapiranja.StudentEntitetUDto(student);
-    return Results.Ok(dto);
-});
+// Takmicar endpoints
+// Takmicar endpoints are registered via MapTakmicarEndpoints()
 
-app.MapPost("/studenti", async (StudentDto dto, IStudentRepozitorijum repozitorijum, IValidator<StudentDto> validator) =>
-{
-    var validacija = await validator.ValidateAsync(dto);
-    if (!validacija.IsValid) return Results.BadRequest(validacija.Errors.Select(e => e.ErrorMessage));
-
-    // Manualno mapiranje DTO -> entitet
-    var entitet = Mapiranja.StudentDtoUEntitet(dto);
-    await repozitorijum.DodajAsync(entitet);
-    await repozitorijum.SnimiPromeneAsync();
-    return Results.Created($"/studenti/{entitet.Id}", Mapiranja.StudentEntitetUDto(entitet));
-});
+// Turnir endpoints
+// Turnir endpoints are registered via MapTurnirEndpoints()
 
 app.Run();
