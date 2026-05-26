@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using System.IO;
 using Diplomski.Prezentacija.Endpoints;
 using FluentValidation;
+using Diplomski.Aplikacija.Interfejsi;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -25,11 +26,15 @@ builder.Services.AddScoped<Diplomski.Aplikacija.Interfejsi.ITakmicarRepozitoriju
 builder.Services.AddScoped<Diplomski.Aplikacija.Interfejsi.ITurnirRepozitorijum, Diplomski.Infrastruktura.Repos.TurnirRepozitorijum>();
 builder.Services.AddScoped<Diplomski.Aplikacija.Interfejsi.ITurnirTakmicarRepozitorijum, Diplomski.Infrastruktura.Repos.TurnirTakmicarRepozitorijum>();
 // Application services
-builder.Services.AddScoped<Diplomski.Aplikacija.Servisi.ITurnirService, Diplomski.Aplikacija.Servisi.TurnirService>();
+builder.Services.AddScoped<ITurnirService, Diplomski.Aplikacija.Servisi.TurnirService>();
 // Register mappers
 builder.Services.AddSingleton<Diplomski.Prezentacija.Mapiranje.IMapper<Diplomski.Domen.Entiteti.Klub, Diplomski.Aplikacija.DTOs.KlubDto>, Diplomski.Prezentacija.Mapiranje.KlubMapiranje>();
 builder.Services.AddSingleton<Diplomski.Prezentacija.Mapiranje.IMapper<Diplomski.Domen.Entiteti.Takmicar, Diplomski.Aplikacija.DTOs.TakmicarDto>, Diplomski.Prezentacija.Mapiranje.TakmicarMapiranje>();
 builder.Services.AddSingleton<Diplomski.Prezentacija.Mapiranje.IMapper<Diplomski.Domen.Entiteti.Turnir, Diplomski.Aplikacija.DTOs.TurnirDto>, Diplomski.Prezentacija.Mapiranje.TurnirMapiranje>();
+// Register draw service
+builder.Services.AddScoped<ITurnirServisZrebanja, Diplomski.Aplikacija.Servisi.TurnirServisZrebanja>();
+// Register draw repository
+builder.Services.AddScoped<Diplomski.Aplikacija.Interfejsi.IZrebRepozitorijum, Diplomski.Infrastruktura.Repos.ZrebRepozitorijum>();
 
 
 

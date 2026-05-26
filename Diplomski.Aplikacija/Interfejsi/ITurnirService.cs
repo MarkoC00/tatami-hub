@@ -1,4 +1,4 @@
-namespace Diplomski.Aplikacija.Servisi
+namespace Diplomski.Aplikacija.Interfejsi
 {
     public interface ITurnirService
     {

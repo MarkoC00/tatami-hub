@@ -64,6 +64,30 @@ namespace Diplomski.Infrastruktura.Migrations
                     b.ToTable("Klubovi");
                 });
 
+            modelBuilder.Entity("Diplomski.Domen.Entiteti.PrijavaZrebanja", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Pozicija")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("TakmicarId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("ZrebKategorijaId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TakmicarId");
+
+                    b.HasIndex("ZrebKategorijaId");
+
+                    b.ToTable("PrijaveZrebanja");
+                });
+
             modelBuilder.Entity("Diplomski.Domen.Entiteti.Takmicar", b =>
                 {
                     b.Property<int>("Id")
@@ -111,6 +135,9 @@ namespace Diplomski.Infrastruktura.Migrations
 
                     b.Property<string>("Adresa")
                         .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("AgeBracketsSpec")
                         .HasColumnType("TEXT");
 
                     b.Property<DateTime>("DatumOdrzavanja")
@@ -177,6 +204,9 @@ namespace Diplomski.Infrastruktura.Migrations
                     b.Property<int>("TipPrijave")
                         .HasColumnType("INTEGER");
 
+                    b.Property<int>("WeightBucketCount")
+                        .HasColumnType("INTEGER");
+
                     b.HasKey("Id");
 
                     b.HasIndex("KlubId");
@@ -206,6 +236,64 @@ namespace Diplomski.Infrastruktura.Migrations
                     b.HasIndex("TurnirId");
 
                     b.ToTable("TurnirTakmicari");
+                });
+
+            modelBuilder.Entity("Diplomski.Domen.Entiteti.Zreb", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("TurnirId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TurnirId");
+
+                    b.ToTable("Zreb");
+                });
+
+            modelBuilder.Entity("Diplomski.Domen.Entiteti.ZrebKategorija", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Naziv")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("ZrebId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ZrebId");
+
+                    b.ToTable("ZrebKategorija");
+                });
+
+            modelBuilder.Entity("Diplomski.Domen.Entiteti.PrijavaZrebanja", b =>
+                {
+                    b.HasOne("Diplomski.Domen.Entiteti.Takmicar", "Takmicar")
+                        .WithMany()
+                        .HasForeignKey("TakmicarId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Diplomski.Domen.Entiteti.ZrebKategorija", "ZrebKategorija")
+                        .WithMany("Prijave")
+                        .HasForeignKey("ZrebKategorijaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Takmicar");
+
+                    b.Navigation("ZrebKategorija");
                 });
 
             modelBuilder.Entity("Diplomski.Domen.Entiteti.Takmicar", b =>
@@ -245,6 +333,28 @@ namespace Diplomski.Infrastruktura.Migrations
                     b.Navigation("Turnir");
                 });
 
+            modelBuilder.Entity("Diplomski.Domen.Entiteti.Zreb", b =>
+                {
+                    b.HasOne("Diplomski.Domen.Entiteti.Turnir", "Turnir")
+                        .WithMany()
+                        .HasForeignKey("TurnirId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Turnir");
+                });
+
+            modelBuilder.Entity("Diplomski.Domen.Entiteti.ZrebKategorija", b =>
+                {
+                    b.HasOne("Diplomski.Domen.Entiteti.Zreb", "Zreb")
+                        .WithMany("Kategorije")
+                        .HasForeignKey("ZrebId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Zreb");
+                });
+
             modelBuilder.Entity("Diplomski.Domen.Entiteti.Klub", b =>
                 {
                     b.Navigation("OrganizovaniTurniri");
@@ -255,6 +365,16 @@ namespace Diplomski.Infrastruktura.Migrations
             modelBuilder.Entity("Diplomski.Domen.Entiteti.Turnir", b =>
                 {
                     b.Navigation("PrijavljeniTakmicari");
+                });
+
+            modelBuilder.Entity("Diplomski.Domen.Entiteti.Zreb", b =>
+                {
+                    b.Navigation("Kategorije");
+                });
+
+            modelBuilder.Entity("Diplomski.Domen.Entiteti.ZrebKategorija", b =>
+                {
+                    b.Navigation("Prijave");
                 });
 #pragma warning restore 612, 618
         }

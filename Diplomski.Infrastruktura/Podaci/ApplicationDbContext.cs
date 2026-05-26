@@ -14,6 +14,9 @@ namespace Diplomski.Infrastruktura.Podaci
         public DbSet<Diplomski.Domen.Entiteti.Takmicar> Takmicari { get; set; } = null!;
         public DbSet<Diplomski.Domen.Entiteti.Turnir> Turniri { get; set; } = null!;
         public DbSet<Diplomski.Domen.Entiteti.TurnirTakmicar> TurnirTakmicari { get; set; } = null!;
+        public DbSet<Diplomski.Domen.Entiteti.Zreb> Zreb { get; set; } = null!;
+        public DbSet<Diplomski.Domen.Entiteti.ZrebKategorija> ZrebKategorija { get; set; } = null!;
+        public DbSet<Diplomski.Domen.Entiteti.PrijavaZrebanja> PrijaveZrebanja { get; set; } = null!;
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -31,6 +34,40 @@ namespace Diplomski.Infrastruktura.Podaci
                 eb.Property(k => k.Email).HasMaxLength(150);
                 eb.Property(k => k.BrojTelefona).IsRequired().HasMaxLength(30);
                 eb.Property(k => k.Trener).HasMaxLength(50);
+            });
+
+            modelBuilder.Entity<Diplomski.Domen.Entiteti.Zreb>(eb =>
+            {
+                eb.HasKey(d => d.Id);
+                eb.Property(d => d.CreatedAt).IsRequired();
+                eb.HasOne(d => d.Turnir)
+                  .WithMany()
+                  .HasForeignKey(d => d.TurnirId)
+                  .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            modelBuilder.Entity<Diplomski.Domen.Entiteti.ZrebKategorija>(eb =>
+            {
+                eb.HasKey(c => c.Id);
+                eb.Property(c => c.Naziv).IsRequired();
+                eb.HasOne(c => c.Zreb)
+                  .WithMany(d => d.Kategorije)
+                  .HasForeignKey(c => c.ZrebId)
+                  .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            modelBuilder.Entity<Diplomski.Domen.Entiteti.PrijavaZrebanja>(eb =>
+            {
+                eb.HasKey(e => e.Id);
+                eb.HasOne(e => e.ZrebKategorija)
+                  .WithMany(c => c.Prijave)
+                  .HasForeignKey(e => e.ZrebKategorijaId)
+                  .OnDelete(DeleteBehavior.Cascade);
+                eb.HasOne(e => e.Takmicar)
+                  .WithMany()
+                  .HasForeignKey(e => e.TakmicarId)
+                  .OnDelete(DeleteBehavior.Cascade);
+                eb.Property(e => e.Pozicija).IsRequired();
             });
 
             modelBuilder.Entity<Diplomski.Domen.Entiteti.Takmicar>(eb =>
