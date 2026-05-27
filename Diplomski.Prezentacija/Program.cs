@@ -7,6 +7,16 @@ using FluentValidation;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Konfiguracija Kestrel servera za dozvolavanje ponovnog korišćenja adrese (razvoj)
+builder.WebHost.ConfigureKestrel((context, options) =>
+{
+    options.ListenLocalhost(5000); // HTTP
+    options.ListenLocalhost(5001, listenOptions =>
+    {
+        listenOptions.UseHttps();
+    });
+});
+
 // Dodavanje Swagger/OpenAPI za testiranje minimalnog API-ja
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -47,6 +57,10 @@ if (app.Environment.IsDevelopment())
 }
 
 // Minimalni API endpointi za entitete: Klub, Takmicar, Turnir
+
+// Register diagnostics endpoints for testing
+app.MapDiagnosticsEndpoints();
+app.MapTestDataEndpoints();
 
 // Register endpoints from modules
 app.MapKlubEndpoints();

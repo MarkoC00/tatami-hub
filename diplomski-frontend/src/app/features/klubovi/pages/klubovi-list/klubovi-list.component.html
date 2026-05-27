@@ -1,0 +1,58 @@
+<div class="klubovi-list">
+  <div class="page-header">
+    <h1>Klubovi</h1>
+    <p class="page-subtitle">Pronađi karate klubove</p>
+  </div>
+
+  <div class="filters-section container">
+    <div class="search-box">
+      <input
+        type="text"
+        placeholder="Pretraži klubove..."
+        [value]="searchTerm"
+        (input)="onSearchChange($event.target.value)"
+        class="search-input"
+      />
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="loading-container">
+    <app-loading message="Učitavanje klubova..."></app-loading>
+  </div>
+
+  <div *ngIf="!loading && filteredKlubovi.length > 0" class="container klubovi-grid">
+    <app-card *ngFor="let klub of filteredKlubovi" [title]="klub.naziv">
+      <div class="klub-info">
+        <div class="info-group">
+          <h4 class="info-label">Lokacija</h4>
+          <p class="info-value">{{ klub.grad }}, {{ klub.drzava }}</p>
+        </div>
+
+        <div class="info-group">
+          <h4 class="info-label">Email</h4>
+          <a [href]="'mailto:' + klub.email" class="info-value link">{{ klub.email }}</a>
+        </div>
+
+        <div class="info-group">
+          <h4 class="info-label">Telefon</h4>
+          <a [href]="'tel:' + klub.kontaktTelefon" class="info-value link">{{ klub.kontaktTelefon }}</a>
+        </div>
+
+        <div class="info-group" *ngIf="klub.predsednik">
+          <h4 class="info-label">Predsednik</h4>
+          <p class="info-value">{{ klub.predsednik }}</p>
+        </div>
+      </div>
+
+      <div card-footer class="card-footer-actions">
+        <button class="btn btn-primary btn-sm" [routerLink]="['/klubovi', klub.id]">
+          Detaljnije
+        </button>
+      </div>
+    </app-card>
+  </div>
+
+  <div *ngIf="!loading && filteredKlubovi.length === 0" class="empty-state">
+    <p>Nema klubova koji odgovaraju vašoj pretrazi</p>
+  </div>
+</div>

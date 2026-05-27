@@ -1,0 +1,64 @@
+export enum TipPrijave {
+  PojedinacneKate = 'PojedinacneKate',
+  PojedinacneBorbe = 'PojedinacneBorbe',
+  EkipnoKate = 'EkipnoKate',
+  EkipnoBorbe = 'EkipnoBorbe'
+}
+
+export interface ITurnir {
+  id: number;
+  naziv: string;
+  opis?: string;
+  grad: string;
+  drzava: string;
+  adresa?: string;
+  mestoOdrzavanja: string;
+  datumPocetkaPrijave: string | Date;
+  datumZavrsetkaPrijave: string | Date;
+  datumOdrzavanja: string | Date;
+  duzinaTrajanja: number;
+  organizator: string;
+  organizatorKlub?: string;
+  email: string;
+  kontaktTelefon: string;
+  kontenzacija?: number;
+  tipPrijave: TipPrijave;
+}
+
+export class Turnir implements ITurnir {
+  id: number = 0;
+  naziv: string = '';
+  opis?: string = '';
+  grad: string = '';
+  drzava: string = '';
+  adresa?: string = '';
+  mestoOdrzavanja: string = '';
+  datumPocetkaPrijave: string | Date = '';
+  datumZavrsetkaPrijave: string | Date = '';
+  datumOdrzavanja: string | Date = '';
+  duzinaTrajanja: number = 1;
+  organizator: string = '';
+  organizatorKlub?: string = '';
+  email: string = '';
+  kontaktTelefon: string = '';
+  kontenzacija?: number;
+  tipPrijave: TipPrijave = TipPrijave.PojedinacneKate;
+
+  constructor(data?: Partial<Turnir>) {
+    Object.assign(this, data);
+  }
+
+  get isRegistrationOpen(): boolean {
+    const now = new Date();
+    const start = new Date(this.datumPocetkaPrijave);
+    const end = new Date(this.datumZavrsetkaPrijave);
+    return now >= start && now <= end;
+  }
+
+  get daysUntilTournament(): number {
+    const now = new Date();
+    const tournament = new Date(this.datumOdrzavanja);
+    const diff = tournament.getTime() - now.getTime();
+    return Math.ceil(diff / (1000 * 3600 * 24));
+  }
+}

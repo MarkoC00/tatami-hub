@@ -1,0 +1,131 @@
+.takmicar-detail {
+  width: 100%;
+  padding: var(--spacing-lg) 0;
+}
+
+.back-button {
+  margin-bottom: var(--spacing-lg);
+}
+
+.takmicar-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+}
+
+.takmicar-header {
+  background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--primary-red-dark) 100%);
+  padding: var(--spacing-xl) var(--spacing-lg);
+  border-bottom: 2px solid var(--primary-red);
+  border-radius: var(--border-radius-lg);
+  text-align: center;
+}
+
+.takmicar-title {
+  font-size: var(--font-size-h1);
+  margin: 0 0 var(--spacing-md) 0;
+  color: var(--text-primary);
+}
+
+.takmicar-subtitle {
+  font-size: var(--font-size-lg);
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.info-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.info-item label {
+  font-weight: 600;
+  color: var(--primary-red);
+  font-size: var(--font-size-sm);
+}
+
+.info-item p {
+  color: var(--text-secondary);
+  margin: 0;
+  font-size: var(--font-size-base);
+}
+
+.info-item a {
+  color: var(--primary-red);
+  text-decoration: none;
+  transition: color var(--transition-normal);
+}
+
+.info-item a:hover {
+  color: var(--primary-red-light);
+  text-decoration: underline;
+}
+
+.pojas-badge {
+  display: inline-block;
+  padding: var(--spacing-xs) var(--spacing-md);
+  border-radius: var(--border-radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  text-align: center;
+  color: white;
+  max-width: fit-content;
+}
+
+.pojas-beli { background-color: #e0e0e0; color: #333; }
+.pojas-zuti { background-color: #fbc02d; }
+.pojas-narandast { background-color: #ff6f00; }
+.pojas-zeleni { background-color: #4caf50; }
+.pojas-plavi { background-color: #2196f3; }
+.pojas-braon { background-color: #8d6e63; }
+.pojas-crni { background-color: #212121; }
+
+.no-data {
+  text-align: center;
+  padding: var(--spacing-xxl) var(--spacing-lg);
+  background-color: var(--bg-secondary);
+  border: 2px dashed var(--border-color);
+  border-radius: var(--border-radius-lg);
+  color: var(--text-disabled);
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  padding: var(--spacing-xxl) var(--spacing-lg);
+}
+
+@media (max-width: 767.98px) {
+  .takmicar-header {
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+
+  .takmicar-title {
+    font-size: var(--font-size-xxl);
+  }
+
+  .takmicar-subtitle {
+    font-size: var(--font-size-base);
+  }
+
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .info-section {
+    grid-template-columns: 1fr;
+  }
+}

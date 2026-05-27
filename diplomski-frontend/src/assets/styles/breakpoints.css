@@ -1,0 +1,247 @@
+/* ========================================
+   RESPONSIVE BREAKPOINTS
+   ======================================== */
+
+/* Extra small devices (portrait phones, less than 576px) */
+@media (max-width: 575.98px) {
+  :root {
+    --font-size-h1: 28px;
+    --font-size-xxl: 24px;
+    --font-size-xl: 20px;
+    --spacing-lg: 16px;
+    --spacing-xl: 24px;
+  }
+
+  .hide-mobile {
+    display: none !important;
+  }
+}
+
+/* Small devices (landscape phones, 576px and up) */
+@media (min-width: 576px) {
+  .show-mobile-only {
+    display: none !important;
+  }
+}
+
+/* Medium devices (tablets, 768px and up) */
+@media (min-width: 768px) {
+  .hide-tablet {
+    display: none !important;
+  }
+
+  .show-tablet {
+    display: block !important;
+  }
+
+  .container {
+    max-width: 720px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Large devices (desktops, 992px and up) */
+@media (min-width: 992px) {
+  .hide-desktop {
+    display: none !important;
+  }
+
+  .show-desktop {
+    display: block !important;
+  }
+
+  .container {
+    max-width: 960px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Extra large devices (large desktops, 1200px and up) */
+@media (min-width: 1200px) {
+  .container {
+    max-width: 1140px;
+  }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* XXL devices (1400px and up) */
+@media (min-width: 1400px) {
+  .container {
+    max-width: 1320px;
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .grid-5 {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+/* ========================================
+   MOBILE-FIRST RESPONSIVE ADJUSTMENTS
+   ======================================== */
+
+/* Default (mobile) layout */
+.grid-responsive {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-md);
+}
+
+/* Tablet and up */
+@media (min-width: 768px) {
+  .grid-responsive {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Desktop and up */
+@media (min-width: 1024px) {
+  .grid-responsive {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Large desktop and up */
+@media (min-width: 1200px) {
+  .grid-responsive {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ========================================
+   MOBILE NAVIGATION
+   ======================================== */
+
+@media (max-width: 767.98px) {
+  .nav-desktop {
+    display: none !important;
+  }
+
+  .nav-mobile {
+    display: flex !important;
+  }
+
+  .sidebar {
+    position: fixed;
+    left: -100%;
+    top: 60px;
+    width: 100%;
+    height: calc(100vh - 60px);
+    background-color: var(--bg-secondary);
+    transition: left var(--transition-normal);
+    z-index: 99;
+  }
+
+  .sidebar.active {
+    left: 0;
+  }
+}
+
+@media (min-width: 768px) {
+  .nav-desktop {
+    display: flex !important;
+  }
+
+  .nav-mobile {
+    display: none !important;
+  }
+}
+
+/* ========================================
+   TABLE RESPONSIVENESS
+   ======================================== */
+
+@media (max-width: 767.98px) {
+  .table-responsive {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .table-stack {
+    display: block;
+  }
+
+  .table-stack tr {
+    display: block;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .table-stack td {
+    display: block;
+    text-align: right;
+    padding-left: 50%;
+    position: relative;
+  }
+
+  .table-stack td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 0;
+    font-weight: 600;
+    text-align: left;
+    color: var(--primary-red);
+  }
+}
+
+/* ========================================
+   FORM RESPONSIVENESS
+   ======================================== */
+
+@media (max-width: 767.98px) {
+  .form-row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+
+  .form-row .form-group {
+    width: 100%;
+  }
+
+  input, textarea, select {
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+}
+
+@media (min-width: 768px) {
+  .form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-md);
+  }
+}
+
+/* ========================================
+   MODAL RESPONSIVENESS
+   ======================================== */
+
+@media (max-width: 575.98px) {
+  .modal-dialog {
+    width: calc(100% - var(--spacing-md));
+    margin: auto;
+  }
+}
+
+@media (min-width: 576px) {
+  .modal-dialog {
+    width: 500px;
+    margin: auto;
+  }
+}

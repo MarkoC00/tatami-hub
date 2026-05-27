@@ -1,0 +1,52 @@
+<nav class="navbar">
+  <div class="navbar-container">
+    <!-- Logo -->
+    <div class="navbar-logo">
+      <a routerLink="/" class="logo-link">
+        <span class="logo-text">DIPLOMSKI</span>
+        <span class="logo-subtitle">Karate</span>
+      </a>
+    </div>
+
+    <!-- Navigation Links - Desktop -->
+    <ul class="nav-links nav-desktop">
+      <li>
+        <a routerLink="/turniri" routerLinkActive="active">Turniri</a>
+      </li>
+      <li>
+        <a routerLink="/klubovi" routerLinkActive="active">Klubovi</a>
+      </li>
+      <li>
+        <a routerLink="/takmicari" routerLinkActive="active">Takmičari</a>
+      </li>
+      <li>
+        <a routerLink="/prijave" routerLinkActive="active">Prijave</a>
+      </li>
+    </ul>
+
+    <!-- Mobile Menu Button -->
+    <button class="hamburger nav-mobile" (click)="toggleMenu()" [class.active]="isMenuOpen" aria-label="Menu">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+  </div>
+
+  <!-- Mobile Navigation Menu -->
+  <div class="nav-mobile-menu" [class.active]="isMenuOpen">
+    <ul class="nav-links-mobile">
+      <li>
+        <a routerLink="/turniri" routerLinkActive="active" (click)="closeMenu()">Turniri</a>
+      </li>
+      <li>
+        <a routerLink="/klubovi" routerLinkActive="active" (click)="closeMenu()">Klubovi</a>
+      </li>
+      <li>
+        <a routerLink="/takmicari" routerLinkActive="active" (click)="closeMenu()">Takmičari</a>
+      </li>
+      <li>
+        <a routerLink="/prijave" routerLinkActive="active" (click)="closeMenu()">Prijave</a>
+      </li>
+    </ul>
+  </div>
+</nav>

@@ -19,6 +19,9 @@ namespace Diplomski.Infrastruktura.Podaci
         {
             base.OnModelCreating(modelBuilder);
 
+            // Apply seed data
+            modelBuilder.SeedData();
+
             // Konfiguracija ogranicenja i relacija
             modelBuilder.Entity<Diplomski.Domen.Entiteti.Klub>(eb =>
             {

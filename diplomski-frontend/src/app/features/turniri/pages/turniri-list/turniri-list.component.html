@@ -1,0 +1,87 @@
+<div class="turniri-list">
+  <div class="page-header">
+    <h1>Turniri</h1>
+    <p class="page-subtitle">Pronađi i registruj se na turnire</p>
+  </div>
+
+  <!-- Filters and Search -->
+  <div class="filters-section container">
+    <div class="search-box">
+      <input
+        type="text"
+        placeholder="Pretraži turnire..."
+        [value]="searchTerm"
+        (input)="onSearchChange($any($event.target).value)"
+        class="search-input"
+      />
+    </div>
+
+    <div class="filter-box">
+      <label>Tip prijave:</label>
+      <select (change)="onFilterChange($any($event.target).value)" class="filter-select">
+        <option value="">Svi tipovi</option>
+        <option value="PojedinacneKate">Pojedinačne Kate</option>
+        <option value="PojedinacneBorbe">Pojedinačne Borbe</option>
+        <option value="EkipnoKate">Ekipno Kate</option>
+        <option value="EkipnoBorbe">Ekipno Borbe</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-container">
+    <app-loading message="Učitavanje turnira..."></app-loading>
+  </div>
+
+  <!-- Tournaments Grid -->
+  <div *ngIf="!loading && filteredTurniri.length > 0" class="container tournaments-grid">
+    <app-card *ngFor="let turnir of filteredTurniri" [title]="turnir.naziv">
+      <div class="tournament-card-content">
+        <div class="tournament-header">
+          <span class="status-badge" [class.closed]="getTournamentStatus(turnir) === 'Prijave zatvorene'">
+            {{ getTournamentStatus(turnir) }}
+          </span>
+        </div>
+
+        <div class="tournament-info">
+          <div class="info-group">
+            <h4 class="info-label">Lokacija</h4>
+            <p class="info-value">{{ turnir.grad }}, {{ turnir.drzava }}</p>
+          </div>
+
+          <div class="info-group">
+            <h4 class="info-label">Datum Turnira</h4>
+            <p class="info-value">{{ turnir.datumOdrzavanja | date: 'dd.MM.yyyy' }}</p>
+          </div>
+
+          <div class="info-group">
+            <h4 class="info-label">Mesto Održavanja</h4>
+            <p class="info-value">{{ turnir.mestoOdrzavanja }}</p>
+          </div>
+
+          <div class="info-group">
+            <h4 class="info-label">Prijave do</h4>
+            <p class="info-value">{{ turnir.datumZavrsetkaPrijave | date: 'dd.MM.yyyy HH:mm' }}</p>
+          </div>
+
+          <div class="info-group" *ngIf="turnir.opis">
+            <h4 class="info-label">Opis</h4>
+            <p class="info-value">{{ turnir.opis }}</p>
+          </div>
+        </div>
+
+        <div card-footer class="card-footer-actions">
+          <button class="btn btn-primary btn-sm" [routerLink]="['/turniri', turnir.id]">
+            Detaljnije
+          </button>
+        </div>
+      </div>
+    </app-card>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!loading && filteredTurniri.length === 0" class="empty-state">
+    <p *ngIf="searchTerm || filterType">Nema turnira koji odgovaraju vašoj pretrazi</p>
+    <p *ngIf="!searchTerm && !filterType">Nema dostupnih turnira</p>
+  </div>
+</div>

@@ -1,0 +1,62 @@
+<div class="takmicari-list">
+  <div class="page-header">
+    <h1>Takmičari</h1>
+    <p class="page-subtitle">Pregled svih takmičara</p>
+  </div>
+
+  <div class="filters-section container">
+    <div class="search-box">
+      <input
+        type="text"
+        placeholder="Pretraži takmičare..."
+        [value]="searchTerm"
+        (input)="onSearchChange($event.target.value)"
+        class="search-input"
+      />
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="loading-container">
+    <app-loading message="Učitavanje takmičara..."></app-loading>
+  </div>
+
+  <div *ngIf="!loading && filteredTakmicari.length > 0" class="container takmicari-grid">
+    <app-card *ngFor="let takmicar of filteredTakmicari" [title]="takmicar.fullName">
+      <div class="takmicar-info">
+        <div class="info-group">
+          <h4 class="info-label">Datum Rodjenja</h4>
+          <p class="info-value">{{ takmicar.datumRodjenja | date: 'dd.MM.yyyy' }}</p>
+        </div>
+
+        <div class="info-group">
+          <h4 class="info-label">Pol</h4>
+          <p class="info-value">{{ takmicar.pol }}</p>
+        </div>
+
+        <div class="info-group">
+          <h4 class="info-label">Težina</h4>
+          <p class="info-value">{{ takmicar.tezina }} kg</p>
+        </div>
+
+        <div class="info-group">
+          <h4 class="info-label">Pojas</h4>
+          <p class="info-value">
+            <span class="pojas-badge" [class]="'pojas-' + takmicar.pojas.toLowerCase()">
+              {{ takmicar.pojas }}
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <div card-footer class="card-footer-actions">
+        <button class="btn btn-primary btn-sm" [routerLink]="['/takmicari', takmicar.id]">
+          Detaljnije
+        </button>
+      </div>
+    </app-card>
+  </div>
+
+  <div *ngIf="!loading && filteredTakmicari.length === 0" class="empty-state">
+    <p>Nema takmičara koji odgovaraju vašoj pretrazi</p>
+  </div>
+</div>
