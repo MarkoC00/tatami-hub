@@ -97,6 +97,18 @@
     </div>
   </div>
 
+  <div class="section-label">Takmičenje</div>
+
+  <div class="form-row">
+    <div class="form-group span-2">
+      <label>Tip takmičenja *</label>
+      <select formControlName="tipTakmicenja">
+        <option *ngFor="let t of tipoviTakmicenja" [value]="t.vrednost">{{ t.oznaka }}</option>
+      </select>
+      <span class="field-hint">Određuje koju tabelu kategorija (prvenstvo/kup/pozivni) koristi izvlačenje.</span>
+    </div>
+  </div>
+
   <div class="section-label">Kotizacija</div>
 
   <div class="form-row">

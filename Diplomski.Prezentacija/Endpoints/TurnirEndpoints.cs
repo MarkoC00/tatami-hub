@@ -86,6 +86,9 @@ namespace Diplomski.Prezentacija.Endpoints
                 turnir.KontenzacijaPojedinacne = dto.KontenzacijaPojedinacne;
                 turnir.KontenzacijaEkipne = dto.KontenzacijaEkipne;
                 turnir.Valuta = dto.Valuta;
+                turnir.TipTakmicenja = dto.TipTakmicenja;
+                if (JeAdmin(korisnik))
+                    turnir.SezonaId = dto.SezonaId;
 
                 await repozitorijum.AzurirajAsync(turnir);
                 await repozitorijum.SnimiPromeneAsync();

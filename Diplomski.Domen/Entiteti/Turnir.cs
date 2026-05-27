@@ -20,10 +20,14 @@ namespace Diplomski.Domen.Entiteti
         public int KontenzacijaPojedinacne { get; set; }
         public int KontenzacijaEkipne { get; set; }
         public Valuta Valuta { get; set; } = Valuta.EUR;
-        public int BrojTezinskihKovala { get; set; } = 5;
-        public string? SpecifikacijaGodineGrupa { get; set; }
         public StatusTurnira Status { get; set; } = StatusTurnira.Aktivan;
         public int? PodnosilacKlubId { get; set; }
+
+        // Sezona ciji se kategorijski sistem koristi pri zrebanju.
+        public int? SezonaId { get; set; }
+        public Sezona? Sezona { get; set; }
+        // Odredjuje koju tabelu kategorija (prvenstvo/kup/pozivni) zreb koristi.
+        public TipTakmicenja TipTakmicenja { get; set; } = TipTakmicenja.Prvenstvo;
 
         public ICollection<TurnirTakmicar>? PrijavljeniTakmicari { get; set; }
     }

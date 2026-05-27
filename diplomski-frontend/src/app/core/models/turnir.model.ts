@@ -17,6 +17,12 @@ export enum Valuta {
   USD = 'USD'
 }
 
+export enum TipTakmicenja {
+  Prvenstvo = 'Prvenstvo',
+  Kup = 'Kup',
+  Pozivni = 'Pozivni'
+}
+
 export interface ITurnir {
   id: number;
   naziv: string;
@@ -39,6 +45,8 @@ export interface ITurnir {
   brojPrijavljenih: number;
   status: StatusTurnira;
   podnosilacKlubId?: number;
+  sezonaId?: number | null;
+  tipTakmicenja: TipTakmicenja;
 }
 
 export class Turnir implements ITurnir {
@@ -63,6 +71,8 @@ export class Turnir implements ITurnir {
   brojPrijavljenih: number = 0;
   status: StatusTurnira = StatusTurnira.Aktivan;
   podnosilacKlubId?: number;
+  sezonaId?: number | null;
+  tipTakmicenja: TipTakmicenja = TipTakmicenja.Prvenstvo;
 
   constructor(data?: Partial<Turnir>) {
     Object.assign(this, data);

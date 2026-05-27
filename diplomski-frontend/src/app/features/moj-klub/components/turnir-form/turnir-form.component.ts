@@ -1,7 +1,7 @@
 import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { Turnir, ITurnir, Valuta } from '../../../../core/models/turnir.model';
+import { Turnir, ITurnir, Valuta, TipTakmicenja } from '../../../../core/models/turnir.model';
 import { SrpskiValidatori } from '../../../../core/validators/srpski-validatori';
 
 @Component({
@@ -22,6 +22,12 @@ export class TurnirFormComponent implements OnInit {
     { vrednost: Valuta.EUR, oznaka: 'EUR (€)' },
     { vrednost: Valuta.RSD, oznaka: 'RSD (din)' },
     { vrednost: Valuta.USD, oznaka: 'USD ($)' }
+  ];
+
+  tipoviTakmicenja = [
+    { vrednost: TipTakmicenja.Prvenstvo, oznaka: 'Prvenstvo' },
+    { vrednost: TipTakmicenja.Kup, oznaka: 'Kup' },
+    { vrednost: TipTakmicenja.Pozivni, oznaka: 'Pozivni turnir' }
   ];
 
   get rezimUredjivanja() { return !!this.turnir; }
@@ -71,6 +77,7 @@ export class TurnirFormComponent implements OnInit {
       ]],
       opis: [t?.opis ?? ''],
       valuta: [t?.valuta ?? Valuta.EUR, Validators.required],
+      tipTakmicenja: [t?.tipTakmicenja ?? TipTakmicenja.Prvenstvo, Validators.required],
       kontenzacijaPojedinacne: [t?.kontenzacijaPojedinacne ?? 0, [Validators.required, Validators.min(0)]],
       kontenzacijaEkipne: [t?.kontenzacijaEkipne ?? 0, [Validators.required, Validators.min(0)]]
     });
@@ -96,6 +103,7 @@ export class TurnirFormComponent implements OnInit {
       kontaktTelefon: v.kontaktTelefon,
       opis: v.opis || undefined,
       valuta: v.valuta,
+      tipTakmicenja: v.tipTakmicenja,
       kontenzacijaPojedinacne: +v.kontenzacijaPojedinacne,
       kontenzacijaEkipne: +v.kontenzacijaEkipne
     });

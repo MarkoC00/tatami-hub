@@ -7,13 +7,14 @@ import { LoadingComponent } from '../../shared/components/loading/loading.compon
 import { AlertComponent } from '../../shared/components/alert/alert.component';
 import { Turnir, StatusTurnira } from '../../core/models/turnir.model';
 import { Klub } from '../../core/models/klub.model';
+import { SezoneAdminComponent } from './sezone/sezone-admin.component';
 
-type Tab = 'zahtevi' | 'turniri' | 'klubovi';
+type Tab = 'zahtevi' | 'turniri' | 'klubovi' | 'sezone';
 
 @Component({
   selector: 'app-admin',
   standalone: true,
-  imports: [CommonModule, LoadingComponent, AlertComponent],
+  imports: [CommonModule, LoadingComponent, AlertComponent, SezoneAdminComponent],
   templateUrl: './admin.component.html',
   styleUrl: './admin.component.css'
 })

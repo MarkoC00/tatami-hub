@@ -64,18 +64,36 @@ Entity and property names are in Serbian. Core entities:
 | `Turnir` | Tournament |
 | `TurnirTakmicar` | Enrollment (join table) |
 | `Zreb` / `ZrebKategorija` / `PrijavaZrebanja` | Draw / bracket category / bracket entry |
+| `Sezona` | Competition season (e.g. "2025/2026") that scopes the SKS category system |
+| `UzrasnaKategorija` | Age cohort (Poletarci, Pioniri, Nade, Kadeti, Juniori, Mladi seniori, Seniori), defined by birth-year range and discipline |
+| `TezinskaKategorija` | Weight category for fights (borbe), scoped to cohort + gender + competition type |
+| `KataKategorija` / `KataKategorijaKlasa` | Kata category (by cohort/belt-class/APS) and its belt-class join rows |
 
-Key enums: `Pol` (gender), `Pojas` (belt level), `TipPrijave` (enrollment type — lives on `TurnirTakmicar`, **not** on `Turnir`; a competitor can be enrolled in multiple categories per tournament).
+Key enums: `Pol` (gender), `Pojas` (belt level), `TipPrijave` (enrollment type — lives on `TurnirTakmicar`, **not** on `Turnir`; a competitor can be enrolled in multiple categories per tournament), `Disciplina` (Borbe/Kate), `TipTakmicenja` (Prvenstvo/Kup/Pozivni — lives on `Turnir`, selects which category tables the draw uses), `Klasa` (kata belt class A–E), `TezinskaKlasa` (Kadeti weight split A/B).
 
 ## Database
 
 SQLite file (`diplomski.db`) created in `Diplomski.Prezentacija/` at runtime. The path is configured in `Program.cs` and can be overridden via `ConnectionStrings:DefaultConnection` in `appsettings.json`.
 
-Migrations live in `Diplomski.Infrastruktura/Migrations/`. Seed data is applied via the `SeedData` migration and the `DataSeed` class.
+Migrations live in `Diplomski.Infrastruktura/Migrations/`. Demo seed data (clubs, competitors, 2 tournaments) is applied via `HasData` in the `DataSeed` class.
 
-## Tournament Draw System
+The SKS category system (`Sezona` + all category tables) is **seeded at runtime, if-empty**, by `SksSeed.Seed(...)` called from `Program.cs` after `Database.Migrate()` — *not* via `HasData`, because that data is admin-editable and `HasData` would fight admin edits on every migration.
 
-`TurnirServisZrebanja` (in `Diplomski.Aplikacija/Servisi/`) contains the draw/bracket generation logic. It groups competitors into weight and age categories, then assigns bracket positions. Results are persisted via `Zreb` → `ZrebKategorija` → `PrijavaZrebanja`. The relevant endpoints are `POST /turniri/{id}/zreb`, `GET /turniri/{id}/draw`, and `DELETE /turniri/{id}/draw`.
+> **Note:** `DataSeed` seeds the demo tournaments with relative dates (`DateTime.Today.AddDays(...)`), so the EF model "changes" every day and `Database.Migrate()` would throw `PendingModelChangesWarning`. This is suppressed via `ConfigureWarnings(... Ignore(PendingModelChangesWarning))` in `Program.cs`. Be aware this also hides genuine model/snapshot drift — if a schema change isn't taking effect, this suppression is why.
+
+## Tournament Draw System (SKS category system)
+
+`TurnirServisZrebanja` (in `Diplomski.Aplikacija/Servisi/`) generates the draw using the **Serbian Karate Federation (SKS) category system**, configured per `Sezona`. Results are persisted via `Zreb` → `ZrebKategorija` → `PrijavaZrebanja`. Endpoints: `POST /turniri/{id}/zreb`, `GET /turniri/{id}/draw`, `DELETE /turniri/{id}/draw` (all admin-only).
+
+How grouping works:
+- The draw uses the tournament's `SezonaId`; if null, it **falls back to the active season** (`Sezona.Aktivna`). The competition tables used are filtered by the tournament's `TipTakmicenja` (Prvenstvo/Kup/Pozivni).
+- **Age cohort** is resolved from the competitor's birth year against `UzrasnaKategorija` rows (per discipline). Cohort year ranges overlap; the deterministic rule picks the cohort with the **greatest `GodisteMin`** (the youngest/most-specific match).
+- **Belt → class** mapping lives in `KlasaPojasaHelper` (kata class A–E, and the Kadeti weight A/B split). It is a static mapping, not configurable.
+- **Kata** (`PojedinacneKate`) groups by cohort + belt-class; for older cohorts that's a single "svi pojasevi" category. APS categories are seeded/configurable but the individual draw uses per-class. `EkipnoKate` groups by cohort only.
+- **Borbe** (`PojedinacneBorbe`) groups by cohort + gender + fixed weight category (and Kadeti A/B class). `EkipnoBorbe` groups by cohort + gender (no weight).
+- `ZrebKategorija.Naziv` is a human-readable label rendered directly by the frontend, e.g. `Kate • Seniori • svi pojasevi`, `Borbe • Kadeti • M • A klasa • -52`.
+
+Category data is managed by admins via `MapSksEndpoints` (`/sezone` group) — see the API section.
 
 ## Tests
 
@@ -88,6 +106,16 @@ Migrations live in `Diplomski.Infrastruktura/Migrations/`. Seed data is applied 
 Swagger UI is available at the backend root (`http://localhost:5000`) in development.
 
 Authentication uses JWT Bearer tokens. Endpoints that require a logged-in club use `RequireAuthorization()` and read `KlubId` from the `ClaimsPrincipal`.
+
+### SKS category configuration API (admin-only)
+
+`MapSksEndpoints` (`Diplomski.Prezentacija/Endpoints/SksEndpoints.cs`) exposes admin CRUD under `/sezone`:
+- Seasons: `GET /sezone`, `GET /sezone/{id}` (full config), `POST /sezone`, `PUT /sezone/{id}` (activating one deactivates the rest), `DELETE /sezone/{id}`.
+- Age cohorts: `POST /sezone/{sezonaId}/uzrasne`, `PUT /uzrasne/{id}`, `DELETE /uzrasne/{id}` (blocked if weight/kata categories reference it).
+- Weight categories: `POST /sezone/{sezonaId}/tezinske`, `PUT /tezinske/{id}`, `DELETE /tezinske/{id}`.
+- Kata categories: `POST /sezone/{sezonaId}/kata`, `PUT /kata/{id}`, `DELETE /kata/{id}`.
+
+`Turnir` carries `SezonaId` (nullable) and `TipTakmicenja`; only admins may set `SezonaId` via `PUT /turniri/{id}`.
 
 ## Authentication & Seed Accounts
 
@@ -115,3 +143,4 @@ Angular 21 SPA in `diplomski-frontend/`. Key conventions:
 - HTTP errors are handled globally in `authInterceptor` (401 → logout, 403/500 → toast).
 - Toast notifications use a signal-based `ToastService`; do **not** use `BehaviorSubject` for it.
 - `MainLayoutComponent` wraps all authenticated pages. Auth pages (`/login`, `/registracija`) are outside the layout.
+- The admin panel (`AdminComponent`) has a **"Sezone i kategorije"** tab rendering `SezoneAdminComponent` (`features/admin/sezone/`), which manages the SKS season config via `SezonaService` (`core/services/sezona.service.ts`) and models in `core/models/sezona.model.ts`. The tournament form (`TurnirFormComponent`) includes a `tipTakmicenja` selector.

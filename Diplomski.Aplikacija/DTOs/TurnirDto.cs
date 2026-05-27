@@ -25,5 +25,7 @@ namespace Diplomski.Aplikacija.DTOs
         public int BrojPrijavljenih { get; set; }
         public StatusTurnira Status { get; set; }
         public int? PodnosilacKlubId { get; set; }
+        public int? SezonaId { get; set; }
+        public TipTakmicenja TipTakmicenja { get; set; }
     }
 }
