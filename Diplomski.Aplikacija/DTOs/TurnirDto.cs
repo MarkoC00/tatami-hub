@@ -21,5 +21,8 @@ namespace Diplomski.Aplikacija.DTOs
         public string KontaktTelefon { get; set; } = null!;
         public int? Kontenzacija { get; set; }
         public TipPrijave TipPrijave { get; set; }
+        public int BrojPrijavljenih { get; set; }
+        public StatusTurnira Status { get; set; }
+        public int? PodnosilacKlubId { get; set; }
     }
 }

@@ -7,42 +7,42 @@ namespace Diplomski.Infrastruktura.Repos
 {
     public class TakmicarRepozitorijum : ITakmicarRepozitorijum
     {
-        private readonly ApplicationDbContext _db;
+        private readonly ApplicationDbContext _baza;
 
-        public TakmicarRepozitorijum(ApplicationDbContext db)
+        public TakmicarRepozitorijum(ApplicationDbContext baza)
         {
-            _db = db;
+            _baza = baza;
         }
 
-        public async Task DodajAsync(Takmicar t)
+        public async Task DodajAsync(Takmicar takmicar)
         {
-            await _db.Takmicari.AddAsync(t);
+            await _baza.Takmicari.AddAsync(takmicar);
         }
 
         public async Task<IEnumerable<Takmicar>> DajSveAsync()
         {
-            return await _db.Takmicari.ToListAsync();
+            return await _baza.Takmicari.Include(t => t.Klub).ToListAsync();
         }
 
         public async Task<Takmicar?> DajPoIdAsync(int id)
         {
-            return await _db.Takmicari.FindAsync(id);
+            return await _baza.Takmicari.Include(t => t.Klub).FirstOrDefaultAsync(t => t.Id == id);
         }
 
         public async Task SnimiPromeneAsync()
         {
-            await _db.SaveChangesAsync();
+            await _baza.SaveChangesAsync();
         }
 
-        public async Task AzurirajAsync(Takmicar t)
+        public async Task AzurirajAsync(Takmicar takmicar)
         {
-            _db.Takmicari.Update(t);
+            _baza.Takmicari.Update(takmicar);
         }
 
         public async Task ObrisiAsync(int id)
         {
-            var t = await _db.Takmicari.FindAsync(id);
-            if (t != null) _db.Takmicari.Remove(t);
+            var takmicar = await _baza.Takmicari.FindAsync(id);
+            if (takmicar != null) _baza.Takmicari.Remove(takmicar);
         }
     }
 }

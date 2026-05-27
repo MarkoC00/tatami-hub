@@ -7,37 +7,37 @@ namespace Diplomski.Infrastruktura.Repos
 {
     public class ZrebRepozitorijum : IZrebRepozitorijum
     {
-        private readonly ApplicationDbContext _db;
+        private readonly ApplicationDbContext _baza;
 
-        public ZrebRepozitorijum(ApplicationDbContext db)
+        public ZrebRepozitorijum(ApplicationDbContext baza)
         {
-            _db = db;
+            _baza = baza;
         }
 
-        public async Task DodajAsync(Zreb draw)
+        public async Task DodajAsync(Zreb zreb)
         {
-            await _db.Zreb.AddAsync(draw);
+            await _baza.Zreb.AddAsync(zreb);
         }
 
         public async Task<Diplomski.Domen.Entiteti.Zreb?> DajPoTurniruAsync(int turnirId)
         {
-            return await _db.Zreb.Include(d => d.Kategorije!).ThenInclude(c => c.Prijave!).FirstOrDefaultAsync(d => d.TurnirId == turnirId);
+            return await _baza.Zreb.Include(z => z.Kategorije!).ThenInclude(k => k.Prijave!).FirstOrDefaultAsync(z => z.TurnirId == turnirId);
         }
 
-        public async Task ObrisiAsync(int drawId)
+        public async Task ObrisiAsync(int zrebId)
         {
-            var d = await _db.Zreb.FindAsync(drawId);
-            if (d != null) _db.Zreb.Remove(d);
+            var zreb = await _baza.Zreb.FindAsync(zrebId);
+            if (zreb != null) _baza.Zreb.Remove(zreb);
         }
 
         public async Task<bool> PostojiZaTurnirAsync(int turnirId)
         {
-            return await _db.Zreb.AnyAsync(d => d.TurnirId == turnirId);
+            return await _baza.Zreb.AnyAsync(z => z.TurnirId == turnirId);
         }
 
         public async Task SnimiPromeneAsync()
         {
-            await _db.SaveChangesAsync();
+            await _baza.SaveChangesAsync();
         }
     }
 }

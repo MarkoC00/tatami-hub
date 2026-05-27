@@ -186,6 +186,37 @@ namespace Diplomski.Infrastruktura.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Diplomski.Domen.Entiteti.Korisnik", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("KlubId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("KorisnikIme")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("LozinkaHash")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Uloga")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("KlubId");
+
+                    b.HasIndex("KorisnikIme")
+                        .IsUnique();
+
+                    b.ToTable("Korisnici");
+                });
+
             modelBuilder.Entity("Diplomski.Domen.Entiteti.PrijavaZrebanja", b =>
                 {
                     b.Property<int>("Id")
@@ -4551,8 +4582,9 @@ namespace Diplomski.Infrastruktura.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("AgeBracketsSpec")
-                        .HasColumnType("TEXT");
+                    b.Property<int>("BrojTezinskihKovala")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("WeightBucketCount");
 
                     b.Property<DateTime>("DatumOdrzavanja")
                         .HasColumnType("TEXT");
@@ -4615,10 +4647,17 @@ namespace Diplomski.Infrastruktura.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("TipPrijave")
+                    b.Property<int?>("PodnosilacKlubId")
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("WeightBucketCount")
+                    b.Property<string>("SpecifikacijaGodineGrupa")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("AgeBracketsSpec");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("TipPrijave")
                         .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
@@ -4632,6 +4671,7 @@ namespace Diplomski.Infrastruktura.Migrations
                         {
                             Id = 1,
                             Adresa = "Stadion Partizana",
+                            BrojTezinskihKovala = 5,
                             DatumOdrzavanja = new DateTime(2026, 7, 11, 0, 0, 0, 0, DateTimeKind.Local),
                             DatumPocetkaPrijave = new DateTime(2026, 4, 27, 0, 0, 0, 0, DateTimeKind.Local),
                             DatumZavrsetkaPrijave = new DateTime(2026, 6, 6, 0, 0, 0, 0, DateTimeKind.Local),
@@ -4646,12 +4686,14 @@ namespace Diplomski.Infrastruktura.Migrations
                             Opis = "Međunarodno svetsko takmičenje iz judoa za sve kategorije",
                             Organizator = "Judo Savez Srbije",
                             OrganizatorKlub = "Judo Klub Beograda",
+                            Status = 1,
                             TipPrijave = 0
                         },
                         new
                         {
                             Id = 2,
                             Adresa = "Arena Štark",
+                            BrojTezinskihKovala = 5,
                             DatumOdrzavanja = new DateTime(2026, 7, 16, 0, 0, 0, 0, DateTimeKind.Local),
                             DatumPocetkaPrijave = new DateTime(2026, 5, 7, 0, 0, 0, 0, DateTimeKind.Local),
                             DatumZavrsetkaPrijave = new DateTime(2026, 6, 11, 0, 0, 0, 0, DateTimeKind.Local),
@@ -4666,6 +4708,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Opis = "Takmičenje karate sportista sa Balkana, sve kategorije",
                             Organizator = "Karate Savez Balkana",
                             OrganizatorKlub = "Karate Klub Vojin",
+                            Status = 1,
                             TipPrijave = 2
                         });
                 });
@@ -6529,8 +6572,9 @@ namespace Diplomski.Infrastruktura.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("TEXT");
+                    b.Property<DateTime>("NapravljenoU")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("CreatedAt");
 
                     b.Property<int>("TurnirId")
                         .HasColumnType("INTEGER");
@@ -6560,6 +6604,16 @@ namespace Diplomski.Infrastruktura.Migrations
                     b.HasIndex("ZrebId");
 
                     b.ToTable("ZrebKategorija");
+                });
+
+            modelBuilder.Entity("Diplomski.Domen.Entiteti.Korisnik", b =>
+                {
+                    b.HasOne("Diplomski.Domen.Entiteti.Klub", "Klub")
+                        .WithMany()
+                        .HasForeignKey("KlubId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Klub");
                 });
 
             modelBuilder.Entity("Diplomski.Domen.Entiteti.PrijavaZrebanja", b =>

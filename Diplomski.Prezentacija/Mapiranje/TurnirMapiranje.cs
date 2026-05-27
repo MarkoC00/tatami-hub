@@ -3,49 +3,51 @@ using Diplomski.Domen.Entiteti;
 
 namespace Diplomski.Prezentacija.Mapiranje
 {
-    // Mapper za Turnir
-    public class TurnirMapiranje : IMapper<Turnir, TurnirDto>
+    public class TurnirMapiranje : IMapiranje<Turnir, TurnirDto>
     {
-        public TurnirDto ToDto(Turnir t) => new TurnirDto
+        public TurnirDto UDto(Turnir turnir) => new TurnirDto
         {
-            Id = t.Id,
-            Naziv = t.Naziv,
-            Opis = t.Opis,
-            Grad = t.Grad,
-            Drzava = t.Drzava,
-            Adresa = t.Adresa,
-            MestoOdrzavanja = t.MestoOdrzavanja,
-            DatumPocetkaPrijave = t.DatumPocetkaPrijave,
-            DatumZavrsetkaPrijave = t.DatumZavrsetkaPrijave,
-            DatumOdrzavanja = t.DatumOdrzavanja,
-            DuzinaTrajanja = t.DuzinaTrajanja,
-            Organizator = t.Organizator,
-            OrganizatorKlub = t.OrganizatorKlub,
-            Email = t.Email,
-            KontaktTelefon = t.KontaktTelefon,
-            Kontenzacija = t.Kontenzacija,
-            TipPrijave = t.TipPrijave
+            Id = turnir.Id,
+            Naziv = turnir.Naziv,
+            Opis = turnir.Opis,
+            Grad = turnir.Grad,
+            Drzava = turnir.Drzava,
+            Adresa = turnir.Adresa,
+            MestoOdrzavanja = turnir.MestoOdrzavanja,
+            DatumPocetkaPrijave = turnir.DatumPocetkaPrijave,
+            DatumZavrsetkaPrijave = turnir.DatumZavrsetkaPrijave,
+            DatumOdrzavanja = turnir.DatumOdrzavanja,
+            DuzinaTrajanja = turnir.DuzinaTrajanja,
+            Organizator = turnir.Organizator,
+            OrganizatorKlub = turnir.OrganizatorKlub,
+            Email = turnir.Email,
+            KontaktTelefon = turnir.KontaktTelefon,
+            Kontenzacija = turnir.Kontenzacija,
+            TipPrijave = turnir.TipPrijave,
+            BrojPrijavljenih = turnir.PrijavljeniTakmicari?.Count ?? 0,
+            Status = turnir.Status,
+            PodnosilacKlubId = turnir.PodnosilacKlubId
         };
 
-        public Turnir ToEntity(TurnirDto d) => new Turnir
+        public Turnir UEntitet(TurnirDto dto) => new Turnir
         {
-            Id = d.Id,
-            Naziv = d.Naziv,
-            Opis = d.Opis,
-            Grad = d.Grad,
-            Drzava = d.Drzava,
-            Adresa = d.Adresa,
-            MestoOdrzavanja = d.MestoOdrzavanja,
-            DatumPocetkaPrijave = d.DatumPocetkaPrijave,
-            DatumZavrsetkaPrijave = d.DatumZavrsetkaPrijave,
-            DatumOdrzavanja = d.DatumOdrzavanja,
-            DuzinaTrajanja = d.DuzinaTrajanja,
-            Organizator = d.Organizator,
-            OrganizatorKlub = d.OrganizatorKlub,
-            Email = d.Email,
-            KontaktTelefon = d.KontaktTelefon,
-            Kontenzacija = d.Kontenzacija,
-            TipPrijave = d.TipPrijave
+            Id = dto.Id,
+            Naziv = dto.Naziv,
+            Opis = dto.Opis,
+            Grad = dto.Grad,
+            Drzava = dto.Drzava,
+            Adresa = dto.Adresa,
+            MestoOdrzavanja = dto.MestoOdrzavanja,
+            DatumPocetkaPrijave = dto.DatumPocetkaPrijave,
+            DatumZavrsetkaPrijave = dto.DatumZavrsetkaPrijave,
+            DatumOdrzavanja = dto.DatumOdrzavanja,
+            DuzinaTrajanja = dto.DuzinaTrajanja,
+            Organizator = dto.Organizator,
+            OrganizatorKlub = dto.OrganizatorKlub,
+            Email = dto.Email,
+            KontaktTelefon = dto.KontaktTelefon,
+            Kontenzacija = dto.Kontenzacija,
+            TipPrijave = dto.TipPrijave
         };
     }
 }

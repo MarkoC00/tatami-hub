@@ -12,5 +12,6 @@ namespace Diplomski.Aplikacija.DTOs
         public Pol Pol { get; set; }
         public decimal Tezina { get; set; }
         public Pojas Pojas { get; set; }
+        public string? KlubNaziv { get; set; }
     }
 }

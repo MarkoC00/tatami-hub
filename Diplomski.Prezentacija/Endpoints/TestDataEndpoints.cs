@@ -6,108 +6,107 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Diplomski.Prezentacija.Endpoints;
 
-public static class TestDataEndpoints
+public static class TestPodaciEndpoints
 {
-    public static void MapTestDataEndpoints(this WebApplication app)
+    public static void MapTestPodaciEndpoints(this WebApplication app)
     {
-        var group = app.MapGroup("/api/test-data")
-            .WithName("Test Data")
-            .WithOpenApi();
+        var grupa = app.MapGroup("/api/test-data")
+            .WithName("Test Podaci");
 
-        group.MapGet("/klubovi", GetAllKlubovi)
-            .WithName("Get All Klubovi")
-            .WithDescription("Retrieve all klubovi from database")
+        grupa.MapGet("/klubovi", DajSveKlubove)
+            .WithName("Daj Sve Klubove")
+            .WithDescription("Preuzmi sve klubove iz baze")
             .Produces<IEnumerable<object>>();
 
-        group.MapGet("/takmicari", GetAllTakmicari)
-            .WithName("Get All Takmicari")
-            .WithDescription("Retrieve all takmicari from database")
+        grupa.MapGet("/takmicari", DajSveTakmicara)
+            .WithName("Daj Sve Takmicara")
+            .WithDescription("Preuzmi sve takmicara iz baze")
             .Produces<IEnumerable<object>>();
 
-        group.MapGet("/turniri", GetAllTurniri)
-            .WithName("Get All Turniri")
-            .WithDescription("Retrieve all turniri from database")
+        grupa.MapGet("/turniri", DajSveTurnire)
+            .WithName("Daj Sve Turnire")
+            .WithDescription("Preuzmi sve turnire iz baze")
             .Produces<IEnumerable<object>>();
 
-        group.MapGet("/seed-status", GetSeedStatus)
-            .WithName("Get Seed Status")
-            .WithDescription("Check if database has been seeded with test data")
-            .Produces<SeedStatusResponse>();
+        grupa.MapGet("/seed-status", DajStatusSemenja)
+            .WithName("Daj Status Semenja")
+            .WithDescription("Proveri da li je baza popunjena test podacima")
+            .Produces<OdgovorStatusaSemenja>();
     }
 
-    private static async Task<IResult> GetAllKlubovi(IKlubRepozitorijum klubRepo)
+    private static async Task<IResult> DajSveKlubove(IKlubRepozitorijum klubRepozitorijum)
     {
         try
         {
-            var klubovi = await klubRepo.GetAllAsync();
+            var klubovi = await klubRepozitorijum.DajSveAsync();
             return Results.Ok(klubovi);
         }
         catch (Exception ex)
         {
-            return Results.BadRequest(new { message = ex.Message, details = ex.InnerException?.Message });
+            return Results.BadRequest(new { poruka = ex.Message, detalji = ex.InnerException?.Message });
         }
     }
 
-    private static async Task<IResult> GetAllTakmicari(ITakmicarRepozitorijum takmicarRepo)
+    private static async Task<IResult> DajSveTakmicara(ITakmicarRepozitorijum takmicarRepozitorijum)
     {
         try
         {
-            var takmicari = await takmicarRepo.GetAllAsync();
+            var takmicari = await takmicarRepozitorijum.DajSveAsync();
             return Results.Ok(takmicari);
         }
         catch (Exception ex)
         {
-            return Results.BadRequest(new { message = ex.Message, details = ex.InnerException?.Message });
+            return Results.BadRequest(new { poruka = ex.Message, detalji = ex.InnerException?.Message });
         }
     }
 
-    private static async Task<IResult> GetAllTurniri(ITurnirRepozitorijum turnirRepo)
+    private static async Task<IResult> DajSveTurnire(ITurnirRepozitorijum turnirRepozitorijum)
     {
         try
         {
-            var turniri = await turnirRepo.GetAllAsync();
+            var turniri = await turnirRepozitorijum.DajSveAsync();
             return Results.Ok(turniri);
         }
         catch (Exception ex)
         {
-            return Results.BadRequest(new { message = ex.Message, details = ex.InnerException?.Message });
+            return Results.BadRequest(new { poruka = ex.Message, detalji = ex.InnerException?.Message });
         }
     }
 
-    private static async Task<IResult> GetSeedStatus(
-        IKlubRepozitorijum klubRepo,
-        ITakmicarRepozitorijum takmicarRepo,
-        ITurnirRepozitorijum turnirRepo)
+    private static async Task<IResult> DajStatusSemenja(
+        IKlubRepozitorijum klubRepozitorijum,
+        ITakmicarRepozitorijum takmicarRepozitorijum,
+        ITurnirRepozitorijum turnirRepozitorijum)
     {
         try
         {
-            var kluboviCount = (await klubRepo.GetAllAsync()).Count();
-            var takmicarCount = (await takmicarRepo.GetAllAsync()).Count();
-            var turniriCount = (await turnirRepo.GetAllAsync()).Count();
+            var brojKlubova = (await klubRepozitorijum.DajSveAsync()).Count();
+            var brojTakmicara = (await takmicarRepozitorijum.DajSveAsync()).Count();
+            var brojTurnira = (await turnirRepozitorijum.DajSveAsync()).Count();
 
-            var response = new SeedStatusResponse
+            var odgovor = new OdgovorStatusaSemenja
             {
-                IsSeeded = kluboviCount > 0 || takmicarCount > 0 || turniriCount > 0,
-                KluboviCount = kluboviCount,
-                TakmicarCount = takmicarCount,
-                TurniriCount = turniriCount,
-                Timestamp = DateTime.UtcNow
+                JeSemeno = brojKlubova > 0 || brojTakmicara > 0 || brojTurnira > 0,
+                BrojKlubova = brojKlubova,
+                BrojTakmicara = brojTakmicara,
+                BrojTurnira = brojTurnira,
+                VremeZapisa = DateTime.UtcNow
             };
 
-            return Results.Ok(response);
+            return Results.Ok(odgovor);
         }
         catch (Exception ex)
         {
-            return Results.BadRequest(new { message = ex.Message, details = ex.InnerException?.Message });
+            return Results.BadRequest(new { poruka = ex.Message, detalji = ex.InnerException?.Message });
         }
     }
 }
 
-public class SeedStatusResponse
+public class OdgovorStatusaSemenja
 {
-    public bool IsSeeded { get; set; }
-    public int KluboviCount { get; set; }
-    public int TakmicarCount { get; set; }
-    public int TurniriCount { get; set; }
-    public DateTime Timestamp { get; set; }
+    public bool JeSemeno { get; set; }
+    public int BrojKlubova { get; set; }
+    public int BrojTakmicara { get; set; }
+    public int BrojTurnira { get; set; }
+    public DateTime VremeZapisa { get; set; }
 }

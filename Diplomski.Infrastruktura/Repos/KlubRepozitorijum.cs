@@ -7,42 +7,42 @@ namespace Diplomski.Infrastruktura.Repos
 {
     public class KlubRepozitorijum : IKlubRepozitorijum
     {
-        private readonly ApplicationDbContext _db;
+        private readonly ApplicationDbContext _baza;
 
-        public KlubRepozitorijum(ApplicationDbContext db)
+        public KlubRepozitorijum(ApplicationDbContext baza)
         {
-            _db = db;
+            _baza = baza;
         }
 
         public async Task DodajAsync(Klub klub)
         {
-            await _db.Klubovi.AddAsync(klub);
+            await _baza.Klubovi.AddAsync(klub);
         }
 
         public async Task<IEnumerable<Klub>> DajSveAsync()
         {
-            return await _db.Klubovi.ToListAsync();
+            return await _baza.Klubovi.ToListAsync();
         }
 
         public async Task<Klub?> DajPoIdAsync(int id)
         {
-            return await _db.Klubovi.FindAsync(id);
+            return await _baza.Klubovi.FindAsync(id);
         }
 
         public async Task SnimiPromeneAsync()
         {
-            await _db.SaveChangesAsync();
+            await _baza.SaveChangesAsync();
         }
 
         public async Task AzurirajAsync(Klub klub)
         {
-            _db.Klubovi.Update(klub);
+            _baza.Klubovi.Update(klub);
         }
 
         public async Task ObrisiAsync(int id)
         {
-            var k = await _db.Klubovi.FindAsync(id);
-            if (k != null) _db.Klubovi.Remove(k);
+            var klub = await _baza.Klubovi.FindAsync(id);
+            if (klub != null) _baza.Klubovi.Remove(klub);
         }
     }
 }
