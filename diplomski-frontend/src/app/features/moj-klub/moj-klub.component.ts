@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { SrpskiValidatori } from '../../core/validators/srpski-validatori';
 import { RouterLink } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
 import { KlubService } from '../../core/services/klub.service';
@@ -110,14 +111,26 @@ export class MojKlubComponent implements OnInit {
 
   private napraviFormKluba(k: Klub): void {
     this.klubForm = this.fb.group({
-      naziv: [k.naziv, Validators.required],
-      grad: [k.grad, Validators.required],
-      drzava: [k.drzava, Validators.required],
+      naziv: [k.naziv, [
+        Validators.required,
+        Validators.minLength(3),
+        SrpskiValidatori.pocetnoVelikoSlovo()
+      ]],
+      grad: [k.grad, [
+        Validators.required,
+        SrpskiValidatori.pocetnoVelikoSlovo(),
+        SrpskiValidatori.samoSlova()
+      ]],
+      drzava: [k.drzava, [
+        Validators.required,
+        SrpskiValidatori.pocetnoVelikoSlovo(),
+        SrpskiValidatori.samoSlova()
+      ]],
       adresa: [k.adresa, Validators.required],
-      postanskiBroj: [k.postanskiBroj, [Validators.required, Validators.min(1)]],
+      postanskiBroj: [k.postanskiBroj, [Validators.required, Validators.min(1000), Validators.max(99999)]],
       email: [k.email ?? '', Validators.email],
-      brojTelefona: [k.brojTelefona, Validators.required],
-      trener: [k.trener ?? '']
+      brojTelefona: [k.brojTelefona, [Validators.required, SrpskiValidatori.telefon()]],
+      trener: [k.trener ?? '', [SrpskiValidatori.pocetnoVelikoSlovo(), SrpskiValidatori.samoSlova()]]
     });
   }
 
@@ -149,6 +162,11 @@ export class MojKlubComponent implements OnInit {
   greskaPolja(polje: string): boolean {
     const c = this.klubForm?.get(polje);
     return !!(c?.invalid && c?.touched);
+  }
+
+  imaGreskaKluba(polje: string, tip: string): boolean {
+    const c = this.klubForm?.get(polje);
+    return !!(c?.touched && c?.hasError(tip));
   }
 
   ucitajTakmicara(): void {

@@ -65,7 +65,7 @@ Entity and property names are in Serbian. Core entities:
 | `TurnirTakmicar` | Enrollment (join table) |
 | `Zreb` / `ZrebKategorija` / `PrijavaZrebanja` | Draw / bracket category / bracket entry |
 
-Key enums: `Pol` (gender), `Pojas` (belt level), `TipPrijave` (enrollment type).
+Key enums: `Pol` (gender), `Pojas` (belt level), `TipPrijave` (enrollment type — lives on `TurnirTakmicar`, **not** on `Turnir`; a competitor can be enrolled in multiple categories per tournament).
 
 ## Database
 
@@ -85,4 +85,33 @@ Migrations live in `Diplomski.Infrastruktura/Migrations/`. Seed data is applied 
 
 ## API
 
-Swagger UI is available at the backend root (`http://localhost:5000`) in development. No authentication is implemented.
+Swagger UI is available at the backend root (`http://localhost:5000`) in development.
+
+Authentication uses JWT Bearer tokens. Endpoints that require a logged-in club use `RequireAuthorization()` and read `KlubId` from the `ClaimsPrincipal`.
+
+## Authentication & Seed Accounts
+
+User accounts (`Korisnik`) are seeded at startup in `Program.cs` (not via EF migrations). Credentials come from `appsettings.json`.
+
+| Uloga | KorisnikIme | Lozinka | KlubId |
+|---|---|---|---|
+| Admin | `Marko` | `0909` | — |
+| Klub | `judoklub` | `judo1234` | 1 (Judo Klub Beograda) |
+
+To add more seed accounts, follow the pattern in `Program.cs` under the startup scope block.
+
+## Enrollment Design
+
+A competitor (`Takmicar`) can be enrolled in **multiple categories** (`TipPrijave`) for the same tournament. Each enrollment is a separate `TurnirTakmicar` row. The endpoint `POST /turniri/{id}/prijava` accepts `TurnirPrijavaDto` (`TakmicarId` + `List<TipPrijave> TipoviPrijave`) and skips any categories the competitor is already enrolled in.
+
+`TipPrijave` is **not** a field on `Turnir` — it was removed in migration `UkloniTipPrijaveIzTurnira`.
+
+## Frontend Architecture
+
+Angular 21 SPA in `diplomski-frontend/`. Key conventions:
+- All custom identifiers (methods, fields, variables) are in **Serbian**. Framework/Angular names stay in English.
+- Services use `BehaviorSubject` for shared state (e.g. `TurnirService.turniri$`).
+- Auth state is managed by `AuthService` using Angular Signals (`signal<>`). Guards: `authGuard`, `adminGuard`, `klubGuard`.
+- HTTP errors are handled globally in `authInterceptor` (401 → logout, 403/500 → toast).
+- Toast notifications use a signal-based `ToastService`; do **not** use `BehaviorSubject` for it.
+- `MainLayoutComponent` wraps all authenticated pages. Auth pages (`/login`, `/registracija`) are outside the layout.

@@ -91,10 +91,11 @@ using (var opseg = app.Services.CreateScope())
     var baza = opseg.ServiceProvider.GetRequiredService<ApplicationDbContext>();
     baza.Database.Migrate();
 
+    var korisnikRepo = opseg.ServiceProvider.GetRequiredService<IKorisnikRepozitorijum>();
+
     // Seed admin korisnik
     var adminIme = app.Configuration["Admin:KorisnikIme"]!;
     var adminLozinka = app.Configuration["Admin:Lozinka"]!;
-    var korisnikRepo = opseg.ServiceProvider.GetRequiredService<IKorisnikRepozitorijum>();
     if (!await korisnikRepo.PostojiKorisnikImeAsync(adminIme))
     {
         await korisnikRepo.DodajAsync(new Korisnik
@@ -102,6 +103,21 @@ using (var opseg = app.Services.CreateScope())
             KorisnikIme = adminIme,
             LozinkaHash = BCrypt.Net.BCrypt.HashPassword(adminLozinka),
             Uloga = Uloga.Admin
+        });
+        await korisnikRepo.SnimiPromeneAsync();
+    }
+
+    // Seed Judo Klub Beograda korisnik (KlubId = 1)
+    var judoIme = app.Configuration["JudoKlubBeograda:KorisnikIme"]!;
+    var judoLozinka = app.Configuration["JudoKlubBeograda:Lozinka"]!;
+    if (!await korisnikRepo.PostojiKorisnikImeAsync(judoIme))
+    {
+        await korisnikRepo.DodajAsync(new Korisnik
+        {
+            KorisnikIme = judoIme,
+            LozinkaHash = BCrypt.Net.BCrypt.HashPassword(judoLozinka),
+            Uloga = Uloga.Klub,
+            KlubId = 1
         });
         await korisnikRepo.SnimiPromeneAsync();
     }

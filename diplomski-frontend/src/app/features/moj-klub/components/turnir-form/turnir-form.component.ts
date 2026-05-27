@@ -2,6 +2,7 @@ import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Turnir, ITurnir } from '../../../../core/models/turnir.model';
+import { SrpskiValidatori } from '../../../../core/validators/srpski-validatori';
 
 @Component({
   selector: 'app-turnir-form',
@@ -24,21 +25,42 @@ export class TurnirFormComponent implements OnInit {
   ngOnInit(): void {
     const t = this.turnir;
     this.forma = this.fb.group({
-      naziv: [t?.naziv ?? '', Validators.required],
-      grad: [t?.grad ?? '', Validators.required],
-      drzava: [t?.drzava ?? '', Validators.required],
+      naziv: [t?.naziv ?? '', [
+        Validators.required,
+        Validators.minLength(3),
+        SrpskiValidatori.pocetnoVelikoSlovo()
+      ]],
+      grad: [t?.grad ?? '', [
+        Validators.required,
+        SrpskiValidatori.pocetnoVelikoSlovo(),
+        SrpskiValidatori.samoSlova()
+      ]],
+      drzava: [t?.drzava ?? '', [
+        Validators.required,
+        SrpskiValidatori.pocetnoVelikoSlovo(),
+        SrpskiValidatori.samoSlova()
+      ]],
       adresa: [t?.adresa ?? ''],
       mestoOdrzavanja: [t?.mestoOdrzavanja ?? '', Validators.required],
-      datumOdrzavanja: [t ? this.formatDatum(t.datumOdrzavanja) : '', Validators.required],
+      datumOdrzavanja: [t ? this.formatDatum(t.datumOdrzavanja) : '', [
+        Validators.required,
+        SrpskiValidatori.datumUBuducnosti()
+      ]],
       duzinaTrajanja: [t?.duzinaTrajanja ?? 1, [Validators.required, Validators.min(1)]],
       datumPocetkaPrijave: [t ? this.formatDatumVreme(t.datumPocetkaPrijave) : '', Validators.required],
-      datumZavrsetkaPrijave: [t ? this.formatDatumVreme(t.datumZavrsetkaPrijave) : '', Validators.required],
+      datumZavrsetkaPrijave: [t ? this.formatDatumVreme(t.datumZavrsetkaPrijave) : '', [
+        Validators.required,
+        SrpskiValidatori.krajPrijavePreTurnira('datumOdrzavanja')
+      ]],
       organizator: [t?.organizator ?? '', Validators.required],
       organizatorKlub: [t?.organizatorKlub ?? ''],
       email: [t?.email ?? '', [Validators.required, Validators.email]],
-      kontaktTelefon: [t?.kontaktTelefon ?? '', Validators.required],
+      kontaktTelefon: [t?.kontaktTelefon ?? '', [
+        Validators.required,
+        SrpskiValidatori.telefon()
+      ]],
       opis: [t?.opis ?? ''],
-      kontenzacija: [t?.kontenzacija ?? '']
+      kontenzacija: [t?.kontenzacija ?? '', Validators.min(0)]
     });
   }
 
@@ -61,7 +83,7 @@ export class TurnirFormComponent implements OnInit {
       email: v.email,
       kontaktTelefon: v.kontaktTelefon,
       opis: v.opis || undefined,
-      kontenzacija: v.kontenzacija ? +v.kontenzacija : undefined
+      kontenzacija: v.kontenzacija !== '' && v.kontenzacija !== null ? +v.kontenzacija : undefined
     });
   }
 
@@ -79,5 +101,10 @@ export class TurnirFormComponent implements OnInit {
   jeNeispravno(polje: string): boolean {
     const c = this.forma.get(polje);
     return !!(c?.invalid && c?.touched);
+  }
+
+  imaGresku(polje: string, tip: string): boolean {
+    const c = this.forma.get(polje);
+    return !!(c?.touched && c?.hasError(tip));
   }
 }

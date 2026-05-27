@@ -2,6 +2,7 @@ import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Takmicar, ITakmicar, Pol, Pojas } from '../../../../core/models/takmicar.model';
+import { SrpskiValidatori } from '../../../../core/validators/srpski-validatori';
 
 @Component({
   selector: 'app-takmicar-form',
@@ -27,9 +28,22 @@ export class TakmicarFormComponent implements OnInit {
   ngOnInit(): void {
     const t = this.takmicar;
     this.forma = this.fb.group({
-      ime: [t?.ime ?? '', [Validators.required, Validators.minLength(2)]],
-      prezime: [t?.prezime ?? '', [Validators.required, Validators.minLength(2)]],
-      datumRodjenja: [t ? this.formatDatum(t.datumRodjenja) : '', Validators.required],
+      ime: [t?.ime ?? '', [
+        Validators.required,
+        Validators.minLength(2),
+        SrpskiValidatori.pocetnoVelikoSlovo(),
+        SrpskiValidatori.samoSlova()
+      ]],
+      prezime: [t?.prezime ?? '', [
+        Validators.required,
+        Validators.minLength(2),
+        SrpskiValidatori.pocetnoVelikoSlovo(),
+        SrpskiValidatori.samoSlova()
+      ]],
+      datumRodjenja: [t ? this.formatDatum(t.datumRodjenja) : '', [
+        Validators.required,
+        SrpskiValidatori.opsegGodina(5, 80)
+      ]],
       pol: [t?.pol ?? Pol.muski, Validators.required],
       tezina: [t?.tezina ?? '', [Validators.required, Validators.min(20), Validators.max(200)]],
       pojas: [t?.pojas ?? Pojas.beli, Validators.required]
@@ -68,5 +82,10 @@ export class TakmicarFormComponent implements OnInit {
   jeNeispravno(polje: string): boolean {
     const c = this.forma.get(polje);
     return !!(c?.invalid && c?.touched);
+  }
+
+  imaGresku(polje: string, tip: string): boolean {
+    const c = this.forma.get(polje);
+    return !!(c?.touched && c?.hasError(tip));
   }
 }

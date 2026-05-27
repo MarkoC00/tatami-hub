@@ -84,40 +84,56 @@
             <div class="form-group">
               <label>Naziv *</label>
               <input formControlName="naziv" type="text" [class.invalid]="greskaPolja('naziv')">
+              <span class="field-error" *ngIf="imaGreskaKluba('naziv', 'required')">Naziv je obavezan.</span>
+              <span class="field-error" *ngIf="imaGreskaKluba('naziv', 'minlength')">Naziv mora imati najmanje 3 karaktera.</span>
+              <span class="field-error" *ngIf="imaGreskaKluba('naziv', 'pocetnoVelikoSlovo')">Naziv mora počinjati velikim slovom.</span>
             </div>
             <div class="form-group">
               <label>Grad *</label>
               <input formControlName="grad" type="text" [class.invalid]="greskaPolja('grad')">
+              <span class="field-error" *ngIf="imaGreskaKluba('grad', 'required')">Grad je obavezan.</span>
+              <span class="field-error" *ngIf="imaGreskaKluba('grad', 'pocetnoVelikoSlovo')">Grad mora počinjati velikim slovom.</span>
+              <span class="field-error" *ngIf="imaGreskaKluba('grad', 'samoSlova')">Grad sme sadržati samo slova.</span>
             </div>
           </div>
           <div class="form-row">
             <div class="form-group">
               <label>Država *</label>
               <input formControlName="drzava" type="text" [class.invalid]="greskaPolja('drzava')">
+              <span class="field-error" *ngIf="imaGreskaKluba('drzava', 'required')">Država je obavezna.</span>
+              <span class="field-error" *ngIf="imaGreskaKluba('drzava', 'pocetnoVelikoSlovo')">Država mora počinjati velikim slovom.</span>
+              <span class="field-error" *ngIf="imaGreskaKluba('drzava', 'samoSlova')">Država sme sadržati samo slova.</span>
             </div>
             <div class="form-group">
               <label>Adresa *</label>
               <input formControlName="adresa" type="text" [class.invalid]="greskaPolja('adresa')">
+              <span class="field-error" *ngIf="imaGreskaKluba('adresa', 'required')">Adresa je obavezna.</span>
             </div>
           </div>
           <div class="form-row">
             <div class="form-group">
               <label>Poštanski broj *</label>
               <input formControlName="postanskiBroj" type="number" [class.invalid]="greskaPolja('postanskiBroj')">
+              <span class="field-error" *ngIf="imaGreskaKluba('postanskiBroj', 'min') || imaGreskaKluba('postanskiBroj', 'max')">Poštanski broj mora biti između 1000 i 99999.</span>
             </div>
             <div class="form-group">
               <label>Email</label>
               <input formControlName="email" type="email" [class.invalid]="greskaPolja('email')">
+              <span class="field-error" *ngIf="imaGreskaKluba('email', 'email')">Unesite ispravan email.</span>
             </div>
           </div>
           <div class="form-row">
             <div class="form-group">
               <label>Telefon *</label>
               <input formControlName="brojTelefona" type="text" [class.invalid]="greskaPolja('brojTelefona')">
+              <span class="field-error" *ngIf="imaGreskaKluba('brojTelefona', 'required')">Telefon je obavezan.</span>
+              <span class="field-error" *ngIf="imaGreskaKluba('brojTelefona', 'telefon')">Unesite ispravan broj (npr. +381 11 123-4567).</span>
             </div>
             <div class="form-group">
               <label>Predsednik</label>
-              <input formControlName="trener" type="text">
+              <input formControlName="trener" type="text" [class.invalid]="greskaPolja('trener')">
+              <span class="field-error" *ngIf="imaGreskaKluba('trener', 'pocetnoVelikoSlovo')">Ime mora počinjati velikim slovom.</span>
+              <span class="field-error" *ngIf="imaGreskaKluba('trener', 'samoSlova')">Ime sme sadržati samo slova.</span>
             </div>
           </div>
           <div class="form-actions">

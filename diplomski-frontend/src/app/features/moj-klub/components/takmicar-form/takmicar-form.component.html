@@ -3,12 +3,18 @@
     <div class="form-group">
       <label>Ime *</label>
       <input formControlName="ime" type="text" placeholder="Ime" [class.invalid]="jeNeispravno('ime')">
-      <span class="field-error" *ngIf="jeNeispravno('ime')">Ime je obavezno (min. 2 slova)</span>
+      <span class="field-error" *ngIf="imaGresku('ime', 'required')">Ime je obavezno.</span>
+      <span class="field-error" *ngIf="imaGresku('ime', 'minlength')">Ime mora imati najmanje 2 slova.</span>
+      <span class="field-error" *ngIf="imaGresku('ime', 'pocetnoVelikoSlovo')">Ime mora počinjati velikim slovom.</span>
+      <span class="field-error" *ngIf="imaGresku('ime', 'samoSlova')">Ime sme sadržati samo slova, razmake i crte.</span>
     </div>
     <div class="form-group">
       <label>Prezime *</label>
       <input formControlName="prezime" type="text" placeholder="Prezime" [class.invalid]="jeNeispravno('prezime')">
-      <span class="field-error" *ngIf="jeNeispravno('prezime')">Prezime je obavezno (min. 2 slova)</span>
+      <span class="field-error" *ngIf="imaGresku('prezime', 'required')">Prezime je obavezno.</span>
+      <span class="field-error" *ngIf="imaGresku('prezime', 'minlength')">Prezime mora imati najmanje 2 slova.</span>
+      <span class="field-error" *ngIf="imaGresku('prezime', 'pocetnoVelikoSlovo')">Prezime mora počinjati velikim slovom.</span>
+      <span class="field-error" *ngIf="imaGresku('prezime', 'samoSlova')">Prezime sme sadržati samo slova, razmake i crte.</span>
     </div>
   </div>
 
@@ -16,7 +22,9 @@
     <div class="form-group">
       <label>Datum Rođenja *</label>
       <input formControlName="datumRodjenja" type="date" dir="ltr" [class.invalid]="jeNeispravno('datumRodjenja')">
-      <span class="field-error" *ngIf="jeNeispravno('datumRodjenja')">Datum je obavezan</span>
+      <span class="field-error" *ngIf="imaGresku('datumRodjenja', 'required')">Datum je obavezan.</span>
+      <span class="field-error" *ngIf="imaGresku('datumRodjenja', 'premlad')">Takmičar mora imati najmanje 5 godina.</span>
+      <span class="field-error" *ngIf="imaGresku('datumRodjenja', 'prestaro')">Unesite ispravan datum rođenja (maks. 80 godina).</span>
     </div>
     <div class="form-group">
       <label>Pol *</label>
@@ -30,7 +38,8 @@
     <div class="form-group">
       <label>Težina (kg) *</label>
       <input formControlName="tezina" type="number" placeholder="npr. 65" [class.invalid]="jeNeispravno('tezina')">
-      <span class="field-error" *ngIf="jeNeispravno('tezina')">Unesite težinu (20–200 kg)</span>
+      <span class="field-error" *ngIf="imaGresku('tezina', 'required')">Težina je obavezna.</span>
+      <span class="field-error" *ngIf="imaGresku('tezina', 'min') || imaGresku('tezina', 'max')">Težina mora biti između 20 i 200 kg.</span>
     </div>
     <div class="form-group">
       <label>Pojas *</label>
