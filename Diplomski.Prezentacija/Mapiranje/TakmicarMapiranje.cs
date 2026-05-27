@@ -3,31 +3,31 @@ using Diplomski.Domen.Entiteti;
 
 namespace Diplomski.Prezentacija.Mapiranje
 {
-    // Mapper za Takmicar
-    public class TakmicarMapiranje : IMapper<Takmicar, TakmicarDto>
+    public class TakmicarMapiranje : IMapiranje<Takmicar, TakmicarDto>
     {
-        public TakmicarDto ToDto(Takmicar t) => new TakmicarDto
+        public TakmicarDto UDto(Takmicar takmicar) => new TakmicarDto
         {
-            Id = t.Id,
-            KlubId = t.KlubId,
-            Ime = t.Ime,
-            Prezime = t.Prezime,
-            DatumRodjenja = t.DatumRodjenja,
-            Pol = t.Pol,
-            Tezina = t.Tezina,
-            Pojas = t.Pojas
+            Id = takmicar.Id,
+            KlubId = takmicar.KlubId,
+            Ime = takmicar.Ime,
+            Prezime = takmicar.Prezime,
+            DatumRodjenja = takmicar.DatumRodjenja,
+            Pol = takmicar.Pol,
+            Tezina = takmicar.Tezina,
+            Pojas = takmicar.Pojas,
+            KlubNaziv = takmicar.Klub?.Naziv
         };
 
-        public Takmicar ToEntity(TakmicarDto d) => new Takmicar
+        public Takmicar UEntitet(TakmicarDto dto) => new Takmicar
         {
-            Id = d.Id,
-            KlubId = d.KlubId,
-            Ime = d.Ime,
-            Prezime = d.Prezime,
-            DatumRodjenja = d.DatumRodjenja,
-            Pol = d.Pol,
-            Tezina = d.Tezina,
-            Pojas = d.Pojas
+            Id = dto.Id,
+            KlubId = dto.KlubId,
+            Ime = dto.Ime,
+            Prezime = dto.Prezime,
+            DatumRodjenja = dto.DatumRodjenja,
+            Pol = dto.Pol,
+            Tezina = dto.Tezina,
+            Pojas = dto.Pojas
         };
     }
 }

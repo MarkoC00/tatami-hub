@@ -7,23 +7,23 @@ namespace Diplomski.Tests.Mapiranje
     public class TakmicarMapiranjeTests
     {
         [Fact]
-        public void ToDto_MapsCorrectly()
+        public void UDto_MapiraIspravno()
         {
-            var mapper = new TakmicarMapiranje();
-            var t = new Takmicar { Id = 1, KlubId = 1, Ime = "Pera", Prezime = "Peric", DatumRodjenja = DateTime.Today.AddYears(-20), Pol = Pol.muski, Tezina = 70, Pojas = Pojas.beli };
-            var dto = mapper.ToDto(t);
-            Assert.Equal(t.Ime, dto.Ime);
-            Assert.Equal(t.Prezime, dto.Prezime);
+            var mapiranje = new TakmicarMapiranje();
+            var takmicar = new Takmicar { Id = 1, KlubId = 1, Ime = "Pera", Prezime = "Peric", DatumRodjenja = DateTime.Today.AddYears(-20), Pol = Pol.muski, Tezina = 70, Pojas = Pojas.beli };
+            var dto = mapiranje.UDto(takmicar);
+            Assert.Equal(takmicar.Ime, dto.Ime);
+            Assert.Equal(takmicar.Prezime, dto.Prezime);
         }
 
         [Fact]
-        public void ToEntity_MapsCorrectly()
+        public void UEntitet_MapiraIspravno()
         {
-            var mapper = new TakmicarMapiranje();
+            var mapiranje = new TakmicarMapiranje();
             var dto = new Diplomski.Aplikacija.DTOs.TakmicarDto { Id = 3, KlubId = 1, Ime = "M", Prezime = "N", DatumRodjenja = DateTime.Today.AddYears(-18), Pol = Pol.zenski, Tezina = 60, Pojas = Pojas.zuti };
-            var ent = mapper.ToEntity(dto);
-            Assert.Equal(dto.Ime, ent.Ime);
-            Assert.Equal(dto.Pojas, ent.Pojas);
+            var entitet = mapiranje.UEntitet(dto);
+            Assert.Equal(dto.Ime, entitet.Ime);
+            Assert.Equal(dto.Pojas, entitet.Pojas);
         }
     }
 }

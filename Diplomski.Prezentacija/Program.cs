@@ -1,82 +1,122 @@
-using Diplomski.Infrastruktura.Podaci;
-using Microsoft.EntityFrameworkCore;
-using System.IO;
-using Diplomski.Prezentacija.Endpoints;
-using FluentValidation;
+using System.Text;
 using Diplomski.Aplikacija.Interfejsi;
-
+using Diplomski.Prezentacija;
+using Diplomski.Infrastruktura.Podaci;
+using FluentValidation;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
+using Diplomski.Prezentacija.Endpoints;
+using Diplomski.Domen.Entiteti;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Konfiguracija Kestrel servera za dozvolavanje ponovnog korišćenja adrese (razvoj)
-builder.WebHost.ConfigureKestrel((context, options) =>
+builder.WebHost.ConfigureKestrel((context, opcije) =>
 {
-    options.ListenLocalhost(5000); // HTTP
-    options.ListenLocalhost(5001, listenOptions =>
+    opcije.ListenLocalhost(5000);
+    opcije.ListenLocalhost(5001, listenOpcije =>
     {
-        listenOptions.UseHttps();
+        listenOpcije.UseHttps();
     });
 });
 
-// Dodavanje Swagger/OpenAPI za testiranje minimalnog API-ja
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddSwaggerGen(opcije =>
+{
+    opcije.SchemaFilter<EnumiKaoStringFilter>();
+});
 
-// Konfiguracija konekcije: koristimo lokalnu SQLite bazu (datoteka u korenu aplikacije)
-var defaultSqlitePath = Path.Combine(builder.Environment.ContentRootPath, "diplomski.db");
-var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? $"Data Source={defaultSqlitePath}";
+builder.Services.ConfigureHttpJsonOptions(opcije =>
+{
+    opcije.SerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter());
+});
 
-// Dodavanje servisa: DbContext i FluentValidation
-builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseSqlite(connectionString));
-// Register validators from aplikacija assembly
+var jwtKljuc = builder.Configuration["Jwt:Kljuc"]!;
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(opcije =>
+    {
+        opcije.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidateAudience = true,
+            ValidateLifetime = true,
+            ValidateIssuerSigningKey = true,
+            ValidIssuer = builder.Configuration["Jwt:Izdavac"],
+            ValidAudience = builder.Configuration["Jwt:Primalac"],
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKljuc))
+        };
+    });
+
+builder.Services.AddAuthorization();
+
+var putanjaSqlite = Path.Combine(builder.Environment.ContentRootPath, "diplomski.db");
+var konekcioniString = builder.Configuration.GetConnectionString("DefaultConnection");
+if (string.IsNullOrWhiteSpace(konekcioniString))
+    konekcioniString = $"Data Source={putanjaSqlite}";
+
+builder.Services.AddDbContext<ApplicationDbContext>(opcije => opcije.UseSqlite(konekcioniString));
 builder.Services.AddValidatorsFromAssembly(typeof(Diplomski.Aplikacija.Validacija.KlubValidator).Assembly);
-// Register repository implementations
-builder.Services.AddScoped<Diplomski.Aplikacija.Interfejsi.IKlubRepozitorijum, Diplomski.Infrastruktura.Repos.KlubRepozitorijum>();
-builder.Services.AddScoped<Diplomski.Aplikacija.Interfejsi.ITakmicarRepozitorijum, Diplomski.Infrastruktura.Repos.TakmicarRepozitorijum>();
-builder.Services.AddScoped<Diplomski.Aplikacija.Interfejsi.ITurnirRepozitorijum, Diplomski.Infrastruktura.Repos.TurnirRepozitorijum>();
-builder.Services.AddScoped<Diplomski.Aplikacija.Interfejsi.ITurnirTakmicarRepozitorijum, Diplomski.Infrastruktura.Repos.TurnirTakmicarRepozitorijum>();
-// Application services
-builder.Services.AddScoped<ITurnirService, Diplomski.Aplikacija.Servisi.TurnirService>();
-// Register mappers
-builder.Services.AddSingleton<Diplomski.Prezentacija.Mapiranje.IMapper<Diplomski.Domen.Entiteti.Klub, Diplomski.Aplikacija.DTOs.KlubDto>, Diplomski.Prezentacija.Mapiranje.KlubMapiranje>();
-builder.Services.AddSingleton<Diplomski.Prezentacija.Mapiranje.IMapper<Diplomski.Domen.Entiteti.Takmicar, Diplomski.Aplikacija.DTOs.TakmicarDto>, Diplomski.Prezentacija.Mapiranje.TakmicarMapiranje>();
-builder.Services.AddSingleton<Diplomski.Prezentacija.Mapiranje.IMapper<Diplomski.Domen.Entiteti.Turnir, Diplomski.Aplikacija.DTOs.TurnirDto>, Diplomski.Prezentacija.Mapiranje.TurnirMapiranje>();
-// Register draw service
+
+builder.Services.AddScoped<IKlubRepozitorijum, Diplomski.Infrastruktura.Repos.KlubRepozitorijum>();
+builder.Services.AddScoped<ITakmicarRepozitorijum, Diplomski.Infrastruktura.Repos.TakmicarRepozitorijum>();
+builder.Services.AddScoped<ITurnirRepozitorijum, Diplomski.Infrastruktura.Repos.TurnirRepozitorijum>();
+builder.Services.AddScoped<ITurnirTakmicarRepozitorijum, Diplomski.Infrastruktura.Repos.TurnirTakmicarRepozitorijum>();
+builder.Services.AddScoped<IKorisnikRepozitorijum, Diplomski.Infrastruktura.Repos.KorisnikRepozitorijum>();
+
+builder.Services.AddScoped<ITurnirServis, Diplomski.Aplikacija.Servisi.TurnirServis>();
+builder.Services.AddScoped<IAuthServis, Diplomski.Aplikacija.Servisi.AuthServis>();
+
+builder.Services.AddSingleton<Diplomski.Prezentacija.Mapiranje.IMapiranje<Klub, Diplomski.Aplikacija.DTOs.KlubDto>, Diplomski.Prezentacija.Mapiranje.KlubMapiranje>();
+builder.Services.AddSingleton<Diplomski.Prezentacija.Mapiranje.IMapiranje<Takmicar, Diplomski.Aplikacija.DTOs.TakmicarDto>, Diplomski.Prezentacija.Mapiranje.TakmicarMapiranje>();
+builder.Services.AddSingleton<Diplomski.Prezentacija.Mapiranje.IMapiranje<Turnir, Diplomski.Aplikacija.DTOs.TurnirDto>, Diplomski.Prezentacija.Mapiranje.TurnirMapiranje>();
+
 builder.Services.AddScoped<ITurnirServisZrebanja, Diplomski.Aplikacija.Servisi.TurnirServisZrebanja>();
-// Register draw repository
-builder.Services.AddScoped<Diplomski.Aplikacija.Interfejsi.IZrebRepozitorijum, Diplomski.Infrastruktura.Repos.ZrebRepozitorijum>();
-
-
+builder.Services.AddScoped<IZrebRepozitorijum, Diplomski.Infrastruktura.Repos.ZrebRepozitorijum>();
 
 var app = builder.Build();
 
-// Omoguci Swagger UI u development i za testiranje lokalno
+using (var opseg = app.Services.CreateScope())
+{
+    var baza = opseg.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    baza.Database.Migrate();
+
+    // Seed admin korisnik
+    var adminIme = app.Configuration["Admin:KorisnikIme"]!;
+    var adminLozinka = app.Configuration["Admin:Lozinka"]!;
+    var korisnikRepo = opseg.ServiceProvider.GetRequiredService<IKorisnikRepozitorijum>();
+    if (!await korisnikRepo.PostojiKorisnikImeAsync(adminIme))
+    {
+        await korisnikRepo.DodajAsync(new Korisnik
+        {
+            KorisnikIme = adminIme,
+            LozinkaHash = BCrypt.Net.BCrypt.HashPassword(adminLozinka),
+            Uloga = Uloga.Admin
+        });
+        await korisnikRepo.SnimiPromeneAsync();
+    }
+}
+
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
-    app.UseSwaggerUI(options =>
+    app.UseSwaggerUI(opcije =>
     {
-        options.SwaggerEndpoint("/swagger/v1/swagger.json", "Diplomski API v1");
-        options.RoutePrefix = string.Empty; // Swagger na root-u aplikacije
+        opcije.SwaggerEndpoint("/swagger/v1/swagger.json", "Diplomski API v1");
+        opcije.RoutePrefix = string.Empty;
     });
 }
 
-// Minimalni API endpointi za entitete: Klub, Takmicar, Turnir
+app.UseAuthentication();
+app.UseAuthorization();
 
-// Register diagnostics endpoints for testing
-app.MapDiagnosticsEndpoints();
-app.MapTestDataEndpoints();
+app.MapTestPodaciEndpoints();
 
-// Register endpoints from modules
+app.MapAuthEndpoints();
+app.MapAdminEndpoints();
+
 app.MapKlubEndpoints();
 app.MapTakmicarEndpoints();
 app.MapTurnirEndpoints();
-app.MapEnrollmentEndpoints();
-
-// Takmicar endpointss
-// Takmicar endpoints are registered via MapTakmicarEndpoints()
-
-// Turnir endpoints
-// Turnir endpoints are registered via MapTurnirEndpoints()
+app.MapPrijaveEndpoints();
 
 app.Run();

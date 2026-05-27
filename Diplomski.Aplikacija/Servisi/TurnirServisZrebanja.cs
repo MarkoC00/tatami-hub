@@ -5,180 +5,153 @@ namespace Diplomski.Aplikacija.Servisi
 {
     public class TurnirServisZrebanja : ITurnirServisZrebanja
     {
-        private readonly ITurnirTakmicarRepozitorijum _prijaveRepo;
-        private readonly ITakmicarRepozitorijum _takmicarRepo;
-        private readonly ITurnirRepozitorijum _turnirRepo;
-        private readonly IZrebRepozitorijum _drawRepo;
+        private readonly ITurnirTakmicarRepozitorijum _prijaveRepozitorijum;
+        private readonly ITakmicarRepozitorijum _takmicarRepozitorijum;
+        private readonly ITurnirRepozitorijum _turnirRepozitorijum;
+        private readonly IZrebRepozitorijum _zrebRepozitorijum;
 
-        public TurnirServisZrebanja(ITurnirTakmicarRepozitorijum prijaveRepo, ITakmicarRepozitorijum takmicarRepo, ITurnirRepozitorijum turnirRepo, IZrebRepozitorijum drawRepo)
+        public TurnirServisZrebanja(ITurnirTakmicarRepozitorijum prijaveRepozitorijum, ITakmicarRepozitorijum takmicarRepozitorijum, ITurnirRepozitorijum turnirRepozitorijum, IZrebRepozitorijum zrebRepozitorijum)
         {
-            _prijaveRepo = prijaveRepo;
-            _takmicarRepo = takmicarRepo;
-            _turnirRepo = turnirRepo;
-            _drawRepo = drawRepo;
+            _prijaveRepozitorijum = prijaveRepozitorijum;
+            _takmicarRepozitorijum = takmicarRepozitorijum;
+            _turnirRepozitorijum = turnirRepozitorijum;
+            _zrebRepozitorijum = zrebRepozitorijum;
         }
 
         public async Task<Diplomski.Aplikacija.DTOs.RezultatiZrebaDto> NapraviZrebAsync(int turnirId)
         {
-            var turnir = await _turnirRepo.DajPoIdAsync(turnirId);
+            var turnir = await _turnirRepozitorijum.DajPoIdAsync(turnirId);
             if (turnir == null) return new Diplomski.Aplikacija.DTOs.RezultatiZrebaDto();
 
-            var prijave = await _prijaveRepo.DajSveAsync();
-            var takmicari = await _takmicarRepo.DajSveAsync();
+            var prijave = await _prijaveRepozitorijum.DajSveAsync();
+            var takmicari = await _takmicarRepozitorijum.DajSveAsync();
 
-            // Filter prijave for this turnir
             var prijavljeni = prijave.Where(p => p.TurnirId == turnirId).ToList();
 
-            // Join with takmicari
             var ucesnici = (from p in prijavljeni
                             join t in takmicari on p.TakmicarId equals t.Id
                             select new { Prijava = p, Takmicar = t }).ToList();
 
-            var rnd = new Random();
-            var result = new Dictionary<string, List<Takmicar>>();
+            var slucajan = new Random();
+            var rezultat = new Dictionary<string, List<Takmicar>>();
 
-            // Grouping rules depending on TipPrijave
             foreach (var tip in Enum.GetValues(typeof(TipPrijave)).Cast<TipPrijave>())
             {
                 var zaTip = ucesnici.Where(u => u.Prijava.TipPrijave == tip).Select(u => u.Takmicar).ToList();
                 if (!zaTip.Any()) continue;
 
-                // Improved grouping rules:
-                // - For Kata (EkipneKate, PojedinacneKate): group by Pol, Pojas, AgeBracket
-                // - For Borbe (EkipneBorbe, PojedinacneBorbe): group by Pol, AgeBracket, Pojas, dynamic weight bucket
                 if (tip == TipPrijave.PojedinacneKate || tip == TipPrijave.EkipnoKate)
                 {
-                    var ageBrackets = GetAgeBracketsFromTurnir(turnir);
-                    var grouped = zaTip.GroupBy(t => new { t.Pol, t.Pojas, Age = GetAgeBracket(t.DatumRodjenja, ageBrackets) });
-                    foreach (var g in grouped)
+                    var godineGrupe = DajGodineGrupeIzTurnira(turnir);
+                    var grupisano = zaTip.GroupBy(t => new { t.Pol, t.Pojas, Godine = DajGodineGrupu(t.DatumRodjenja, godineGrupe) });
+                    foreach (var grupa in grupisano)
                     {
-                        var key = $"{tip}_{g.Key.Pol}_{g.Key.Pojas}_{g.Key.Age}";
-                        var list = g.ToList().OrderBy(_ => rnd.Next()).ToList();
-                        result[key] = list;
+                        var kljuc = $"{tip}_{grupa.Key.Pol}_{grupa.Key.Pojas}_{grupa.Key.Godine}";
+                        var lista = grupa.ToList().OrderBy(_ => slucajan.Next()).ToList();
+                        rezultat[kljuc] = lista;
                     }
                 }
-                else // borbe
+                else
                 {
-                    // compute dynamic weight buckets across zaTip participants
-                    var weights = zaTip.Select(t => t.Tezina).ToList();
-                    var minW = weights.Min();
-                    var maxW = weights.Max();
-                    int bucketsCount = turnir.WeightBucketCount > 0 ? turnir.WeightBucketCount : 5;
+                    var tezine = zaTip.Select(t => t.Tezina).ToList();
+                    var minTezina = tezine.Min();
+                    var maxTezina = tezine.Max();
+                    int brojKovala = turnir.BrojTezinskihKovala > 0 ? turnir.BrojTezinskihKovala : 5;
 
-                    var ageBrackets = GetAgeBracketsFromTurnir(turnir);
+                    var godineGrupe = DajGodineGrupeIzTurnira(turnir);
 
-                    var grouped = zaTip.GroupBy(t => new { t.Pol, Age = GetAgeBracket(t.DatumRodjenja, ageBrackets), t.Pojas, WeightBucket = GetDynamicWeightBucket(t.Tezina, minW, maxW, bucketsCount) });
-                    foreach (var g in grouped)
+                    var grupisano = zaTip.GroupBy(t => new { t.Pol, Godine = DajGodineGrupu(t.DatumRodjenja, godineGrupe), t.Pojas, TezinskаKovala = DajDinamicnuTezinskuKovalu(t.Tezina, minTezina, maxTezina, brojKovala) });
+                    foreach (var grupa in grupisano)
                     {
-                        var key = $"{tip}_{g.Key.Pol}_{g.Key.Age}_{g.Key.Pojas}_{g.Key.WeightBucket}";
-                        var list = g.ToList().OrderBy(_ => rnd.Next()).ToList();
-                        result[key] = list;
+                        var kljuc = $"{tip}_{grupa.Key.Pol}_{grupa.Key.Godine}_{grupa.Key.Pojas}_{grupa.Key.TezinskаKovala}";
+                        var lista = grupa.ToList().OrderBy(_ => slucajan.Next()).ToList();
+                        rezultat[kljuc] = lista;
                     }
                 }
             }
 
-            // Persist draw to DB (create Draw, Categories and Entries)
-            // Use DrawRepozitorijum to check existing draw and persist
-            var drawDto = new Diplomski.Aplikacija.DTOs.RezultatiZrebaDto
+            var zrebDto = new Diplomski.Aplikacija.DTOs.RezultatiZrebaDto
             {
                 TurnirId = turnirId,
                 Napravljeno = DateTime.UtcNow,
-                Kategorije = result.Select(kvp => new Diplomski.Aplikacija.DTOs.ZrebKategorijaDto
+                Kategorije = rezultat.Select(par => new Diplomski.Aplikacija.DTOs.ZrebKategorijaDto
                 {
-                    Naziv = kvp.Key,
-                    Prijave = kvp.Value.Select((t, idx) => new Diplomski.Aplikacija.DTOs.ZrebDto { Pozicija = idx + 1, TakmicarId = t.Id, Ime = t.Ime, Prezime = t.Prezime }).ToList()
+                    Naziv = par.Key,
+                    Prijave = par.Value.Select((t, indeks) => new Diplomski.Aplikacija.DTOs.ZrebDto { Pozicija = indeks + 1, TakmicarId = t.Id, Ime = t.Ime, Prezime = t.Prezime }).ToList()
                 }).ToList()
             };
 
-            // persist
-            var draw = new Diplomski.Domen.Entiteti.Zreb { TurnirId = turnirId, CreatedAt = DateTime.UtcNow };
-            var categories = new List<Diplomski.Domen.Entiteti.ZrebKategorija>();
-            foreach (var kvp in result)
+            var zreb = new Diplomski.Domen.Entiteti.Zreb { TurnirId = turnirId, NapravljenoU = DateTime.UtcNow };
+            var kategorije = new List<Diplomski.Domen.Entiteti.ZrebKategorija>();
+            foreach (var par in rezultat)
             {
-                var cat = new Diplomski.Domen.Entiteti.ZrebKategorija { Naziv = kvp.Key };
-                var entries = new List<Diplomski.Domen.Entiteti.PrijavaZrebanja>();
-                int pos = 1;
-                foreach (var tak in kvp.Value)
+                var kategorija = new Diplomski.Domen.Entiteti.ZrebKategorija { Naziv = par.Key };
+                var stavke = new List<Diplomski.Domen.Entiteti.PrijavaZrebanja>();
+                int pozicija = 1;
+                foreach (var takmicar in par.Value)
                 {
-                    entries.Add(new Diplomski.Domen.Entiteti.PrijavaZrebanja { TakmicarId = tak.Id, Pozicija = pos++ });
+                    stavke.Add(new Diplomski.Domen.Entiteti.PrijavaZrebanja { TakmicarId = takmicar.Id, Pozicija = pozicija++ });
                 }
-                cat.Prijave = entries;
-                categories.Add(cat);
+                kategorija.Prijave = stavke;
+                kategorije.Add(kategorija);
             }
-            draw.Kategorije = categories;
+            zreb.Kategorije = kategorije;
 
-            // Do not allow new draw if one already exists
-            var exists = await _drawRepo.PostojiZaTurnirAsync(turnirId);
-            if (exists)
+            var postoji = await _zrebRepozitorijum.PostojiZaTurnirAsync(turnirId);
+            if (postoji)
             {
                 throw new System.InvalidOperationException("Zrebovanje je vec odradjeno za ovaj turnir");
             }
 
-            await _drawRepo.DodajAsync(draw);
-            await _drawRepo.SnimiPromeneAsync();
+            await _zrebRepozitorijum.DodajAsync(zreb);
+            await _zrebRepozitorijum.SnimiPromeneAsync();
 
-            return drawDto;
+            return zrebDto;
         }
 
-        private string GetWeightBucket(decimal tezina)
+        private string DajDinamicnuTezinskuKovalu(decimal tezina, decimal min, decimal max, int kovale)
         {
-            // Simple bucketing: 0-50, 50-60, 60-70, 70-80, 80+
-            if (tezina < 50) return "-50";
-            if (tezina < 60) return "50-60";
-            if (tezina < 70) return "60-70";
-            if (tezina < 80) return "70-80";
-            return "80+";
-        }
-
-        private string GetAgeBracket(DateTime datumRodjenja)
-        {
-            return GetAgeBracket(datumRodjenja, GetAgeBracketsFromTurnir(null));
-        }
-
-        private string GetDynamicWeightBucket(decimal weight, decimal min, decimal max, int buckets)
-        {
-            if (buckets <= 0) return "All";
-            if (min == max) return "All";
-            var span = max - min;
-            var bucketSize = span / buckets;
-            for (int i = 0; i < buckets; i++)
+            if (kovale <= 0) return "Sve";
+            if (min == max) return "Sve";
+            var raspon = max - min;
+            var velicinaKovale = raspon / kovale;
+            for (int i = 0; i < kovale; i++)
             {
-                var lower = min + i * bucketSize;
-                var upper = (i == buckets - 1) ? max : lower + bucketSize;
-                if (i == buckets - 1)
+                var donjaGranica = min + i * velicinaKovale;
+                var gornjaGranica = (i == kovale - 1) ? max : donjaGranica + velicinaKovale;
+                if (i == kovale - 1)
                 {
-                    if (weight >= lower && weight <= upper) return $"><={Math.Round(lower)}".Replace("><=", ">=");
+                    if (tezina >= donjaGranica && tezina <= gornjaGranica) return $">={Math.Round(donjaGranica)}";
                 }
                 else
                 {
-                    if (weight >= lower && weight < upper) return $"{Math.Round(lower)}-{Math.Round(upper)}";
+                    if (tezina >= donjaGranica && tezina < gornjaGranica) return $"{Math.Round(donjaGranica)}-{Math.Round(gornjaGranica)}";
                 }
             }
-
-            return "All";
+            return "Sve";
         }
 
-        private List<int> GetAgeBracketsFromTurnir(Diplomski.Domen.Entiteti.Turnir? turnir)
+        private List<int> DajGodineGrupeIzTurnira(Diplomski.Domen.Entiteti.Turnir? turnir)
         {
-            var defaultBrackets = new List<int> { 12, 16, 18, 21 };
-            if (turnir == null || string.IsNullOrWhiteSpace(turnir.AgeBracketsSpec)) return defaultBrackets;
+            var standardneGrupe = new List<int> { 12, 16, 18, 21 };
+            if (turnir == null || string.IsNullOrWhiteSpace(turnir.SpecifikacijaGodineGrupa)) return standardneGrupe;
             try
             {
-                return turnir.AgeBracketsSpec.Split(',').Select(s => int.Parse(s.Trim())).OrderBy(x => x).ToList();
+                return turnir.SpecifikacijaGodineGrupa.Split(',').Select(s => int.Parse(s.Trim())).OrderBy(x => x).ToList();
             }
             catch
             {
-                return defaultBrackets;
+                return standardneGrupe;
             }
         }
 
-        private string GetAgeBracket(DateTime datumRodjenja, List<int> brackets)
+        private string DajGodineGrupu(DateTime datumRodjenja, List<int> granice)
         {
-            var age = DateTime.UtcNow.Year - datumRodjenja.Year;
-            if (datumRodjenja > DateTime.UtcNow.AddYears(-age)) age--;
-            foreach (var b in brackets)
+            var godine = DateTime.UtcNow.Year - datumRodjenja.Year;
+            if (datumRodjenja > DateTime.UtcNow.AddYears(-godine)) godine--;
+            foreach (var granica in granice)
             {
-                if (age < b) return $"U{b}";
+                if (godine < granica) return $"U{granica}";
             }
             return "Senior";
         }

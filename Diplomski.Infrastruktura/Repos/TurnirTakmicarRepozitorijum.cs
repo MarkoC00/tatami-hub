@@ -7,37 +7,37 @@ namespace Diplomski.Infrastruktura.Repos
 {
     public class TurnirTakmicarRepozitorijum : ITurnirTakmicarRepozitorijum
     {
-        private readonly ApplicationDbContext _db;
+        private readonly ApplicationDbContext _baza;
 
-        public TurnirTakmicarRepozitorijum(ApplicationDbContext db)
+        public TurnirTakmicarRepozitorijum(ApplicationDbContext baza)
         {
-            _db = db;
+            _baza = baza;
         }
 
-        public async Task DodajAsync(TurnirTakmicar t)
+        public async Task DodajAsync(TurnirTakmicar turnirTakmicar)
         {
-            await _db.TurnirTakmicari.AddAsync(t);
+            await _baza.TurnirTakmicari.AddAsync(turnirTakmicar);
         }
 
         public async Task<IEnumerable<TurnirTakmicar>> DajSveAsync()
         {
-            return await _db.TurnirTakmicari.ToListAsync();
+            return await _baza.TurnirTakmicari.ToListAsync();
         }
 
         public async Task<TurnirTakmicar?> DajPoIdAsync(int id)
         {
-            return await _db.TurnirTakmicari.FindAsync(id);
+            return await _baza.TurnirTakmicari.FindAsync(id);
         }
 
         public async Task SnimiPromeneAsync()
         {
-            await _db.SaveChangesAsync();
+            await _baza.SaveChangesAsync();
         }
 
         public async Task ObrisiAsync(int id)
         {
-            var t = await _db.TurnirTakmicari.FindAsync(id);
-            if (t != null) _db.TurnirTakmicari.Remove(t);
+            var turnirTakmicar = await _baza.TurnirTakmicari.FindAsync(id);
+            if (turnirTakmicar != null) _baza.TurnirTakmicari.Remove(turnirTakmicar);
         }
     }
 }

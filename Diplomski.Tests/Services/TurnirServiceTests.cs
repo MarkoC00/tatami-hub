@@ -6,32 +6,32 @@ using Diplomski.Domen.Entiteti;
 
 namespace Diplomski.Tests.Services
 {
-    public class TurnirServiceTests
+    public class TurnirServisTests
     {
         [Fact]
-        public async Task MozeLiTakmicarDaSePrijavi_ReturnsFalse_IfMissing()
+        public async Task MozeLiTakmicarDaSePrijavi_VracaFalse_AkoNedostaje()
         {
             var mockTurnirRepo = new Mock<ITurnirRepozitorijum>();
             var mockTakmicarRepo = new Mock<ITakmicarRepozitorijum>();
             mockTurnirRepo.Setup(r => r.DajPoIdAsync(It.IsAny<int>())).ReturnsAsync((Turnir?)null);
             mockTakmicarRepo.Setup(r => r.DajPoIdAsync(It.IsAny<int>())).ReturnsAsync((Takmicar?)null);
 
-            var service = new TurnirService(mockTurnirRepo.Object, mockTakmicarRepo.Object);
-            var result = await service.MozeLiTakmicarDaSePrijavi(1, 1);
-            Assert.False(result);
+            var servis = new TurnirServis(mockTurnirRepo.Object, mockTakmicarRepo.Object);
+            var rezultat = await servis.MozeLiTakmicarDaSePrijavi(1, 1);
+            Assert.False(rezultat);
         }
 
         [Fact]
-        public async Task MozeLiTakmicarDaSePrijavi_ReturnsTrue_WhenExists()
+        public async Task MozeLiTakmicarDaSePrijavi_VracaTrue_KadPostoji()
         {
             var mockTurnirRepo = new Mock<ITurnirRepozitorijum>();
             var mockTakmicarRepo = new Mock<ITakmicarRepozitorijum>();
             mockTurnirRepo.Setup(r => r.DajPoIdAsync(It.IsAny<int>())).ReturnsAsync(new Turnir { Id = 1, Naziv = "T" });
             mockTakmicarRepo.Setup(r => r.DajPoIdAsync(It.IsAny<int>())).ReturnsAsync(new Takmicar { Id = 1, Ime = "Pera", Prezime = "Peric" });
 
-            var service = new TurnirService(mockTurnirRepo.Object, mockTakmicarRepo.Object);
-            var result = await service.MozeLiTakmicarDaSePrijavi(1, 1);
-            Assert.True(result);
+            var servis = new TurnirServis(mockTurnirRepo.Object, mockTakmicarRepo.Object);
+            var rezultat = await servis.MozeLiTakmicarDaSePrijavi(1, 1);
+            Assert.True(rezultat);
         }
     }
 }

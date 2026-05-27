@@ -3,33 +3,32 @@ using Diplomski.Domen.Entiteti;
 
 namespace Diplomski.Prezentacija.Mapiranje
 {
-    // Mapper za Klub
-    public class KlubMapiranje : IMapper<Klub, KlubDto>
+    public class KlubMapiranje : IMapiranje<Klub, KlubDto>
     {
-        public KlubDto ToDto(Klub k) => new KlubDto
+        public KlubDto UDto(Klub klub) => new KlubDto
         {
-            Id = k.Id,
-            Naziv = k.Naziv,
-            Grad = k.Grad,
-            Drzava = k.Drzava,
-            Adresa = k.Adresa,
-            PostanskiBroj = k.PostanskiBroj,
-            Email = k.Email,
-            BrojTelefona = k.BrojTelefona,
-            Trener = k.Trener
+            Id = klub.Id,
+            Naziv = klub.Naziv,
+            Grad = klub.Grad,
+            Drzava = klub.Drzava,
+            Adresa = klub.Adresa,
+            PostanskiBroj = klub.PostanskiBroj,
+            Email = klub.Email,
+            BrojTelefona = klub.BrojTelefona,
+            Trener = klub.Trener
         };
 
-        public Klub ToEntity(KlubDto d) => new Klub
+        public Klub UEntitet(KlubDto dto) => new Klub
         {
-            Id = d.Id,
-            Naziv = d.Naziv,
-            Grad = d.Grad,
-            Drzava = d.Drzava,
-            Adresa = d.Adresa,
-            PostanskiBroj = d.PostanskiBroj,
-            Email = d.Email,
-            BrojTelefona = d.BrojTelefona,
-            Trener = d.Trener
+            Id = dto.Id,
+            Naziv = dto.Naziv,
+            Grad = dto.Grad,
+            Drzava = dto.Drzava,
+            Adresa = dto.Adresa,
+            PostanskiBroj = dto.PostanskiBroj,
+            Email = dto.Email,
+            BrojTelefona = dto.BrojTelefona,
+            Trener = dto.Trener
         };
     }
 }

@@ -7,42 +7,42 @@ namespace Diplomski.Infrastruktura.Repos
 {
     public class TurnirRepozitorijum : ITurnirRepozitorijum
     {
-        private readonly ApplicationDbContext _db;
+        private readonly ApplicationDbContext _baza;
 
-        public TurnirRepozitorijum(ApplicationDbContext db)
+        public TurnirRepozitorijum(ApplicationDbContext baza)
         {
-            _db = db;
+            _baza = baza;
         }
 
-        public async Task DodajAsync(Turnir t)
+        public async Task DodajAsync(Turnir turnir)
         {
-            await _db.Turniri.AddAsync(t);
+            await _baza.Turniri.AddAsync(turnir);
         }
 
         public async Task<IEnumerable<Turnir>> DajSveAsync()
         {
-            return await _db.Turniri.ToListAsync();
+            return await _baza.Turniri.Include(t => t.PrijavljeniTakmicari).ToListAsync();
         }
 
         public async Task<Turnir?> DajPoIdAsync(int id)
         {
-            return await _db.Turniri.FindAsync(id);
+            return await _baza.Turniri.Include(t => t.PrijavljeniTakmicari).FirstOrDefaultAsync(t => t.Id == id);
         }
 
         public async Task SnimiPromeneAsync()
         {
-            await _db.SaveChangesAsync();
+            await _baza.SaveChangesAsync();
         }
 
-        public async Task AzurirajAsync(Turnir t)
+        public async Task AzurirajAsync(Turnir turnir)
         {
-            _db.Turniri.Update(t);
+            _baza.Turniri.Update(turnir);
         }
 
         public async Task ObrisiAsync(int id)
         {
-            var t = await _db.Turniri.FindAsync(id);
-            if (t != null) _db.Turniri.Remove(t);
+            var turnir = await _baza.Turniri.FindAsync(id);
+            if (turnir != null) _baza.Turniri.Remove(turnir);
         }
     }
 }

@@ -1,9 +1,8 @@
 namespace Diplomski.Prezentacija.Mapiranje
 {
-    // Generic mapper interface for entity <-> DTO
-    public interface IMapper<TEntity, TDto>
+    public interface IMapiranje<TEntitet, TDto>
     {
-        TDto ToDto(TEntity entity);
-        TEntity ToEntity(TDto dto);
+        TDto UDto(TEntitet entitet);
+        TEntitet UEntitet(TDto dto);
     }
 }
