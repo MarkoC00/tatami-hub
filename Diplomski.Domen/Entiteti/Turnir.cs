@@ -22,6 +22,9 @@ namespace Diplomski.Domen.Entiteti
         public string KontaktTelefon { get; set; } = null!; // max 30
         public int? Kontenzacija { get; set; }
         public TipPrijave TipPrijave { get; set; }
+        // Configuration for draw grouping
+        public int WeightBucketCount { get; set; } = 5; // number of dynamic weight buckets for borbe
+        public string? AgeBracketsSpec { get; set; } // optional comma-separated upper age bounds, e.g. "12,16,18,21"
 
         // Prijavljeni takmicari uskladišteni kroz entitet TurnirTakmicar
         public ICollection<TurnirTakmicar>? PrijavljeniTakmicari { get; set; }

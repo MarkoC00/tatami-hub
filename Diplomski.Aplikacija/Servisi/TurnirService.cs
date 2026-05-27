@@ -19,6 +19,8 @@ namespace Diplomski.Aplikacija.Servisi
             var takmicar = await _takmicarRepo.DajPoIdAsync(takmicarId);
             if (turnir == null || takmicar == null) return false;
             // Simple rule: takmicar must belong to some klub (already ensured by FK), additional rules can be added
+            // Also ensure the application is within the turnir's registration period
+            if (DateTime.Now < turnir.DatumPocetkaPrijave || DateTime.Now > turnir.DatumZavrsetkaPrijave) return false;
             return true;
         }
     }

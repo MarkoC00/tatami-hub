@@ -1,3 +1,5 @@
+using Diplomski.Aplikacija.Interfejsi;
+
 namespace Diplomski.Prezentacija.Endpoints
 {
     public static class EnrollmentEndpoints
@@ -9,7 +11,7 @@ namespace Diplomski.Prezentacija.Endpoints
                 Diplomski.Aplikacija.Interfejsi.ITurnirRepozitorijum turnirRepo,
                 Diplomski.Aplikacija.Interfejsi.ITakmicarRepozitorijum takmicarRepo,
                 Diplomski.Aplikacija.Interfejsi.ITurnirTakmicarRepozitorijum prijavaRepo,
-                Diplomski.Aplikacija.Servisi.ITurnirService turnirService) =>
+                ITurnirService turnirService) =>
             {
                 var turnir = await turnirRepo.DajPoIdAsync(turnirId);
                 if (turnir == null) return Results.NotFound("Turnir ne postoji");
