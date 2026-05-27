@@ -29,7 +29,7 @@ namespace Diplomski.Tests.Services
             var klub = new Klub { Naziv = "K1", Grad = "G", Drzava = "D", Adresa = "A", PostanskiBroj = 1, BrojTelefona = "1" };
             db.Klubovi.Add(klub);
 
-            var t = new Turnir { Naziv = "T", Grad = "G", Drzava = "D", MestoOdrzavanja = "M", DatumPocetkaPrijave = DateTime.UtcNow.AddDays(-1), DatumZavrsetkaPrijave = DateTime.UtcNow.AddDays(1), DatumOdrzavanja = DateTime.UtcNow, DuzinaTrajanja = 1, Organizator = "O", Email = "e@e", KontaktTelefon = "123", TipPrijave = TipPrijave.PojedinacneBorbe };
+            var t = new Turnir { Naziv = "T", Grad = "G", Drzava = "D", MestoOdrzavanja = "M", DatumPocetkaPrijave = DateTime.UtcNow.AddDays(-1), DatumZavrsetkaPrijave = DateTime.UtcNow.AddDays(1), DatumOdrzavanja = DateTime.UtcNow, DuzinaTrajanja = 1, Organizator = "O", Email = "e@e", KontaktTelefon = "123" };
             db.Turniri.Add(t);
 
             var tak1 = new Takmicar { Klub = klub, KlubId = klub.Id, Ime = "A", Prezime = "B", DatumRodjenja = DateTime.UtcNow.AddYears(-20), Pol = Pol.muski, Tezina = 65, Pojas = Pojas.plavi };

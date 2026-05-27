@@ -23,7 +23,6 @@ namespace Diplomski.Prezentacija.Mapiranje
             Email = turnir.Email,
             KontaktTelefon = turnir.KontaktTelefon,
             Kontenzacija = turnir.Kontenzacija,
-            TipPrijave = turnir.TipPrijave,
             BrojPrijavljenih = turnir.PrijavljeniTakmicari?.Count ?? 0,
             Status = turnir.Status,
             PodnosilacKlubId = turnir.PodnosilacKlubId
@@ -46,8 +45,7 @@ namespace Diplomski.Prezentacija.Mapiranje
             OrganizatorKlub = dto.OrganizatorKlub,
             Email = dto.Email,
             KontaktTelefon = dto.KontaktTelefon,
-            Kontenzacija = dto.Kontenzacija,
-            TipPrijave = dto.TipPrijave
+            Kontenzacija = dto.Kontenzacija
         };
     }
 }

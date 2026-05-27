@@ -398,6 +398,14 @@
   color: var(--primary-red-light);
 }
 
+.kategorije-checkboxes { display: flex; flex-direction: column; gap: 6px; }
+.kategorija-checkbox { display: flex; align-items: center; gap: 8px; }
+.kategorija-checkbox input[type="checkbox"] { accent-color: var(--primary-red); cursor: pointer; }
+.kategorija-checkbox input[type="checkbox"]:disabled { opacity: 0.6; }
+.kategorija-checkbox label { font-size: var(--font-size-sm); cursor: pointer; text-transform: none; letter-spacing: 0; }
+.kategorija-checkbox label.already-enrolled { color: var(--text-disabled); }
+.enrolled-badge { font-size: 0.7rem; color: #4caf50; }
+
 .prijave-heading {
   font-size: var(--font-size-base);
   font-weight: 600;

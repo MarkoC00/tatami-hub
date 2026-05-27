@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { ApiService } from './api.service';
-import { Turnir, ITurnir } from '../models/turnir.model';
+import { Turnir, ITurnir, TipPrijave } from '../models/turnir.model';
 import { Observable, BehaviorSubject } from 'rxjs';
 import { tap } from 'rxjs/operators';
 
@@ -8,107 +8,74 @@ import { tap } from 'rxjs/operators';
   providedIn: 'root'
 })
 export class TurnirService {
-  private turniriBehavior = new BehaviorSubject<Turnir[]>([]);
-  public turniri$ = this.turniriBehavior.asObservable();
+  private turniriIzvor = new BehaviorSubject<Turnir[]>([]);
+  public turniri$ = this.turniriIzvor.asObservable();
 
-  private selectedTurnirBehavior = new BehaviorSubject<Turnir | null>(null);
-  public selectedTurnir$ = this.selectedTurnirBehavior.asObservable();
+  private izabraniTurnirIzvor = new BehaviorSubject<Turnir | null>(null);
+  public izabraniTurnir$ = this.izabraniTurnirIzvor.asObservable();
 
-  private loadingBehavior = new BehaviorSubject<boolean>(false);
-  public loading$ = this.loadingBehavior.asObservable();
+  private ucitavanjeIzvor = new BehaviorSubject<boolean>(false);
+  public ucitavanje$ = this.ucitavanjeIzvor.asObservable();
 
   constructor(private apiService: ApiService) {
-    this.loadAllTurniri();
+    this.ucitajSveTurnire();
   }
 
-  /**
-   * Load all tournaments from the backend
-   */
-  loadAllTurniri(): void {
-    this.loadingBehavior.next(true);
+  ucitajSveTurnire(): void {
+    this.ucitavanjeIzvor.next(true);
     this.apiService.get<Turnir[]>('/turniri')
       .pipe(
         tap(turniri => {
-          this.turniriBehavior.next(turniri);
-          this.loadingBehavior.next(false);
+          this.turniriIzvor.next(turniri);
+          this.ucitavanjeIzvor.next(false);
         })
       )
       .subscribe({
-        error: (err) => {
-          console.error('Error loading tournaments:', err);
-          this.loadingBehavior.next(false);
-        }
+        error: () => this.ucitavanjeIzvor.next(false)
       });
   }
 
-  /**
-   * Get all tournaments (from cache)
-   */
-  getAllTurniri(): Observable<Turnir[]> {
+  uzmiSveTurnire(): Observable<Turnir[]> {
     return this.turniri$;
   }
 
-  /**
-   * Get tournament by ID
-   */
-  getTurnirById(id: number): Observable<Turnir> {
+  uzmiTurnirPoId(id: number): Observable<Turnir> {
     return this.apiService.get<Turnir>(`/turniri/${id}`);
   }
 
-  /**
-   * Select a tournament
-   */
-  selectTurnir(turnir: Turnir | null): void {
-    this.selectedTurnirBehavior.next(turnir);
+  izaberiTurnir(turnir: Turnir | null): void {
+    this.izabraniTurnirIzvor.next(turnir);
   }
 
-  /**
-   * Get selected tournament
-   */
-  getSelectedTurnir(): Observable<Turnir | null> {
-    return this.selectedTurnir$;
+  uzmiIzabranogTurnira(): Observable<Turnir | null> {
+    return this.izabraniTurnir$;
   }
 
-  /**
-   * Create a new tournament
-   */
-  createTurnir(turnir: ITurnir): Observable<Turnir> {
+  kreirajTurnir(turnir: ITurnir): Observable<Turnir> {
     return this.apiService.post<Turnir>('/turniri', turnir)
       .pipe(
-        tap(() => this.loadAllTurniri())
+        tap(() => this.ucitajSveTurnire())
       );
   }
 
-  /**
-   * Update an existing tournament
-   */
-  updateTurnir(id: number, turnir: ITurnir): Observable<Turnir> {
+  azurirajTurnir(id: number, turnir: ITurnir): Observable<Turnir> {
     return this.apiService.put<Turnir>(`/turniri/${id}`, turnir)
       .pipe(
-        tap(() => this.loadAllTurniri())
+        tap(() => this.ucitajSveTurnire())
       );
   }
 
-  /**
-   * Delete a tournament
-   */
-  deleteTurnir(id: number): Observable<any> {
+  obrisiTurnir(id: number): Observable<any> {
     return this.apiService.delete<any>(`/turniri/${id}`)
       .pipe(
-        tap(() => this.loadAllTurniri())
+        tap(() => this.ucitajSveTurnire())
       );
   }
 
-  /**
-   * Search tournaments by name or location
-   */
-  searchTurniri(query: string): Observable<Turnir[]> {
-    return this.apiService.get<Turnir[]>(`/turniri?search=${query}`);
+  pretraziTurnire(upit: string): Observable<Turnir[]> {
+    return this.apiService.get<Turnir[]>(`/turniri?search=${upit}`);
   }
 
-  /**
-   * Get logged-in club's own tournament requests (all statuses)
-   */
   getMojeTurnire(): Observable<Turnir[]> {
     return this.apiService.get<Turnir[]>('/moj-klub/turniri');
   }
@@ -121,9 +88,6 @@ export class TurnirService {
     return this.apiService.get('/statistike');
   }
 
-  /**
-   * Get enrolled competitors for a tournament
-   */
   getPrijaveZaTurnir(turnirId: number): Observable<any[]> {
     return this.apiService.get<any[]>(`/turniri/${turnirId}/prijave`);
   }
@@ -132,20 +96,14 @@ export class TurnirService {
     return this.apiService.get<any>(`/turniri/${turnirId}/ucesnici`);
   }
 
-  /**
-   * Enroll a competitor in a tournament
-   */
-  prijaviTakmicara(turnirId: number, takmicarId: number, tipPrijave: string): Observable<any> {
+  prijaviTakmicara(turnirId: number, takmicarId: number, tipoviPrijave: TipPrijave[]): Observable<any> {
     return this.apiService.post<any>(
-      `/turniri/${turnirId}/prijava?takmicarId=${takmicarId}&tipPrijave=${tipPrijave}`,
-      null
+      `/turniri/${turnirId}/prijava`,
+      { takmicarId, tipoviPrijave }
     );
   }
 
-  /**
-   * Get tournament draw/bracket
-   */
-  getTournamentDraw(turnirId: number): Observable<any> {
+  uzmiZreb(turnirId: number): Observable<any> {
     return this.apiService.get<any>(`/turniri/${turnirId}/draw`);
   }
 
@@ -161,11 +119,11 @@ export class TurnirService {
     return this.apiService.post<any>(`/admin/turniri/${id}/odbij`, null);
   }
 
-  generateDraw(turnirId: number): Observable<any> {
+  generisiZreb(turnirId: number): Observable<any> {
     return this.apiService.post<any>(`/turniri/${turnirId}/zreb`, null);
   }
 
-  deleteDraw(turnirId: number): Observable<any> {
+  obrisiZreb(turnirId: number): Observable<any> {
     return this.apiService.delete<any>(`/turniri/${turnirId}/draw`);
   }
 }

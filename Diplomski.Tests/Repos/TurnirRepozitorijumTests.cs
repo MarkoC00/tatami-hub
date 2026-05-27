@@ -19,7 +19,7 @@ namespace Diplomski.Tests.Repos
         {
             var db = CreateInMemoryDb();
             var repo = new TurnirRepozitorijum(db);
-            var turnir = new Turnir { Naziv = "T1", Grad = "G", Drzava = "D", MestoOdrzavanja = "M", DatumPocetkaPrijave = System.DateTime.Today, DatumZavrsetkaPrijave = System.DateTime.Today.AddDays(1), DatumOdrzavanja = System.DateTime.Today.AddDays(10), DuzinaTrajanja = 1, Organizator = "Org", Email = "a@a.com", KontaktTelefon = "123", TipPrijave = TipPrijave.PojedinacneBorbe };
+            var turnir = new Turnir { Naziv = "T1", Grad = "G", Drzava = "D", MestoOdrzavanja = "M", DatumPocetkaPrijave = System.DateTime.Today, DatumZavrsetkaPrijave = System.DateTime.Today.AddDays(1), DatumOdrzavanja = System.DateTime.Today.AddDays(10), DuzinaTrajanja = 1, Organizator = "Org", Email = "a@a.com", KontaktTelefon = "123" };
             await repo.DodajAsync(turnir);
             await repo.SnimiPromeneAsync();
 

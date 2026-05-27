@@ -33,38 +33,34 @@ type Tab = 'klub' | 'takmicari' | 'turniri' | 'prijavljeni';
   styleUrl: './moj-klub.component.css'
 })
 export class MojKlubComponent implements OnInit {
-  activeTab: Tab = 'klub';
+  aktivniTab: Tab = 'klub';
   StatusTurnira = StatusTurnira;
 
-  // Klub tab
   klub: Klub | null = null;
-  klubLoading = false;
-  klubSaving = false;
-  klubEditMode = false;
+  ucitavanjeKluba = false;
+  cuvanjeKluba = false;
+  rezimUredivanjaKluba = false;
   klubForm!: FormGroup;
-  klubErrorMsg = '';
+  greskaKluba = '';
 
-  // Takmicari tab
   takmicari: Takmicar[] = [];
-  takmicariLoading = false;
-  showTakmicarForm = false;
-  editingTakmicar?: Takmicar;
-  takmicarSaving = false;
-  takmicarError = '';
-  deletingTakmicarId: number | null = null;
+  ucitavanjeTakmicara = false;
+  prikaziFormTakmicara = false;
+  takmicarZaUredjivanje?: Takmicar;
+  cuvanjeTakmicara = false;
+  greskaTakmicara = '';
+  brisanjeTakmicaraId: number | null = null;
 
-  // Turniri tab
   turniri: Turnir[] = [];
-  turniriLoading = false;
-  showTurnirForm = false;
-  editingTurnir?: Turnir;
-  turnirSaving = false;
-  turnirError = '';
-  deletingTurnirId: number | null = null;
+  ucitavanjeTurnira = false;
+  prikaziFormTurnira = false;
+  turnirZaUredjivanje?: Turnir;
+  cuvanjeTurnira = false;
+  greskaTurnira = '';
+  brisanjeTurniraId: number | null = null;
 
-  // Prijavljeni turniri tab
   prijavljeniTurniri: any[] = [];
-  prijavljeniLoading = false;
+  ucitavanjePrijavljenih = false;
 
   constructor(
     public auth: AuthService,
@@ -76,45 +72,43 @@ export class MojKlubComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.loadKlub();
-    this.loadTakmicari();
-    this.loadTurniri();
-    this.loadPrijavljeniTurniri();
+    this.ucitajKlub();
+    this.ucitajTakmicara();
+    this.ucitajTurnire();
+    this.ucitajPrijavljeneTurnire();
   }
 
-  // ── Tab switching ───────────────────────────────────────────────
-  setTab(tab: Tab): void {
-    this.activeTab = tab;
-    this.closeAllForms();
+  postaviTab(tab: Tab): void {
+    this.aktivniTab = tab;
+    this.zatvoriSveForme();
   }
 
-  private closeAllForms(): void {
-    this.showTakmicarForm = false;
-    this.editingTakmicar = undefined;
-    this.showTurnirForm = false;
-    this.editingTurnir = undefined;
-    this.klubEditMode = false;
+  private zatvoriSveForme(): void {
+    this.prikaziFormTakmicara = false;
+    this.takmicarZaUredjivanje = undefined;
+    this.prikaziFormTurnira = false;
+    this.turnirZaUredjivanje = undefined;
+    this.rezimUredivanjaKluba = false;
   }
 
-  // ── Klub tab ────────────────────────────────────────────────────
-  loadKlub(): void {
+  ucitajKlub(): void {
     const id = this.auth.klubId();
     if (!id) return;
-    this.klubLoading = true;
-    this.klubService.getKlubById(id).subscribe({
+    this.ucitavanjeKluba = true;
+    this.klubService.uzmiKlubPoId(id).subscribe({
       next: k => {
         this.klub = k;
-        this.buildKlubForm(k);
-        this.klubLoading = false;
+        this.napraviFormKluba(k);
+        this.ucitavanjeKluba = false;
       },
       error: () => {
-        this.klubLoading = false;
+        this.ucitavanjeKluba = false;
         this.toast.show('Greška pri učitavanju podataka kluba.', 'error');
       }
     });
   }
 
-  private buildKlubForm(k: Klub): void {
+  private napraviFormKluba(k: Klub): void {
     this.klubForm = this.fb.group({
       naziv: [k.naziv, Validators.required],
       grad: [k.grad, Validators.required],
@@ -127,215 +121,213 @@ export class MojKlubComponent implements OnInit {
     });
   }
 
-  toggleKlubEdit(): void {
-    this.klubEditMode = !this.klubEditMode;
-    this.klubErrorMsg = '';
-    if (!this.klubEditMode && this.klub) this.buildKlubForm(this.klub);
+  ukljuciUredivanjeKluba(): void {
+    this.rezimUredivanjaKluba = !this.rezimUredivanjaKluba;
+    this.greskaKluba = '';
+    if (!this.rezimUredivanjaKluba && this.klub) this.napraviFormKluba(this.klub);
   }
 
-  saveKlub(): void {
+  sacuvajKlub(): void {
     if (!this.klubForm.valid || !this.klub) { this.klubForm.markAllAsTouched(); return; }
-    this.klubSaving = true;
-    this.klubErrorMsg = '';
-    const data: IKlub = { ...this.klubForm.value, id: this.klub.id, postanskiBroj: +this.klubForm.value.postanskiBroj };
-    this.klubService.updateKlub(this.klub.id, data).subscribe({
-      next: updated => {
-        this.klub = updated;
-        this.klubEditMode = false;
-        this.klubSaving = false;
+    this.cuvanjeKluba = true;
+    this.greskaKluba = '';
+    const podaci: IKlub = { ...this.klubForm.value, id: this.klub.id, postanskiBroj: +this.klubForm.value.postanskiBroj };
+    this.klubService.azurirajKlub(this.klub.id, podaci).subscribe({
+      next: azurirano => {
+        this.klub = azurirano;
+        this.rezimUredivanjaKluba = false;
+        this.cuvanjeKluba = false;
         this.toast.show('Podaci kluba su uspešno sačuvani.', 'success');
       },
       error: () => {
-        this.klubErrorMsg = 'Greška pri čuvanju. Pokušajte ponovo.';
-        this.klubSaving = false;
+        this.greskaKluba = 'Greška pri čuvanju. Pokušajte ponovo.';
+        this.cuvanjeKluba = false;
       }
     });
   }
 
-  klubErr(field: string): boolean {
-    const c = this.klubForm?.get(field);
+  greskaPolja(polje: string): boolean {
+    const c = this.klubForm?.get(polje);
     return !!(c?.invalid && c?.touched);
   }
 
-  // ── Takmičari tab ───────────────────────────────────────────────
-  loadTakmicari(): void {
+  ucitajTakmicara(): void {
     const id = this.auth.klubId();
     if (!id) return;
-    this.takmicariLoading = true;
-    this.takmicarService.getTakmicarByKlubId(id).subscribe({
-      next: t => { this.takmicari = t; this.takmicariLoading = false; },
+    this.ucitavanjeTakmicara = true;
+    this.takmicarService.uzmiTakmicareZaKlub(id).subscribe({
+      next: t => { this.takmicari = t; this.ucitavanjeTakmicara = false; },
       error: () => {
-        this.takmicariLoading = false;
+        this.ucitavanjeTakmicara = false;
         this.toast.show('Greška pri učitavanju takmičara.', 'error');
       }
     });
   }
 
-  openAddTakmicar(): void {
-    this.editingTakmicar = undefined;
-    this.showTakmicarForm = true;
-    this.takmicarError = '';
+  dodajTakmicara(): void {
+    this.takmicarZaUredjivanje = undefined;
+    this.prikaziFormTakmicara = true;
+    this.greskaTakmicara = '';
   }
 
-  openEditTakmicar(t: Takmicar): void {
-    this.editingTakmicar = t;
-    this.showTakmicarForm = true;
-    this.takmicarError = '';
+  urediTakmicara(t: Takmicar): void {
+    this.takmicarZaUredjivanje = t;
+    this.prikaziFormTakmicara = true;
+    this.greskaTakmicara = '';
   }
 
-  saveTakmicar(data: ITakmicar): void {
-    const isEdit = !!this.editingTakmicar;
-    this.takmicarSaving = true;
-    this.takmicarError = '';
-    const obs = this.editingTakmicar
-      ? this.takmicarService.updateTakmicar(this.editingTakmicar.id, data)
-      : this.takmicarService.createTakmicar(data);
+  sacuvajTakmicara(podaci: ITakmicar): void {
+    const jeUredjivanje = !!this.takmicarZaUredjivanje;
+    this.cuvanjeTakmicara = true;
+    this.greskaTakmicara = '';
+    const obs = this.takmicarZaUredjivanje
+      ? this.takmicarService.azurirajTakmicara(this.takmicarZaUredjivanje.id, podaci)
+      : this.takmicarService.kreirajTakmicara(podaci);
 
     obs.subscribe({
       next: () => {
-        this.showTakmicarForm = false;
-        this.editingTakmicar = undefined;
-        this.takmicarSaving = false;
-        this.toast.show(isEdit ? 'Takmičar je izmenjen.' : 'Takmičar je dodat.', 'success');
-        this.loadTakmicari();
+        this.prikaziFormTakmicara = false;
+        this.takmicarZaUredjivanje = undefined;
+        this.cuvanjeTakmicara = false;
+        this.toast.show(jeUredjivanje ? 'Takmičar je izmenjen.' : 'Takmičar je dodat.', 'success');
+        this.ucitajTakmicara();
       },
       error: () => {
-        this.takmicarError = 'Greška pri čuvanju.';
-        this.takmicarSaving = false;
+        this.greskaTakmicara = 'Greška pri čuvanju.';
+        this.cuvanjeTakmicara = false;
       }
     });
   }
 
-  deleteTakmicar(id: number): void {
+  obrisiTakmicara(id: number): void {
     if (!confirm('Da li ste sigurni da želite da obrišete takmičara?')) return;
-    this.deletingTakmicarId = id;
-    this.takmicarService.deleteTakmicar(id).subscribe({
+    this.brisanjeTakmicaraId = id;
+    this.takmicarService.obrisiTakmicara(id).subscribe({
       next: () => {
-        this.deletingTakmicarId = null;
+        this.brisanjeTakmicaraId = null;
         this.toast.show('Takmičar je obrisan.', 'info');
-        this.loadTakmicari();
+        this.ucitajTakmicara();
       },
-      error: () => { this.deletingTakmicarId = null; this.takmicarError = 'Greška pri brisanju.'; }
+      error: () => { this.brisanjeTakmicaraId = null; this.greskaTakmicara = 'Greška pri brisanju.'; }
     });
   }
 
-  pojasLabel(p: string): string {
-    const map: Record<string, string> = {
-      beli: 'Beli', zuti: 'Žuti', narandast: 'Narandžasti',
-      zeleni: 'Zeleni', plavi: 'Plavi', braon: 'Braon', crni: 'Crni'
+  oznakaPojasa(p: string): string {
+    const mapa: Record<string, string> = {
+      beli: 'Beli', zuti: 'Žuti', narandzasti: 'Narandžasti',
+      zeleni: 'Zeleni', plavi: 'Plavi', crveni: 'Crveni', braon: 'Braon', crni: 'Crni'
     };
-    return map[p] ?? p;
+    return mapa[p] ?? p;
   }
 
-  // ── Turniri tab ─────────────────────────────────────────────────
-  loadTurniri(): void {
-    this.turniriLoading = true;
+  ucitajTurnire(): void {
+    this.ucitavanjeTurnira = true;
     this.turnirService.getMojeTurnire().subscribe({
-      next: t => { this.turniri = t; this.turniriLoading = false; },
+      next: t => { this.turniri = t; this.ucitavanjeTurnira = false; },
       error: () => {
-        this.turniriLoading = false;
+        this.ucitavanjeTurnira = false;
         this.toast.show('Greška pri učitavanju turnira.', 'error');
       }
     });
   }
 
-  openAddTurnir(): void {
-    this.editingTurnir = undefined;
-    this.showTurnirForm = true;
-    this.turnirError = '';
+  dodajTurnir(): void {
+    this.turnirZaUredjivanje = undefined;
+    this.prikaziFormTurnira = true;
+    this.greskaTurnira = '';
   }
 
-  openEditTurnir(t: Turnir): void {
-    this.editingTurnir = t;
-    this.showTurnirForm = true;
-    this.turnirError = '';
+  urediTurnir(t: Turnir): void {
+    this.turnirZaUredjivanje = t;
+    this.prikaziFormTurnira = true;
+    this.greskaTurnira = '';
   }
 
-  saveTurnir(data: Partial<ITurnir>): void {
-    const isEdit = !!this.editingTurnir;
-    this.turnirSaving = true;
-    this.turnirError = '';
-    const obs = this.editingTurnir
-      ? this.turnirService.updateTurnir(this.editingTurnir.id, data as ITurnir)
-      : this.turnirService.createTurnir(data as ITurnir);
+  sacuvajTurnir(podaci: Partial<ITurnir>): void {
+    const jeUredjivanje = !!this.turnirZaUredjivanje;
+    this.cuvanjeTurnira = true;
+    this.greskaTurnira = '';
+    const obs = this.turnirZaUredjivanje
+      ? this.turnirService.azurirajTurnir(this.turnirZaUredjivanje.id, podaci as ITurnir)
+      : this.turnirService.kreirajTurnir(podaci as ITurnir);
 
     obs.subscribe({
       next: () => {
-        this.showTurnirForm = false;
-        this.editingTurnir = undefined;
-        this.turnirSaving = false;
+        this.prikaziFormTurnira = false;
+        this.turnirZaUredjivanje = undefined;
+        this.cuvanjeTurnira = false;
         this.toast.show(
-          isEdit ? 'Zahtev je izmenjen.' : 'Zahtev je poslat i čeka odobrenje.',
+          jeUredjivanje ? 'Zahtev je izmenjen.' : 'Zahtev je poslat i čeka odobrenje.',
           'success'
         );
-        this.loadTurniri();
+        this.ucitajTurnire();
       },
       error: () => {
-        this.turnirError = 'Greška pri slanju zahteva. Pokušajte ponovo.';
-        this.turnirSaving = false;
+        this.greskaTurnira = 'Greška pri slanju zahteva. Pokušajte ponovo.';
+        this.cuvanjeTurnira = false;
       }
     });
   }
 
-  deleteTurnir(id: number): void {
+  obrisiTurnir(id: number): void {
     if (!confirm('Da li ste sigurni da želite da obrišete ovaj zahtev?')) return;
-    this.deletingTurnirId = id;
-    this.turnirService.deleteTurnir(id).subscribe({
+    this.brisanjeTurniraId = id;
+    this.turnirService.obrisiTurnir(id).subscribe({
       next: () => {
-        this.deletingTurnirId = null;
+        this.brisanjeTurniraId = null;
         this.toast.show('Zahtev je obrisan.', 'info');
-        this.loadTurniri();
+        this.ucitajTurnire();
       },
-      error: () => { this.deletingTurnirId = null; this.turnirError = 'Greška pri brisanju.'; }
+      error: () => { this.brisanjeTurniraId = null; this.greskaTurnira = 'Greška pri brisanju.'; }
     });
   }
 
-  loadPrijavljeniTurniri(): void {
-    this.prijavljeniLoading = true;
+  ucitajPrijavljeneTurnire(): void {
+    this.ucitavanjePrijavljenih = true;
     this.turnirService.getPrijavljeniTurniri().subscribe({
-      next: t => { this.prijavljeniTurniri = t; this.prijavljeniLoading = false; },
+      next: t => { this.prijavljeniTurniri = t; this.ucitavanjePrijavljenih = false; },
       error: () => {
-        this.prijavljeniLoading = false;
+        this.ucitavanjePrijavljenih = false;
         this.toast.show('Greška pri učitavanju prijavljenih turnira.', 'error');
       }
     });
   }
 
-  getTournamentStatus(turnir: { datumZavrsetkaPrijave: string | Date }): string {
+  statusTurnira(turnir: { datumZavrsetkaPrijave: string | Date }): string {
     const now = new Date();
     const kraj = new Date(turnir.datumZavrsetkaPrijave as string);
     return kraj > now ? 'Prijave otvorene' : 'Prijave zatvorene';
   }
 
-  visibleTakmicari(t: any): any[] {
+  vidljiviTakmicari(t: any): any[] {
     return t.mojiTakmicari?.slice(0, 5) ?? [];
   }
 
-  extraTakmicariCount(t: any): number {
-    const total = t.mojiTakmicari?.length ?? 0;
-    return Math.max(0, total - 5);
+  brojDodatnihTakmicara(t: any): number {
+    const ukupno = t.mojiTakmicari?.length ?? 0;
+    return Math.max(0, ukupno - 5);
   }
 
-  tipPrijaveLabel(tip: string): string {
-    const map: Record<string, string> = {
+  oznakaTipaPrijave(tip: string): string {
+    const mapa: Record<string, string> = {
       PojedinacneKate: 'Ind. Kate',
       PojedinacneBorbe: 'Ind. Borbe',
       EkipnoKate: 'Ekip. Kate',
       EkipnoBorbe: 'Ekip. Borbe'
     };
-    return map[tip] ?? tip;
+    return mapa[tip] ?? tip;
   }
 
-  statusLabel(s: StatusTurnira): string {
-    const map: Record<StatusTurnira, string> = {
+  oznakaStatusa(s: StatusTurnira): string {
+    const mapa: Record<StatusTurnira, string> = {
       [StatusTurnira.NaCekanju]: 'Na čekanju',
       [StatusTurnira.Aktivan]: 'Odobreno',
       [StatusTurnira.Odbijen]: 'Odbijeno'
     };
-    return map[s] ?? s;
+    return mapa[s] ?? s;
   }
 
-  canEdit(t: Turnir): boolean {
+  mozeDaUredi(t: Turnir): boolean {
     return t.status === StatusTurnira.NaCekanju;
   }
 }

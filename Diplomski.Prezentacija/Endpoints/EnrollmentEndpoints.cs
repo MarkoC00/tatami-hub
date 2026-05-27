@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using Diplomski.Aplikacija.DTOs;
 using Diplomski.Aplikacija.Interfejsi;
 using Diplomski.Domen.Entiteti;
 
@@ -39,35 +40,37 @@ namespace Diplomski.Prezentacija.Endpoints
                     {
                         klubId = g.Key,
                         naziv = g.First().Takmicar!.Klub!.Naziv,
-                        brojTakmicara = g.Count()
+                        brojTakmicara = g.Select(p => p.TakmicarId).Distinct().Count()
                     })
                     .OrderByDescending(k => k.brojTakmicara)
                     .ToList();
 
                 return Results.Ok(new
                 {
-                    ukupnoTakmicara = prijaveZaTurnir.Count,
+                    ukupnoTakmicara = prijaveZaTurnir.Select(p => p.TakmicarId).Distinct().Count(),
                     ukupnoKlubova = klubovi.Count,
                     klubovi
                 });
             });
 
-            app.MapPost("/turniri/{turnirId:int}/prijava", async (int turnirId, int takmicarId, TipPrijave tipPrijave,
+            app.MapPost("/turniri/{turnirId:int}/prijava", async (int turnirId, TurnirPrijavaDto prijava,
                 ClaimsPrincipal korisnik,
                 ITurnirRepozitorijum turnirRepozitorijum,
                 ITakmicarRepozitorijum takmicarRepozitorijum,
                 ITurnirTakmicarRepozitorijum prijavaRepozitorijum,
                 ITurnirServis turnirServis) =>
             {
+                if (prijava.TipoviPrijave == null || prijava.TipoviPrijave.Count == 0)
+                    return Results.BadRequest("Morate odabrati barem jednu kategoriju.");
+
                 var turnir = await turnirRepozitorijum.DajPoIdAsync(turnirId);
                 if (turnir == null) return Results.NotFound("Turnir ne postoji.");
                 if (turnir.Status != StatusTurnira.Aktivan)
                     return Results.BadRequest("Prijava je moguća samo za aktivne turnire.");
 
-                var takmicar = await takmicarRepozitorijum.DajPoIdAsync(takmicarId);
+                var takmicar = await takmicarRepozitorijum.DajPoIdAsync(prijava.TakmicarId);
                 if (takmicar == null) return Results.NotFound("Takmicar ne postoji.");
 
-                // Klub može prijaviti samo svog takmičara
                 if (!korisnik.IsInRole("Admin"))
                 {
                     var vrednost = korisnik.FindFirst("KlubId")?.Value;
@@ -76,13 +79,31 @@ namespace Diplomski.Prezentacija.Endpoints
                         return Results.Forbid();
                 }
 
-                var moze = await turnirServis.MozeLiTakmicarDaSePrijavi(turnirId, takmicarId);
-                if (!moze) return Results.BadRequest("Takmicar ne može biti prijavljen.");
+                var moze = await turnirServis.MozeLiTakmicarDaSePrijavi(turnirId, prijava.TakmicarId);
+                if (!moze) return Results.BadRequest("Prijave za ovaj turnir nisu otvorene.");
 
-                var prijava = new TurnirTakmicar { TurnirId = turnirId, TakmicarId = takmicarId, TipPrijave = tipPrijave };
-                await prijavaRepozitorijum.DodajAsync(prijava);
+                var svePrijave = await prijavaRepozitorijum.DajSveAsync();
+                var postojeciTipovi = svePrijave
+                    .Where(p => p.TurnirId == turnirId && p.TakmicarId == prijava.TakmicarId)
+                    .Select(p => p.TipPrijave)
+                    .ToHashSet();
+
+                var noviTipovi = prijava.TipoviPrijave.Where(t => !postojeciTipovi.Contains(t)).ToList();
+                if (noviTipovi.Count == 0)
+                    return Results.BadRequest("Takmicar je već prijavljen u svim odabranim kategorijama.");
+
+                foreach (var tip in noviTipovi)
+                {
+                    await prijavaRepozitorijum.DodajAsync(new TurnirTakmicar
+                    {
+                        TurnirId = turnirId,
+                        TakmicarId = prijava.TakmicarId,
+                        TipPrijave = tip
+                    });
+                }
+
                 await prijavaRepozitorijum.SnimiPromeneAsync();
-                return Results.Created($"/turniri/{turnirId}/prijava/{prijava.Id}", prijava);
+                return Results.Ok(new { prijavljenoKategorija = noviTipovi.Count });
             }).RequireAuthorization();
         }
     }

@@ -13,34 +13,33 @@ import { Takmicar, ITakmicar, Pol, Pojas } from '../../../../core/models/takmica
 export class TakmicarFormComponent implements OnInit {
   @Input() takmicar?: Takmicar;
   @Input() klubId!: number;
-  @Output() saved = new EventEmitter<ITakmicar>();
-  @Output() cancelled = new EventEmitter<void>();
+  @Output() sacuvano = new EventEmitter<ITakmicar>();
+  @Output() otkazano = new EventEmitter<void>();
 
-  form!: FormGroup;
-  polOptions = Object.values(Pojas).map(v => ({ value: v, label: this.pojasLabel(v) }));
-  polValues = [{ value: Pol.muski, label: 'Muški' }, { value: Pol.zenski, label: 'Ženski' }];
-  pojasValues = Object.values(Pojas).map(v => ({ value: v, label: this.pojasLabel(v) }));
+  forma!: FormGroup;
+  vrednostiPola = [{ value: Pol.muski, label: 'Muški' }, { value: Pol.zenski, label: 'Ženski' }];
+  vrednostiPojasa = Object.values(Pojas).map(v => ({ value: v, label: this.oznakaPojasa(v) }));
 
-  get editMode() { return !!this.takmicar; }
+  get rezimUredjivanja() { return !!this.takmicar; }
 
   constructor(private fb: FormBuilder) {}
 
   ngOnInit(): void {
     const t = this.takmicar;
-    this.form = this.fb.group({
+    this.forma = this.fb.group({
       ime: [t?.ime ?? '', [Validators.required, Validators.minLength(2)]],
       prezime: [t?.prezime ?? '', [Validators.required, Validators.minLength(2)]],
-      datumRodjenja: [t ? this.toDateString(t.datumRodjenja) : '', Validators.required],
+      datumRodjenja: [t ? this.formatDatum(t.datumRodjenja) : '', Validators.required],
       pol: [t?.pol ?? Pol.muski, Validators.required],
       tezina: [t?.tezina ?? '', [Validators.required, Validators.min(20), Validators.max(200)]],
       pojas: [t?.pojas ?? Pojas.beli, Validators.required]
     });
   }
 
-  submit(): void {
-    if (this.form.invalid) { this.form.markAllAsTouched(); return; }
-    const v = this.form.value;
-    this.saved.emit({
+  potvrdi(): void {
+    if (this.forma.invalid) { this.forma.markAllAsTouched(); return; }
+    const v = this.forma.value;
+    this.sacuvano.emit({
       id: this.takmicar?.id ?? 0,
       klubId: this.klubId,
       ime: v.ime,
@@ -52,22 +51,22 @@ export class TakmicarFormComponent implements OnInit {
     });
   }
 
-  private toDateString(d: string | Date): string {
+  private formatDatum(d: string | Date): string {
     if (!d) return '';
-    const date = new Date(d);
-    return date.toISOString().split('T')[0];
+    const datum = new Date(d);
+    return datum.toISOString().split('T')[0];
   }
 
-  private pojasLabel(p: string): string {
-    const map: Record<string, string> = {
-      beli: 'Beli', zuti: 'Žuti', narandast: 'Narandžasti',
-      zeleni: 'Zeleni', plavi: 'Plavi', braon: 'Braon', crni: 'Crni'
+  private oznakaPojasa(p: string): string {
+    const mapa: Record<string, string> = {
+      beli: 'Beli', zuti: 'Žuti', narandzasti: 'Narandžasti',
+      zeleni: 'Zeleni', plavi: 'Plavi', crveni: 'Crveni', braon: 'Braon', crni: 'Crni'
     };
-    return map[p] ?? p;
+    return mapa[p] ?? p;
   }
 
-  err(field: string): boolean {
-    const c = this.form.get(field);
+  jeNeispravno(polje: string): boolean {
+    const c = this.forma.get(polje);
     return !!(c?.invalid && c?.touched);
   }
 }

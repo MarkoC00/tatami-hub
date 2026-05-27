@@ -84,7 +84,6 @@ namespace Diplomski.Prezentacija.Endpoints
                 turnir.Email = dto.Email;
                 turnir.KontaktTelefon = dto.KontaktTelefon;
                 turnir.Kontenzacija = dto.Kontenzacija;
-                turnir.TipPrijave = dto.TipPrijave;
 
                 await repozitorijum.AzurirajAsync(turnir);
                 await repozitorijum.SnimiPromeneAsync();

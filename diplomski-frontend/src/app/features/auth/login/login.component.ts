@@ -28,7 +28,7 @@ export class LoginComponent {
     this.ucitava = true;
     this.greska = null;
 
-    this.auth.login(this.forma.value).subscribe({
+    this.auth.prijavi(this.forma.value).subscribe({
       next: () => this.router.navigate(['/']),
       error: () => {
         this.greska = 'Pogrešno korisničko ime ili lozinka.';

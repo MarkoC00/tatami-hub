@@ -9,19 +9,19 @@
       <input
         type="text"
         placeholder="Pretraži klubove..."
-        [value]="searchTerm"
-        (input)="onSearchChange($event.target.value)"
+        [value]="termPretraga"
+        (input)="priPromeniPretragu($event.target.value)"
         class="search-input"
       />
     </div>
   </div>
 
-  <div *ngIf="loading" class="loading-container">
+  <div *ngIf="ucitava" class="loading-container">
     <app-loading message="Učitavanje klubova..."></app-loading>
   </div>
 
-  <div *ngIf="!loading && filteredKlubovi.length > 0" class="container klubovi-grid">
-    <app-card *ngFor="let klub of filteredKlubovi" [title]="klub.naziv">
+  <div *ngIf="!ucitava && filtriraniKlubovi.length > 0" class="container klubovi-grid">
+    <app-card *ngFor="let klub of filtriraniKlubovi" [title]="klub.naziv">
       <div class="klub-info">
         <div class="info-group">
           <h4 class="info-label">Lokacija</h4>
@@ -52,7 +52,7 @@
     </app-card>
   </div>
 
-  <div *ngIf="!loading && filteredKlubovi.length === 0" class="empty-state">
+  <div *ngIf="!ucitava && filtriraniKlubovi.length === 0" class="empty-state">
     <p>Nema klubova koji odgovaraju vašoj pretrazi</p>
   </div>
 </div>

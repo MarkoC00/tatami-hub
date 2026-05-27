@@ -7,18 +7,17 @@
     </div>
   </div>
 
-  <!-- Tab navigation -->
   <div class="tab-nav">
     <div class="container">
-      <button class="tab-btn" [class.active]="activeTab === 'zahtevi'" (click)="setTab('zahtevi')">
+      <button class="tab-btn" [class.active]="aktivniTab === 'zahtevi'" (click)="postaviTab('zahtevi')">
         Zahtevi
         <span class="tab-badge" *ngIf="nacekanju.length > 0">{{ nacekanju.length }}</span>
       </button>
-      <button class="tab-btn" [class.active]="activeTab === 'turniri'" (click)="setTab('turniri')">
+      <button class="tab-btn" [class.active]="aktivniTab === 'turniri'" (click)="postaviTab('turniri')">
         Turniri
         <span class="tab-badge tab-badge-muted">{{ aktivniTurniri.length }}</span>
       </button>
-      <button class="tab-btn" [class.active]="activeTab === 'klubovi'" (click)="setTab('klubovi')">
+      <button class="tab-btn" [class.active]="aktivniTab === 'klubovi'" (click)="postaviTab('klubovi')">
         Klubovi
         <span class="tab-badge tab-badge-muted">{{ klubovi.length }}</span>
       </button>
@@ -28,16 +27,15 @@
   <div class="container tab-content">
 
     <!-- ══ ZAHTEVI TAB ══════════════════════════════════════════════ -->
-    <ng-container *ngIf="activeTab === 'zahtevi'">
+    <ng-container *ngIf="aktivniTab === 'zahtevi'">
 
-      <div *ngIf="zaheviLoading" class="loading-wrap">
+      <div *ngIf="ucitavanjeZahteva" class="loading-wrap">
         <app-loading message="Učitavanje zahteva..."></app-loading>
       </div>
 
-      <ng-container *ngIf="!zaheviLoading">
-        <app-alert *ngIf="zahteviError" type="error">{{ zahteviError }}</app-alert>
+      <ng-container *ngIf="!ucitavanjeZahteva">
+        <app-alert *ngIf="greskaZahteva" type="error">{{ greskaZahteva }}</app-alert>
 
-        <!-- Na čekanju -->
         <section class="requests-section">
           <div class="section-header">
             <h2 class="section-title">Na čekanju</h2>
@@ -59,19 +57,17 @@
                   <span class="meta-item"><span class="meta-label">Datum:</span> {{ t.datumOdrzavanja | date:'dd/MM/yyyy' }}</span>
                   <span class="meta-item"><span class="meta-label">Mesto:</span> {{ t.mestoOdrzavanja }}</span>
                   <span class="meta-item"><span class="meta-label">Organizator:</span> {{ t.organizator }}</span>
-                  <span class="meta-item"><span class="meta-label">Tip:</span> {{ t.tipPrijave }}</span>
                 </div>
                 <p *ngIf="t.opis" class="request-opis">{{ t.opis }}</p>
               </div>
               <div class="request-actions">
-                <button class="btn btn-success btn-sm" (click)="startConfirm(t.id, 'odobri')">Odobri</button>
-                <button class="btn btn-danger btn-sm" (click)="startConfirm(t.id, 'odbij')">Odbij</button>
+                <button class="btn btn-success btn-sm" (click)="zapocniPotvrdu(t.id, 'odobri')">Odobri</button>
+                <button class="btn btn-danger btn-sm" (click)="zapocniPotvrdu(t.id, 'odbij')">Odbij</button>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- Odbijeni -->
         <section class="requests-section">
           <div class="section-header">
             <h2 class="section-title">Odbijeni</h2>
@@ -95,7 +91,7 @@
                 </div>
               </div>
               <div class="request-actions">
-                <button class="btn btn-success btn-sm" (click)="startConfirm(t.id, 'odobri')">Odobri</button>
+                <button class="btn btn-success btn-sm" (click)="zapocniPotvrdu(t.id, 'odobri')">Odobri</button>
               </div>
             </div>
           </div>
@@ -104,14 +100,14 @@
     </ng-container>
 
     <!-- ══ TURNIRI TAB ═══════════════════════════════════════════════ -->
-    <ng-container *ngIf="activeTab === 'turniri'">
+    <ng-container *ngIf="aktivniTab === 'turniri'">
 
-      <div *ngIf="turniriLoading" class="loading-wrap">
+      <div *ngIf="ucitavanjeTurnira" class="loading-wrap">
         <app-loading message="Učitavanje turnira..."></app-loading>
       </div>
 
-      <ng-container *ngIf="!turniriLoading">
-        <app-alert *ngIf="turniriError" type="error">{{ turniriError }}</app-alert>
+      <ng-container *ngIf="!ucitavanjeTurnira">
+        <app-alert *ngIf="greskaTurnira" type="error">{{ greskaTurnira }}</app-alert>
 
         <section class="requests-section">
           <div class="section-header">
@@ -137,18 +133,17 @@
                   <span class="meta-item"><span class="meta-label">Prijavljenih:</span> {{ t.brojPrijavljenih }}</span>
                 </div>
 
-                <!-- Draw status indicator -->
                 <div class="draw-status-row">
-                  <span *ngIf="drawStatusesLoading" class="draw-status-badge draw-loading">
+                  <span *ngIf="ucitavanjeStatusaZreba" class="draw-status-badge draw-loading">
                     Proverava status izvlačenja...
                   </span>
-                  <span *ngIf="!drawStatusesLoading && hasDraw(t.id)" class="draw-status-badge draw-done">
-                    Izvlačenje generisano: {{ drawDate(t.id) | date:'dd/MM/yyyy' }}
+                  <span *ngIf="!ucitavanjeStatusaZreba && imaZreb(t.id)" class="draw-status-badge draw-done">
+                    Izvlačenje generisano: {{ datumZreba(t.id) | date:'dd/MM/yyyy' }}
                   </span>
-                  <span *ngIf="!drawStatusesLoading && !hasDraw(t.id) && registrationEnded(t)" class="draw-status-badge draw-ready">
+                  <span *ngIf="!ucitavanjeStatusaZreba && !imaZreb(t.id) && prijaveSuZavrsene(t)" class="draw-status-badge draw-ready">
                     Nema izvlačenja — može se generisati
                   </span>
-                  <span *ngIf="!drawStatusesLoading && !hasDraw(t.id) && !registrationEnded(t)" class="draw-status-badge draw-locked">
+                  <span *ngIf="!ucitavanjeStatusaZreba && !imaZreb(t.id) && !prijaveSuZavrsene(t)" class="draw-status-badge draw-locked">
                     Prijave još traju — izvlačenje nedostupno
                   </span>
                 </div>
@@ -156,13 +151,13 @@
 
               <div class="request-actions draw-actions">
                 <button class="btn btn-primary btn-sm"
-                  [disabled]="!canGenerate(t) || drawActionInProgress"
-                  (click)="startDrawAction(t, 'generate')">
+                  [disabled]="!mozeGenerisati(t) || zrebAkcijaUToku"
+                  (click)="zapocniZrebAkciju(t, 'generisi')">
                   Generiši izvlačenje
                 </button>
                 <button class="btn btn-danger btn-sm"
-                  [disabled]="drawStatusesLoading || !hasDraw(t.id) || drawActionInProgress"
-                  (click)="startDrawAction(t, 'delete')">
+                  [disabled]="ucitavanjeStatusaZreba || !imaZreb(t.id) || zrebAkcijaUToku"
+                  (click)="zapocniZrebAkciju(t, 'obrisi')">
                   Obriši izvlačenje
                 </button>
               </div>
@@ -173,14 +168,14 @@
     </ng-container>
 
     <!-- ══ KLUBOVI TAB ═══════════════════════════════════════════════ -->
-    <ng-container *ngIf="activeTab === 'klubovi'">
+    <ng-container *ngIf="aktivniTab === 'klubovi'">
 
-      <div *ngIf="kluboviLoading" class="loading-wrap">
+      <div *ngIf="ucitavanjeKlubova" class="loading-wrap">
         <app-loading message="Učitavanje klubova..."></app-loading>
       </div>
 
-      <ng-container *ngIf="!kluboviLoading">
-        <app-alert *ngIf="kluboviError" type="error">{{ kluboviError }}</app-alert>
+      <ng-container *ngIf="!ucitavanjeKlubova">
+        <app-alert *ngIf="greskaKlubova" type="error">{{ greskaKlubova }}</app-alert>
 
         <section class="requests-section">
           <div class="section-header">
@@ -206,7 +201,7 @@
                 </div>
               </div>
               <div class="request-actions">
-                <button class="btn btn-danger btn-sm" (click)="startDeleteKlub(k)">
+                <button class="btn btn-danger btn-sm" (click)="zapocniBrisanjeKluba(k)">
                   Obriši klub
                 </button>
               </div>
@@ -220,58 +215,55 @@
 
   <!-- ══ CONFIRM DIALOGS ══════════════════════════════════════════════ -->
 
-  <!-- Approve/Reject confirm -->
-  <div *ngIf="confirming" class="confirm-overlay">
+  <div *ngIf="potvrdaAkcije" class="confirm-overlay">
     <div class="confirm-dialog">
       <p class="confirm-text">
-        {{ confirming.action === 'odobri' ? 'Odobriti ovaj turnir?' : 'Odbiti ovaj turnir?' }}
+        {{ potvrdaAkcije.akcija === 'odobri' ? 'Odobriti ovaj turnir?' : 'Odbiti ovaj turnir?' }}
       </p>
       <div class="confirm-actions">
-        <button class="btn btn-secondary btn-sm" (click)="cancelConfirm()" [disabled]="actionInProgress">Odustani</button>
+        <button class="btn btn-secondary btn-sm" (click)="otkaziPotvrdu()" [disabled]="akcijaUToku">Odustani</button>
         <button
           class="btn btn-sm"
-          [class.btn-success]="confirming.action === 'odobri'"
-          [class.btn-danger]="confirming.action === 'odbij'"
-          (click)="executeAction()"
-          [disabled]="actionInProgress">
-          {{ actionInProgress ? 'Čekaj...' : (confirming.action === 'odobri' ? 'Odobri' : 'Odbij') }}
+          [class.btn-success]="potvrdaAkcije.akcija === 'odobri'"
+          [class.btn-danger]="potvrdaAkcije.akcija === 'odbij'"
+          (click)="izvrsiAkciju()"
+          [disabled]="akcijaUToku">
+          {{ akcijaUToku ? 'Čekaj...' : (potvrdaAkcije.akcija === 'odobri' ? 'Odobri' : 'Odbij') }}
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Draw action confirm -->
-  <div *ngIf="confirmDraw" class="confirm-overlay">
+  <div *ngIf="potvrdaZreba" class="confirm-overlay">
     <div class="confirm-dialog">
-      <p class="confirm-title">{{ confirmDraw.naziv }}</p>
+      <p class="confirm-title">{{ potvrdaZreba.naziv }}</p>
       <p class="confirm-text">
-        {{ confirmDraw.action === 'generate'
+        {{ potvrdaZreba.akcija === 'generisi'
           ? 'Generisati izvlačenje za ovaj turnir? Postojeće izvlačenje biće zamenjeno.'
           : 'Obrisati izvlačenje za ovaj turnir? Ova akcija je nepovratna.' }}
       </p>
       <div class="confirm-actions">
-        <button class="btn btn-secondary btn-sm" (click)="cancelDrawAction()" [disabled]="drawActionInProgress">Odustani</button>
+        <button class="btn btn-secondary btn-sm" (click)="otkaziZrebAkciju()" [disabled]="zrebAkcijaUToku">Odustani</button>
         <button
           class="btn btn-sm"
-          [class.btn-primary]="confirmDraw.action === 'generate'"
-          [class.btn-danger]="confirmDraw.action === 'delete'"
-          (click)="executeDrawAction()"
-          [disabled]="drawActionInProgress">
-          {{ drawActionInProgress ? 'Čekaj...' : (confirmDraw.action === 'generate' ? 'Generiši' : 'Obriši') }}
+          [class.btn-primary]="potvrdaZreba.akcija === 'generisi'"
+          [class.btn-danger]="potvrdaZreba.akcija === 'obrisi'"
+          (click)="izvrsiZrebAkciju()"
+          [disabled]="zrebAkcijaUToku">
+          {{ zrebAkcijaUToku ? 'Čekaj...' : (potvrdaZreba.akcija === 'generisi' ? 'Generiši' : 'Obriši') }}
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Delete klub confirm -->
-  <div *ngIf="confirmDeleteKlub" class="confirm-overlay">
+  <div *ngIf="potvrdaBrisanjaKluba" class="confirm-overlay">
     <div class="confirm-dialog">
-      <p class="confirm-title">{{ confirmDeleteKlub.naziv }}</p>
+      <p class="confirm-title">{{ potvrdaBrisanjaKluba.naziv }}</p>
       <p class="confirm-text">Obrisati ovaj klub? Ova akcija je nepovratna i briše sve takmičare kluba.</p>
       <div class="confirm-actions">
-        <button class="btn btn-secondary btn-sm" (click)="cancelDeleteKlub()" [disabled]="deleteKlubInProgress">Odustani</button>
-        <button class="btn btn-danger btn-sm" (click)="executeDeleteKlub()" [disabled]="deleteKlubInProgress">
-          {{ deleteKlubInProgress ? 'Brišem...' : 'Obriši' }}
+        <button class="btn btn-secondary btn-sm" (click)="otkaziBrisanjeKluba()" [disabled]="brisanjeKlubaUToku">Odustani</button>
+        <button class="btn btn-danger btn-sm" (click)="izvrsiObrisiKluba()" [disabled]="brisanjeKlubaUToku">
+          {{ brisanjeKlubaUToku ? 'Brišem...' : 'Obriši' }}
         </button>
       </div>
     </div>

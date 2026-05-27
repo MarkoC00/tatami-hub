@@ -207,8 +207,7 @@ namespace Diplomski.Infrastruktura.Podaci
                     OrganizatorKlub = "Judo Klub Beograda",
                     Email = "svetsko2026@judosrb.rs",
                     KontaktTelefon = "+381 11 100-0001",
-                    Kontenzacija = 500,
-                    TipPrijave = TipPrijave.PojedinacneKate
+                    Kontenzacija = 500
                 },
                 new Turnir
                 {
@@ -227,8 +226,7 @@ namespace Diplomski.Infrastruktura.Podaci
                     OrganizatorKlub = "Karate Klub Vojin",
                     Email = "balkan2026@karate.rs",
                     KontaktTelefon = "+381 21 200-0002",
-                    Kontenzacija = 300,
-                    TipPrijave = TipPrijave.EkipnoKate
+                    Kontenzacija = 300
                 }
             };
 

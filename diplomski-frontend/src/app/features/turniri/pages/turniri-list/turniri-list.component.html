@@ -4,42 +4,28 @@
     <p class="page-subtitle">Pronađi i registruj se na turnire</p>
   </div>
 
-  <!-- Filters and Search -->
   <div class="filters-section container">
     <div class="search-box">
       <input
         type="text"
         placeholder="Pretraži turnire..."
-        [value]="searchTerm"
-        (input)="onSearchChange($any($event.target).value)"
+        [value]="termPretraga"
+        (input)="priPromeniPretragu($any($event.target).value)"
         class="search-input"
       />
     </div>
-
-    <div class="filter-box">
-      <label>Tip prijave:</label>
-      <select (change)="onFilterChange($any($event.target).value)" class="filter-select">
-        <option value="">Svi tipovi</option>
-        <option value="PojedinacneKate">Pojedinačne Kate</option>
-        <option value="PojedinacneBorbe">Pojedinačne Borbe</option>
-        <option value="EkipnoKate">Ekipno Kate</option>
-        <option value="EkipnoBorbe">Ekipno Borbe</option>
-      </select>
-    </div>
   </div>
 
-  <!-- Loading State -->
-  <div *ngIf="loading" class="loading-container">
+  <div *ngIf="ucitava" class="loading-container">
     <app-loading message="Učitavanje turnira..."></app-loading>
   </div>
 
-  <!-- Tournaments Grid -->
-  <div *ngIf="!loading && filteredTurniri.length > 0" class="container tournaments-grid">
-    <app-card *ngFor="let turnir of filteredTurniri" [title]="turnir.naziv">
+  <div *ngIf="!ucitava && filtriraniTurniri.length > 0" class="container tournaments-grid">
+    <app-card *ngFor="let turnir of filtriraniTurniri" [title]="turnir.naziv">
       <div class="tournament-card-content">
         <div class="tournament-header">
-          <span class="status-badge" [class.closed]="getTournamentStatus(turnir) === 'Prijave zatvorene'">
-            {{ getTournamentStatus(turnir) }}
+          <span class="status-badge" [class.closed]="statusTurnira(turnir) === 'Prijave zatvorene'">
+            {{ statusTurnira(turnir) }}
           </span>
         </div>
 
@@ -79,9 +65,8 @@
     </app-card>
   </div>
 
-  <!-- Empty State -->
-  <div *ngIf="!loading && filteredTurniri.length === 0" class="empty-state">
-    <p *ngIf="searchTerm || filterType">Nema turnira koji odgovaraju vašoj pretrazi</p>
-    <p *ngIf="!searchTerm && !filterType">Nema dostupnih turnira</p>
+  <div *ngIf="!ucitava && filtriraniTurniri.length === 0" class="empty-state">
+    <p *ngIf="termPretraga">Nema turnira koji odgovaraju vašoj pretrazi</p>
+    <p *ngIf="!termPretraga">Nema dostupnih turnira</p>
   </div>
 </div>

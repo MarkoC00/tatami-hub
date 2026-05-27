@@ -4657,9 +4657,6 @@ namespace Diplomski.Infrastruktura.Migrations
                     b.Property<int>("Status")
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("TipPrijave")
-                        .HasColumnType("INTEGER");
-
                     b.HasKey("Id");
 
                     b.HasIndex("KlubId");
@@ -4686,8 +4683,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Opis = "Međunarodno svetsko takmičenje iz judoa za sve kategorije",
                             Organizator = "Judo Savez Srbije",
                             OrganizatorKlub = "Judo Klub Beograda",
-                            Status = 1,
-                            TipPrijave = 0
+                            Status = 1
                         },
                         new
                         {
@@ -4708,8 +4704,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Opis = "Takmičenje karate sportista sa Balkana, sve kategorije",
                             Organizator = "Karate Savez Balkana",
                             OrganizatorKlub = "Karate Klub Vojin",
-                            Status = 1,
-                            TipPrijave = 2
+                            Status = 1
                         });
                 });
 

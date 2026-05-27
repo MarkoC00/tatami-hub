@@ -23,8 +23,8 @@ import { LoadingComponent } from '../../shared/components/loading/loading.compon
 export class HomeComponent implements OnInit {
   turniri: Turnir[] = [];
   klubovi: Klub[] = [];
-  loadingTurniri = false;
-  loadingKlubovi = false;
+  ucitavanjeTurnira = false;
+  ucitavanjeKlubova = false;
   statistike: { aktivniTurniri: number; ukupnoKlubova: number; ukupnoTakmicara: number } | null = null;
 
   constructor(
@@ -33,55 +33,52 @@ export class HomeComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.loadTurniri();
-    this.loadKlubovi();
-    this.loadStatistike();
+    this.ucitajTurnire();
+    this.ucitajKlubove();
+    this.ucitajStatistike();
   }
 
-  loadStatistike(): void {
+  ucitajStatistike(): void {
     this.turnirService.getStatistike().subscribe({
       next: (s) => { this.statistike = s; },
-      error: (err) => { console.error('Error loading statistics:', err); }
+      error: () => {}
     });
   }
 
-  loadTurniri(): void {
-    this.loadingTurniri = true;
-    this.turnirService.getAllTurniri().subscribe({
-      next: (turniri) => {
-        this.turniri = turniri.slice(0, 3); // Show latest 3
-        this.loadingTurniri = false;
+  ucitajTurnire(): void {
+    this.ucitavanjeTurnira = true;
+    this.turnirService.uzmiSveTurnire().subscribe({
+      next: (turniri: Turnir[]) => {
+        this.turniri = turniri.slice(0, 3);
+        this.ucitavanjeTurnira = false;
       },
-      error: (err) => {
-        console.error('Error loading tournaments:', err);
-        this.loadingTurniri = false;
+      error: () => {
+        this.ucitavanjeTurnira = false;
       }
     });
   }
 
-  loadKlubovi(): void {
-    this.loadingKlubovi = true;
-    this.klubService.getAllKlubovi().subscribe({
-      next: (klubovi) => {
-        this.klubovi = klubovi.slice(0, 6); // Show first 6
-        this.loadingKlubovi = false;
+  ucitajKlubove(): void {
+    this.ucitavanjeKlubova = true;
+    this.klubService.uzmiSveKlubove().subscribe({
+      next: (klubovi: Klub[]) => {
+        this.klubovi = klubovi.slice(0, 6);
+        this.ucitavanjeKlubova = false;
       },
-      error: (err) => {
-        console.error('Error loading clubs:', err);
-        this.loadingKlubovi = false;
+      error: () => {
+        this.ucitavanjeKlubova = false;
       }
     });
   }
 
-  getTournamentStatus(turnir: Turnir): string {
+  statusTurnira(turnir: Turnir): string {
     const now = new Date();
-    const regStart = new Date(turnir.datumPocetkaPrijave);
-    const regEnd = new Date(turnir.datumZavrsetkaPrijave);
-    const tournamentDate = new Date(turnir.datumOdrzavanja);
+    const pocetakPrijava = new Date(turnir.datumPocetkaPrijave);
+    const krajPrijava = new Date(turnir.datumZavrsetkaPrijave);
+    const datumTurnira = new Date(turnir.datumOdrzavanja);
 
-    if (now < regStart) return 'Prijave nisu otvorene';
-    if (now > regEnd && now < tournamentDate) return 'Prijave zatvorene';
-    if (now < regStart) return 'Uskoro';
+    if (now < pocetakPrijava) return 'Prijave nisu otvorene';
+    if (now > krajPrijava && now < datumTurnira) return 'Prijave zatvorene';
     return 'Aktivna prijava';
   }
 }

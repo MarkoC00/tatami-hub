@@ -21,40 +21,40 @@ import { Klub } from '../../../../core/models/klub.model';
 })
 export class KlubowiListComponent implements OnInit {
   klubovi: Klub[] = [];
-  filteredKlubovi: Klub[] = [];
-  loading = false;
-  searchTerm = '';
+  filtriraniKlubovi: Klub[] = [];
+  ucitava = false;
+  termPretraga = '';
 
   constructor(private klubService: KlubService, private toast: ToastService) { }
 
   ngOnInit(): void {
-    this.loadKlubovi();
+    this.ucitajKlubove();
   }
 
-  loadKlubovi(): void {
-    this.loading = true;
-    this.klubService.getAllKlubovi().subscribe({
+  ucitajKlubove(): void {
+    this.ucitava = true;
+    this.klubService.uzmiSveKlubove().subscribe({
       next: (klubovi) => {
         this.klubovi = klubovi;
-        this.applyFilters();
-        this.loading = false;
+        this.primeniFiltre();
+        this.ucitava = false;
       },
       error: () => {
-        this.loading = false;
+        this.ucitava = false;
         this.toast.show('Greška pri učitavanju klubova.', 'error');
       }
     });
   }
 
-  applyFilters(): void {
-    this.filteredKlubovi = this.klubovi.filter(k =>
-      k.naziv.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
-      k.grad.toLowerCase().includes(this.searchTerm.toLowerCase())
+  primeniFiltre(): void {
+    this.filtriraniKlubovi = this.klubovi.filter(k =>
+      k.naziv.toLowerCase().includes(this.termPretraga.toLowerCase()) ||
+      k.grad.toLowerCase().includes(this.termPretraga.toLowerCase())
     );
   }
 
-  onSearchChange(searchTerm: string): void {
-    this.searchTerm = searchTerm;
-    this.applyFilters();
+  priPromeniPretragu(termin: string): void {
+    this.termPretraga = termin;
+    this.primeniFiltre();
   }
 }

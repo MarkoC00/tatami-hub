@@ -6,9 +6,10 @@ export enum Pol {
 export enum Pojas {
   beli = 'beli',
   zuti = 'zuti',
-  narandast = 'narandast',
+  narandzasti = 'narandzasti',
   zeleni = 'zeleni',
   plavi = 'plavi',
+  crveni = 'crveni',
   braon = 'braon',
   crni = 'crni'
 }
@@ -40,7 +41,7 @@ export class Takmicar implements ITakmicar {
     Object.assign(this, data);
   }
 
-  get fullName(): string {
+  get punoIme(): string {
     return `${this.ime} ${this.prezime}`;
   }
 }

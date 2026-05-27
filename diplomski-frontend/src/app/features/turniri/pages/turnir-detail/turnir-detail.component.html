@@ -1,13 +1,13 @@
-<div *ngIf="loading" class="loading-container">
+<div *ngIf="ucitava" class="loading-container">
   <app-loading message="Učitavanje turnira..."></app-loading>
 </div>
 
-<div class="turnir-detail" *ngIf="!loading">
+<div class="turnir-detail" *ngIf="!ucitava">
   <button class="btn btn-secondary btn-sm back-button" routerLink="/turniri">
     ← Nazad na Turnire
   </button>
 
-  <app-alert *ngIf="error" type="error">
+  <app-alert *ngIf="greska" type="error">
     Greška pri učitavanju turnira. Pokušajte ponovo.
   </app-alert>
 
@@ -16,7 +16,7 @@
       <h1 class="turnir-title">{{ turnir.naziv }}</h1>
       <p class="turnir-location">{{ turnir.grad }}, {{ turnir.drzava }}</p>
       <div class="header-badges">
-        <span class="days-badge">{{ getDaysUntilTournament() }} dana do turnira</span>
+        <span class="days-badge">{{ daniDoTurnira() }} dana do turnira</span>
         <span class="stat-badge" *ngIf="ucesnici?.ukupnoTakmicara > 0">
           <strong>{{ ucesnici.ukupnoTakmicara }}</strong> takmičara
         </span>
@@ -36,10 +36,6 @@
           <div class="info-item">
             <label>Mesto Održavanja:</label>
             <p>{{ turnir.mestoOdrzavanja }}</p>
-          </div>
-          <div class="info-item">
-            <label>Tip Prijave:</label>
-            <p>{{ turnir.tipPrijave }}</p>
           </div>
           <div class="info-item">
             <label>Dužina Trajanja:</label>
@@ -86,7 +82,6 @@
       <p class="description">{{ turnir.opis }}</p>
     </app-card>
 
-    <!-- Participants section -->
     <div *ngIf="ucesnici && ucesnici.ukupnoKlubova > 0" class="ucesnici-section">
       <h2 class="section-heading">Učesnici</h2>
       <div class="ucesnici-list">
@@ -101,33 +96,44 @@
       </div>
     </div>
 
-    <!-- Enrollment section — only for logged-in Klub on active tournaments -->
     <div *ngIf="auth.isKlub() && turnir.status === StatusTurnira.Aktivan" class="enrollment-section">
       <h2 class="section-heading">Prijava takmičara</h2>
 
-      <app-alert *ngIf="enrollError" type="error">{{ enrollError }}</app-alert>
+      <app-alert *ngIf="greskaPrijave" type="error">{{ greskaPrijave }}</app-alert>
 
       <div class="enroll-form" *ngIf="mojeTakmicari.length > 0; else noTakmicari">
         <div class="enroll-field">
           <label>Odaberi takmičara</label>
-          <select [(ngModel)]="selectedTakmicarId">
+          <select [ngModel]="izabranTakmicarId" (ngModelChange)="priPromeniTakmicara($event)">
             <option [ngValue]="null" disabled>— Odaberi —</option>
             <option *ngFor="let t of mojeTakmicari" [ngValue]="t.id"
-              [disabled]="takmicarVecPrijavljen(t.id)">
+              [disabled]="takmicarPotpunoPrijavljen(t.id)">
               {{ t.ime }} {{ t.prezime }} ({{ t.tezina }} kg)
-              {{ takmicarVecPrijavljen(t.id) ? ' — već prijavljen' : '' }}
+              {{ takmicarPotpunoPrijavljen(t.id) ? ' — prijavljen u sve kategorije' : '' }}
             </option>
           </select>
         </div>
-        <div class="enroll-field">
-          <label>Tip prijave</label>
-          <select [(ngModel)]="selectedTipPrijave">
-            <option *ngFor="let tp of tipPrijaveOptions" [value]="tp.value">{{ tp.label }}</option>
-          </select>
+        <div class="enroll-field" *ngIf="izabranTakmicarId">
+          <label>Kategorije prijave</label>
+          <div class="kategorije-checkboxes">
+            <div *ngFor="let kat of sveKategorije" class="kategorija-checkbox">
+              <input
+                type="checkbox"
+                [id]="'kat-' + kat.vrednost"
+                [checked]="jeKategorijaPrijavljena(kat.vrednost) || jeKategorijaIzabrana(kat.vrednost)"
+                [disabled]="jeKategorijaPrijavljena(kat.vrednost)"
+                (change)="!jeKategorijaPrijavljena(kat.vrednost) && preklopiKategoriju(kat.vrednost)"
+              >
+              <label [for]="'kat-' + kat.vrednost" [class.already-enrolled]="jeKategorijaPrijavljena(kat.vrednost)">
+                {{ kat.oznaka }}
+                <span *ngIf="jeKategorijaPrijavljena(kat.vrednost)" class="enrolled-badge">✓ prijavljen</span>
+              </label>
+            </div>
+          </div>
         </div>
-        <button class="btn btn-primary" (click)="enroll()"
-          [disabled]="!selectedTakmicarId || enrolling">
-          {{ enrolling ? 'Prijavljujem...' : 'Prijavi takmičara' }}
+        <button class="btn btn-primary" (click)="prijaviSe()"
+          [disabled]="!izabranTakmicarId || izabraneKategorije.length === 0 || prijavljivanje">
+          {{ prijavljivanje ? 'Prijavljujem...' : 'Prijavi takmičara' }}
         </button>
       </div>
 
@@ -140,32 +146,31 @@
         <div class="prijave-grid">
           <div *ngFor="let p of prijave" class="prijava-item">
             <span class="prijava-id">{{ p.ime }} {{ p.prezime }}</span>
-            <span class="prijava-tip">{{ p.tipPrijave }}</span>
+            <span class="prijava-tip">{{ oznakaTipaPrijave(p.tipPrijave) }}</span>
           </div>
         </div>
       </div>
     </div>
 
     <div class="actions-section">
-      <button class="btn btn-primary btn-lg" (click)="loadDraw()" [disabled]="drawLoading">
-        {{ drawLoading ? 'Učitavam...' : 'Pogledaj Izvlačenje' }}
+      <button class="btn btn-primary btn-lg" (click)="ucitajZreb()" [disabled]="ucitavanjeZreba">
+        {{ ucitavanjeZreba ? 'Učitavam...' : 'Pogledaj Izvlačenje' }}
       </button>
     </div>
 
-    <!-- Draw/Bracket Section -->
-    <div *ngIf="drawLoading" class="draw-loading">
+    <div *ngIf="ucitavanjeZreba" class="draw-loading">
       <app-loading message="Učitavanje izvlačenja..."></app-loading>
     </div>
 
-    <div *ngIf="drawError" class="empty-draw">
-      <p>{{ drawError }}</p>
+    <div *ngIf="greskaZreba" class="empty-draw">
+      <p>{{ greskaZreba }}</p>
     </div>
 
-    <div *ngIf="showDraw && !drawLoading" class="draw-section">
+    <div *ngIf="prikaziZreb && !ucitavanjeZreba" class="draw-section">
       <h2>Izvlačenje po Kategorijama</h2>
 
-      <div *ngIf="drawData.length > 0" class="draw-grid">
-        <app-card *ngFor="let kategorija of drawData" [title]="kategorija.naziv">
+      <div *ngIf="podaciZreba.length > 0" class="draw-grid">
+        <app-card *ngFor="let kategorija of podaciZreba" [title]="kategorija.naziv">
           <div class="category-info">
             <p><strong>Broj takmičara:</strong> {{ kategorija.prijave?.length ?? 0 }}</p>
 
@@ -182,13 +187,13 @@
         </app-card>
       </div>
 
-      <div *ngIf="drawData.length === 0" class="empty-draw">
+      <div *ngIf="podaciZreba.length === 0" class="empty-draw">
         <p>Nema kategorija u izvlačenju</p>
       </div>
     </div>
   </div>
 
-  <div *ngIf="!turnir && !error" class="no-data">
+  <div *ngIf="!turnir && !greska" class="no-data">
     <p>Turnir nije pronađen</p>
   </div>
 </div>

@@ -28,7 +28,6 @@ export interface ITurnir {
   email: string;
   kontaktTelefon: string;
   kontenzacija?: number;
-  tipPrijave: TipPrijave;
   brojPrijavljenih: number;
   status: StatusTurnira;
   podnosilacKlubId?: number;
@@ -51,7 +50,6 @@ export class Turnir implements ITurnir {
   email: string = '';
   kontaktTelefon: string = '';
   kontenzacija?: number;
-  tipPrijave: TipPrijave = TipPrijave.PojedinacneKate;
   brojPrijavljenih: number = 0;
   status: StatusTurnira = StatusTurnira.Aktivan;
   podnosilacKlubId?: number;
@@ -60,17 +58,17 @@ export class Turnir implements ITurnir {
     Object.assign(this, data);
   }
 
-  get isRegistrationOpen(): boolean {
+  get jePrijavaOtvorena(): boolean {
     const now = new Date();
     const start = new Date(this.datumPocetkaPrijave);
     const end = new Date(this.datumZavrsetkaPrijave);
     return now >= start && now <= end;
   }
 
-  get daysUntilTournament(): number {
+  get daniDoTurnira(): number {
     const now = new Date();
-    const tournament = new Date(this.datumOdrzavanja);
-    const diff = tournament.getTime() - now.getTime();
+    const turnir = new Date(this.datumOdrzavanja);
+    const diff = turnir.getTime() - now.getTime();
     return Math.ceil(diff / (1000 * 3600 * 24));
   }
 }

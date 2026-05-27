@@ -18,7 +18,6 @@ namespace Diplomski.Domen.Entiteti
         public string Email { get; set; } = null!;
         public string KontaktTelefon { get; set; } = null!;
         public int? Kontenzacija { get; set; }
-        public TipPrijave TipPrijave { get; set; }
         public int BrojTezinskihKovala { get; set; } = 5;
         public string? SpecifikacijaGodineGrupa { get; set; }
         public StatusTurnira Status { get; set; } = StatusTurnira.Aktivan;

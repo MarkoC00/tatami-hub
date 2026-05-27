@@ -11,20 +11,20 @@ import { AuthService } from '../../../core/services/auth.service';
   styleUrl: './navbar.component.css'
 })
 export class NavbarComponent {
-  isMenuOpen = false;
+  menuOtvoren = false;
 
   constructor(public auth: AuthService) {}
 
-  toggleMenu(): void {
-    this.isMenuOpen = !this.isMenuOpen;
+  preklopiMeni(): void {
+    this.menuOtvoren = !this.menuOtvoren;
   }
 
-  closeMenu(): void {
-    this.isMenuOpen = false;
+  zatvoriMeni(): void {
+    this.menuOtvoren = false;
   }
 
   odjavi(): void {
-    this.auth.logout();
-    this.closeMenu();
+    this.auth.odjavi();
+    this.zatvoriMeni();
   }
 }
