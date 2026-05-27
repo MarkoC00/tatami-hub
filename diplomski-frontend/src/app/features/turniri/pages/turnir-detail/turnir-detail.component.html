@@ -108,7 +108,7 @@
             <option [ngValue]="null" disabled>— Odaberi —</option>
             <option *ngFor="let t of mojeTakmicari" [ngValue]="t.id"
               [disabled]="takmicarPotpunoPrijavljen(t.id)">
-              {{ t.ime }} {{ t.prezime }} ({{ t.tezina }} kg)
+              {{ t.ime }} {{ t.prezime }} ({{ t.tezina | number:'1.0-2' }} kg)
               {{ takmicarPotpunoPrijavljen(t.id) ? ' — prijavljen u sve kategorije' : '' }}
             </option>
           </select>

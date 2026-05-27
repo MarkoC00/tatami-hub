@@ -45,7 +45,7 @@ export class TakmicarFormComponent implements OnInit {
         SrpskiValidatori.opsegGodina(5, 80)
       ]],
       pol: [t?.pol ?? Pol.muski, Validators.required],
-      tezina: [t?.tezina ?? '', [Validators.required, Validators.min(20), Validators.max(200)]],
+      tezina: [t?.tezina ?? '', [Validators.required, Validators.min(20), Validators.max(200), SrpskiValidatori.maxDveDecimale()]],
       pojas: [t?.pojas ?? Pojas.beli, Validators.required]
     });
   }

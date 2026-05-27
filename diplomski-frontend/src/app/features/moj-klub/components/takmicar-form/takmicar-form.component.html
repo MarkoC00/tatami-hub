@@ -37,9 +37,10 @@
   <div class="form-row">
     <div class="form-group">
       <label>Težina (kg) *</label>
-      <input formControlName="tezina" type="number" placeholder="npr. 65" [class.invalid]="jeNeispravno('tezina')">
+      <input formControlName="tezina" type="number" step="0.01" placeholder="npr. 65.50" [class.invalid]="jeNeispravno('tezina')">
       <span class="field-error" *ngIf="imaGresku('tezina', 'required')">Težina je obavezna.</span>
       <span class="field-error" *ngIf="imaGresku('tezina', 'min') || imaGresku('tezina', 'max')">Težina mora biti između 20 i 200 kg.</span>
+      <span class="field-error" *ngIf="imaGresku('tezina', 'maxDveDecimale')">Težina sme imati najviše 2 decimale.</span>
     </div>
     <div class="form-group">
       <label>Pojas *</label>

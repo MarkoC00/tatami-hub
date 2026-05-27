@@ -72,6 +72,15 @@ export class SrpskiValidatori {
     };
   }
 
+  static maxDveDecimale(): ValidatorFn {
+    return (control: AbstractControl): ValidationErrors | null => {
+      const v = control.value;
+      if (v === null || v === '' || v === undefined) return null;
+      const deo = v.toString().split('.')[1];
+      return !deo || deo.length <= 2 ? null : { maxDveDecimale: true };
+    };
+  }
+
   static pocetakPreTurnira(kontrolaDatumaTurnira: string): ValidatorFn {
     return (control: AbstractControl): ValidationErrors | null => {
       if (!control.parent) return null;

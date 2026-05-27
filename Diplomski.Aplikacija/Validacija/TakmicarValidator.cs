@@ -30,7 +30,8 @@ namespace Diplomski.Aplikacija.Validacija
 
             RuleFor(t => t.Tezina)
                 .GreaterThanOrEqualTo(20).WithMessage("Težina mora biti najmanje 20 kg.")
-                .LessThanOrEqualTo(200).WithMessage("Težina ne može biti veća od 200 kg.");
+                .LessThanOrEqualTo(200).WithMessage("Težina ne može biti veća od 200 kg.")
+                .Must(t => t == Math.Round(t, 2)).WithMessage("Težina sme imati najviše 2 decimale.");
         }
     }
 }
