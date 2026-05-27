@@ -59,12 +59,14 @@
   <div class="form-row">
     <div class="form-group">
       <label>Početak prijava *</label>
-      <input formControlName="datumPocetkaPrijave" type="datetime-local" dir="ltr" [class.invalid]="jeNeispravno('datumPocetkaPrijave')">
+      <input formControlName="datumPocetkaPrijave" type="date" dir="ltr" [class.invalid]="jeNeispravno('datumPocetkaPrijave')">
       <span class="field-error" *ngIf="imaGresku('datumPocetkaPrijave', 'required')">Obavezno.</span>
+      <span class="field-error" *ngIf="imaGresku('datumPocetkaPrijave', 'pocetakPreKraja')">Početak prijava mora biti pre kraja prijava.</span>
+      <span class="field-error" *ngIf="imaGresku('datumPocetkaPrijave', 'pocetakPreTurnira')">Početak prijava mora biti pre datuma održavanja.</span>
     </div>
     <div class="form-group">
       <label>Kraj prijava *</label>
-      <input formControlName="datumZavrsetkaPrijave" type="datetime-local" dir="ltr" [class.invalid]="jeNeispravno('datumZavrsetkaPrijave')">
+      <input formControlName="datumZavrsetkaPrijave" type="date" dir="ltr" [class.invalid]="jeNeispravno('datumZavrsetkaPrijave')">
       <span class="field-error" *ngIf="imaGresku('datumZavrsetkaPrijave', 'required')">Obavezno.</span>
       <span class="field-error" *ngIf="imaGresku('datumZavrsetkaPrijave', 'krajPrijavePreTurnira')">Kraj prijava mora biti pre datuma održavanja.</span>
     </div>
@@ -95,12 +97,33 @@
     </div>
   </div>
 
+  <div class="section-label">Kotizacija</div>
+
+  <div class="form-row">
+    <div class="form-group span-2">
+      <label>Valuta *</label>
+      <select formControlName="valuta">
+        <option *ngFor="let v of valute" [value]="v.vrednost">{{ v.oznaka }}</option>
+      </select>
+    </div>
+  </div>
+
   <div class="form-row">
     <div class="form-group">
-      <label>Kotizacija (EUR)</label>
-      <input formControlName="kontenzacija" type="number" min="0" placeholder="Opciono">
-      <span class="field-error" *ngIf="imaGresku('kontenzacija', 'min')">Kotizacija ne može biti negativna.</span>
+      <label>Pojedinačne Kate / Borbe *</label>
+      <input formControlName="kontenzacijaPojedinacne" type="number" min="0" placeholder="0" [class.invalid]="jeNeispravno('kontenzacijaPojedinacne')">
+      <span class="field-error" *ngIf="imaGresku('kontenzacijaPojedinacne', 'required')">Obavezno.</span>
+      <span class="field-error" *ngIf="imaGresku('kontenzacijaPojedinacne', 'min')">Ne može biti negativno.</span>
     </div>
+    <div class="form-group">
+      <label>Ekipne Kate / Borbe *</label>
+      <input formControlName="kontenzacijaEkipne" type="number" min="0" placeholder="0" [class.invalid]="jeNeispravno('kontenzacijaEkipne')">
+      <span class="field-error" *ngIf="imaGresku('kontenzacijaEkipne', 'required')">Obavezno.</span>
+      <span class="field-error" *ngIf="imaGresku('kontenzacijaEkipne', 'min')">Ne može biti negativno.</span>
+    </div>
+  </div>
+
+  <div class="form-row">
     <div class="form-group">
       <label>Klub organizatora</label>
       <input formControlName="organizatorKlub" type="text" placeholder="Opciono">

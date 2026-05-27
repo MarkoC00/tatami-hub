@@ -19,7 +19,9 @@ namespace Diplomski.Aplikacija.DTOs
         public string? OrganizatorKlub { get; set; }
         public string Email { get; set; } = null!;
         public string KontaktTelefon { get; set; } = null!;
-        public int? Kontenzacija { get; set; }
+        public int KontenzacijaPojedinacne { get; set; }
+        public int KontenzacijaEkipne { get; set; }
+        public Valuta Valuta { get; set; }
         public int BrojPrijavljenih { get; set; }
         public StatusTurnira Status { get; set; }
         public int? PodnosilacKlubId { get; set; }

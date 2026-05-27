@@ -1,7 +1,7 @@
 import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { Turnir, ITurnir } from '../../../../core/models/turnir.model';
+import { Turnir, ITurnir, Valuta } from '../../../../core/models/turnir.model';
 import { SrpskiValidatori } from '../../../../core/validators/srpski-validatori';
 
 @Component({
@@ -17,6 +17,12 @@ export class TurnirFormComponent implements OnInit {
   @Output() otkazano = new EventEmitter<void>();
 
   forma!: FormGroup;
+
+  valute = [
+    { vrednost: Valuta.EUR, oznaka: 'EUR (€)' },
+    { vrednost: Valuta.RSD, oznaka: 'RSD (din)' },
+    { vrednost: Valuta.USD, oznaka: 'USD ($)' }
+  ];
 
   get rezimUredjivanja() { return !!this.turnir; }
 
@@ -47,8 +53,12 @@ export class TurnirFormComponent implements OnInit {
         SrpskiValidatori.datumUBuducnosti()
       ]],
       duzinaTrajanja: [t?.duzinaTrajanja ?? 1, [Validators.required, Validators.min(1)]],
-      datumPocetkaPrijave: [t ? this.formatDatumVreme(t.datumPocetkaPrijave) : '', Validators.required],
-      datumZavrsetkaPrijave: [t ? this.formatDatumVreme(t.datumZavrsetkaPrijave) : '', [
+      datumPocetkaPrijave: [t ? this.formatDatum(t.datumPocetkaPrijave) : '', [
+        Validators.required,
+        SrpskiValidatori.pocetakPreKraja('datumZavrsetkaPrijave'),
+        SrpskiValidatori.pocetakPreTurnira('datumOdrzavanja')
+      ]],
+      datumZavrsetkaPrijave: [t ? this.formatDatum(t.datumZavrsetkaPrijave) : '', [
         Validators.required,
         SrpskiValidatori.krajPrijavePreTurnira('datumOdrzavanja')
       ]],
@@ -60,7 +70,9 @@ export class TurnirFormComponent implements OnInit {
         SrpskiValidatori.telefon()
       ]],
       opis: [t?.opis ?? ''],
-      kontenzacija: [t?.kontenzacija ?? '', Validators.min(0)]
+      valuta: [t?.valuta ?? Valuta.EUR, Validators.required],
+      kontenzacijaPojedinacne: [t?.kontenzacijaPojedinacne ?? 0, [Validators.required, Validators.min(0)]],
+      kontenzacijaEkipne: [t?.kontenzacijaEkipne ?? 0, [Validators.required, Validators.min(0)]]
     });
   }
 
@@ -83,19 +95,15 @@ export class TurnirFormComponent implements OnInit {
       email: v.email,
       kontaktTelefon: v.kontaktTelefon,
       opis: v.opis || undefined,
-      kontenzacija: v.kontenzacija !== '' && v.kontenzacija !== null ? +v.kontenzacija : undefined
+      valuta: v.valuta,
+      kontenzacijaPojedinacne: +v.kontenzacijaPojedinacne,
+      kontenzacijaEkipne: +v.kontenzacijaEkipne
     });
   }
 
   private formatDatum(d: string | Date): string {
     if (!d) return '';
     return new Date(d).toISOString().split('T')[0];
-  }
-
-  private formatDatumVreme(d: string | Date): string {
-    if (!d) return '';
-    const s = new Date(d).toISOString();
-    return s.slice(0, 16);
   }
 
   jeNeispravno(polje: string): boolean {

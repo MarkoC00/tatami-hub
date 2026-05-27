@@ -36,8 +36,12 @@ namespace Diplomski.Aplikacija.Validacija
             RuleFor(t => t.DatumOdrzavanja)
                 .GreaterThan(DateTime.Today).WithMessage("Datum održavanja mora biti u budućnosti.");
 
+            RuleFor(t => t.DatumPocetkaPrijave)
+                .LessThan(t => t.DatumZavrsetkaPrijave).WithMessage("Početak prijava mora biti pre kraja prijava.")
+                .LessThan(t => t.DatumOdrzavanja).WithMessage("Početak prijava mora biti pre datuma održavanja.");
+
             RuleFor(t => t.DatumZavrsetkaPrijave)
-                .GreaterThanOrEqualTo(t => t.DatumPocetkaPrijave).WithMessage("Kraj prijava mora biti nakon početka prijava.")
+                .GreaterThan(t => t.DatumPocetkaPrijave).WithMessage("Kraj prijava mora biti nakon početka prijava.")
                 .LessThan(t => t.DatumOdrzavanja).WithMessage("Kraj prijava mora biti pre datuma održavanja.");
 
             RuleFor(t => t.DuzinaTrajanja)
@@ -53,9 +57,11 @@ namespace Diplomski.Aplikacija.Validacija
                 .MaximumLength(30)
                 .Matches(RegexTelefon).WithMessage("Unesite ispravan broj telefona (npr. +381 11 123-4567).");
 
-            RuleFor(t => t.Kontenzacija)
-                .GreaterThanOrEqualTo(0).WithMessage("Kotizacija ne može biti negativna.")
-                .When(t => t.Kontenzacija.HasValue);
+            RuleFor(t => t.KontenzacijaPojedinacne)
+                .GreaterThanOrEqualTo(0).WithMessage("Kotizacija za pojedinačne kategorije ne može biti negativna.");
+
+            RuleFor(t => t.KontenzacijaEkipne)
+                .GreaterThanOrEqualTo(0).WithMessage("Kotizacija za ekipne kategorije ne može biti negativna.");
         }
     }
 }

@@ -4621,7 +4621,10 @@ namespace Diplomski.Infrastruktura.Migrations
                         .HasMaxLength(30)
                         .HasColumnType("TEXT");
 
-                    b.Property<int?>("Kontenzacija")
+                    b.Property<int>("KontenzacijaEkipne")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("KontenzacijaPojedinacne")
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("MestoOdrzavanja")
@@ -4657,6 +4660,9 @@ namespace Diplomski.Infrastruktura.Migrations
                     b.Property<int>("Status")
                         .HasColumnType("INTEGER");
 
+                    b.Property<int>("Valuta")
+                        .HasColumnType("INTEGER");
+
                     b.HasKey("Id");
 
                     b.HasIndex("KlubId");
@@ -4677,13 +4683,15 @@ namespace Diplomski.Infrastruktura.Migrations
                             Email = "svetsko2026@judosrb.rs",
                             Grad = "Beograd",
                             KontaktTelefon = "+381 11 100-0001",
-                            Kontenzacija = 500,
+                            KontenzacijaEkipne = 800,
+                            KontenzacijaPojedinacne = 500,
                             MestoOdrzavanja = "Hala Pionir",
                             Naziv = "Svetsko Prvenstvo Judo 2026",
                             Opis = "Međunarodno svetsko takmičenje iz judoa za sve kategorije",
                             Organizator = "Judo Savez Srbije",
                             OrganizatorKlub = "Judo Klub Beograda",
-                            Status = 1
+                            Status = 1,
+                            Valuta = 0
                         },
                         new
                         {
@@ -4698,13 +4706,15 @@ namespace Diplomski.Infrastruktura.Migrations
                             Email = "balkan2026@karate.rs",
                             Grad = "Novi Sad",
                             KontaktTelefon = "+381 21 200-0002",
-                            Kontenzacija = 300,
+                            KontenzacijaEkipne = 500,
+                            KontenzacijaPojedinacne = 300,
                             MestoOdrzavanja = "Dvorana Arena Štark",
                             Naziv = "Balkansko Karate Prvenstvo 2026",
                             Opis = "Takmičenje karate sportista sa Balkana, sve kategorije",
                             Organizator = "Karate Savez Balkana",
                             OrganizatorKlub = "Karate Klub Vojin",
-                            Status = 1
+                            Status = 1,
+                            Valuta = 0
                         });
                 });
 

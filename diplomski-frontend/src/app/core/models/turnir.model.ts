@@ -11,6 +11,12 @@ export enum StatusTurnira {
   Odbijen = 'Odbijen'
 }
 
+export enum Valuta {
+  EUR = 'EUR',
+  RSD = 'RSD',
+  USD = 'USD'
+}
+
 export interface ITurnir {
   id: number;
   naziv: string;
@@ -27,7 +33,9 @@ export interface ITurnir {
   organizatorKlub?: string;
   email: string;
   kontaktTelefon: string;
-  kontenzacija?: number;
+  kontenzacijaPojedinacne: number;
+  kontenzacijaEkipne: number;
+  valuta: Valuta;
   brojPrijavljenih: number;
   status: StatusTurnira;
   podnosilacKlubId?: number;
@@ -49,7 +57,9 @@ export class Turnir implements ITurnir {
   organizatorKlub?: string = '';
   email: string = '';
   kontaktTelefon: string = '';
-  kontenzacija?: number;
+  kontenzacijaPojedinacne: number = 0;
+  kontenzacijaEkipne: number = 0;
+  valuta: Valuta = Valuta.EUR;
   brojPrijavljenih: number = 0;
   status: StatusTurnira = StatusTurnira.Aktivan;
   podnosilacKlubId?: number;

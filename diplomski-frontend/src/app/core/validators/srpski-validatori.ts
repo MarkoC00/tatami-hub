@@ -61,4 +61,24 @@ export class SrpskiValidatori {
       return new Date(krajPrijave) < new Date(datumTurnira) ? null : { krajPrijavePreTurnira: true };
     };
   }
+
+  static pocetakPreKraja(kontrolaKraja: string): ValidatorFn {
+    return (control: AbstractControl): ValidationErrors | null => {
+      if (!control.parent) return null;
+      const pocetak = control.value;
+      const kraj = control.parent.get(kontrolaKraja)?.value;
+      if (!pocetak || !kraj) return null;
+      return new Date(pocetak) < new Date(kraj) ? null : { pocetakPreKraja: true };
+    };
+  }
+
+  static pocetakPreTurnira(kontrolaDatumaTurnira: string): ValidatorFn {
+    return (control: AbstractControl): ValidationErrors | null => {
+      if (!control.parent) return null;
+      const pocetak = control.value;
+      const datumTurnira = control.parent.get(kontrolaDatumaTurnira)?.value;
+      if (!pocetak || !datumTurnira) return null;
+      return new Date(pocetak) < new Date(datumTurnira) ? null : { pocetakPreTurnira: true };
+    };
+  }
 }
