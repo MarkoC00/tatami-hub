@@ -10,9 +10,11 @@ namespace Diplomski.Prezentacija.Endpoints
     {
         public static void MapTakmicarEndpoints(this WebApplication app)
         {
-            app.MapGet("/takmicari", async (ITakmicarRepozitorijum repozitorijum, IMapiranje<Takmicar, TakmicarDto> mapiranje) =>
+            app.MapGet("/takmicari", async (int? klubId, ITakmicarRepozitorijum repozitorijum, IMapiranje<Takmicar, TakmicarDto> mapiranje) =>
             {
                 var takmicari = await repozitorijum.DajSveAsync();
+                if (klubId.HasValue)
+                    takmicari = takmicari.Where(t => t.KlubId == klubId.Value).ToList();
                 return Results.Ok(takmicari.Select(t => mapiranje.UDto(t)));
             });
 

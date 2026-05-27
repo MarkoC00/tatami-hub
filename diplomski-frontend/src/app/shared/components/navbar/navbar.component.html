@@ -8,23 +8,38 @@
       </a>
     </div>
 
-    <!-- Navigation Links - Desktop -->
+    <!-- Desktop nav links -->
     <ul class="nav-links nav-desktop">
-      <li>
-        <a routerLink="/turniri" routerLinkActive="active">Turniri</a>
-      </li>
-      <li>
-        <a routerLink="/klubovi" routerLinkActive="active">Klubovi</a>
-      </li>
-      <li>
-        <a routerLink="/takmicari" routerLinkActive="active">Takmičari</a>
-      </li>
-      <li>
-        <a routerLink="/prijave" routerLinkActive="active">Prijave</a>
-      </li>
+      <li><a routerLink="/turniri" routerLinkActive="active">Turniri</a></li>
+      <li><a routerLink="/klubovi" routerLinkActive="active">Klubovi</a></li>
     </ul>
 
-    <!-- Mobile Menu Button -->
+    <!-- Desktop auth section -->
+    <div class="nav-auth nav-desktop">
+      @if (auth.isLoggedIn()) {
+        <div class="nav-user">
+          <span class="nav-user-dot"></span>
+          <span class="nav-user-name">{{ auth.korisnikIme() }}</span>
+          @if (auth.isAdmin()) {
+            <span class="nav-role-badge nav-role-admin">Admin</span>
+          } @else if (auth.isKlub()) {
+            <span class="nav-role-badge nav-role-klub">Klub</span>
+          }
+        </div>
+        @if (auth.isAdmin()) {
+          <a routerLink="/admin" class="btn-panel btn-panel-admin">Admin konzola</a>
+        }
+        @if (auth.isKlub()) {
+          <a routerLink="/moj-klub" class="btn-panel btn-panel-klub">Moj klub</a>
+        }
+        <button class="btn-logout" (click)="odjavi()">Odjavi se</button>
+      } @else {
+        <a routerLink="/login" class="btn-login">Prijava</a>
+        <a routerLink="/registracija" class="btn-register">Registracija</a>
+      }
+    </div>
+
+    <!-- Mobile menu button -->
     <button class="hamburger nav-mobile" (click)="toggleMenu()" [class.active]="isMenuOpen" aria-label="Menu">
       <span class="hamburger-line"></span>
       <span class="hamburger-line"></span>
@@ -32,21 +47,21 @@
     </button>
   </div>
 
-  <!-- Mobile Navigation Menu -->
+  <!-- Mobile menu -->
   <div class="nav-mobile-menu" [class.active]="isMenuOpen">
     <ul class="nav-links-mobile">
-      <li>
-        <a routerLink="/turniri" routerLinkActive="active" (click)="closeMenu()">Turniri</a>
-      </li>
-      <li>
-        <a routerLink="/klubovi" routerLinkActive="active" (click)="closeMenu()">Klubovi</a>
-      </li>
-      <li>
-        <a routerLink="/takmicari" routerLinkActive="active" (click)="closeMenu()">Takmičari</a>
-      </li>
-      <li>
-        <a routerLink="/prijave" routerLinkActive="active" (click)="closeMenu()">Prijave</a>
-      </li>
+      <li><a routerLink="/turniri" routerLinkActive="active" (click)="closeMenu()">Turniri</a></li>
+      <li><a routerLink="/klubovi" routerLinkActive="active" (click)="closeMenu()">Klubovi</a></li>
     </ul>
+
+    <div class="nav-mobile-auth">
+      @if (auth.isLoggedIn()) {
+        <div class="mobile-user-info">Prijavljeni kao <strong>{{ auth.korisnikIme() }}</strong></div>
+        <button class="btn-logout-mobile" (click)="odjavi()">Odjavi se</button>
+      } @else {
+        <a routerLink="/login" class="btn-login-mobile" (click)="closeMenu()">Prijava</a>
+        <a routerLink="/registracija" class="btn-register-mobile" (click)="closeMenu()">Registracija kluba</a>
+      }
+    </div>
   </div>
 </nav>

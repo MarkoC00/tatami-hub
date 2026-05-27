@@ -2,88 +2,122 @@
   width: 100%;
 }
 
-/* Hero Section */
+/* ── Hero ─────────────────────────────────────── */
 .hero {
-  background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--primary-red-dark) 100%);
+  position: relative;
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 60% 50%, rgba(196, 30, 58, 0.18) 0%, transparent 70%),
+              linear-gradient(160deg, #0d0d0d 0%, #1a1a1a 50%, #220a0f 100%);
   padding: var(--spacing-xxl) var(--spacing-lg);
   text-align: center;
-  border-bottom: 2px solid var(--primary-red);
-  margin-bottom: var(--spacing-xxl);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.015'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
 }
 
 .hero-content {
-  max-width: 1200px;
+  position: relative;
+  max-width: 720px;
   margin: 0 auto;
 }
 
 .hero-title {
-  font-size: var(--font-size-h1);
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 800;
   color: var(--text-primary);
+  letter-spacing: 4px;
   margin-bottom: var(--spacing-md);
-  letter-spacing: 2px;
+  line-height: 1.1;
+}
+
+.hero-title span {
+  color: var(--primary-red-light);
 }
 
 .hero-subtitle {
-  font-size: var(--font-size-lg);
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
   color: var(--text-secondary);
-  margin-bottom: var(--spacing-xl);
+  margin-bottom: var(--spacing-xxl);
+  line-height: 1.6;
 }
 
 .hero-buttons {
   display: flex;
-  gap: var(--spacing-lg);
+  gap: var(--spacing-md);
   justify-content: center;
   flex-wrap: wrap;
 }
 
-/* Statistics Section */
+/* ── Stats ────────────────────────────────────── */
 .stats-section {
-  margin-bottom: var(--spacing-xxl);
+  padding: var(--spacing-xxl) 0;
 }
 
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: var(--spacing-lg);
 }
 
 .stat-card {
-  background-color: var(--bg-secondary);
-  border: 2px solid var(--primary-red);
+  background: var(--bg-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: var(--border-radius-lg);
-  padding: var(--spacing-xl);
+  padding: var(--spacing-xxl) var(--spacing-lg);
   text-align: center;
-  transition: all var(--transition-normal);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary-red-dark), var(--primary-red-light));
 }
 
 .stat-card:hover {
-  background-color: var(--primary-red-dark);
-  transform: translateY(-5px);
+  transform: translateY(-4px);
   box-shadow: var(--shadow-hover);
 }
 
 .stat-number {
-  font-size: 48px;
-  color: var(--primary-red);
-  margin: 0 0 var(--spacing-md) 0;
-  font-weight: 700;
-}
-
-.stat-card:hover .stat-number {
-  color: var(--accent-gold);
+  font-family: 'Poppins', sans-serif;
+  font-size: 3rem;
+  color: var(--primary-red-light);
+  margin: 0 0 var(--spacing-sm) 0;
+  font-weight: 800;
+  line-height: 1;
 }
 
 .stat-label {
-  font-size: var(--font-size-base);
+  font-size: var(--font-size-sm);
   color: var(--text-secondary);
   margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-weight: 500;
 }
 
-/* Sections */
+/* ── Section title ────────────────────────────── */
 .section-title {
   font-size: var(--font-size-xxl);
   color: var(--text-primary);
-  margin-bottom: var(--spacing-xl);
+  margin-bottom: var(--spacing-xxl);
   text-align: center;
   position: relative;
   padding-bottom: var(--spacing-lg);
@@ -95,15 +129,16 @@
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
-  width: 80px;
+  width: 48px;
   height: 3px;
-  background-color: var(--primary-red);
+  background: linear-gradient(90deg, var(--primary-red), var(--primary-red-light));
+  border-radius: 2px;
 }
 
-/* Tournaments Section */
+/* ── Grids ────────────────────────────────────── */
 .tournaments-section,
 .clubs-section {
-  margin-bottom: var(--spacing-xxl);
+  padding-bottom: var(--spacing-xxl);
 }
 
 .tournaments-grid,
@@ -117,7 +152,7 @@
 .klub-info {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-md);
+  gap: 0.625rem;
 }
 
 .info-item {
@@ -125,12 +160,16 @@
   gap: var(--spacing-md);
   font-size: var(--font-size-sm);
   margin: 0;
+  align-items: baseline;
 }
 
 .label {
   font-weight: 600;
-  color: var(--primary-red);
-  min-width: 70px;
+  color: var(--text-disabled);
+  min-width: 60px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .value {
@@ -140,30 +179,33 @@
 }
 
 .value.link {
-  color: var(--primary-red);
+  color: var(--primary-red-light);
   text-decoration: none;
-  transition: color var(--transition-normal);
+  transition: color var(--transition-fast);
 }
 
 .value.link:hover {
-  color: var(--primary-red-light);
-  text-decoration: underline;
+  color: var(--text-primary);
 }
 
+/* Status badge */
 .status-badge {
   display: inline-block;
-  padding: var(--spacing-xs) var(--spacing-md);
-  border-radius: var(--border-radius-md);
-  background-color: rgba(196, 30, 58, 0.1);
-  color: var(--primary-red);
-  font-size: var(--font-size-xs);
+  padding: 2px 10px;
+  border-radius: 99px;
+  background: rgba(196, 30, 58, 0.12);
+  color: var(--primary-red-light);
+  font-size: 0.7rem;
   font-weight: 600;
   text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: 1px solid rgba(196, 30, 58, 0.25);
 }
 
 .status-badge.active {
-  background-color: rgba(76, 175, 80, 0.1);
-  color: var(--success);
+  background: rgba(76, 175, 80, 0.12);
+  color: #6fcf73;
+  border-color: rgba(76, 175, 80, 0.25);
 }
 
 .card-actions {
@@ -171,11 +213,12 @@
   gap: var(--spacing-sm);
 }
 
-/* CTA Section */
+/* ── CTA ──────────────────────────────────────── */
 .cta-section {
-  background: linear-gradient(135deg, var(--primary-red-dark) 0%, var(--primary-red) 100%);
-  padding: var(--spacing-xxl) var(--spacing-lg);
+  background: linear-gradient(135deg, rgba(196, 30, 58, 0.15) 0%, rgba(160, 24, 48, 0.08) 100%);
+  border: 1px solid rgba(196, 30, 58, 0.2);
   border-radius: var(--border-radius-lg);
+  padding: var(--spacing-xxl) var(--spacing-lg);
   text-align: center;
   margin-bottom: var(--spacing-xxl);
 }
@@ -189,17 +232,17 @@
 .cta-content p {
   font-size: var(--font-size-lg);
   color: var(--text-secondary);
-  margin-bottom: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
 }
 
-/* No Data Message */
+/* ── Empty / Loading ──────────────────────────── */
 .no-data {
   text-align: center;
   padding: var(--spacing-xxl) var(--spacing-lg);
   color: var(--text-disabled);
-  background-color: var(--bg-secondary);
+  background: var(--bg-secondary);
   border-radius: var(--border-radius-lg);
-  border: 1px solid var(--border-color);
+  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .loading-container {
@@ -208,34 +251,24 @@
   padding: var(--spacing-xxl);
 }
 
-/* Responsive Design */
+/* ── Responsive ───────────────────────────────── */
 @media (max-width: 767.98px) {
   .hero {
-    padding: var(--spacing-xl) var(--spacing-md);
-  }
-
-  .hero-title {
-    font-size: var(--font-size-xxl);
-  }
-
-  .hero-subtitle {
-    font-size: var(--font-size-base);
+    min-height: 400px;
+    padding: var(--spacing-xxl) var(--spacing-md);
   }
 
   .hero-buttons {
+    gap: var(--spacing-sm);
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
     gap: var(--spacing-md);
   }
 
   .tournaments-grid,
   .clubs-grid {
     grid-template-columns: 1fr;
-  }
-
-  .stats-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .stat-number {
-    font-size: 36px;
   }
 }

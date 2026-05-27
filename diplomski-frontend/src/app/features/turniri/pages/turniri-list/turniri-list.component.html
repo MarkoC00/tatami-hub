@@ -51,7 +51,7 @@
 
           <div class="info-group">
             <h4 class="info-label">Datum Turnira</h4>
-            <p class="info-value">{{ turnir.datumOdrzavanja | date: 'dd.MM.yyyy' }}</p>
+            <p class="info-value">{{ turnir.datumOdrzavanja | date: 'dd/MM/yyyy' }}</p>
           </div>
 
           <div class="info-group">
@@ -61,7 +61,7 @@
 
           <div class="info-group">
             <h4 class="info-label">Prijave do</h4>
-            <p class="info-value">{{ turnir.datumZavrsetkaPrijave | date: 'dd.MM.yyyy HH:mm' }}</p>
+            <p class="info-value">{{ turnir.datumZavrsetkaPrijave | date: 'dd/MM/yyyy HH:mm' }}</p>
           </div>
 
           <div class="info-group" *ngIf="turnir.opis">

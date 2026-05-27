@@ -15,15 +15,15 @@
   <section class="stats-section container mt-xl">
     <div class="stats-grid">
       <div class="stat-card">
-        <h3 class="stat-number">50+</h3>
-        <p class="stat-label">Turnira</p>
+        <h3 class="stat-number">{{ statistike ? statistike.aktivniTurniri : '...' }}</h3>
+        <p class="stat-label">Aktivnih turnira</p>
       </div>
       <div class="stat-card">
-        <h3 class="stat-number">200+</h3>
+        <h3 class="stat-number">{{ statistike ? statistike.ukupnoTakmicara : '...' }}</h3>
         <p class="stat-label">Takmičara</p>
       </div>
       <div class="stat-card">
-        <h3 class="stat-number">30+</h3>
+        <h3 class="stat-number">{{ statistike ? statistike.ukupnoKlubova : '...' }}</h3>
         <p class="stat-label">Klubova</p>
       </div>
     </div>
@@ -46,7 +46,7 @@
           </p>
           <p class="info-item">
             <span class="label">Datum:</span>
-            <span class="value">{{ turnir.datumOdrzavanja | date: 'dd.MM.yyyy' }}</span>
+            <span class="value">{{ turnir.datumOdrzavanja | date: 'dd/MM/yyyy' }}</span>
           </p>
           <p class="info-item">
             <span class="label">Mesto:</span>
@@ -91,7 +91,7 @@
           </p>
           <p class="info-item">
             <span class="label">Telefon:</span>
-            <a [href]="'tel:' + klub.kontaktTelefon" class="value link">{{ klub.kontaktTelefon }}</a>
+            <a [href]="'tel:' + klub.brojTelefona" class="value link">{{ klub.brojTelefona }}</a>
           </p>
         </div>
         <div card-footer class="card-actions">
@@ -106,7 +106,7 @@
   </section>
 
   <!-- CTA Section -->
-  <section class="cta-section mt-xl">
+  <section class="cta-section container mt-xl">
     <div class="cta-content">
       <h2>Spreman za takmičenje?</h2>
       <p>Pronađi turnir, registruj svog takmičara i učestvuj sa najboljima.</p>

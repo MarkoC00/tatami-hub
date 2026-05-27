@@ -1,21 +1,25 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CardComponent } from '../../../../shared/components/card/card.component';
-import { ButtonComponent } from '../../../../shared/components/button/button.component';
 import { LoadingComponent } from '../../../../shared/components/loading/loading.component';
 import { AlertComponent } from '../../../../shared/components/alert/alert.component';
 import { TurnirService } from '../../../../core/services/turnir.service';
-import { Turnir } from '../../../../core/models/turnir.model';
+import { TakmicarService } from '../../../../core/services/takmicar.service';
+import { AuthService } from '../../../../core/services/auth.service';
+import { ToastService } from '../../../../core/services/toast.service';
+import { Turnir, StatusTurnira, TipPrijave } from '../../../../core/models/turnir.model';
+import { Takmicar } from '../../../../core/models/takmicar.model';
 
 @Component({
   selector: 'app-turnir-detail',
   standalone: true,
   imports: [
     CommonModule,
+    FormsModule,
     RouterLink,
     CardComponent,
-    ButtonComponent,
     LoadingComponent,
     AlertComponent
   ],
@@ -26,12 +30,35 @@ export class TurnirDetailComponent implements OnInit {
   turnir: Turnir | null = null;
   drawData: any[] = [];
   loading = false;
+  drawLoading = false;
   error = false;
   showDraw = false;
+  drawError = '';
+  StatusTurnira = StatusTurnira;
+
+  // Participants overview
+  ucesnici: any = null;
+
+  // Enrollment
+  mojeTakmicari: Takmicar[] = [];
+  prijave: any[] = [];
+  selectedTakmicarId: number | null = null;
+  selectedTipPrijave: TipPrijave = TipPrijave.PojedinacneKate;
+  enrolling = false;
+  enrollError = '';
+  tipPrijaveOptions = [
+    { value: TipPrijave.PojedinacneKate, label: 'Pojedinačne Kate' },
+    { value: TipPrijave.PojedinacneBorbe, label: 'Pojedinačne Borbe' },
+    { value: TipPrijave.EkipnoKate, label: 'Ekipno Kate' },
+    { value: TipPrijave.EkipnoBorbe, label: 'Ekipno Borbe' }
+  ];
 
   constructor(
     private route: ActivatedRoute,
-    private turnirService: TurnirService
+    private turnirService: TurnirService,
+    private takmicarService: TakmicarService,
+    public auth: AuthService,
+    private toast: ToastService
   ) { }
 
   ngOnInit(): void {
@@ -48,27 +75,82 @@ export class TurnirDetailComponent implements OnInit {
       next: (turnir) => {
         this.turnir = turnir;
         this.loading = false;
+        this.loadPrijave(id);
+        this.loadUcesnici(id);
+        if (this.auth.isKlub() && turnir.status === StatusTurnira.Aktivan) {
+          this.loadMojeTakmicari();
+        }
       },
-      error: (err) => {
-        console.error('Error loading tournament:', err);
+      error: () => {
         this.error = true;
         this.loading = false;
       }
     });
   }
 
-  loadDraw(): void {
-    if (!this.turnir) return;
-    this.loading = true;
-    this.turnirService.getTournamentDraw(this.turnir.id).subscribe({
-      next: (data) => {
-        this.drawData = Array.isArray(data) ? data : [data];
-        this.showDraw = true;
-        this.loading = false;
+  loadMojeTakmicari(): void {
+    const id = this.auth.klubId();
+    if (!id) return;
+    this.takmicarService.getTakmicarByKlubId(id).subscribe({
+      next: t => this.mojeTakmicari = t,
+      error: () => this.toast.show('Greška pri učitavanju takmičara.', 'error')
+    });
+  }
+
+  loadUcesnici(turnirId: number): void {
+    this.turnirService.getUcesnici(turnirId).subscribe({
+      next: data => this.ucesnici = data,
+      error: () => {}
+    });
+  }
+
+  loadPrijave(turnirId: number): void {
+    this.turnirService.getPrijaveZaTurnir(turnirId).subscribe({
+      next: p => this.prijave = p,
+      error: () => this.toast.show('Greška pri učitavanju prijava.', 'error')
+    });
+  }
+
+  enroll(): void {
+    if (!this.turnir || !this.selectedTakmicarId) return;
+    this.enrolling = true;
+    this.enrollError = '';
+    this.turnirService.prijaviTakmicara(this.turnir.id, this.selectedTakmicarId, this.selectedTipPrijave).subscribe({
+      next: () => {
+        this.enrolling = false;
+        this.selectedTakmicarId = null;
+        this.toast.show('Takmičar je uspešno prijavljen!', 'success');
+        this.loadPrijave(this.turnir!.id);
       },
       error: (err) => {
-        console.error('Error loading draw:', err);
-        this.loading = false;
+        this.enrolling = false;
+        this.enrollError = err?.error ?? 'Greška pri prijavi. Možda je takmičar već prijavljen.';
+      }
+    });
+  }
+
+  takmicarVecPrijavljen(id: number): boolean {
+    return this.prijave.some(p => p.takmicarId === id);
+  }
+
+  loadDraw(): void {
+    if (!this.turnir) return;
+    this.drawLoading = true;
+    this.drawError = '';
+    this.showDraw = false;
+    this.turnirService.getTournamentDraw(this.turnir.id).subscribe({
+      next: (data) => {
+        this.drawData = data?.kategorije ?? [];
+        this.showDraw = true;
+        this.drawLoading = false;
+      },
+      error: (err) => {
+        this.drawLoading = false;
+        if (err.status === 404) {
+          this.drawError = 'Izvlačenje još nije napravljeno za ovaj turnir.';
+        } else {
+          this.toast.show('Greška pri učitavanju izvlačenja.', 'error');
+        }
       }
     });
   }

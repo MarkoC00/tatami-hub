@@ -1,10 +1,15 @@
 .klub-detail {
   width: 100%;
-  padding: var(--spacing-lg) 0;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacing-xl) var(--spacing-lg);
 }
 
 .back-button {
-  margin-bottom: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .klub-container {
@@ -13,26 +18,43 @@
   gap: var(--spacing-xl);
 }
 
+/* ── Club header ────────────────────────────── */
 .klub-header {
-  background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--primary-red-dark) 100%);
-  padding: var(--spacing-xl) var(--spacing-lg);
-  border-bottom: 2px solid var(--primary-red);
+  position: relative;
+  background: radial-gradient(ellipse at 70% 40%, rgba(196, 30, 58, 0.2) 0%, transparent 70%),
+              linear-gradient(135deg, #131313 0%, #1a1a1a 100%);
+  border: 1px solid rgba(196, 30, 58, 0.2);
   border-radius: var(--border-radius-lg);
+  padding: var(--spacing-xxl) var(--spacing-xl);
   text-align: center;
+  overflow: hidden;
+}
+
+.klub-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary-red-dark), var(--primary-red-light));
 }
 
 .klub-title {
-  font-size: var(--font-size-h1);
-  margin: 0 0 var(--spacing-md) 0;
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 800;
+  margin: 0 0 var(--spacing-sm) 0;
   color: var(--text-primary);
 }
 
 .klub-location {
-  font-size: var(--font-size-lg);
+  font-size: var(--font-size-base);
   color: var(--text-secondary);
   margin: 0;
 }
 
+/* ── Info card ──────────────────────────────── */
 .details-grid {
   display: grid;
   gap: var(--spacing-lg);
@@ -40,88 +62,94 @@
 
 .info-section {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: var(--spacing-lg);
 }
 
 .info-item {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-xs);
+  gap: 4px;
 }
 
 .info-item label {
+  font-size: 0.7rem;
   font-weight: 600;
-  color: var(--primary-red);
-  font-size: var(--font-size-sm);
+  color: var(--text-disabled);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .info-item p {
   color: var(--text-secondary);
   margin: 0;
-  font-size: var(--font-size-base);
+  font-size: var(--font-size-sm);
 }
 
 .info-item a {
-  color: var(--primary-red);
+  color: var(--primary-red-light);
   text-decoration: none;
-  transition: color var(--transition-normal);
+  transition: color var(--transition-fast);
+  font-size: var(--font-size-sm);
 }
 
 .info-item a:hover {
-  color: var(--primary-red-light);
-  text-decoration: underline;
+  color: var(--text-primary);
 }
 
+/* ── Competitors section ────────────────────── */
 .takmicari-section {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-lg);
+  gap: var(--spacing-xl);
 }
 
 .takmicari-section h2 {
+  font-family: 'Poppins', sans-serif;
   font-size: var(--font-size-xxl);
   color: var(--text-primary);
   margin: 0;
   padding-bottom: var(--spacing-md);
-  border-bottom: 2px solid var(--primary-red);
+  border-bottom: 1px solid rgba(196, 30, 58, 0.25);
 }
 
 .takmicari-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: var(--spacing-lg);
 }
 
 .takmicar-info {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-md);
+  gap: 0.625rem;
 }
 
+/* ── Belt badges ────────────────────────────── */
 .pojas-badge {
   display: inline-block;
-  padding: var(--spacing-xs) var(--spacing-md);
-  border-radius: var(--border-radius-md);
-  font-size: var(--font-size-sm);
-  font-weight: 600;
+  padding: 3px 12px;
+  border-radius: 99px;
+  font-size: 0.75rem;
+  font-weight: 700;
   text-align: center;
-  color: white;
+  letter-spacing: 0.3px;
 }
 
-.pojas-beli { background-color: #e0e0e0; color: #333; }
-.pojas-zuti { background-color: #fbc02d; }
-.pojas-narandast { background-color: #ff6f00; }
-.pojas-zeleni { background-color: #4caf50; }
-.pojas-plavi { background-color: #2196f3; }
-.pojas-braon { background-color: #8d6e63; }
-.pojas-crni { background-color: #212121; }
+.pojas-beli   { background: rgba(224,224,224,0.15); color: #e0e0e0; border: 1px solid rgba(224,224,224,0.3); }
+.pojas-zuti   { background: rgba(251,192,45,0.15);  color: #fbc02d; border: 1px solid rgba(251,192,45,0.3); }
+.pojas-narandast { background: rgba(255,111,0,0.15); color: #ff8f00; border: 1px solid rgba(255,111,0,0.3); }
+.pojas-zeleni { background: rgba(76,175,80,0.15);   color: #66bb6a; border: 1px solid rgba(76,175,80,0.3); }
+.pojas-plavi  { background: rgba(33,150,243,0.15);  color: #42a5f5; border: 1px solid rgba(33,150,243,0.3); }
+.pojas-braon  { background: rgba(141,110,99,0.2);   color: #a1887f; border: 1px solid rgba(141,110,99,0.35); }
+.pojas-crni   { background: rgba(255,255,255,0.05); color: #bdbdbd; border: 1px solid rgba(255,255,255,0.15); }
 
+/* ── Empty / Loading ────────────────────────── */
 .no-data {
   text-align: center;
   padding: var(--spacing-xxl) var(--spacing-lg);
-  background-color: var(--bg-secondary);
-  border: 2px dashed var(--border-color);
+  background: var(--bg-secondary);
+  border: 1px dashed rgba(255, 255, 255, 0.08);
   border-radius: var(--border-radius-lg);
   color: var(--text-disabled);
 }
@@ -132,17 +160,14 @@
   padding: var(--spacing-xxl) var(--spacing-lg);
 }
 
+/* ── Responsive ─────────────────────────────── */
 @media (max-width: 767.98px) {
-  .klub-header {
+  .klub-detail {
     padding: var(--spacing-lg) var(--spacing-md);
   }
 
-  .klub-title {
-    font-size: var(--font-size-xxl);
-  }
-
-  .klub-location {
-    font-size: var(--font-size-base);
+  .klub-header {
+    padding: var(--spacing-xl) var(--spacing-md);
   }
 
   .info-section {

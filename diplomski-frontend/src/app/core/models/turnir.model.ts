@@ -5,6 +5,12 @@ export enum TipPrijave {
   EkipnoBorbe = 'EkipnoBorbe'
 }
 
+export enum StatusTurnira {
+  NaCekanju = 'NaCekanju',
+  Aktivan = 'Aktivan',
+  Odbijen = 'Odbijen'
+}
+
 export interface ITurnir {
   id: number;
   naziv: string;
@@ -23,6 +29,9 @@ export interface ITurnir {
   kontaktTelefon: string;
   kontenzacija?: number;
   tipPrijave: TipPrijave;
+  brojPrijavljenih: number;
+  status: StatusTurnira;
+  podnosilacKlubId?: number;
 }
 
 export class Turnir implements ITurnir {
@@ -43,6 +52,9 @@ export class Turnir implements ITurnir {
   kontaktTelefon: string = '';
   kontenzacija?: number;
   tipPrijave: TipPrijave = TipPrijave.PojedinacneKate;
+  brojPrijavljenih: number = 0;
+  status: StatusTurnira = StatusTurnira.Aktivan;
+  podnosilacKlubId?: number;
 
   constructor(data?: Partial<Turnir>) {
     Object.assign(this, data);

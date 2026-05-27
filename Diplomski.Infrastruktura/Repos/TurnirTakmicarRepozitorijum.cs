@@ -21,7 +21,10 @@ namespace Diplomski.Infrastruktura.Repos
 
         public async Task<IEnumerable<TurnirTakmicar>> DajSveAsync()
         {
-            return await _baza.TurnirTakmicari.ToListAsync();
+            return await _baza.TurnirTakmicari
+                .Include(tt => tt.Takmicar)
+                    .ThenInclude(t => t!.Klub)
+                .ToListAsync();
         }
 
         public async Task<TurnirTakmicar?> DajPoIdAsync(int id)

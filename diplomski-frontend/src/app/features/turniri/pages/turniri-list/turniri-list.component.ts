@@ -2,9 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { CardComponent } from '../../../../shared/components/card/card.component';
-import { ButtonComponent } from '../../../../shared/components/button/button.component';
 import { LoadingComponent } from '../../../../shared/components/loading/loading.component';
 import { TurnirService } from '../../../../core/services/turnir.service';
+import { ToastService } from '../../../../core/services/toast.service';
 import { Turnir } from '../../../../core/models/turnir.model';
 
 @Component({
@@ -14,7 +14,6 @@ import { Turnir } from '../../../../core/models/turnir.model';
     CommonModule,
     RouterLink,
     CardComponent,
-    ButtonComponent,
     LoadingComponent
   ],
   templateUrl: './turniri-list.component.html',
@@ -27,7 +26,7 @@ export class TurniriListComponent implements OnInit {
   searchTerm = '';
   filterType = '';
 
-  constructor(private turnirService: TurnirService) { }
+  constructor(private turnirService: TurnirService, private toast: ToastService) { }
 
   ngOnInit(): void {
     this.loadTurniri();
@@ -41,9 +40,9 @@ export class TurniriListComponent implements OnInit {
         this.applyFilters();
         this.loading = false;
       },
-      error: (err) => {
-        console.error('Error loading tournaments:', err);
+      error: () => {
         this.loading = false;
+        this.toast.show('Greška pri učitavanju turnira.', 'error');
       }
     });
   }
