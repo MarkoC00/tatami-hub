@@ -20,29 +20,31 @@ import { CommonModule } from '@angular/common';
   `,
   styles: [`
     .card {
-      background-color: var(--bg-secondary);
-      border: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+      border: 1px solid rgba(255, 255, 255, 0.07);
       border-radius: var(--border-radius-lg);
       overflow: hidden;
-      transition: all var(--transition-normal);
+      transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-normal);
       display: flex;
       flex-direction: column;
       height: 100%;
     }
 
     .card:hover {
-      border-color: var(--primary-red);
+      transform: translateY(-3px);
+      border-color: rgba(196, 30, 58, 0.4);
       box-shadow: var(--shadow-hover);
     }
 
     .card-header {
-      padding: var(--spacing-lg) var(--spacing-lg);
-      border-bottom: 1px solid var(--border-color);
-      background-color: var(--bg-tertiary);
+      padding: var(--spacing-lg);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.03);
     }
 
     .card-title {
       margin: 0;
+      font-family: 'Poppins', sans-serif;
       font-size: var(--font-size-lg);
       color: var(--text-primary);
       font-weight: 600;
@@ -54,9 +56,9 @@ import { CommonModule } from '@angular/common';
     }
 
     .card-footer {
-      padding: var(--spacing-lg);
-      border-top: 1px solid var(--border-color);
-      background-color: var(--bg-tertiary);
+      padding: var(--spacing-md) var(--spacing-lg);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.02);
     }
 
     .card.no-padding .card-body {
@@ -64,7 +66,8 @@ import { CommonModule } from '@angular/common';
     }
 
     .card.no-hover:hover {
-      border-color: var(--border-color);
+      transform: none;
+      border-color: rgba(255, 255, 255, 0.07);
       box-shadow: none;
     }
   `]

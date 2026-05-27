@@ -3,9 +3,11 @@ export interface IKlub {
   naziv: string;
   grad: string;
   drzava: string;
-  email: string;
-  kontaktTelefon: string;
-  predsednik?: string;
+  adresa: string;
+  postanskiBroj: number;
+  email?: string;
+  brojTelefona: string;
+  trener?: string;
 }
 
 export class Klub implements IKlub {
@@ -13,9 +15,11 @@ export class Klub implements IKlub {
   naziv: string = '';
   grad: string = '';
   drzava: string = '';
-  email: string = '';
-  kontaktTelefon: string = '';
-  predsednik?: string = '';
+  adresa: string = '';
+  postanskiBroj: number = 0;
+  email?: string = '';
+  brojTelefona: string = '';
+  trener?: string = '';
 
   constructor(data?: Partial<Klub>) {
     Object.assign(this, data);

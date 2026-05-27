@@ -56,10 +56,21 @@ export class TakmicarService {
   }
 
   /**
-   * Get competitors by club ID
+   * Get competitors filtered by club ID
    */
   getTakmicarByKlubId(klubId: number): Observable<Takmicar[]> {
     return this.apiService.get<Takmicar[]>(`/takmicari?klubId=${klubId}`);
+  }
+
+  /**
+   * Reload competitors for a specific club into the shared stream
+   */
+  loadTakmicariZaKlub(klubId: number): void {
+    this.loadingBehavior.next(true);
+    this.getTakmicarByKlubId(klubId).subscribe({
+      next: t => { this.takmicariaBehavior.next(t); this.loadingBehavior.next(false); },
+      error: () => this.loadingBehavior.next(false)
+    });
   }
 
   /**

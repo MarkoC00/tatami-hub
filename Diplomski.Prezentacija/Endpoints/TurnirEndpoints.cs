@@ -111,6 +111,66 @@ namespace Diplomski.Prezentacija.Endpoints
                 return Results.NoContent();
             }).RequireAuthorization();
 
+            // Klub vidi sopstvene zahteve (sve statuse)
+            app.MapGet("/moj-klub/turniri", async (ClaimsPrincipal korisnik,
+                ITurnirRepozitorijum repozitorijum, IMapiranje<Turnir, TurnirDto> mapiranje) =>
+            {
+                var klubId = DajKlubId(korisnik);
+                if (klubId == null) return Results.Forbid();
+                var svi = await repozitorijum.DajSveAsync();
+                var moji = svi.Where(t => t.PodnosilacKlubId == klubId);
+                return Results.Ok(moji.Select(t => mapiranje.UDto(t)));
+            }).RequireAuthorization();
+
+            // Turniri u kojima je klub prijavio bar jednog takmičara — sa listom tih takmičara
+            app.MapGet("/moj-klub/prijavljeni-turniri", async (ClaimsPrincipal korisnik,
+                ITurnirTakmicarRepozitorijum prijavaRepo,
+                ITakmicarRepozitorijum takmicarRepo,
+                ITurnirRepozitorijum turnirRepo) =>
+            {
+                var klubId = DajKlubId(korisnik);
+                if (klubId == null) return Results.Forbid();
+
+                var sviTakmicari = await takmicarRepo.DajSveAsync();
+                var klubTakmicari = sviTakmicari.Where(t => t.KlubId == klubId).ToList();
+                var klubTakmicarIds = klubTakmicari.Select(t => t.Id).ToHashSet();
+
+                if (!klubTakmicarIds.Any()) return Results.Ok(Array.Empty<object>());
+
+                var svePrijave = await prijavaRepo.DajSveAsync();
+                var klubPrijave = svePrijave.Where(pt => klubTakmicarIds.Contains(pt.TakmicarId)).ToList();
+
+                var turnirIds = klubPrijave.Select(pt => pt.TurnirId).Distinct().ToHashSet();
+                if (!turnirIds.Any()) return Results.Ok(Array.Empty<object>());
+
+                var sviTurniri = await turnirRepo.DajSveAsync();
+                var prijavljeniTurniri = sviTurniri
+                    .Where(t => turnirIds.Contains(t.Id) && t.Status == StatusTurnira.Aktivan)
+                    .ToList();
+
+                var rezultat = prijavljeniTurniri.Select(t => new
+                {
+                    id = t.Id,
+                    naziv = t.Naziv,
+                    grad = t.Grad,
+                    drzava = t.Drzava,
+                    mestoOdrzavanja = t.MestoOdrzavanja,
+                    datumOdrzavanja = t.DatumOdrzavanja,
+                    datumZavrsetkaPrijave = t.DatumZavrsetkaPrijave,
+                    mojiTakmicari = klubPrijave
+                        .Where(pt => pt.TurnirId == t.Id)
+                        .Select(pt => new
+                        {
+                            ime = pt.Takmicar?.Ime ?? "",
+                            prezime = pt.Takmicar?.Prezime ?? "",
+                            tipPrijave = pt.TipPrijave.ToString()
+                        })
+                        .ToList()
+                });
+
+                return Results.Ok(rezultat);
+            }).RequireAuthorization();
+
             // Draw endpoints — samo Admin
             app.MapPost("/turniri/{id:int}/zreb", async (int id, ITurnirServisZrebanja zrebServis) =>
             {
@@ -121,7 +181,7 @@ namespace Diplomski.Prezentacija.Endpoints
             app.MapGet("/turniri/{id:int}/draw", async (int id, IZrebRepozitorijum zrebRepozitorijum) =>
             {
                 var zreb = await zrebRepozitorijum.DajPoTurniruAsync(id);
-                if (zreb == null) return Results.NotFound();
+                if (zreb == null) return Results.Ok<object?>(null);
 
                 var dto = new RezultatiZrebaDto
                 {

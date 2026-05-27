@@ -2,9 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { CardComponent } from '../../../../shared/components/card/card.component';
-import { ButtonComponent } from '../../../../shared/components/button/button.component';
 import { LoadingComponent } from '../../../../shared/components/loading/loading.component';
 import { KlubService } from '../../../../core/services/klub.service';
+import { ToastService } from '../../../../core/services/toast.service';
 import { Klub } from '../../../../core/models/klub.model';
 
 @Component({
@@ -14,7 +14,6 @@ import { Klub } from '../../../../core/models/klub.model';
     CommonModule,
     RouterLink,
     CardComponent,
-    ButtonComponent,
     LoadingComponent
   ],
   templateUrl: './klubovi-list.component.html',
@@ -26,7 +25,7 @@ export class KlubowiListComponent implements OnInit {
   loading = false;
   searchTerm = '';
 
-  constructor(private klubService: KlubService) { }
+  constructor(private klubService: KlubService, private toast: ToastService) { }
 
   ngOnInit(): void {
     this.loadKlubovi();
@@ -40,9 +39,9 @@ export class KlubowiListComponent implements OnInit {
         this.applyFilters();
         this.loading = false;
       },
-      error: (err) => {
-        console.error('Error loading clubs:', err);
+      error: () => {
         this.loading = false;
+        this.toast.show('Greška pri učitavanju klubova.', 'error');
       }
     });
   }

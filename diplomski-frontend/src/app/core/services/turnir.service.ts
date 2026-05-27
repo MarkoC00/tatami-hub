@@ -107,9 +107,65 @@ export class TurnirService {
   }
 
   /**
+   * Get logged-in club's own tournament requests (all statuses)
+   */
+  getMojeTurnire(): Observable<Turnir[]> {
+    return this.apiService.get<Turnir[]>('/moj-klub/turniri');
+  }
+
+  getPrijavljeniTurniri(): Observable<any[]> {
+    return this.apiService.get<any[]>('/moj-klub/prijavljeni-turniri');
+  }
+
+  getStatistike(): Observable<{ aktivniTurniri: number; ukupnoKlubova: number; ukupnoTakmicara: number }> {
+    return this.apiService.get('/statistike');
+  }
+
+  /**
+   * Get enrolled competitors for a tournament
+   */
+  getPrijaveZaTurnir(turnirId: number): Observable<any[]> {
+    return this.apiService.get<any[]>(`/turniri/${turnirId}/prijave`);
+  }
+
+  getUcesnici(turnirId: number): Observable<any> {
+    return this.apiService.get<any>(`/turniri/${turnirId}/ucesnici`);
+  }
+
+  /**
+   * Enroll a competitor in a tournament
+   */
+  prijaviTakmicara(turnirId: number, takmicarId: number, tipPrijave: string): Observable<any> {
+    return this.apiService.post<any>(
+      `/turniri/${turnirId}/prijava?takmicarId=${takmicarId}&tipPrijave=${tipPrijave}`,
+      null
+    );
+  }
+
+  /**
    * Get tournament draw/bracket
    */
   getTournamentDraw(turnirId: number): Observable<any> {
-    return this.apiService.get<any>(`/turniri/${turnirId}/izvlacenje`);
+    return this.apiService.get<any>(`/turniri/${turnirId}/draw`);
+  }
+
+  getZahtevi(): Observable<Turnir[]> {
+    return this.apiService.get<Turnir[]>('/admin/turniri/zahtevi');
+  }
+
+  odobriTurnir(id: number): Observable<any> {
+    return this.apiService.post<any>(`/admin/turniri/${id}/odobri`, null);
+  }
+
+  odbijTurnir(id: number): Observable<any> {
+    return this.apiService.post<any>(`/admin/turniri/${id}/odbij`, null);
+  }
+
+  generateDraw(turnirId: number): Observable<any> {
+    return this.apiService.post<any>(`/turniri/${turnirId}/zreb`, null);
+  }
+
+  deleteDraw(turnirId: number): Observable<any> {
+    return this.apiService.delete<any>(`/turniri/${turnirId}/draw`);
   }
 }

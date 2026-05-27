@@ -1,0 +1,280 @@
+<div class="admin-panel">
+
+  <div class="page-header">
+    <div class="container">
+      <h1>Admin Panel</h1>
+      <p class="page-subtitle">Upravljanje turnirima, klubovima i izvlačenjima</p>
+    </div>
+  </div>
+
+  <!-- Tab navigation -->
+  <div class="tab-nav">
+    <div class="container">
+      <button class="tab-btn" [class.active]="activeTab === 'zahtevi'" (click)="setTab('zahtevi')">
+        Zahtevi
+        <span class="tab-badge" *ngIf="nacekanju.length > 0">{{ nacekanju.length }}</span>
+      </button>
+      <button class="tab-btn" [class.active]="activeTab === 'turniri'" (click)="setTab('turniri')">
+        Turniri
+        <span class="tab-badge tab-badge-muted">{{ aktivniTurniri.length }}</span>
+      </button>
+      <button class="tab-btn" [class.active]="activeTab === 'klubovi'" (click)="setTab('klubovi')">
+        Klubovi
+        <span class="tab-badge tab-badge-muted">{{ klubovi.length }}</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="container tab-content">
+
+    <!-- ══ ZAHTEVI TAB ══════════════════════════════════════════════ -->
+    <ng-container *ngIf="activeTab === 'zahtevi'">
+
+      <div *ngIf="zaheviLoading" class="loading-wrap">
+        <app-loading message="Učitavanje zahteva..."></app-loading>
+      </div>
+
+      <ng-container *ngIf="!zaheviLoading">
+        <app-alert *ngIf="zahteviError" type="error">{{ zahteviError }}</app-alert>
+
+        <!-- Na čekanju -->
+        <section class="requests-section">
+          <div class="section-header">
+            <h2 class="section-title">Na čekanju</h2>
+            <span class="count-badge">{{ nacekanju.length }}</span>
+          </div>
+
+          <div *ngIf="nacekanju.length === 0" class="empty-state">
+            <p>Nema zahteva na čekanju.</p>
+          </div>
+
+          <div *ngIf="nacekanju.length > 0" class="requests-list">
+            <div *ngFor="let t of nacekanju" class="request-card">
+              <div class="request-info">
+                <div class="request-header">
+                  <span class="request-name">{{ t.naziv }}</span>
+                  <span class="status-badge status-nacekanju">Na čekanju</span>
+                </div>
+                <div class="request-meta">
+                  <span class="meta-item"><span class="meta-label">Datum:</span> {{ t.datumOdrzavanja | date:'dd/MM/yyyy' }}</span>
+                  <span class="meta-item"><span class="meta-label">Mesto:</span> {{ t.mestoOdrzavanja }}</span>
+                  <span class="meta-item"><span class="meta-label">Organizator:</span> {{ t.organizator }}</span>
+                  <span class="meta-item"><span class="meta-label">Tip:</span> {{ t.tipPrijave }}</span>
+                </div>
+                <p *ngIf="t.opis" class="request-opis">{{ t.opis }}</p>
+              </div>
+              <div class="request-actions">
+                <button class="btn btn-success btn-sm" (click)="startConfirm(t.id, 'odobri')">Odobri</button>
+                <button class="btn btn-danger btn-sm" (click)="startConfirm(t.id, 'odbij')">Odbij</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Odbijeni -->
+        <section class="requests-section">
+          <div class="section-header">
+            <h2 class="section-title">Odbijeni</h2>
+            <span class="count-badge count-badge-muted">{{ odbijeni.length }}</span>
+          </div>
+
+          <div *ngIf="odbijeni.length === 0" class="empty-state">
+            <p>Nema odbijenih zahteva.</p>
+          </div>
+
+          <div *ngIf="odbijeni.length > 0" class="requests-list">
+            <div *ngFor="let t of odbijeni" class="request-card request-card-muted">
+              <div class="request-info">
+                <div class="request-header">
+                  <span class="request-name">{{ t.naziv }}</span>
+                  <span class="status-badge status-odbijen">Odbijen</span>
+                </div>
+                <div class="request-meta">
+                  <span class="meta-item"><span class="meta-label">Datum:</span> {{ t.datumOdrzavanja | date:'dd/MM/yyyy' }}</span>
+                  <span class="meta-item"><span class="meta-label">Mesto:</span> {{ t.mestoOdrzavanja }}</span>
+                </div>
+              </div>
+              <div class="request-actions">
+                <button class="btn btn-success btn-sm" (click)="startConfirm(t.id, 'odobri')">Odobri</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </ng-container>
+    </ng-container>
+
+    <!-- ══ TURNIRI TAB ═══════════════════════════════════════════════ -->
+    <ng-container *ngIf="activeTab === 'turniri'">
+
+      <div *ngIf="turniriLoading" class="loading-wrap">
+        <app-loading message="Učitavanje turnira..."></app-loading>
+      </div>
+
+      <ng-container *ngIf="!turniriLoading">
+        <app-alert *ngIf="turniriError" type="error">{{ turniriError }}</app-alert>
+
+        <section class="requests-section">
+          <div class="section-header">
+            <h2 class="section-title">Aktivni turniri</h2>
+            <span class="count-badge tab-badge-muted">{{ aktivniTurniri.length }}</span>
+          </div>
+
+          <div *ngIf="aktivniTurniri.length === 0" class="empty-state">
+            <p>Nema aktivnih turnira.</p>
+          </div>
+
+          <div *ngIf="aktivniTurniri.length > 0" class="requests-list">
+            <div *ngFor="let t of aktivniTurniri" class="request-card">
+              <div class="request-info">
+                <div class="request-header">
+                  <span class="request-name">{{ t.naziv }}</span>
+                  <span class="status-badge status-aktivan">Aktivan</span>
+                </div>
+                <div class="request-meta">
+                  <span class="meta-item"><span class="meta-label">Datum turnira:</span> {{ t.datumOdrzavanja | date:'dd/MM/yyyy' }}</span>
+                  <span class="meta-item"><span class="meta-label">Prijave do:</span> {{ t.datumZavrsetkaPrijave | date:'dd/MM/yyyy' }}</span>
+                  <span class="meta-item"><span class="meta-label">Mesto:</span> {{ t.mestoOdrzavanja }}</span>
+                  <span class="meta-item"><span class="meta-label">Prijavljenih:</span> {{ t.brojPrijavljenih }}</span>
+                </div>
+
+                <!-- Draw status indicator -->
+                <div class="draw-status-row">
+                  <span *ngIf="drawStatusesLoading" class="draw-status-badge draw-loading">
+                    Proverava status izvlačenja...
+                  </span>
+                  <span *ngIf="!drawStatusesLoading && hasDraw(t.id)" class="draw-status-badge draw-done">
+                    Izvlačenje generisano: {{ drawDate(t.id) | date:'dd/MM/yyyy' }}
+                  </span>
+                  <span *ngIf="!drawStatusesLoading && !hasDraw(t.id) && registrationEnded(t)" class="draw-status-badge draw-ready">
+                    Nema izvlačenja — može se generisati
+                  </span>
+                  <span *ngIf="!drawStatusesLoading && !hasDraw(t.id) && !registrationEnded(t)" class="draw-status-badge draw-locked">
+                    Prijave još traju — izvlačenje nedostupno
+                  </span>
+                </div>
+              </div>
+
+              <div class="request-actions draw-actions">
+                <button class="btn btn-primary btn-sm"
+                  [disabled]="!canGenerate(t) || drawActionInProgress"
+                  (click)="startDrawAction(t, 'generate')">
+                  Generiši izvlačenje
+                </button>
+                <button class="btn btn-danger btn-sm"
+                  [disabled]="drawStatusesLoading || !hasDraw(t.id) || drawActionInProgress"
+                  (click)="startDrawAction(t, 'delete')">
+                  Obriši izvlačenje
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </ng-container>
+    </ng-container>
+
+    <!-- ══ KLUBOVI TAB ═══════════════════════════════════════════════ -->
+    <ng-container *ngIf="activeTab === 'klubovi'">
+
+      <div *ngIf="kluboviLoading" class="loading-wrap">
+        <app-loading message="Učitavanje klubova..."></app-loading>
+      </div>
+
+      <ng-container *ngIf="!kluboviLoading">
+        <app-alert *ngIf="kluboviError" type="error">{{ kluboviError }}</app-alert>
+
+        <section class="requests-section">
+          <div class="section-header">
+            <h2 class="section-title">Svi klubovi</h2>
+            <span class="count-badge tab-badge-muted">{{ klubovi.length }}</span>
+          </div>
+
+          <div *ngIf="klubovi.length === 0" class="empty-state">
+            <p>Nema registrovanih klubova.</p>
+          </div>
+
+          <div *ngIf="klubovi.length > 0" class="requests-list">
+            <div *ngFor="let k of klubovi" class="request-card">
+              <div class="request-info">
+                <div class="request-header">
+                  <span class="request-name">{{ k.naziv }}</span>
+                </div>
+                <div class="request-meta">
+                  <span class="meta-item"><span class="meta-label">Grad:</span> {{ k.grad }}, {{ k.drzava }}</span>
+                  <span class="meta-item"><span class="meta-label">Email:</span> {{ k.email ?? '—' }}</span>
+                  <span class="meta-item"><span class="meta-label">Telefon:</span> {{ k.brojTelefona }}</span>
+                  <span class="meta-item" *ngIf="k.trener"><span class="meta-label">Trener:</span> {{ k.trener }}</span>
+                </div>
+              </div>
+              <div class="request-actions">
+                <button class="btn btn-danger btn-sm" (click)="startDeleteKlub(k)">
+                  Obriši klub
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </ng-container>
+    </ng-container>
+
+  </div><!-- /tab-content -->
+
+  <!-- ══ CONFIRM DIALOGS ══════════════════════════════════════════════ -->
+
+  <!-- Approve/Reject confirm -->
+  <div *ngIf="confirming" class="confirm-overlay">
+    <div class="confirm-dialog">
+      <p class="confirm-text">
+        {{ confirming.action === 'odobri' ? 'Odobriti ovaj turnir?' : 'Odbiti ovaj turnir?' }}
+      </p>
+      <div class="confirm-actions">
+        <button class="btn btn-secondary btn-sm" (click)="cancelConfirm()" [disabled]="actionInProgress">Odustani</button>
+        <button
+          class="btn btn-sm"
+          [class.btn-success]="confirming.action === 'odobri'"
+          [class.btn-danger]="confirming.action === 'odbij'"
+          (click)="executeAction()"
+          [disabled]="actionInProgress">
+          {{ actionInProgress ? 'Čekaj...' : (confirming.action === 'odobri' ? 'Odobri' : 'Odbij') }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Draw action confirm -->
+  <div *ngIf="confirmDraw" class="confirm-overlay">
+    <div class="confirm-dialog">
+      <p class="confirm-title">{{ confirmDraw.naziv }}</p>
+      <p class="confirm-text">
+        {{ confirmDraw.action === 'generate'
+          ? 'Generisati izvlačenje za ovaj turnir? Postojeće izvlačenje biće zamenjeno.'
+          : 'Obrisati izvlačenje za ovaj turnir? Ova akcija je nepovratna.' }}
+      </p>
+      <div class="confirm-actions">
+        <button class="btn btn-secondary btn-sm" (click)="cancelDrawAction()" [disabled]="drawActionInProgress">Odustani</button>
+        <button
+          class="btn btn-sm"
+          [class.btn-primary]="confirmDraw.action === 'generate'"
+          [class.btn-danger]="confirmDraw.action === 'delete'"
+          (click)="executeDrawAction()"
+          [disabled]="drawActionInProgress">
+          {{ drawActionInProgress ? 'Čekaj...' : (confirmDraw.action === 'generate' ? 'Generiši' : 'Obriši') }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete klub confirm -->
+  <div *ngIf="confirmDeleteKlub" class="confirm-overlay">
+    <div class="confirm-dialog">
+      <p class="confirm-title">{{ confirmDeleteKlub.naziv }}</p>
+      <p class="confirm-text">Obrisati ovaj klub? Ova akcija je nepovratna i briše sve takmičare kluba.</p>
+      <div class="confirm-actions">
+        <button class="btn btn-secondary btn-sm" (click)="cancelDeleteKlub()" [disabled]="deleteKlubInProgress">Odustani</button>
+        <button class="btn btn-danger btn-sm" (click)="executeDeleteKlub()" [disabled]="deleteKlubInProgress">
+          {{ deleteKlubInProgress ? 'Brišem...' : 'Obriši' }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>

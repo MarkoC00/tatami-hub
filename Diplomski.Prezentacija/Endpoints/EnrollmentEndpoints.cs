@@ -12,7 +12,44 @@ namespace Diplomski.Prezentacija.Endpoints
                 ITurnirTakmicarRepozitorijum prijavaRepozitorijum) =>
             {
                 var prijave = await prijavaRepozitorijum.DajSveAsync();
-                return Results.Ok(prijave.Where(pt => pt.TurnirId == turnirId));
+                var result = prijave
+                    .Where(pt => pt.TurnirId == turnirId)
+                    .Select(pt => new
+                    {
+                        id = pt.Id,
+                        turnirId = pt.TurnirId,
+                        takmicarId = pt.TakmicarId,
+                        tipPrijave = pt.TipPrijave,
+                        ime = pt.Takmicar?.Ime ?? "",
+                        prezime = pt.Takmicar?.Prezime ?? ""
+                    });
+                return Results.Ok(result);
+            });
+
+            app.MapGet("/turniri/{turnirId:int}/ucesnici", async (int turnirId,
+                ITurnirTakmicarRepozitorijum prijavaRepozitorijum) =>
+            {
+                var svePrijave = await prijavaRepozitorijum.DajSveAsync();
+                var prijaveZaTurnir = svePrijave.Where(pt => pt.TurnirId == turnirId).ToList();
+
+                var klubovi = prijaveZaTurnir
+                    .Where(pt => pt.Takmicar?.Klub != null)
+                    .GroupBy(pt => pt.Takmicar!.KlubId)
+                    .Select(g => new
+                    {
+                        klubId = g.Key,
+                        naziv = g.First().Takmicar!.Klub!.Naziv,
+                        brojTakmicara = g.Count()
+                    })
+                    .OrderByDescending(k => k.brojTakmicara)
+                    .ToList();
+
+                return Results.Ok(new
+                {
+                    ukupnoTakmicara = prijaveZaTurnir.Count,
+                    ukupnoKlubova = klubovi.Count,
+                    klubovi
+                });
             });
 
             app.MapPost("/turniri/{turnirId:int}/prijava", async (int turnirId, int takmicarId, TipPrijave tipPrijave,

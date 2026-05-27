@@ -1,0 +1,50 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-header">
+      <h1>Prijava</h1>
+      <p>Dobrodošli nazad</p>
+    </div>
+
+    <form [formGroup]="forma" (ngSubmit)="prijavaSe()" class="auth-form">
+      <div class="form-group">
+        <label for="korisnikIme">Korisničko ime</label>
+        <input
+          id="korisnikIme"
+          type="text"
+          formControlName="korisnikIme"
+          placeholder="Unesite korisničko ime"
+          [class.invalid]="forma.get('korisnikIme')?.invalid && forma.get('korisnikIme')?.touched"
+        />
+        @if (forma.get('korisnikIme')?.invalid && forma.get('korisnikIme')?.touched) {
+          <span class="field-error">Korisničko ime je obavezno.</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="lozinka">Lozinka</label>
+        <input
+          id="lozinka"
+          type="password"
+          formControlName="lozinka"
+          placeholder="Unesite lozinku"
+          [class.invalid]="forma.get('lozinka')?.invalid && forma.get('lozinka')?.touched"
+        />
+        @if (forma.get('lozinka')?.invalid && forma.get('lozinka')?.touched) {
+          <span class="field-error">Lozinka je obavezna.</span>
+        }
+      </div>
+
+      @if (greska) {
+        <div class="auth-error">{{ greska }}</div>
+      }
+
+      <button type="submit" class="btn-primary" [disabled]="ucitava">
+        @if (ucitava) { Prijavljivanje... } @else { Prijavi se }
+      </button>
+    </form>
+
+    <div class="auth-footer">
+      <p>Nemate nalog? <a routerLink="/registracija">Registrujte klub</a></p>
+    </div>
+  </div>
+</div>

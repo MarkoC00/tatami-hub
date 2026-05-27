@@ -1,0 +1,112 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-header">
+      <h1>Registracija kluba</h1>
+      <p>Kreirajte nalog za vaš karate klub</p>
+    </div>
+
+    <form [formGroup]="forma" (ngSubmit)="registrujSe()" class="auth-form">
+
+      <div class="form-section-title">Podaci za prijavu</div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Korisničko ime</label>
+          <input type="text" formControlName="korisnikIme" placeholder="npr. karateclub123" [class.invalid]="jeNeispravno('korisnikIme')" />
+          @if (jeNeispravno('korisnikIme')) {
+            <span class="field-error">Minimum 3 karaktera.</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label>Lozinka</label>
+          <input type="password" formControlName="lozinka" placeholder="Minimum 4 karaktera" [class.invalid]="jeNeispravno('lozinka')" />
+          @if (jeNeispravno('lozinka')) {
+            <span class="field-error">Minimum 4 karaktera.</span>
+          }
+        </div>
+      </div>
+
+      <div class="form-section-title">Podaci o klubu</div>
+
+      <div class="form-group">
+        <label>Naziv kluba</label>
+        <input type="text" formControlName="klubNaziv" placeholder="Puno ime kluba" [class.invalid]="jeNeispravno('klubNaziv')" />
+        @if (jeNeispravno('klubNaziv')) {
+          <span class="field-error">Naziv je obavezan.</span>
+        }
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Grad</label>
+          <input type="text" formControlName="grad" placeholder="Beograd" [class.invalid]="jeNeispravno('grad')" />
+          @if (jeNeispravno('grad')) {
+            <span class="field-error">Grad je obavezan.</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label>Država</label>
+          <input type="text" formControlName="drzava" placeholder="Srbija" [class.invalid]="jeNeispravno('drzava')" />
+          @if (jeNeispravno('drzava')) {
+            <span class="field-error">Država je obavezna.</span>
+          }
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Adresa</label>
+          <input type="text" formControlName="adresa" placeholder="Ulica i broj" [class.invalid]="jeNeispravno('adresa')" />
+          @if (jeNeispravno('adresa')) {
+            <span class="field-error">Adresa je obavezna.</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label>Poštanski broj</label>
+          <input type="text" formControlName="postanskiBroj" placeholder="11000" [class.invalid]="jeNeispravno('postanskiBroj')" />
+          @if (jeNeispravno('postanskiBroj')) {
+            <span class="field-error">Unesite validan poštanski broj.</span>
+          }
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Broj telefona</label>
+          <input type="text" formControlName="brojTelefona" placeholder="+381 11 123 4567" [class.invalid]="jeNeispravno('brojTelefona')" />
+          @if (jeNeispravno('brojTelefona')) {
+            <span class="field-error">Broj telefona je obavezan.</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label>Email <span class="optional">(opciono)</span></label>
+          <input type="email" formControlName="email" placeholder="klub@example.com" [class.invalid]="jeNeispravno('email')" />
+          @if (jeNeispravno('email')) {
+            <span class="field-error">Unesite validan email.</span>
+          }
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Trener <span class="optional">(opciono)</span></label>
+        <input type="text" formControlName="trener" placeholder="Ime i prezime trenera" />
+      </div>
+
+      @if (greska) {
+        <div class="auth-error">{{ greska }}</div>
+      }
+
+      <button type="submit" class="btn-primary" [disabled]="ucitava">
+        @if (ucitava) { Registrovanje... } @else { Registruj klub }
+      </button>
+    </form>
+
+    <div class="auth-footer">
+      <p>Već imate nalog? <a routerLink="/login">Prijavite se</a></p>
+    </div>
+  </div>
+</div>

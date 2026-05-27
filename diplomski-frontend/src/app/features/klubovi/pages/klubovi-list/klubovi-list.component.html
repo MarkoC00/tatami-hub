@@ -35,12 +35,12 @@
 
         <div class="info-group">
           <h4 class="info-label">Telefon</h4>
-          <a [href]="'tel:' + klub.kontaktTelefon" class="info-value link">{{ klub.kontaktTelefon }}</a>
+          <a [href]="'tel:' + klub.brojTelefona" class="info-value link">{{ klub.brojTelefona }}</a>
         </div>
 
-        <div class="info-group" *ngIf="klub.predsednik">
+        <div class="info-group" *ngIf="klub.trener">
           <h4 class="info-label">Predsednik</h4>
-          <p class="info-value">{{ klub.predsednik }}</p>
+          <p class="info-value">{{ klub.trener }}</p>
         </div>
       </div>
 

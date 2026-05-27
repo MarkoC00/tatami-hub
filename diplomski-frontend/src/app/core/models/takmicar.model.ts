@@ -1,21 +1,22 @@
 export enum Pol {
-  Muski = 'Muski',
-  Zenski = 'Zenski'
+  muski = 'muski',
+  zenski = 'zenski'
 }
 
 export enum Pojas {
-  Beli = 'Beli',
-  Zuti = 'Zuti',
-  Narandast = 'Narandast',
-  Zeleni = 'Zeleni',
-  Plavi = 'Plavi',
-  Braon = 'Braon',
-  Crni = 'Crni'
+  beli = 'beli',
+  zuti = 'zuti',
+  narandast = 'narandast',
+  zeleni = 'zeleni',
+  plavi = 'plavi',
+  braon = 'braon',
+  crni = 'crni'
 }
 
 export interface ITakmicar {
   id: number;
   klubId: number;
+  klubNaziv?: string;
   ime: string;
   prezime: string;
   datumRodjenja: string | Date;
@@ -27,12 +28,13 @@ export interface ITakmicar {
 export class Takmicar implements ITakmicar {
   id: number = 0;
   klubId: number = 0;
+  klubNaziv?: string;
   ime: string = '';
   prezime: string = '';
   datumRodjenja: string | Date = '';
-  pol: Pol = Pol.Muski;
+  pol: Pol = Pol.muski;
   tezina: number = 0;
-  pojas: Pojas = Pojas.Beli;
+  pojas: Pojas = Pojas.beli;
 
   constructor(data?: Partial<Takmicar>) {
     Object.assign(this, data);

@@ -1,6 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-navbar',
@@ -9,14 +10,10 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.css'
 })
-export class NavbarComponent implements OnInit {
+export class NavbarComponent {
   isMenuOpen = false;
-  isDropdownOpen = false;
 
-  constructor() { }
-
-  ngOnInit(): void {
-  }
+  constructor(public auth: AuthService) {}
 
   toggleMenu(): void {
     this.isMenuOpen = !this.isMenuOpen;
@@ -26,7 +23,8 @@ export class NavbarComponent implements OnInit {
     this.isMenuOpen = false;
   }
 
-  toggleDropdown(): void {
-    this.isDropdownOpen = !this.isDropdownOpen;
+  odjavi(): void {
+    this.auth.logout();
+    this.closeMenu();
   }
 }

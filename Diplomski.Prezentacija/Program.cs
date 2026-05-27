@@ -29,6 +29,7 @@ builder.Services.AddSwaggerGen(opcije =>
 builder.Services.ConfigureHttpJsonOptions(opcije =>
 {
     opcije.SerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter());
+    opcije.SerializerOptions.ReferenceHandler = System.Text.Json.Serialization.ReferenceHandler.IgnoreCycles;
 });
 
 var jwtKljuc = builder.Configuration["Jwt:Kljuc"]!;
@@ -48,6 +49,16 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     });
 
 builder.Services.AddAuthorization();
+
+builder.Services.AddCors(opcije =>
+{
+    opcije.AddDefaultPolicy(polisa =>
+    {
+        polisa.WithOrigins("http://localhost:4200")
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+    });
+});
 
 var putanjaSqlite = Path.Combine(builder.Environment.ContentRootPath, "diplomski.db");
 var konekcioniString = builder.Configuration.GetConnectionString("DefaultConnection");
@@ -106,6 +117,8 @@ if (app.Environment.IsDevelopment())
     });
 }
 
+app.UseCors();
+
 app.UseAuthentication();
 app.UseAuthorization();
 
@@ -113,6 +126,8 @@ app.MapTestPodaciEndpoints();
 
 app.MapAuthEndpoints();
 app.MapAdminEndpoints();
+
+app.MapStatistikeEndpoints();
 
 app.MapKlubEndpoints();
 app.MapTakmicarEndpoints();

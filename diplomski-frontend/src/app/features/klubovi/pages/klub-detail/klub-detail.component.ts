@@ -2,11 +2,11 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CardComponent } from '../../../../shared/components/card/card.component';
-import { ButtonComponent } from '../../../../shared/components/button/button.component';
 import { LoadingComponent } from '../../../../shared/components/loading/loading.component';
 import { AlertComponent } from '../../../../shared/components/alert/alert.component';
 import { KlubService } from '../../../../core/services/klub.service';
 import { TakmicarService } from '../../../../core/services/takmicar.service';
+import { ToastService } from '../../../../core/services/toast.service';
 import { Klub } from '../../../../core/models/klub.model';
 import { Takmicar } from '../../../../core/models/takmicar.model';
 
@@ -17,7 +17,6 @@ import { Takmicar } from '../../../../core/models/takmicar.model';
     CommonModule,
     RouterLink,
     CardComponent,
-    ButtonComponent,
     LoadingComponent,
     AlertComponent
   ],
@@ -33,7 +32,8 @@ export class KlubDetailComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private klubService: KlubService,
-    private takmicarService: TakmicarService
+    private takmicarService: TakmicarService,
+    private toast: ToastService
   ) { }
 
   ngOnInit(): void {
@@ -65,9 +65,9 @@ export class KlubDetailComponent implements OnInit {
         this.takmicari = takmicari;
         this.loading = false;
       },
-      error: (err) => {
-        console.error('Error loading competitors:', err);
+      error: () => {
         this.loading = false;
+        this.toast.show('Greška pri učitavanju takmičara.', 'error');
       }
     });
   }
