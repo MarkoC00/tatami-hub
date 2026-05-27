@@ -70,9 +70,13 @@
             <label>Telefon:</label>
             <p><a [href]="'tel:' + turnir.kontaktTelefon">{{ turnir.kontaktTelefon }}</a></p>
           </div>
-          <div class="info-item" *ngIf="turnir.kontenzacija">
-            <label>Kontenzacija:</label>
-            <p>{{ turnir.kontenzacija }}</p>
+          <div class="info-item" *ngIf="turnir.kontenzacijaPojedinacne > 0">
+            <label>Kotizacija pojedinačne:</label>
+            <p>{{ turnir.kontenzacijaPojedinacne }} {{ turnir.valuta }}</p>
+          </div>
+          <div class="info-item" *ngIf="turnir.kontenzacijaEkipne > 0">
+            <label>Kotizacija ekipne:</label>
+            <p>{{ turnir.kontenzacijaEkipne }} {{ turnir.valuta }}</p>
           </div>
         </div>
       </app-card>

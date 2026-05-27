@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { SrpskiValidatori } from '../../core/validators/srpski-validatori';
@@ -34,8 +34,6 @@ type Tab = 'klub' | 'takmicari' | 'turniri' | 'prijavljeni';
   styleUrl: './moj-klub.component.css'
 })
 export class MojKlubComponent implements OnInit {
-  @ViewChild('formKartica') formKartica?: ElementRef;
-
   aktivniTab: Tab = 'klub';
   StatusTurnira = StatusTurnira;
 
@@ -194,7 +192,11 @@ export class MojKlubComponent implements OnInit {
     this.takmicarZaUredjivanje = t;
     this.prikaziFormTakmicara = true;
     this.greskaTakmicara = '';
-    setTimeout(() => this.formKartica?.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'start' }), 0);
+  }
+
+  zatvoriModalTakmicara(): void {
+    this.prikaziFormTakmicara = false;
+    this.takmicarZaUredjivanje = undefined;
   }
 
   sacuvajTakmicara(podaci: ITakmicar): void {

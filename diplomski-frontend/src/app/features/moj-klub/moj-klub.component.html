@@ -150,24 +150,12 @@
     <div *ngIf="aktivniTab === 'takmicari'" class="tab-panel">
       <div class="panel-header">
         <h2>Takmičari kluba</h2>
-        <button class="btn btn-primary btn-sm" (click)="dodajTakmicara()" *ngIf="!prikaziFormTakmicara">
+        <button class="btn btn-primary btn-sm" (click)="dodajTakmicara()">
           + Dodaj takmičara
         </button>
       </div>
 
       <app-alert *ngIf="greskaTakmicara" type="error">{{ greskaTakmicara }}</app-alert>
-
-      <div *ngIf="prikaziFormTakmicara" class="form-card" #formKartica>
-        <h3 class="form-card-title">
-          {{ takmicarZaUredjivanje ? 'Izmeni takmičara' : 'Novi takmičar' }}
-        </h3>
-        <app-takmicar-form
-          [takmicar]="takmicarZaUredjivanje"
-          [klubId]="auth.klubId()!"
-          (sacuvano)="sacuvajTakmicara($event)"
-          (otkazano)="prikaziFormTakmicara = false; takmicarZaUredjivanje = undefined">
-        </app-takmicar-form>
-      </div>
 
       <div *ngIf="ucitavanjeTakmicara" class="loading-wrap">
         <app-loading message="Učitavanje takmičara..."></app-loading>
@@ -193,7 +181,7 @@
         </div>
       </div>
 
-      <div *ngIf="!ucitavanjeTakmicara && takmicari.length === 0 && !prikaziFormTakmicara" class="empty-state">
+      <div *ngIf="!ucitavanjeTakmicara && takmicari.length === 0" class="empty-state">
         <p>Nemate registrovanih takmičara. Dodajte prvog!</p>
       </div>
     </div>
@@ -315,5 +303,21 @@
       </div>
     </div>
 
+  </div>
+
+  <!-- ── Modal: Takmičar form ──────────────────── -->
+  <div *ngIf="prikaziFormTakmicara" class="modal-overlay" (click)="zatvoriModalTakmicara()">
+    <div class="modal-box" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>{{ takmicarZaUredjivanje ? 'Izmeni takmičara' : 'Novi takmičar' }}</h3>
+        <button class="modal-close" (click)="zatvoriModalTakmicara()">✕</button>
+      </div>
+      <app-takmicar-form
+        [takmicar]="takmicarZaUredjivanje"
+        [klubId]="auth.klubId()!"
+        (sacuvano)="sacuvajTakmicara($event)"
+        (otkazano)="zatvoriModalTakmicara()">
+      </app-takmicar-form>
+    </div>
   </div>
 </div>
