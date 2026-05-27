@@ -167,8 +167,8 @@ namespace Diplomski.Infrastruktura.Podaci
                     int range = (maxDate - minDate).Days;
                     DateTime datumRodjenja = minDate.AddDays(random.Next(range));
 
-                    // Weight between 40kg and 120kg
-                    decimal tezina = (decimal)(40 + random.NextDouble() * 80);
+                    // Weight between 40kg and 120kg, rounded to 2 decimals
+                    decimal tezina = Math.Round((decimal)(40 + random.NextDouble() * 80), 2);
 
                     takmicari.Add(new Takmicar
                     {

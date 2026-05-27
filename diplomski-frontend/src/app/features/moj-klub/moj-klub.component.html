@@ -157,7 +157,7 @@
 
       <app-alert *ngIf="greskaTakmicara" type="error">{{ greskaTakmicara }}</app-alert>
 
-      <div *ngIf="prikaziFormTakmicara" class="form-card">
+      <div *ngIf="prikaziFormTakmicara" class="form-card" #formKartica>
         <h3 class="form-card-title">
           {{ takmicarZaUredjivanje ? 'Izmeni takmičara' : 'Novi takmičar' }}
         </h3>

@@ -289,7 +289,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 5,
                             Pol = 0,
                             Prezime = "Dragić",
-                            Tezina = 61.0074140229297m
+                            Tezina = 61.01m
                         },
                         new
                         {
@@ -300,7 +300,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Slobodanović",
-                            Tezina = 60.5857118314997m
+                            Tezina = 60.59m
                         },
                         new
                         {
@@ -311,7 +311,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Petrović",
-                            Tezina = 42.8255053995296m
+                            Tezina = 42.83m
                         },
                         new
                         {
@@ -322,7 +322,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Ivanović",
-                            Tezina = 96.4121704066229m
+                            Tezina = 96.41m
                         },
                         new
                         {
@@ -333,7 +333,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Bojanić",
-                            Tezina = 112.497020770096m
+                            Tezina = 112.50m
                         },
                         new
                         {
@@ -344,7 +344,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Marković",
-                            Tezina = 86.6528229260132m
+                            Tezina = 86.65m
                         },
                         new
                         {
@@ -355,7 +355,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Zoranović",
-                            Tezina = 70.7658953362917m
+                            Tezina = 70.77m
                         },
                         new
                         {
@@ -366,7 +366,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Slobodanović",
-                            Tezina = 49.2141097081891m
+                            Tezina = 49.21m
                         },
                         new
                         {
@@ -377,7 +377,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Veljković",
-                            Tezina = 43.559868560899m
+                            Tezina = 43.56m
                         },
                         new
                         {
@@ -388,7 +388,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Nikolić",
-                            Tezina = 90.2770913626426m
+                            Tezina = 90.28m
                         },
                         new
                         {
@@ -399,7 +399,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Stefanović",
-                            Tezina = 97.4539795412933m
+                            Tezina = 97.45m
                         },
                         new
                         {
@@ -410,7 +410,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Slobodanović",
-                            Tezina = 81.0796991181931m
+                            Tezina = 81.08m
                         },
                         new
                         {
@@ -421,7 +421,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 5,
                             Pol = 0,
                             Prezime = "Marković",
-                            Tezina = 45.1018476882492m
+                            Tezina = 45.10m
                         },
                         new
                         {
@@ -432,7 +432,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Šaš",
-                            Tezina = 70.0266353553285m
+                            Tezina = 70.03m
                         },
                         new
                         {
@@ -443,7 +443,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Ivanović",
-                            Tezina = 103.382902174901m
+                            Tezina = 103.38m
                         },
                         new
                         {
@@ -454,7 +454,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Šaš",
-                            Tezina = 98.8084121694828m
+                            Tezina = 98.81m
                         },
                         new
                         {
@@ -465,7 +465,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Stefanović",
-                            Tezina = 52.9890244887159m
+                            Tezina = 52.99m
                         },
                         new
                         {
@@ -476,7 +476,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Slobodanović",
-                            Tezina = 50.7754860496034m
+                            Tezina = 50.78m
                         },
                         new
                         {
@@ -487,7 +487,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Milošević",
-                            Tezina = 93.7634634476916m
+                            Tezina = 93.76m
                         },
                         new
                         {
@@ -498,7 +498,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Milošević",
-                            Tezina = 41.9373616212687m
+                            Tezina = 41.94m
                         },
                         new
                         {
@@ -509,7 +509,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Petrović",
-                            Tezina = 43.0784392371208m
+                            Tezina = 43.08m
                         },
                         new
                         {
@@ -520,7 +520,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Anić",
-                            Tezina = 49.7114678144974m
+                            Tezina = 49.71m
                         },
                         new
                         {
@@ -531,7 +531,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Slobodanović",
-                            Tezina = 40.7233808192999m
+                            Tezina = 40.72m
                         },
                         new
                         {
@@ -542,7 +542,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 1,
                             Prezime = "Petrović",
-                            Tezina = 107.623057657677m
+                            Tezina = 107.62m
                         },
                         new
                         {
@@ -553,7 +553,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Veljković",
-                            Tezina = 63.781132709133m
+                            Tezina = 63.78m
                         },
                         new
                         {
@@ -564,7 +564,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Milošević",
-                            Tezina = 102.530970602544m
+                            Tezina = 102.53m
                         },
                         new
                         {
@@ -575,7 +575,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Stefanović",
-                            Tezina = 84.4968554212231m
+                            Tezina = 84.50m
                         },
                         new
                         {
@@ -586,7 +586,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Aleksić",
-                            Tezina = 75.5931345911664m
+                            Tezina = 75.59m
                         },
                         new
                         {
@@ -597,7 +597,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Radovanović",
-                            Tezina = 104.826935150114m
+                            Tezina = 104.83m
                         },
                         new
                         {
@@ -608,7 +608,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Ivanović",
-                            Tezina = 97.6079777523912m
+                            Tezina = 97.61m
                         },
                         new
                         {
@@ -619,7 +619,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 7,
                             Pol = 1,
                             Prezime = "Anić",
-                            Tezina = 117.1120858179m
+                            Tezina = 117.11m
                         },
                         new
                         {
@@ -630,7 +630,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Radovanović",
-                            Tezina = 115.394585614742m
+                            Tezina = 115.39m
                         },
                         new
                         {
@@ -641,7 +641,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Aleksić",
-                            Tezina = 104.343361102204m
+                            Tezina = 104.34m
                         },
                         new
                         {
@@ -652,7 +652,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Ivanović",
-                            Tezina = 58.2808705504429m
+                            Tezina = 58.28m
                         },
                         new
                         {
@@ -663,7 +663,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Nikolić",
-                            Tezina = 110.407431083921m
+                            Tezina = 110.41m
                         },
                         new
                         {
@@ -674,7 +674,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Nikolić",
-                            Tezina = 117.535381800279m
+                            Tezina = 117.54m
                         },
                         new
                         {
@@ -685,7 +685,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Veljković",
-                            Tezina = 96.6635531823447m
+                            Tezina = 96.66m
                         },
                         new
                         {
@@ -696,7 +696,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Dragić",
-                            Tezina = 56.034298621134m
+                            Tezina = 56.03m
                         },
                         new
                         {
@@ -707,7 +707,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Ivanović",
-                            Tezina = 44.1839581374936m
+                            Tezina = 44.18m
                         },
                         new
                         {
@@ -718,7 +718,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 7,
                             Pol = 0,
                             Prezime = "Ivanović",
-                            Tezina = 61.6528200458981m
+                            Tezina = 61.65m
                         },
                         new
                         {
@@ -729,7 +729,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Slobodanović",
-                            Tezina = 119.946965426182m
+                            Tezina = 119.95m
                         },
                         new
                         {
@@ -740,7 +740,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Ivanović",
-                            Tezina = 87.4441595596467m
+                            Tezina = 87.44m
                         },
                         new
                         {
@@ -751,7 +751,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Anić",
-                            Tezina = 110.451544854069m
+                            Tezina = 110.45m
                         },
                         new
                         {
@@ -762,7 +762,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Šaš",
-                            Tezina = 63.8682467974109m
+                            Tezina = 63.87m
                         },
                         new
                         {
@@ -773,7 +773,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 7,
                             Pol = 0,
                             Prezime = "Nikolić",
-                            Tezina = 92.4418252950729m
+                            Tezina = 92.44m
                         },
                         new
                         {
@@ -784,7 +784,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 5,
                             Pol = 0,
                             Prezime = "Slobodanović",
-                            Tezina = 67.2640798367858m
+                            Tezina = 67.26m
                         },
                         new
                         {
@@ -795,7 +795,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Dragić",
-                            Tezina = 67.5101437920286m
+                            Tezina = 67.51m
                         },
                         new
                         {
@@ -806,7 +806,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Veljković",
-                            Tezina = 93.2159694904536m
+                            Tezina = 93.22m
                         },
                         new
                         {
@@ -817,7 +817,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Stefanović",
-                            Tezina = 68.1052904706939m
+                            Tezina = 68.11m
                         },
                         new
                         {
@@ -828,7 +828,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Ivanović",
-                            Tezina = 91.515621715931m
+                            Tezina = 91.52m
                         },
                         new
                         {
@@ -839,7 +839,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Veljković",
-                            Tezina = 91.3493616373042m
+                            Tezina = 91.35m
                         },
                         new
                         {
@@ -850,7 +850,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Veljković",
-                            Tezina = 74.282268413474m
+                            Tezina = 74.28m
                         },
                         new
                         {
@@ -861,7 +861,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Radovanović",
-                            Tezina = 72.9092430849137m
+                            Tezina = 72.91m
                         },
                         new
                         {
@@ -872,7 +872,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Petrović",
-                            Tezina = 83.2326384835097m
+                            Tezina = 83.23m
                         },
                         new
                         {
@@ -883,7 +883,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 7,
                             Pol = 1,
                             Prezime = "Radovanović",
-                            Tezina = 76.1214494500875m
+                            Tezina = 76.12m
                         },
                         new
                         {
@@ -894,7 +894,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Marković",
-                            Tezina = 73.6124443419336m
+                            Tezina = 73.61m
                         },
                         new
                         {
@@ -905,7 +905,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 1,
                             Prezime = "Marković",
-                            Tezina = 76.9033326007907m
+                            Tezina = 76.90m
                         },
                         new
                         {
@@ -916,7 +916,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Nikolić",
-                            Tezina = 55.0723536382766m
+                            Tezina = 55.07m
                         },
                         new
                         {
@@ -927,7 +927,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 7,
                             Pol = 0,
                             Prezime = "Milošević",
-                            Tezina = 56.6737225356855m
+                            Tezina = 56.67m
                         },
                         new
                         {
@@ -938,7 +938,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 1,
                             Prezime = "Veljković",
-                            Tezina = 80.4041502440368m
+                            Tezina = 80.40m
                         },
                         new
                         {
@@ -949,7 +949,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Šaš",
-                            Tezina = 113.558408875744m
+                            Tezina = 113.56m
                         },
                         new
                         {
@@ -960,7 +960,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Ivanović",
-                            Tezina = 48.7564297061211m
+                            Tezina = 48.76m
                         },
                         new
                         {
@@ -971,7 +971,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Petrović",
-                            Tezina = 106.170050905165m
+                            Tezina = 106.17m
                         },
                         new
                         {
@@ -982,7 +982,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Anić",
-                            Tezina = 63.0756097766923m
+                            Tezina = 63.08m
                         },
                         new
                         {
@@ -993,7 +993,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Veljković",
-                            Tezina = 82.4312828306254m
+                            Tezina = 82.43m
                         },
                         new
                         {
@@ -1004,7 +1004,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 1,
                             Prezime = "Šaš",
-                            Tezina = 111.185468095907m
+                            Tezina = 111.19m
                         },
                         new
                         {
@@ -1015,7 +1015,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Slobodanović",
-                            Tezina = 115.323309821693m
+                            Tezina = 115.32m
                         },
                         new
                         {
@@ -1026,7 +1026,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Slobodanović",
-                            Tezina = 107.83116038322m
+                            Tezina = 107.83m
                         },
                         new
                         {
@@ -1037,7 +1037,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 7,
                             Pol = 1,
                             Prezime = "Zoranović",
-                            Tezina = 75.5088083983906m
+                            Tezina = 75.51m
                         },
                         new
                         {
@@ -1048,7 +1048,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 7,
                             Pol = 0,
                             Prezime = "Zoranović",
-                            Tezina = 86.0264814114321m
+                            Tezina = 86.03m
                         },
                         new
                         {
@@ -1059,7 +1059,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 3,
                             Pol = 1,
                             Prezime = "Zoranović",
-                            Tezina = 108.005172045904m
+                            Tezina = 108.01m
                         },
                         new
                         {
@@ -1070,7 +1070,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 7,
                             Pol = 0,
                             Prezime = "Anić",
-                            Tezina = 80.990037266626m
+                            Tezina = 80.99m
                         },
                         new
                         {
@@ -1081,7 +1081,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Veljković",
-                            Tezina = 50.3710154119744m
+                            Tezina = 50.37m
                         },
                         new
                         {
@@ -1092,7 +1092,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Ivanović",
-                            Tezina = 70.5843233832085m
+                            Tezina = 70.58m
                         },
                         new
                         {
@@ -1103,7 +1103,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Milošević",
-                            Tezina = 89.5155648372674m
+                            Tezina = 89.52m
                         },
                         new
                         {
@@ -1114,7 +1114,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 7,
                             Pol = 0,
                             Prezime = "Šaš",
-                            Tezina = 110.533809508446m
+                            Tezina = 110.53m
                         },
                         new
                         {
@@ -1125,7 +1125,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Nikolić",
-                            Tezina = 109.778355839559m
+                            Tezina = 109.78m
                         },
                         new
                         {
@@ -1136,7 +1136,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 1,
                             Prezime = "Zoranović",
-                            Tezina = 111.185734007128m
+                            Tezina = 111.19m
                         },
                         new
                         {
@@ -1147,7 +1147,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Veljković",
-                            Tezina = 76.7764673925826m
+                            Tezina = 76.78m
                         },
                         new
                         {
@@ -1158,7 +1158,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Stefanović",
-                            Tezina = 51.2226238526509m
+                            Tezina = 51.22m
                         },
                         new
                         {
@@ -1169,7 +1169,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 5,
                             Pol = 0,
                             Prezime = "Dragić",
-                            Tezina = 77.4795975710636m
+                            Tezina = 77.48m
                         },
                         new
                         {
@@ -1180,7 +1180,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 7,
                             Pol = 0,
                             Prezime = "Slobodanović",
-                            Tezina = 105.156268470528m
+                            Tezina = 105.16m
                         },
                         new
                         {
@@ -1191,7 +1191,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Stefanović",
-                            Tezina = 84.2936601696041m
+                            Tezina = 84.29m
                         },
                         new
                         {
@@ -1202,7 +1202,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Aleksić",
-                            Tezina = 88.2707250715563m
+                            Tezina = 88.27m
                         },
                         new
                         {
@@ -1213,7 +1213,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Zoranović",
-                            Tezina = 77.8431169864922m
+                            Tezina = 77.84m
                         },
                         new
                         {
@@ -1224,7 +1224,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 3,
                             Pol = 1,
                             Prezime = "Anić",
-                            Tezina = 97.7082046017554m
+                            Tezina = 97.71m
                         },
                         new
                         {
@@ -1235,7 +1235,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 1,
                             Prezime = "Milošević",
-                            Tezina = 90.3587253626244m
+                            Tezina = 90.36m
                         },
                         new
                         {
@@ -1246,7 +1246,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Stefanović",
-                            Tezina = 62.0238971812762m
+                            Tezina = 62.02m
                         },
                         new
                         {
@@ -1257,7 +1257,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Anić",
-                            Tezina = 57.9686638424027m
+                            Tezina = 57.97m
                         },
                         new
                         {
@@ -1268,7 +1268,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Šaš",
-                            Tezina = 75.3062592611212m
+                            Tezina = 75.31m
                         },
                         new
                         {
@@ -1279,7 +1279,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Ivanović",
-                            Tezina = 93.722955535037m
+                            Tezina = 93.72m
                         },
                         new
                         {
@@ -1290,7 +1290,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Radovanović",
-                            Tezina = 109.411488766508m
+                            Tezina = 109.41m
                         },
                         new
                         {
@@ -1301,7 +1301,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Stefanović",
-                            Tezina = 61.5471301700674m
+                            Tezina = 61.55m
                         },
                         new
                         {
@@ -1312,7 +1312,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Ivanović",
-                            Tezina = 90.1677416498622m
+                            Tezina = 90.17m
                         },
                         new
                         {
@@ -1323,7 +1323,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Bojanić",
-                            Tezina = 85.3880632507559m
+                            Tezina = 85.39m
                         },
                         new
                         {
@@ -1334,7 +1334,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Marković",
-                            Tezina = 63.3274133984593m
+                            Tezina = 63.33m
                         },
                         new
                         {
@@ -1345,7 +1345,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Zoranović",
-                            Tezina = 104.014462485916m
+                            Tezina = 104.01m
                         },
                         new
                         {
@@ -1356,7 +1356,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Ivanović",
-                            Tezina = 43.8321510347687m
+                            Tezina = 43.83m
                         },
                         new
                         {
@@ -1367,7 +1367,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Anić",
-                            Tezina = 110.745568122131m
+                            Tezina = 110.75m
                         },
                         new
                         {
@@ -1378,7 +1378,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Nikolić",
-                            Tezina = 79.2577732164682m
+                            Tezina = 79.26m
                         },
                         new
                         {
@@ -1389,7 +1389,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Dragić",
-                            Tezina = 73.251884446131m
+                            Tezina = 73.25m
                         },
                         new
                         {
@@ -1400,7 +1400,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Bojanić",
-                            Tezina = 41.2134164204883m
+                            Tezina = 41.21m
                         },
                         new
                         {
@@ -1411,7 +1411,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Nikolić",
-                            Tezina = 43.0089018880431m
+                            Tezina = 43.01m
                         },
                         new
                         {
@@ -1422,7 +1422,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 7,
                             Pol = 0,
                             Prezime = "Nikolić",
-                            Tezina = 117.436979113816m
+                            Tezina = 117.44m
                         },
                         new
                         {
@@ -1433,7 +1433,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Veljković",
-                            Tezina = 45.083197916431m
+                            Tezina = 45.08m
                         },
                         new
                         {
@@ -1444,7 +1444,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Nikolić",
-                            Tezina = 65.4005195691253m
+                            Tezina = 65.40m
                         },
                         new
                         {
@@ -1455,7 +1455,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Ivanović",
-                            Tezina = 40.5161039161105m
+                            Tezina = 40.52m
                         },
                         new
                         {
@@ -1466,7 +1466,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Radovanović",
-                            Tezina = 86.965758710618m
+                            Tezina = 86.97m
                         },
                         new
                         {
@@ -1477,7 +1477,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 3,
                             Pol = 1,
                             Prezime = "Ivanović",
-                            Tezina = 77.8661979166168m
+                            Tezina = 77.87m
                         },
                         new
                         {
@@ -1488,7 +1488,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Marković",
-                            Tezina = 115.721064207946m
+                            Tezina = 115.72m
                         },
                         new
                         {
@@ -1499,7 +1499,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Anić",
-                            Tezina = 83.0615307218682m
+                            Tezina = 83.06m
                         },
                         new
                         {
@@ -1510,7 +1510,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Aleksić",
-                            Tezina = 53.4636258396616m
+                            Tezina = 53.46m
                         },
                         new
                         {
@@ -1521,7 +1521,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Marković",
-                            Tezina = 116.114329470375m
+                            Tezina = 116.11m
                         },
                         new
                         {
@@ -1532,7 +1532,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Anić",
-                            Tezina = 47.9646104238763m
+                            Tezina = 47.96m
                         },
                         new
                         {
@@ -1543,7 +1543,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Šaš",
-                            Tezina = 119.172578714403m
+                            Tezina = 119.17m
                         },
                         new
                         {
@@ -1554,7 +1554,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Nikolić",
-                            Tezina = 46.1491309134984m
+                            Tezina = 46.15m
                         },
                         new
                         {
@@ -1565,7 +1565,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Bojanić",
-                            Tezina = 102.284531622326m
+                            Tezina = 102.28m
                         },
                         new
                         {
@@ -1576,7 +1576,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Slobodanović",
-                            Tezina = 79.1929947394845m
+                            Tezina = 79.19m
                         },
                         new
                         {
@@ -1587,7 +1587,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Bojanić",
-                            Tezina = 51.0127861476563m
+                            Tezina = 51.01m
                         },
                         new
                         {
@@ -1598,7 +1598,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Anić",
-                            Tezina = 97.1605790300111m
+                            Tezina = 97.16m
                         },
                         new
                         {
@@ -1609,7 +1609,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 7,
                             Pol = 1,
                             Prezime = "Radovanović",
-                            Tezina = 104.715745367443m
+                            Tezina = 104.72m
                         },
                         new
                         {
@@ -1620,7 +1620,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Aleksić",
-                            Tezina = 106.774897196691m
+                            Tezina = 106.77m
                         },
                         new
                         {
@@ -1631,7 +1631,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 7,
                             Pol = 0,
                             Prezime = "Slobodanović",
-                            Tezina = 88.6153860616569m
+                            Tezina = 88.62m
                         },
                         new
                         {
@@ -1642,7 +1642,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 7,
                             Pol = 0,
                             Prezime = "Stefanović",
-                            Tezina = 81.9379548923755m
+                            Tezina = 81.94m
                         },
                         new
                         {
@@ -1653,7 +1653,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Marković",
-                            Tezina = 101.328050038464m
+                            Tezina = 101.33m
                         },
                         new
                         {
@@ -1664,7 +1664,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Šaš",
-                            Tezina = 102.580588042075m
+                            Tezina = 102.58m
                         },
                         new
                         {
@@ -1675,7 +1675,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 5,
                             Pol = 0,
                             Prezime = "Zoranović",
-                            Tezina = 42.8161711258889m
+                            Tezina = 42.82m
                         },
                         new
                         {
@@ -1686,7 +1686,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 5,
                             Pol = 0,
                             Prezime = "Bojanić",
-                            Tezina = 97.5115884735769m
+                            Tezina = 97.51m
                         },
                         new
                         {
@@ -1697,7 +1697,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 3,
                             Pol = 1,
                             Prezime = "Anić",
-                            Tezina = 68.1168572735586m
+                            Tezina = 68.12m
                         },
                         new
                         {
@@ -1708,7 +1708,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Veljković",
-                            Tezina = 59.2458935544108m
+                            Tezina = 59.25m
                         },
                         new
                         {
@@ -1719,7 +1719,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Radovanović",
-                            Tezina = 47.1356612104623m
+                            Tezina = 47.14m
                         },
                         new
                         {
@@ -1730,7 +1730,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 5,
                             Pol = 0,
                             Prezime = "Milošević",
-                            Tezina = 79.7483149355968m
+                            Tezina = 79.75m
                         },
                         new
                         {
@@ -1741,7 +1741,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Stefanović",
-                            Tezina = 64.8351536806836m
+                            Tezina = 64.84m
                         },
                         new
                         {
@@ -1752,7 +1752,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Aleksić",
-                            Tezina = 52.3728434799113m
+                            Tezina = 52.37m
                         },
                         new
                         {
@@ -1763,7 +1763,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 1,
                             Prezime = "Zoranović",
-                            Tezina = 70.7423765355453m
+                            Tezina = 70.74m
                         },
                         new
                         {
@@ -1774,7 +1774,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 1,
                             Prezime = "Anić",
-                            Tezina = 58.4504431199517m
+                            Tezina = 58.45m
                         },
                         new
                         {
@@ -1785,7 +1785,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Ivanović",
-                            Tezina = 119.671394154276m
+                            Tezina = 119.67m
                         },
                         new
                         {
@@ -1796,7 +1796,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 1,
                             Prezime = "Petrović",
-                            Tezina = 60.2987181862345m
+                            Tezina = 60.30m
                         },
                         new
                         {
@@ -1807,7 +1807,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Ivanović",
-                            Tezina = 76.772833297389m
+                            Tezina = 76.77m
                         },
                         new
                         {
@@ -1818,7 +1818,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Dragić",
-                            Tezina = 113.05506366913m
+                            Tezina = 113.06m
                         },
                         new
                         {
@@ -1829,7 +1829,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Zoranović",
-                            Tezina = 94.7415198640626m
+                            Tezina = 94.74m
                         },
                         new
                         {
@@ -1840,7 +1840,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Slobodanović",
-                            Tezina = 48.9137642872118m
+                            Tezina = 48.91m
                         },
                         new
                         {
@@ -1851,7 +1851,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Nikolić",
-                            Tezina = 94.5312548682705m
+                            Tezina = 94.53m
                         },
                         new
                         {
@@ -1862,7 +1862,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Slobodanović",
-                            Tezina = 68.8290900498764m
+                            Tezina = 68.83m
                         },
                         new
                         {
@@ -1873,7 +1873,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Šaš",
-                            Tezina = 88.6892989132038m
+                            Tezina = 88.69m
                         },
                         new
                         {
@@ -1884,7 +1884,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 1,
                             Prezime = "Slobodanović",
-                            Tezina = 109.028146820622m
+                            Tezina = 109.03m
                         },
                         new
                         {
@@ -1895,7 +1895,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Nikolić",
-                            Tezina = 107.688184002269m
+                            Tezina = 107.69m
                         },
                         new
                         {
@@ -1906,7 +1906,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Radovanović",
-                            Tezina = 91.5489174293116m
+                            Tezina = 91.55m
                         },
                         new
                         {
@@ -1917,7 +1917,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Anić",
-                            Tezina = 93.6543025326236m
+                            Tezina = 93.65m
                         },
                         new
                         {
@@ -1928,7 +1928,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 7,
                             Pol = 0,
                             Prezime = "Stefanović",
-                            Tezina = 80.8571659591315m
+                            Tezina = 80.86m
                         },
                         new
                         {
@@ -1939,7 +1939,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Slobodanović",
-                            Tezina = 47.90852185707m
+                            Tezina = 47.91m
                         },
                         new
                         {
@@ -1950,7 +1950,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Radovanović",
-                            Tezina = 49.4565543203878m
+                            Tezina = 49.46m
                         },
                         new
                         {
@@ -1961,7 +1961,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Stefanović",
-                            Tezina = 112.950764742191m
+                            Tezina = 112.95m
                         },
                         new
                         {
@@ -1972,7 +1972,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Ivanović",
-                            Tezina = 106.508996294117m
+                            Tezina = 106.51m
                         },
                         new
                         {
@@ -1983,7 +1983,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Šaš",
-                            Tezina = 111.429702933612m
+                            Tezina = 111.43m
                         },
                         new
                         {
@@ -1994,7 +1994,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Dragić",
-                            Tezina = 106.808446490582m
+                            Tezina = 106.81m
                         },
                         new
                         {
@@ -2005,7 +2005,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Anić",
-                            Tezina = 99.9199677537754m
+                            Tezina = 99.92m
                         },
                         new
                         {
@@ -2016,7 +2016,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 7,
                             Pol = 0,
                             Prezime = "Nikolić",
-                            Tezina = 104.480452046022m
+                            Tezina = 104.48m
                         },
                         new
                         {
@@ -2027,7 +2027,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 7,
                             Pol = 0,
                             Prezime = "Radovanović",
-                            Tezina = 110.608137431838m
+                            Tezina = 110.61m
                         },
                         new
                         {
@@ -2038,7 +2038,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Dragić",
-                            Tezina = 111.838725652471m
+                            Tezina = 111.84m
                         },
                         new
                         {
@@ -2049,7 +2049,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 3,
                             Pol = 1,
                             Prezime = "Aleksić",
-                            Tezina = 41.5501663841075m
+                            Tezina = 41.55m
                         },
                         new
                         {
@@ -2060,7 +2060,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Milošević",
-                            Tezina = 110.392310279604m
+                            Tezina = 110.39m
                         },
                         new
                         {
@@ -2071,7 +2071,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Zoranović",
-                            Tezina = 77.5396058138179m
+                            Tezina = 77.54m
                         },
                         new
                         {
@@ -2082,7 +2082,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Radovanović",
-                            Tezina = 84.860422743885m
+                            Tezina = 84.86m
                         },
                         new
                         {
@@ -2093,7 +2093,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 3,
                             Pol = 1,
                             Prezime = "Slobodanović",
-                            Tezina = 98.9518363303281m
+                            Tezina = 98.95m
                         },
                         new
                         {
@@ -2104,7 +2104,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 7,
                             Pol = 1,
                             Prezime = "Aleksić",
-                            Tezina = 65.1747948421048m
+                            Tezina = 65.17m
                         },
                         new
                         {
@@ -2115,7 +2115,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Stefanović",
-                            Tezina = 64.7866078954128m
+                            Tezina = 64.79m
                         },
                         new
                         {
@@ -2126,7 +2126,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Nikolić",
-                            Tezina = 51.4166053065176m
+                            Tezina = 51.42m
                         },
                         new
                         {
@@ -2137,7 +2137,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 7,
                             Pol = 0,
                             Prezime = "Šaš",
-                            Tezina = 56.7582584623053m
+                            Tezina = 56.76m
                         },
                         new
                         {
@@ -2148,7 +2148,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Petrović",
-                            Tezina = 70.8952241534811m
+                            Tezina = 70.90m
                         },
                         new
                         {
@@ -2159,7 +2159,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Nikolić",
-                            Tezina = 108.305830987313m
+                            Tezina = 108.31m
                         },
                         new
                         {
@@ -2170,7 +2170,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Šaš",
-                            Tezina = 102.135106801118m
+                            Tezina = 102.14m
                         },
                         new
                         {
@@ -2181,7 +2181,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 7,
                             Pol = 0,
                             Prezime = "Veljković",
-                            Tezina = 45.8926370767377m
+                            Tezina = 45.89m
                         },
                         new
                         {
@@ -2192,7 +2192,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Anić",
-                            Tezina = 98.9456039569087m
+                            Tezina = 98.95m
                         },
                         new
                         {
@@ -2203,7 +2203,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Nikolić",
-                            Tezina = 91.630892628632m
+                            Tezina = 91.63m
                         },
                         new
                         {
@@ -2214,7 +2214,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Ivanović",
-                            Tezina = 103.503948554166m
+                            Tezina = 103.50m
                         },
                         new
                         {
@@ -2225,7 +2225,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Zoranović",
-                            Tezina = 81.4675785421709m
+                            Tezina = 81.47m
                         },
                         new
                         {
@@ -2236,7 +2236,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Veljković",
-                            Tezina = 92.939499566769m
+                            Tezina = 92.94m
                         },
                         new
                         {
@@ -2247,7 +2247,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Stefanović",
-                            Tezina = 81.3174364535685m
+                            Tezina = 81.32m
                         },
                         new
                         {
@@ -2258,7 +2258,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Bojanić",
-                            Tezina = 114.286080670676m
+                            Tezina = 114.29m
                         },
                         new
                         {
@@ -2269,7 +2269,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 3,
                             Pol = 1,
                             Prezime = "Petrović",
-                            Tezina = 86.8697393531304m
+                            Tezina = 86.87m
                         },
                         new
                         {
@@ -2280,7 +2280,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Zoranović",
-                            Tezina = 88.502234019573m
+                            Tezina = 88.50m
                         },
                         new
                         {
@@ -2291,7 +2291,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Petrović",
-                            Tezina = 65.6305350110077m
+                            Tezina = 65.63m
                         },
                         new
                         {
@@ -2302,7 +2302,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Nikolić",
-                            Tezina = 114.17016755518m
+                            Tezina = 114.17m
                         },
                         new
                         {
@@ -2313,7 +2313,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Stefanović",
-                            Tezina = 100.888274377626m
+                            Tezina = 100.89m
                         },
                         new
                         {
@@ -2324,7 +2324,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Šaš",
-                            Tezina = 116.683884894794m
+                            Tezina = 116.68m
                         },
                         new
                         {
@@ -2335,7 +2335,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 3,
                             Pol = 1,
                             Prezime = "Veljković",
-                            Tezina = 110.570366378208m
+                            Tezina = 110.57m
                         },
                         new
                         {
@@ -2346,7 +2346,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Milošević",
-                            Tezina = 67.0902742571618m
+                            Tezina = 67.09m
                         },
                         new
                         {
@@ -2357,7 +2357,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Bojanić",
-                            Tezina = 107.878220224696m
+                            Tezina = 107.88m
                         },
                         new
                         {
@@ -2368,7 +2368,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Dragić",
-                            Tezina = 95.7810312769288m
+                            Tezina = 95.78m
                         },
                         new
                         {
@@ -2379,7 +2379,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 7,
                             Pol = 0,
                             Prezime = "Nikolić",
-                            Tezina = 49.3252302377137m
+                            Tezina = 49.33m
                         },
                         new
                         {
@@ -2390,7 +2390,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Ivanović",
-                            Tezina = 100.104864789222m
+                            Tezina = 100.10m
                         },
                         new
                         {
@@ -2401,7 +2401,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 1,
                             Prezime = "Ivanović",
-                            Tezina = 101.803537039926m
+                            Tezina = 101.80m
                         },
                         new
                         {
@@ -2412,7 +2412,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Petrović",
-                            Tezina = 96.5385077411954m
+                            Tezina = 96.54m
                         },
                         new
                         {
@@ -2423,7 +2423,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Slobodanović",
-                            Tezina = 60.194887043999m
+                            Tezina = 60.19m
                         },
                         new
                         {
@@ -2434,7 +2434,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Aleksić",
-                            Tezina = 48.4953286538344m
+                            Tezina = 48.50m
                         },
                         new
                         {
@@ -2445,7 +2445,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Dragić",
-                            Tezina = 117.459831646392m
+                            Tezina = 117.46m
                         },
                         new
                         {
@@ -2456,7 +2456,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Nikolić",
-                            Tezina = 44.8482802905367m
+                            Tezina = 44.85m
                         },
                         new
                         {
@@ -2467,7 +2467,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Ivanović",
-                            Tezina = 77.7019005071846m
+                            Tezina = 77.70m
                         },
                         new
                         {
@@ -2478,7 +2478,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Milošević",
-                            Tezina = 98.4476642210258m
+                            Tezina = 98.45m
                         },
                         new
                         {
@@ -2489,7 +2489,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Zoranović",
-                            Tezina = 71.158196232821m
+                            Tezina = 71.16m
                         },
                         new
                         {
@@ -2500,7 +2500,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Nikolić",
-                            Tezina = 73.446844757277m
+                            Tezina = 73.45m
                         },
                         new
                         {
@@ -2511,7 +2511,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 7,
                             Pol = 0,
                             Prezime = "Zoranović",
-                            Tezina = 97.4744966148746m
+                            Tezina = 97.47m
                         },
                         new
                         {
@@ -2522,7 +2522,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Bojanić",
-                            Tezina = 51.0380055806777m
+                            Tezina = 51.04m
                         },
                         new
                         {
@@ -2533,7 +2533,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Šaš",
-                            Tezina = 116.291622294249m
+                            Tezina = 116.29m
                         },
                         new
                         {
@@ -2544,7 +2544,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 5,
                             Pol = 0,
                             Prezime = "Slobodanović",
-                            Tezina = 99.1306291423415m
+                            Tezina = 99.13m
                         },
                         new
                         {
@@ -2555,7 +2555,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Anić",
-                            Tezina = 40.851020664373m
+                            Tezina = 40.85m
                         },
                         new
                         {
@@ -2566,7 +2566,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Aleksić",
-                            Tezina = 46.2539412482893m
+                            Tezina = 46.25m
                         },
                         new
                         {
@@ -2577,7 +2577,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Bojanić",
-                            Tezina = 57.5731026090556m
+                            Tezina = 57.57m
                         },
                         new
                         {
@@ -2588,7 +2588,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Radovanović",
-                            Tezina = 47.7342244646206m
+                            Tezina = 47.73m
                         },
                         new
                         {
@@ -2599,7 +2599,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 7,
                             Pol = 1,
                             Prezime = "Bojanić",
-                            Tezina = 114.400902015344m
+                            Tezina = 114.40m
                         },
                         new
                         {
@@ -2610,7 +2610,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Dragić",
-                            Tezina = 71.7859689666824m
+                            Tezina = 71.79m
                         },
                         new
                         {
@@ -2621,7 +2621,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 7,
                             Pol = 1,
                             Prezime = "Anić",
-                            Tezina = 47.7206688037704m
+                            Tezina = 47.72m
                         },
                         new
                         {
@@ -2632,7 +2632,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Ivanović",
-                            Tezina = 100.63297621004m
+                            Tezina = 100.63m
                         },
                         new
                         {
@@ -2643,7 +2643,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Petrović",
-                            Tezina = 64.8404000442663m
+                            Tezina = 64.84m
                         },
                         new
                         {
@@ -2654,7 +2654,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Aleksić",
-                            Tezina = 88.1940072626779m
+                            Tezina = 88.19m
                         },
                         new
                         {
@@ -2665,7 +2665,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Petrović",
-                            Tezina = 62.4422940343815m
+                            Tezina = 62.44m
                         },
                         new
                         {
@@ -2676,7 +2676,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Milošević",
-                            Tezina = 51.7602505962179m
+                            Tezina = 51.76m
                         },
                         new
                         {
@@ -2687,7 +2687,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Zoranović",
-                            Tezina = 43.2377515748319m
+                            Tezina = 43.24m
                         },
                         new
                         {
@@ -2698,7 +2698,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 7,
                             Pol = 0,
                             Prezime = "Slobodanović",
-                            Tezina = 84.8437199950422m
+                            Tezina = 84.84m
                         },
                         new
                         {
@@ -2709,7 +2709,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 1,
                             Prezime = "Milošević",
-                            Tezina = 49.7766902343261m
+                            Tezina = 49.78m
                         },
                         new
                         {
@@ -2720,7 +2720,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Radovanović",
-                            Tezina = 94.835985775495m
+                            Tezina = 94.84m
                         },
                         new
                         {
@@ -2731,7 +2731,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Stefanović",
-                            Tezina = 115.805195158257m
+                            Tezina = 115.81m
                         },
                         new
                         {
@@ -2742,7 +2742,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Ivanović",
-                            Tezina = 52.4806170596185m
+                            Tezina = 52.48m
                         },
                         new
                         {
@@ -2753,7 +2753,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 5,
                             Pol = 0,
                             Prezime = "Aleksić",
-                            Tezina = 67.0703754700117m
+                            Tezina = 67.07m
                         },
                         new
                         {
@@ -2764,7 +2764,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 7,
                             Pol = 0,
                             Prezime = "Aleksić",
-                            Tezina = 67.2034859411435m
+                            Tezina = 67.20m
                         },
                         new
                         {
@@ -2775,7 +2775,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Bojanić",
-                            Tezina = 62.1215077965155m
+                            Tezina = 62.12m
                         },
                         new
                         {
@@ -2786,7 +2786,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Slobodanović",
-                            Tezina = 59.711205521464m
+                            Tezina = 59.71m
                         },
                         new
                         {
@@ -2797,7 +2797,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 7,
                             Pol = 1,
                             Prezime = "Zoranović",
-                            Tezina = 74.773844235937m
+                            Tezina = 74.77m
                         },
                         new
                         {
@@ -2808,7 +2808,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Slobodanović",
-                            Tezina = 91.3729330018968m
+                            Tezina = 91.37m
                         },
                         new
                         {
@@ -2819,7 +2819,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 3,
                             Pol = 1,
                             Prezime = "Petrović",
-                            Tezina = 55.4239961204231m
+                            Tezina = 55.42m
                         },
                         new
                         {
@@ -2830,7 +2830,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Dragić",
-                            Tezina = 118.64267028805m
+                            Tezina = 118.64m
                         },
                         new
                         {
@@ -2841,7 +2841,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Veljković",
-                            Tezina = 89.3942271030481m
+                            Tezina = 89.39m
                         },
                         new
                         {
@@ -2852,7 +2852,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Zoranović",
-                            Tezina = 62.7570183681124m
+                            Tezina = 62.76m
                         },
                         new
                         {
@@ -2863,7 +2863,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 7,
                             Pol = 1,
                             Prezime = "Anić",
-                            Tezina = 117.439554481506m
+                            Tezina = 117.44m
                         },
                         new
                         {
@@ -2874,7 +2874,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Marković",
-                            Tezina = 40.6760683658887m
+                            Tezina = 40.68m
                         },
                         new
                         {
@@ -2885,7 +2885,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Stefanović",
-                            Tezina = 69.1020404310441m
+                            Tezina = 69.10m
                         },
                         new
                         {
@@ -2896,7 +2896,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Stefanović",
-                            Tezina = 97.7030873567346m
+                            Tezina = 97.70m
                         },
                         new
                         {
@@ -2907,7 +2907,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 7,
                             Pol = 0,
                             Prezime = "Slobodanović",
-                            Tezina = 72.0919134989809m
+                            Tezina = 72.09m
                         },
                         new
                         {
@@ -2918,7 +2918,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Veljković",
-                            Tezina = 117.522267027536m
+                            Tezina = 117.52m
                         },
                         new
                         {
@@ -2929,7 +2929,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Petrović",
-                            Tezina = 67.2188719116239m
+                            Tezina = 67.22m
                         },
                         new
                         {
@@ -2940,7 +2940,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Radovanović",
-                            Tezina = 62.5306790054453m
+                            Tezina = 62.53m
                         },
                         new
                         {
@@ -2951,7 +2951,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Stefanović",
-                            Tezina = 73.3943938246902m
+                            Tezina = 73.39m
                         },
                         new
                         {
@@ -2962,7 +2962,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 7,
                             Pol = 1,
                             Prezime = "Ivanović",
-                            Tezina = 41.3919356471821m
+                            Tezina = 41.39m
                         },
                         new
                         {
@@ -2973,7 +2973,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Milošević",
-                            Tezina = 61.5483819048611m
+                            Tezina = 61.55m
                         },
                         new
                         {
@@ -2984,7 +2984,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 1,
                             Prezime = "Anić",
-                            Tezina = 114.69176288447m
+                            Tezina = 114.69m
                         },
                         new
                         {
@@ -2995,7 +2995,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 3,
                             Pol = 1,
                             Prezime = "Šaš",
-                            Tezina = 67.5757639238498m
+                            Tezina = 67.58m
                         },
                         new
                         {
@@ -3006,7 +3006,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Slobodanović",
-                            Tezina = 94.9952594074398m
+                            Tezina = 95.00m
                         },
                         new
                         {
@@ -3017,7 +3017,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Milošević",
-                            Tezina = 67.2548060991125m
+                            Tezina = 67.25m
                         },
                         new
                         {
@@ -3028,7 +3028,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Marković",
-                            Tezina = 61.7615214836604m
+                            Tezina = 61.76m
                         },
                         new
                         {
@@ -3039,7 +3039,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Marković",
-                            Tezina = 80.639748815745m
+                            Tezina = 80.64m
                         },
                         new
                         {
@@ -3050,7 +3050,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Milošević",
-                            Tezina = 114.479225387089m
+                            Tezina = 114.48m
                         },
                         new
                         {
@@ -3061,7 +3061,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 7,
                             Pol = 0,
                             Prezime = "Marković",
-                            Tezina = 113.873366338142m
+                            Tezina = 113.87m
                         },
                         new
                         {
@@ -3072,7 +3072,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Stefanović",
-                            Tezina = 73.2386726668284m
+                            Tezina = 73.24m
                         },
                         new
                         {
@@ -3083,7 +3083,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Zoranović",
-                            Tezina = 113.797451068553m
+                            Tezina = 113.80m
                         },
                         new
                         {
@@ -3094,7 +3094,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Milošević",
-                            Tezina = 42.9194084195976m
+                            Tezina = 42.92m
                         },
                         new
                         {
@@ -3105,7 +3105,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Radovanović",
-                            Tezina = 103.316343232671m
+                            Tezina = 103.32m
                         },
                         new
                         {
@@ -3116,7 +3116,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Radovanović",
-                            Tezina = 74.5053721752508m
+                            Tezina = 74.51m
                         },
                         new
                         {
@@ -3127,7 +3127,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 1,
                             Prezime = "Petrović",
-                            Tezina = 49.372203130914m
+                            Tezina = 49.37m
                         },
                         new
                         {
@@ -3138,7 +3138,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Bojanić",
-                            Tezina = 65.4821769266772m
+                            Tezina = 65.48m
                         },
                         new
                         {
@@ -3149,7 +3149,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Dragić",
-                            Tezina = 104.5948494154m
+                            Tezina = 104.59m
                         },
                         new
                         {
@@ -3160,7 +3160,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Anić",
-                            Tezina = 66.1874894174689m
+                            Tezina = 66.19m
                         },
                         new
                         {
@@ -3171,7 +3171,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Petrović",
-                            Tezina = 40.5428876730348m
+                            Tezina = 40.54m
                         },
                         new
                         {
@@ -3182,7 +3182,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Slobodanović",
-                            Tezina = 109.617526638143m
+                            Tezina = 109.62m
                         },
                         new
                         {
@@ -3193,7 +3193,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 7,
                             Pol = 1,
                             Prezime = "Nikolić",
-                            Tezina = 83.0450592763m
+                            Tezina = 83.05m
                         },
                         new
                         {
@@ -3204,7 +3204,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Marković",
-                            Tezina = 74.4774051171157m
+                            Tezina = 74.48m
                         },
                         new
                         {
@@ -3215,7 +3215,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Petrović",
-                            Tezina = 107.800662474614m
+                            Tezina = 107.80m
                         },
                         new
                         {
@@ -3226,7 +3226,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Veljković",
-                            Tezina = 89.5551796488255m
+                            Tezina = 89.56m
                         },
                         new
                         {
@@ -3237,7 +3237,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Milošević",
-                            Tezina = 79.1077362555581m
+                            Tezina = 79.11m
                         },
                         new
                         {
@@ -3248,7 +3248,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 7,
                             Pol = 1,
                             Prezime = "Šaš",
-                            Tezina = 97.8173199192701m
+                            Tezina = 97.82m
                         },
                         new
                         {
@@ -3259,7 +3259,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Ivanović",
-                            Tezina = 52.6096409245439m
+                            Tezina = 52.61m
                         },
                         new
                         {
@@ -3270,7 +3270,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 7,
                             Pol = 0,
                             Prezime = "Aleksić",
-                            Tezina = 98.4088366005611m
+                            Tezina = 98.41m
                         },
                         new
                         {
@@ -3281,7 +3281,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Šaš",
-                            Tezina = 43.5513804124442m
+                            Tezina = 43.55m
                         },
                         new
                         {
@@ -3292,7 +3292,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Zoranović",
-                            Tezina = 84.1235843133757m
+                            Tezina = 84.12m
                         },
                         new
                         {
@@ -3303,7 +3303,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Radovanović",
-                            Tezina = 105.704575472374m
+                            Tezina = 105.70m
                         },
                         new
                         {
@@ -3314,7 +3314,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Anić",
-                            Tezina = 46.4513269469381m
+                            Tezina = 46.45m
                         },
                         new
                         {
@@ -3325,7 +3325,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Zoranović",
-                            Tezina = 94.2677777140717m
+                            Tezina = 94.27m
                         },
                         new
                         {
@@ -3336,7 +3336,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Nikolić",
-                            Tezina = 52.0995218735652m
+                            Tezina = 52.10m
                         },
                         new
                         {
@@ -3347,7 +3347,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 3,
                             Pol = 1,
                             Prezime = "Marković",
-                            Tezina = 102.669102094448m
+                            Tezina = 102.67m
                         },
                         new
                         {
@@ -3358,7 +3358,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Dragić",
-                            Tezina = 101.062173909071m
+                            Tezina = 101.06m
                         },
                         new
                         {
@@ -3369,7 +3369,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Petrović",
-                            Tezina = 67.3999484383501m
+                            Tezina = 67.40m
                         },
                         new
                         {
@@ -3380,7 +3380,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Ivanović",
-                            Tezina = 82.8880483856835m
+                            Tezina = 82.89m
                         },
                         new
                         {
@@ -3391,7 +3391,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Veljković",
-                            Tezina = 117.451719379729m
+                            Tezina = 117.45m
                         },
                         new
                         {
@@ -3402,7 +3402,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 5,
                             Pol = 0,
                             Prezime = "Šaš",
-                            Tezina = 116.153469046649m
+                            Tezina = 116.15m
                         },
                         new
                         {
@@ -3413,7 +3413,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Zoranović",
-                            Tezina = 59.8609320166804m
+                            Tezina = 59.86m
                         },
                         new
                         {
@@ -3424,7 +3424,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Slobodanović",
-                            Tezina = 52.068899428504m
+                            Tezina = 52.07m
                         },
                         new
                         {
@@ -3435,7 +3435,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Aleksić",
-                            Tezina = 51.0549553162674m
+                            Tezina = 51.05m
                         },
                         new
                         {
@@ -3446,7 +3446,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Radovanović",
-                            Tezina = 81.2524484290054m
+                            Tezina = 81.25m
                         },
                         new
                         {
@@ -3457,7 +3457,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Šaš",
-                            Tezina = 45.6473738726449m
+                            Tezina = 45.65m
                         },
                         new
                         {
@@ -3468,7 +3468,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 5,
                             Pol = 0,
                             Prezime = "Dragić",
-                            Tezina = 102.542195610023m
+                            Tezina = 102.54m
                         },
                         new
                         {
@@ -3479,7 +3479,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Aleksić",
-                            Tezina = 102.784511476189m
+                            Tezina = 102.78m
                         },
                         new
                         {
@@ -3490,7 +3490,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Radovanović",
-                            Tezina = 117.9612255832m
+                            Tezina = 117.96m
                         },
                         new
                         {
@@ -3501,7 +3501,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Nikolić",
-                            Tezina = 56.8612212766247m
+                            Tezina = 56.86m
                         },
                         new
                         {
@@ -3512,7 +3512,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Anić",
-                            Tezina = 110.656535323084m
+                            Tezina = 110.66m
                         },
                         new
                         {
@@ -3523,7 +3523,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Nikolić",
-                            Tezina = 88.2966169939826m
+                            Tezina = 88.30m
                         },
                         new
                         {
@@ -3534,7 +3534,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 7,
                             Pol = 1,
                             Prezime = "Aleksić",
-                            Tezina = 119.5992498843m
+                            Tezina = 119.60m
                         },
                         new
                         {
@@ -3545,7 +3545,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Zoranović",
-                            Tezina = 97.4245085089582m
+                            Tezina = 97.42m
                         },
                         new
                         {
@@ -3556,7 +3556,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Zoranović",
-                            Tezina = 61.6001218285412m
+                            Tezina = 61.60m
                         },
                         new
                         {
@@ -3567,7 +3567,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 3,
                             Pol = 1,
                             Prezime = "Dragić",
-                            Tezina = 74.2819337706463m
+                            Tezina = 74.28m
                         },
                         new
                         {
@@ -3578,7 +3578,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Stefanović",
-                            Tezina = 86.9069869289673m
+                            Tezina = 86.91m
                         },
                         new
                         {
@@ -3589,7 +3589,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Nikolić",
-                            Tezina = 94.1556568323428m
+                            Tezina = 94.16m
                         },
                         new
                         {
@@ -3600,7 +3600,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Anić",
-                            Tezina = 59.1155651673281m
+                            Tezina = 59.12m
                         },
                         new
                         {
@@ -3611,7 +3611,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 3,
                             Pol = 1,
                             Prezime = "Radovanović",
-                            Tezina = 68.4793308137354m
+                            Tezina = 68.48m
                         },
                         new
                         {
@@ -3622,7 +3622,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Aleksić",
-                            Tezina = 101.054164013385m
+                            Tezina = 101.05m
                         },
                         new
                         {
@@ -3633,7 +3633,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 3,
                             Pol = 1,
                             Prezime = "Aleksić",
-                            Tezina = 44.8086997889023m
+                            Tezina = 44.81m
                         },
                         new
                         {
@@ -3644,7 +3644,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 3,
                             Pol = 1,
                             Prezime = "Radovanović",
-                            Tezina = 41.6744155444551m
+                            Tezina = 41.67m
                         },
                         new
                         {
@@ -3655,7 +3655,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Bojanić",
-                            Tezina = 83.8834756817126m
+                            Tezina = 83.88m
                         },
                         new
                         {
@@ -3666,7 +3666,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 7,
                             Pol = 1,
                             Prezime = "Dragić",
-                            Tezina = 90.7605488089661m
+                            Tezina = 90.76m
                         },
                         new
                         {
@@ -3677,7 +3677,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 1,
                             Prezime = "Ivanović",
-                            Tezina = 61.6961956870259m
+                            Tezina = 61.70m
                         },
                         new
                         {
@@ -3688,7 +3688,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Nikolić",
-                            Tezina = 50.7117142950705m
+                            Tezina = 50.71m
                         },
                         new
                         {
@@ -3699,7 +3699,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 3,
                             Pol = 1,
                             Prezime = "Radovanović",
-                            Tezina = 119.689873531316m
+                            Tezina = 119.69m
                         },
                         new
                         {
@@ -3710,7 +3710,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Anić",
-                            Tezina = 43.8830487075648m
+                            Tezina = 43.88m
                         },
                         new
                         {
@@ -3721,7 +3721,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Zoranović",
-                            Tezina = 74.0466157132977m
+                            Tezina = 74.05m
                         },
                         new
                         {
@@ -3732,7 +3732,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 1,
                             Prezime = "Nikolić",
-                            Tezina = 43.4298168511269m
+                            Tezina = 43.43m
                         },
                         new
                         {
@@ -3743,7 +3743,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Stefanović",
-                            Tezina = 113.798586276266m
+                            Tezina = 113.80m
                         },
                         new
                         {
@@ -3754,7 +3754,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Veljković",
-                            Tezina = 112.501219544793m
+                            Tezina = 112.50m
                         },
                         new
                         {
@@ -3765,7 +3765,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Dragić",
-                            Tezina = 101.865509516497m
+                            Tezina = 101.87m
                         },
                         new
                         {
@@ -3776,7 +3776,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Anić",
-                            Tezina = 58.5026174497337m
+                            Tezina = 58.50m
                         },
                         new
                         {
@@ -3787,7 +3787,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Marković",
-                            Tezina = 84.5839556514211m
+                            Tezina = 84.58m
                         },
                         new
                         {
@@ -3798,7 +3798,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Veljković",
-                            Tezina = 109.746157596701m
+                            Tezina = 109.75m
                         },
                         new
                         {
@@ -3809,7 +3809,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Radovanović",
-                            Tezina = 116.617912387763m
+                            Tezina = 116.62m
                         },
                         new
                         {
@@ -3820,7 +3820,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Zoranović",
-                            Tezina = 54.6332114630533m
+                            Tezina = 54.63m
                         },
                         new
                         {
@@ -3831,7 +3831,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Ivanović",
-                            Tezina = 46.7414074795048m
+                            Tezina = 46.74m
                         },
                         new
                         {
@@ -3842,7 +3842,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Slobodanović",
-                            Tezina = 109.683703477347m
+                            Tezina = 109.68m
                         },
                         new
                         {
@@ -3853,7 +3853,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Veljković",
-                            Tezina = 63.5344867890396m
+                            Tezina = 63.53m
                         },
                         new
                         {
@@ -3864,7 +3864,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Bojanić",
-                            Tezina = 99.4363872238604m
+                            Tezina = 99.44m
                         },
                         new
                         {
@@ -3875,7 +3875,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 7,
                             Pol = 1,
                             Prezime = "Radovanović",
-                            Tezina = 111.641544882041m
+                            Tezina = 111.64m
                         },
                         new
                         {
@@ -3886,7 +3886,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 7,
                             Pol = 1,
                             Prezime = "Aleksić",
-                            Tezina = 74.2075158814935m
+                            Tezina = 74.21m
                         },
                         new
                         {
@@ -3897,7 +3897,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Veljković",
-                            Tezina = 116.749121172702m
+                            Tezina = 116.75m
                         },
                         new
                         {
@@ -3908,7 +3908,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 5,
                             Pol = 0,
                             Prezime = "Ivanović",
-                            Tezina = 43.7693146633773m
+                            Tezina = 43.77m
                         },
                         new
                         {
@@ -3919,7 +3919,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Marković",
-                            Tezina = 99.3246722125097m
+                            Tezina = 99.32m
                         },
                         new
                         {
@@ -3930,7 +3930,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Šaš",
-                            Tezina = 64.9244264256789m
+                            Tezina = 64.92m
                         },
                         new
                         {
@@ -3941,7 +3941,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Milošević",
-                            Tezina = 45.5174327667418m
+                            Tezina = 45.52m
                         },
                         new
                         {
@@ -3952,7 +3952,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 7,
                             Pol = 1,
                             Prezime = "Šaš",
-                            Tezina = 72.0803886801379m
+                            Tezina = 72.08m
                         },
                         new
                         {
@@ -3963,7 +3963,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 1,
                             Prezime = "Ivanović",
-                            Tezina = 57.113364309591m
+                            Tezina = 57.11m
                         },
                         new
                         {
@@ -3974,7 +3974,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Slobodanović",
-                            Tezina = 116.749725116766m
+                            Tezina = 116.75m
                         },
                         new
                         {
@@ -3985,7 +3985,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Stefanović",
-                            Tezina = 43.7504862266362m
+                            Tezina = 43.75m
                         },
                         new
                         {
@@ -3996,7 +3996,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 7,
                             Pol = 0,
                             Prezime = "Marković",
-                            Tezina = 51.7058748806388m
+                            Tezina = 51.71m
                         },
                         new
                         {
@@ -4007,7 +4007,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Aleksić",
-                            Tezina = 61.9743814794227m
+                            Tezina = 61.97m
                         },
                         new
                         {
@@ -4018,7 +4018,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Stefanović",
-                            Tezina = 46.961399059259m
+                            Tezina = 46.96m
                         },
                         new
                         {
@@ -4029,7 +4029,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Anić",
-                            Tezina = 100.379358856184m
+                            Tezina = 100.38m
                         },
                         new
                         {
@@ -4040,7 +4040,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Anić",
-                            Tezina = 114.197525342087m
+                            Tezina = 114.20m
                         },
                         new
                         {
@@ -4051,7 +4051,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Slobodanović",
-                            Tezina = 94.0064502013877m
+                            Tezina = 94.01m
                         },
                         new
                         {
@@ -4062,7 +4062,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Milošević",
-                            Tezina = 88.1627245471639m
+                            Tezina = 88.16m
                         },
                         new
                         {
@@ -4073,7 +4073,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 3,
                             Pol = 1,
                             Prezime = "Petrović",
-                            Tezina = 51.4708147251377m
+                            Tezina = 51.47m
                         },
                         new
                         {
@@ -4084,7 +4084,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Milošević",
-                            Tezina = 74.8744276328359m
+                            Tezina = 74.87m
                         },
                         new
                         {
@@ -4095,7 +4095,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Šaš",
-                            Tezina = 105.294511646635m
+                            Tezina = 105.29m
                         },
                         new
                         {
@@ -4106,7 +4106,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Dragić",
-                            Tezina = 96.9201171290689m
+                            Tezina = 96.92m
                         },
                         new
                         {
@@ -4117,7 +4117,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Šaš",
-                            Tezina = 53.8557694544344m
+                            Tezina = 53.86m
                         },
                         new
                         {
@@ -4128,7 +4128,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 3,
                             Pol = 1,
                             Prezime = "Zoranović",
-                            Tezina = 92.9672270887379m
+                            Tezina = 92.97m
                         },
                         new
                         {
@@ -4139,7 +4139,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Šaš",
-                            Tezina = 113.198899809829m
+                            Tezina = 113.20m
                         },
                         new
                         {
@@ -4150,7 +4150,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Petrović",
-                            Tezina = 98.5413408552023m
+                            Tezina = 98.54m
                         },
                         new
                         {
@@ -4161,7 +4161,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 1,
                             Prezime = "Nikolić",
-                            Tezina = 73.7295640044518m
+                            Tezina = 73.73m
                         },
                         new
                         {
@@ -4172,7 +4172,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Veljković",
-                            Tezina = 43.2664189130377m
+                            Tezina = 43.27m
                         },
                         new
                         {
@@ -4183,7 +4183,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Veljković",
-                            Tezina = 119.153329170846m
+                            Tezina = 119.15m
                         },
                         new
                         {
@@ -4194,7 +4194,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Slobodanović",
-                            Tezina = 97.3166159807316m
+                            Tezina = 97.32m
                         },
                         new
                         {
@@ -4205,7 +4205,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Aleksić",
-                            Tezina = 59.5823266448371m
+                            Tezina = 59.58m
                         },
                         new
                         {
@@ -4216,7 +4216,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Veljković",
-                            Tezina = 81.7592364371564m
+                            Tezina = 81.76m
                         },
                         new
                         {
@@ -4227,7 +4227,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Radovanović",
-                            Tezina = 45.2909430513582m
+                            Tezina = 45.29m
                         },
                         new
                         {
@@ -4238,7 +4238,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 3,
                             Pol = 1,
                             Prezime = "Slobodanović",
-                            Tezina = 89.0098405485087m
+                            Tezina = 89.01m
                         },
                         new
                         {
@@ -4249,7 +4249,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Nikolić",
-                            Tezina = 43.4310025737765m
+                            Tezina = 43.43m
                         },
                         new
                         {
@@ -4260,7 +4260,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 7,
                             Pol = 0,
                             Prezime = "Veljković",
-                            Tezina = 62.3131115093423m
+                            Tezina = 62.31m
                         },
                         new
                         {
@@ -4271,7 +4271,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Zoranović",
-                            Tezina = 99.4028143861344m
+                            Tezina = 99.40m
                         },
                         new
                         {
@@ -4282,7 +4282,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Anić",
-                            Tezina = 56.0425135567982m
+                            Tezina = 56.04m
                         },
                         new
                         {
@@ -4293,7 +4293,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Bojanić",
-                            Tezina = 103.771951004757m
+                            Tezina = 103.77m
                         },
                         new
                         {
@@ -4304,7 +4304,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Slobodanović",
-                            Tezina = 58.6952353355918m
+                            Tezina = 58.70m
                         },
                         new
                         {
@@ -4315,7 +4315,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Petrović",
-                            Tezina = 62.2193993731492m
+                            Tezina = 62.22m
                         },
                         new
                         {
@@ -4326,7 +4326,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Milošević",
-                            Tezina = 65.8483824626768m
+                            Tezina = 65.85m
                         },
                         new
                         {
@@ -4337,7 +4337,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 7,
                             Pol = 1,
                             Prezime = "Petrović",
-                            Tezina = 64.1631357111796m
+                            Tezina = 64.16m
                         },
                         new
                         {
@@ -4348,7 +4348,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Bojanić",
-                            Tezina = 63.0186009514232m
+                            Tezina = 63.02m
                         },
                         new
                         {
@@ -4359,7 +4359,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 1,
                             Prezime = "Ivanović",
-                            Tezina = 61.7549238082743m
+                            Tezina = 61.75m
                         },
                         new
                         {
@@ -4370,7 +4370,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 7,
                             Pol = 0,
                             Prezime = "Anić",
-                            Tezina = 53.705950385754m
+                            Tezina = 53.71m
                         },
                         new
                         {
@@ -4381,7 +4381,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Aleksić",
-                            Tezina = 100.502235396068m
+                            Tezina = 100.50m
                         },
                         new
                         {
@@ -4392,7 +4392,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Petrović",
-                            Tezina = 103.633499212392m
+                            Tezina = 103.63m
                         },
                         new
                         {
@@ -4403,7 +4403,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Veljković",
-                            Tezina = 89.869657927132m
+                            Tezina = 89.87m
                         },
                         new
                         {
@@ -4414,7 +4414,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Radovanović",
-                            Tezina = 70.7764074349666m
+                            Tezina = 70.78m
                         },
                         new
                         {
@@ -4425,7 +4425,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Zoranović",
-                            Tezina = 81.7424522162147m
+                            Tezina = 81.74m
                         },
                         new
                         {
@@ -4436,7 +4436,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Radovanović",
-                            Tezina = 63.2045414779356m
+                            Tezina = 63.20m
                         },
                         new
                         {
@@ -4447,7 +4447,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Veljković",
-                            Tezina = 55.7781657650034m
+                            Tezina = 55.78m
                         },
                         new
                         {
@@ -4458,7 +4458,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Šaš",
-                            Tezina = 53.3402221339476m
+                            Tezina = 53.34m
                         },
                         new
                         {
@@ -4469,7 +4469,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 7,
                             Pol = 1,
                             Prezime = "Petrović",
-                            Tezina = 109.150871033385m
+                            Tezina = 109.15m
                         },
                         new
                         {
@@ -4480,7 +4480,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 5,
                             Pol = 0,
                             Prezime = "Stefanović",
-                            Tezina = 46.9588528233389m
+                            Tezina = 46.96m
                         },
                         new
                         {
@@ -4491,7 +4491,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Milošević",
-                            Tezina = 71.09941379684m
+                            Tezina = 71.10m
                         },
                         new
                         {
@@ -4502,7 +4502,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Petrović",
-                            Tezina = 51.9404314513972m
+                            Tezina = 51.94m
                         },
                         new
                         {
@@ -4513,7 +4513,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Milošević",
-                            Tezina = 82.7813957458275m
+                            Tezina = 82.78m
                         },
                         new
                         {
@@ -4524,7 +4524,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Šaš",
-                            Tezina = 118.824334367562m
+                            Tezina = 118.82m
                         },
                         new
                         {
@@ -4535,7 +4535,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Marković",
-                            Tezina = 119.748753756168m
+                            Tezina = 119.75m
                         },
                         new
                         {
@@ -4546,7 +4546,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Bojanić",
-                            Tezina = 69.4911064344883m
+                            Tezina = 69.49m
                         },
                         new
                         {
@@ -4557,7 +4557,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 7,
                             Pol = 1,
                             Prezime = "Nikolić",
-                            Tezina = 85.0034632743352m
+                            Tezina = 85.00m
                         },
                         new
                         {
@@ -4568,7 +4568,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pojas = 2,
                             Pol = 1,
                             Prezime = "Ivanović",
-                            Tezina = 45.9995802519841m
+                            Tezina = 46.00m
                         });
                 });
 
