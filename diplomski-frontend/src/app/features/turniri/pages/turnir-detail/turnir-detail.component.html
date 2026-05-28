@@ -180,26 +180,46 @@
       </div>
 
       <ng-container *ngIf="zreb.kategorije.length > 0">
-        <!-- Category tab strip -->
+        <!-- Level 1: Discipline type + print button -->
+        <div class="tip-selector">
+          <ng-container *ngIf="dostupniTipovi.length > 1">
+            <button class="tip-btn" [class.active]="izabraniTip === 'borbe'" (click)="odaberiTip('borbe')">Borbe</button>
+            <button class="tip-btn" [class.active]="izabraniTip === 'kate'" (click)="odaberiTip('kate')">Kate</button>
+          </ng-container>
+          <div class="tip-spacer"></div>
+          <button class="stampaj-btn" [disabled]="!mozeDaStampa()" (click)="stampajRaspored()">🖨 Štampaj raspored</button>
+        </div>
+
+        <!-- Level 2: Age group -->
+        <div *ngIf="dostupneUzrasneGrupe.length > 1" class="uzrast-tabs">
+          <button *ngFor="let grupa of dostupneUzrasneGrupe"
+            class="uzrast-tab"
+            [class.active]="grupa === izabranaUzrasnaGrupa"
+            (click)="odaberiUzrasnuGrupu(grupa)">
+            {{ grupa }}
+          </button>
+        </div>
+
+        <!-- Level 3: Specific category strip -->
         <div class="kategorija-tabs">
-          <button *ngFor="let kat of zreb.kategorije"
+          <button *ngFor="let kat of filtriranjeKategorije"
             class="kat-tab"
             [class.active]="kat.id === izabranaKategorijaId"
             (click)="odaberiKategoriju(kat.id)">
-            {{ kat.naziv }}
+            {{ kratakNaziv(kat.naziv) }}
             <span class="kat-tab-count">{{ kat.prijave.length }}</span>
           </button>
         </div>
 
         <!-- Selected category content -->
-        <div *ngIf="izabranaKategorija as kat" class="kategorija-blok">
+        <div *ngIf="izabranaKategorija as kat" class="kategorija-blok" #bracketZona>
           <div class="kategorija-header">
             <h3 class="kategorija-naziv">{{ kat.naziv }}</h3>
             <span class="kategorija-count">{{ kat.prijave.length }} takmičara</span>
           </div>
 
-          <!-- Borbe category: show bracket -->
-          <ng-container *ngIf="jeBorbenaKategorija(kat)">
+          <!-- Bracket view: whenever mecevi exist (borbe and kate both get brackets) -->
+          <ng-container *ngIf="kat.mecevi && kat.mecevi.length > 0">
             <app-bracket
               [mecevi]="kat.mecevi!"
               [isAdmin]="auth.jeAdmin()"
@@ -207,8 +227,8 @@
             </app-bracket>
           </ng-container>
 
-          <!-- Kate category: flat draw list -->
-          <ng-container *ngIf="!jeBorbenaKategorija(kat)">
+          <!-- Flat list: only when no mecevi (e.g. Neraspoređeni) -->
+          <ng-container *ngIf="!kat.mecevi || kat.mecevi.length === 0">
             <ul class="contestants-list">
               <li *ngFor="let p of kat.prijave">
                 <span class="draw-position">{{ p.pozicija }}</span>
