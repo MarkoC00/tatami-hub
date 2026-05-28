@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -10,6 +10,7 @@ import { TurnirService } from '../../../../core/services/turnir.service';
 import { TakmicarService } from '../../../../core/services/takmicar.service';
 import { AuthService } from '../../../../core/services/auth.service';
 import { ToastService } from '../../../../core/services/toast.service';
+import { StampanjeService, StampanjeMeta } from '../../../../core/services/stampanje.service';
 import { Turnir, StatusTurnira, TipPrijave } from '../../../../core/models/turnir.model';
 import { RezultatiZreba, ZrebKategorija } from '../../../../core/models/mec-zrebanja.model';
 import { Takmicar } from '../../../../core/models/takmicar.model';
@@ -33,12 +34,16 @@ export class TurnirDetailComponent implements OnInit {
   turnir: Turnir | null = null;
   zreb: RezultatiZreba | null = null;
   izabranaKategorijaId: number | null = null;
+  izabraniTip: 'borbe' | 'kate' = 'borbe';
+  izabranaUzrasnaGrupa: string | null = null;
   ucitava = false;
   ucitavanjeZreba = false;
   greska = false;
   prikaziZreb = false;
   greskaZreba = '';
   StatusTurnira = StatusTurnira;
+
+  @ViewChild('bracketZona') bracketZona?: ElementRef<HTMLElement>;
 
   ucesnici: any = null;
 
@@ -61,7 +66,8 @@ export class TurnirDetailComponent implements OnInit {
     private turnirService: TurnirService,
     private takmicarService: TakmicarService,
     public auth: AuthService,
-    private toast: ToastService
+    private toast: ToastService,
+    private stampanjeService: StampanjeService
   ) { }
 
   ngOnInit(): void {
@@ -184,7 +190,10 @@ export class TurnirDetailComponent implements OnInit {
         this.zreb = podaci;
         this.prikaziZreb = true;
         this.ucitavanjeZreba = false;
-        this.izabranaKategorijaId = podaci.kategorije[0]?.id ?? null;
+        const prva = podaci.kategorije[0];
+        this.izabraniTip = prva && this.jeBorbenaKategorija(prva) ? 'borbe' : 'kate';
+        this.izabranaUzrasnaGrupa = prva ? this.uzrasnaGrupaIzNaziva(prva.naziv) : null;
+        this.izabranaKategorijaId = prva?.id ?? null;
       },
       error: (err) => {
         this.ucitavanjeZreba = false;
@@ -206,7 +215,56 @@ export class TurnirDetailComponent implements OnInit {
   }
 
   jeBorbenaKategorija(kat: ZrebKategorija): boolean {
-    return kat.mecevi !== null && kat.mecevi !== undefined;
+    const tip = kat.naziv.split('•')[0].trim().toLowerCase();
+    return tip === 'borbe' || tip === 'ekipno borbe';
+  }
+
+  private uzrasnaGrupaIzNaziva(naziv: string): string {
+    return naziv.split('•')[1]?.trim() ?? '';
+  }
+
+  kratakNaziv(naziv: string): string {
+    const deo = naziv.split('•').slice(2).join('•').trim();
+    return deo || naziv;
+  }
+
+  get dostupniTipovi(): ('borbe' | 'kate')[] {
+    if (!this.zreb) return [];
+    const tipovi: ('borbe' | 'kate')[] = [];
+    if (this.zreb.kategorije.some(k => this.jeBorbenaKategorija(k))) tipovi.push('borbe');
+    if (this.zreb.kategorije.some(k => !this.jeBorbenaKategorija(k))) tipovi.push('kate');
+    return tipovi;
+  }
+
+  get dostupneUzrasneGrupe(): string[] {
+    if (!this.zreb) return [];
+    const filtered = this.zreb.kategorije.filter(k =>
+      this.izabraniTip === 'borbe' ? this.jeBorbenaKategorija(k) : !this.jeBorbenaKategorija(k)
+    );
+    return [...new Set(filtered.map(k => this.uzrasnaGrupaIzNaziva(k.naziv)))];
+  }
+
+  get filtriranjeKategorije(): ZrebKategorija[] {
+    if (!this.zreb) return [];
+    return this.zreb.kategorije.filter(k => {
+      const tipOk = this.izabraniTip === 'borbe' ? this.jeBorbenaKategorija(k) : !this.jeBorbenaKategorija(k);
+      const grupaOk = !this.izabranaUzrasnaGrupa || this.uzrasnaGrupaIzNaziva(k.naziv) === this.izabranaUzrasnaGrupa;
+      return tipOk && grupaOk;
+    });
+  }
+
+  odaberiTip(tip: 'borbe' | 'kate'): void {
+    this.izabraniTip = tip;
+    const prvaUGrupi = this.zreb!.kategorije.find(k =>
+      tip === 'borbe' ? this.jeBorbenaKategorija(k) : !this.jeBorbenaKategorija(k)
+    );
+    this.izabranaUzrasnaGrupa = prvaUGrupi ? this.uzrasnaGrupaIzNaziva(prvaUGrupi.naziv) : null;
+    this.izabranaKategorijaId = prvaUGrupi?.id ?? null;
+  }
+
+  odaberiUzrasnuGrupu(grupa: string): void {
+    this.izabranaUzrasnaGrupa = grupa;
+    this.izabranaKategorijaId = this.filtriranjeKategorije[0]?.id ?? null;
   }
 
   onPobednikIzabran(event: { mecId: number; pobednikId: number }, kategorijaId: number): void {
@@ -227,5 +285,24 @@ export class TurnirDetailComponent implements OnInit {
     const datumTurnira = new Date(this.turnir.datumOdrzavanja);
     const diff = datumTurnira.getTime() - now.getTime();
     return Math.ceil(diff / (1000 * 3600 * 24));
+  }
+
+  mozeDaStampa(): boolean {
+    const kat = this.izabranaKategorija;
+    return !!(kat && kat.mecevi && kat.mecevi.length > 0);
+  }
+
+  async stampajRaspored(): Promise<void> {
+    if (!this.bracketZona || !this.turnir || !this.izabranaKategorija) return;
+    const kat = this.izabranaKategorija;
+    const meta: StampanjeMeta = {
+      nazivTurnira: this.turnir.naziv,
+      datum: new Date(this.turnir.datumOdrzavanja).toLocaleDateString('sr-RS'),
+      lokacija: `${this.turnir.mestoOdrzavanja}, ${this.turnir.grad}`,
+      tipKategorije: this.izabraniTip === 'borbe' ? 'Borbe' : 'Kate',
+      nazivKategorije: kat.naziv,
+      brojTakmicara: kat.prijave.length
+    };
+    await this.stampanjeService.stampaj(this.bracketZona.nativeElement, meta);
   }
 }
