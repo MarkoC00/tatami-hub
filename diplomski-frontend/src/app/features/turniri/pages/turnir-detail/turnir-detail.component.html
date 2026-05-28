@@ -187,7 +187,7 @@
             <button class="tip-btn" [class.active]="izabraniTip === 'kate'" (click)="odaberiTip('kate')">Kate</button>
           </ng-container>
           <div class="tip-spacer"></div>
-          <button class="stampaj-btn" [disabled]="!mozeDaStampa()" (click)="stampajRaspored()">🖨 Štampaj raspored</button>
+          <button class="stampaj-btn" [disabled]="!mozeDaStampa()" (click)="stampajRaspored()" aria-label="Štampaj raspored kao PDF">🖨 Štampaj raspored</button>
         </div>
 
         <!-- Level 2: Age group -->
