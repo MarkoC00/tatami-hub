@@ -5,11 +5,13 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CardComponent } from '../../../../shared/components/card/card.component';
 import { LoadingComponent } from '../../../../shared/components/loading/loading.component';
 import { AlertComponent } from '../../../../shared/components/alert/alert.component';
+import { BracketComponent } from '../../components/bracket/bracket.component';
 import { TurnirService } from '../../../../core/services/turnir.service';
 import { TakmicarService } from '../../../../core/services/takmicar.service';
 import { AuthService } from '../../../../core/services/auth.service';
 import { ToastService } from '../../../../core/services/toast.service';
 import { Turnir, StatusTurnira, TipPrijave } from '../../../../core/models/turnir.model';
+import { RezultatiZreba, ZrebKategorija } from '../../../../core/models/mec-zrebanja.model';
 import { Takmicar } from '../../../../core/models/takmicar.model';
 
 @Component({
@@ -21,14 +23,15 @@ import { Takmicar } from '../../../../core/models/takmicar.model';
     RouterLink,
     CardComponent,
     LoadingComponent,
-    AlertComponent
+    AlertComponent,
+    BracketComponent
   ],
   templateUrl: './turnir-detail.component.html',
   styleUrl: './turnir-detail.component.css'
 })
 export class TurnirDetailComponent implements OnInit {
   turnir: Turnir | null = null;
-  podaciZreba: any[] = [];
+  zreb: RezultatiZreba | null = null;
   ucitava = false;
   ucitavanjeZreba = false;
   greska = false;
@@ -177,7 +180,7 @@ export class TurnirDetailComponent implements OnInit {
     this.prikaziZreb = false;
     this.turnirService.uzmiZreb(this.turnir.id).subscribe({
       next: (podaci) => {
-        this.podaciZreba = podaci?.kategorije ?? [];
+        this.zreb = podaci;
         this.prikaziZreb = true;
         this.ucitavanjeZreba = false;
       },
@@ -189,6 +192,22 @@ export class TurnirDetailComponent implements OnInit {
           this.toast.show('Greška pri učitavanju izvlačenja.', 'error');
         }
       }
+    });
+  }
+
+  jeBorbenaKategorija(kat: ZrebKategorija): boolean {
+    return kat.mecevi !== null && kat.mecevi !== undefined;
+  }
+
+  onPobednikIzabran(event: { mecId: number; pobednikId: number }, kategorijaId: number): void {
+    this.turnirService.postavljPobednika(event.mecId, event.pobednikId).subscribe({
+      next: (azuriraniMecevi) => {
+        if (!this.zreb) return;
+        const kat = this.zreb.kategorije.find(k => k.id === kategorijaId);
+        if (kat) kat.mecevi = azuriraniMecevi;
+        this.toast.show('Pobednik je postavljen.', 'success');
+      },
+      error: (err) => this.toast.show(err?.error ?? 'Greška pri postavljanju pobednika.', 'error')
     });
   }
 

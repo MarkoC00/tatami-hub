@@ -175,36 +175,25 @@ namespace Diplomski.Prezentacija.Endpoints
                 return Results.Ok(rezultat);
             }).RequireAuthorization();
 
-            // Draw endpoints — samo Admin
+            // Draw endpoints
             app.MapPost("/turniri/{id:int}/zreb", async (int id, ITurnirServisZrebanja zrebServis) =>
             {
-                var zreb = await zrebServis.NapraviZrebAsync(id);
-                return Results.Ok(zreb);
+                try
+                {
+                    var zreb = await zrebServis.NapraviZrebAsync(id);
+                    return Results.Ok(zreb);
+                }
+                catch (InvalidOperationException ex)
+                {
+                    return Results.BadRequest(ex.Message);
+                }
             }).RequireAuthorization(p => p.RequireRole("Admin"));
 
-            app.MapGet("/turniri/{id:int}/draw", async (int id, IZrebRepozitorijum zrebRepozitorijum) =>
+            app.MapGet("/turniri/{id:int}/draw", async (int id, ITurnirServisZrebanja zrebServis) =>
             {
-                var zreb = await zrebRepozitorijum.DajPoTurniruAsync(id);
-                if (zreb == null) return Results.Ok<object?>(null);
-
-                var dto = new RezultatiZrebaDto
-                {
-                    TurnirId = zreb.TurnirId,
-                    Napravljeno = zreb.NapravljenoU,
-                    Kategorije = zreb.Kategorije?.Select(k => new ZrebKategorijaDto
-                    {
-                        Naziv = k.Naziv,
-                        Prijave = k.Prijave?.OrderBy(p => p.Pozicija).Select(p => new ZrebDto
-                        {
-                            Pozicija = p.Pozicija,
-                            TakmicarId = p.TakmicarId,
-                            Ime = p.Takmicar?.Ime,
-                            Prezime = p.Takmicar?.Prezime
-                        }).ToList() ?? new List<ZrebDto>()
-                    }).ToList() ?? new List<ZrebKategorijaDto>()
-                };
-
-                return Results.Ok(dto);
+                var zreb = await zrebServis.DajZrebAsync(id);
+                if (zreb == null) return Results.NotFound();
+                return Results.Ok(zreb);
             });
 
             app.MapDelete("/turniri/{id:int}/draw", async (int id, IZrebRepozitorijum zrebRepozitorijum) =>
@@ -214,6 +203,33 @@ namespace Diplomski.Prezentacija.Endpoints
                 await zrebRepozitorijum.ObrisiAsync(zreb.Id);
                 await zrebRepozitorijum.SnimiPromeneAsync();
                 return Results.NoContent();
+            }).RequireAuthorization(p => p.RequireRole("Admin"));
+
+            // Set match winner — Admin only
+            app.MapPut("/turniri/mecevi/{mecId:int}/pobednik",
+                async (int mecId, PobednikDto dto, ITurnirServisZrebanja zrebServis) =>
+            {
+                try
+                {
+                    var mecevi = await zrebServis.PostaviPobednikaAsync(mecId, dto.PobednikId);
+                    return Results.Ok(mecevi);
+                }
+                catch (InvalidOperationException ex)
+                {
+                    return Results.BadRequest(ex.Message);
+                }
+            }).RequireAuthorization(p => p.RequireRole("Admin"));
+
+            // Set tournament status — Admin only
+            app.MapPut("/turniri/{id:int}/status",
+                async (int id, StatusDto dto, ITurnirRepozitorijum repozitorijum) =>
+            {
+                var turnir = await repozitorijum.DajPoIdAsync(id);
+                if (turnir == null) return Results.NotFound();
+                turnir.Status = dto.Status;
+                await repozitorijum.AzurirajAsync(turnir);
+                await repozitorijum.SnimiPromeneAsync();
+                return Results.Ok(new { turnir.Id, turnir.Status });
             }).RequireAuthorization(p => p.RequireRole("Admin"));
         }
 
@@ -226,4 +242,7 @@ namespace Diplomski.Prezentacija.Endpoints
             return int.TryParse(vrednost, out var id) ? id : null;
         }
     }
+
+    public record PobednikDto(int PobednikId);
+    public record StatusDto(StatusTurnira Status);
 }

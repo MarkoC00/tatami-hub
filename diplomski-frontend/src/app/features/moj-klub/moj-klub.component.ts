@@ -345,7 +345,8 @@ export class MojKlubComponent implements OnInit {
     const mapa: Record<StatusTurnira, string> = {
       [StatusTurnira.NaCekanju]: 'Na čekanju',
       [StatusTurnira.Aktivan]: 'Odobreno',
-      [StatusTurnira.Odbijen]: 'Odbijeno'
+      [StatusTurnira.Odbijen]: 'Odbijeno',
+      [StatusTurnira.UToku]: 'U toku'
     };
     return mapa[s] ?? s;
   }

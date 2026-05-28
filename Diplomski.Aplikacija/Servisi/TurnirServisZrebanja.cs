@@ -1,3 +1,4 @@
+using Diplomski.Aplikacija.DTOs;
 using Diplomski.Aplikacija.Interfejsi;
 using Diplomski.Domen.Entiteti;
 
@@ -10,30 +11,32 @@ namespace Diplomski.Aplikacija.Servisi
         private readonly ITurnirRepozitorijum _turnirRepozitorijum;
         private readonly IZrebRepozitorijum _zrebRepozitorijum;
         private readonly ISezonaRepozitorijum _sezonaRepozitorijum;
+        private readonly IMecZrebanjaRepozitorijum _mecRepozitorijum;
 
         public TurnirServisZrebanja(
             ITurnirTakmicarRepozitorijum prijaveRepozitorijum,
             ITakmicarRepozitorijum takmicarRepozitorijum,
             ITurnirRepozitorijum turnirRepozitorijum,
             IZrebRepozitorijum zrebRepozitorijum,
-            ISezonaRepozitorijum sezonaRepozitorijum)
+            ISezonaRepozitorijum sezonaRepozitorijum,
+            IMecZrebanjaRepozitorijum mecRepozitorijum)
         {
             _prijaveRepozitorijum = prijaveRepozitorijum;
             _takmicarRepozitorijum = takmicarRepozitorijum;
             _turnirRepozitorijum = turnirRepozitorijum;
             _zrebRepozitorijum = zrebRepozitorijum;
             _sezonaRepozitorijum = sezonaRepozitorijum;
+            _mecRepozitorijum = mecRepozitorijum;
         }
 
-        public async Task<Diplomski.Aplikacija.DTOs.RezultatiZrebaDto> NapraviZrebAsync(int turnirId)
+        public async Task<RezultatiZrebaDto> NapraviZrebAsync(int turnirId)
         {
             var turnir = await _turnirRepozitorijum.DajPoIdAsync(turnirId);
-            if (turnir == null) return new Diplomski.Aplikacija.DTOs.RezultatiZrebaDto();
+            if (turnir == null) return new RezultatiZrebaDto();
 
             if (await _zrebRepozitorijum.PostojiZaTurnirAsync(turnirId))
-                throw new System.InvalidOperationException("Zrebovanje je vec odradjeno za ovaj turnir");
+                throw new InvalidOperationException("Zrebovanje je vec odradjeno za ovaj turnir");
 
-            // Koristi dodeljenu sezonu turnira; ako nije dodeljena, koristi aktivnu sezonu.
             Sezona? sezona;
             if (turnir.SezonaId != null)
                 sezona = await _sezonaRepozitorijum.DajSaKonfiguracijomAsync(turnir.SezonaId.Value);
@@ -43,7 +46,7 @@ namespace Diplomski.Aplikacija.Servisi
                 sezona = aktivna == null ? null : await _sezonaRepozitorijum.DajSaKonfiguracijomAsync(aktivna.Id);
             }
             if (sezona == null)
-                throw new System.InvalidOperationException("Nije pronadjena sezona za turnir. Dodelite sezonu ili aktivirajte jednu sezonu.");
+                throw new InvalidOperationException("Nije pronadjena sezona za turnir. Dodelite sezonu ili aktivirajte jednu sezonu.");
 
             var tip = turnir.TipTakmicenja;
             var uzrasne = sezona.UzrasneKategorije?.ToList() ?? new List<UzrasnaKategorija>();
@@ -58,7 +61,6 @@ namespace Diplomski.Aplikacija.Servisi
                             join t in takmicari on p.TakmicarId equals t.Id
                             select new { Prijava = p, Takmicar = t }).ToList();
 
-            // Naziv kategorije -> lista takmicara
             var rezultat = new Dictionary<string, List<Takmicar>>();
             void Dodaj(string naziv, Takmicar takmicar)
             {
@@ -81,50 +83,74 @@ namespace Diplomski.Aplikacija.Servisi
 
                 var godiste = takmicar.DatumRodjenja.Year;
                 var uzrast = NadjiUzrast(uzrasne, disciplina, godiste);
-                if (uzrast == null)
-                {
-                    Dodaj(neraspodeljeni, takmicar);
-                    continue;
-                }
+                if (uzrast == null) { Dodaj(neraspodeljeni, takmicar); continue; }
 
                 string? naziv = tipPrijave switch
                 {
                     TipPrijave.PojedinacneKate => NazivKataPojedinacno(kataKategorije, uzrast, takmicar),
-                    TipPrijave.EkipnoKate => NazivKataEkipno(kataKategorije, uzrast),
+                    TipPrijave.EkipnoKate      => NazivKataEkipno(kataKategorije, uzrast),
                     TipPrijave.PojedinacneBorbe => NazivBorbePojedinacno(tezinske, uzrast, takmicar),
-                    TipPrijave.EkipnoBorbe => NazivBorbeEkipno(uzrast, takmicar.Pol),
+                    TipPrijave.EkipnoBorbe     => NazivBorbeEkipno(uzrast, takmicar.Pol),
                     _ => null
                 };
 
                 Dodaj(naziv ?? neraspodeljeni, takmicar);
             }
 
-            var slucajan = new Random();
+            var rng = new Random();
             var zreb = new Zreb { TurnirId = turnirId, NapravljenoU = DateTime.UtcNow };
             var kategorije = new List<ZrebKategorija>();
-            var dtoKategorije = new List<Diplomski.Aplikacija.DTOs.ZrebKategorijaDto>();
+            var dtoKategorije = new List<ZrebKategorijaDto>();
 
             foreach (var par in rezultat)
             {
-                var izmesano = par.Value.OrderBy(_ => slucajan.Next()).ToList();
+                var izmesano = par.Value.OrderBy(_ => rng.Next()).ToList();
                 var kategorija = new ZrebKategorija { Naziv = par.Key, Prijave = new List<PrijavaZrebanja>() };
-                var dtoPrijave = new List<Diplomski.Aplikacija.DTOs.ZrebDto>();
+                var dtoPrijave = new List<ZrebDto>();
                 int pozicija = 1;
                 foreach (var takmicar in izmesano)
                 {
                     kategorija.Prijave.Add(new PrijavaZrebanja { TakmicarId = takmicar.Id, Pozicija = pozicija });
-                    dtoPrijave.Add(new Diplomski.Aplikacija.DTOs.ZrebDto { Pozicija = pozicija, TakmicarId = takmicar.Id, Ime = takmicar.Ime, Prezime = takmicar.Prezime });
+                    dtoPrijave.Add(new ZrebDto { Pozicija = pozicija, TakmicarId = takmicar.Id, Ime = takmicar.Ime, Prezime = takmicar.Prezime });
                     pozicija++;
                 }
                 kategorije.Add(kategorija);
-                dtoKategorije.Add(new Diplomski.Aplikacija.DTOs.ZrebKategorijaDto { Naziv = par.Key, Prijave = dtoPrijave });
+                dtoKategorije.Add(new ZrebKategorijaDto { Naziv = par.Key, Prijave = dtoPrijave });
             }
             zreb.Kategorije = kategorije;
 
             await _zrebRepozitorijum.DodajAsync(zreb);
             await _zrebRepozitorijum.SnimiPromeneAsync();
 
-            return new Diplomski.Aplikacija.DTOs.RezultatiZrebaDto
+            // Generate bracket matches for all categories
+            foreach (var kategorija in zreb.Kategorije!)
+            {
+                var prijaveKat = kategorija.Prijave!.OrderBy(p => p.Pozicija).ToList();
+                var mecevi = GenerisiBracketZaKategoriju(kategorija.Id, prijaveKat, rng);
+                if (mecevi.Count > 0)
+                    await _mecRepozitorijum.DodajViseAsync(mecevi);
+            }
+            await _mecRepozitorijum.SnimiPromeneAsync();
+
+            // Populate mecevi into DTO
+            foreach (var dtoKat in dtoKategorije)
+            {
+                var katEntitet = zreb.Kategorije.FirstOrDefault(k => k.Naziv == dtoKat.Naziv);
+                if (katEntitet == null) continue;
+                var mecevi = await _mecRepozitorijum.DajZaKategorijuAsync(katEntitet.Id);
+                dtoKat.Id = katEntitet.Id;
+                dtoKat.Mecevi = mecevi.Select(UMecDto).ToList();
+            }
+            foreach (var dtoKat in dtoKategorije)
+            {
+                if (dtoKat.Id == 0)
+                {
+                    var katEntitet = zreb.Kategorije.FirstOrDefault(k => k.Naziv == dtoKat.Naziv);
+                    if (katEntitet != null) dtoKat.Id = katEntitet.Id;
+                }
+            }
+
+            return new RezultatiZrebaDto
             {
                 TurnirId = turnirId,
                 Napravljeno = zreb.NapravljenoU,
@@ -132,8 +158,300 @@ namespace Diplomski.Aplikacija.Servisi
             };
         }
 
-        // Bira uzrasnu kategoriju za dato godiste: medju kategorijama koje obuhvataju godiste
-        // bira onu sa najvecim GodisteMin (najmladja/najspecificnija kohorta).
+        public async Task<RezultatiZrebaDto?> DajZrebAsync(int turnirId)
+        {
+            var zreb = await _zrebRepozitorijum.DajPoTurniruAsync(turnirId);
+            if (zreb == null) return null;
+
+            var dtoKategorije = new List<ZrebKategorijaDto>();
+            foreach (var k in zreb.Kategorije ?? Enumerable.Empty<ZrebKategorija>())
+            {
+                var dto = new ZrebKategorijaDto
+                {
+                    Id = k.Id,
+                    Naziv = k.Naziv,
+                    Prijave = k.Prijave?.OrderBy(p => p.Pozicija).Select(p => new ZrebDto
+                    {
+                        Pozicija = p.Pozicija,
+                        TakmicarId = p.TakmicarId,
+                        Ime = p.Takmicar?.Ime,
+                        Prezime = p.Takmicar?.Prezime
+                    }).ToList() ?? new List<ZrebDto>()
+                };
+
+                var mecevi = await _mecRepozitorijum.DajZaKategorijuAsync(k.Id);
+                dto.Mecevi = mecevi.Select(UMecDto).ToList();
+
+                dtoKategorije.Add(dto);
+            }
+
+            return new RezultatiZrebaDto
+            {
+                TurnirId = zreb.TurnirId,
+                Napravljeno = zreb.NapravljenoU,
+                Kategorije = dtoKategorije
+            };
+        }
+
+        public async Task<List<MecZrebanjaDto>> PostaviPobednikaAsync(int mecId, int pobednikId)
+        {
+            var mec = await _mecRepozitorijum.DajPoIdAsync(mecId);
+            if (mec == null) throw new InvalidOperationException("Meč nije pronađen.");
+
+            if (mec.Takmicar1Id != pobednikId && mec.Takmicar2Id != pobednikId)
+                throw new InvalidOperationException("Pobednik mora biti jedan od učesnika meča.");
+
+            mec.PobednikId = pobednikId;
+            int? loserId = mec.Takmicar1Id == pobednikId ? mec.Takmicar2Id : mec.Takmicar1Id;
+
+            var sviMecevi = await _mecRepozitorijum.DajZaKategorijuAsync(mec.ZrebKategorijaId);
+
+            bool dveNoge = sviMecevi.Any(m => m.Noga == 2);
+            int maxRundaUNogi = sviMecevi
+                .Where(m => m.Noga == mec.Noga && !m.JeFinale && !m.JeTreceMesto)
+                .Select(m => m.Runda)
+                .DefaultIfEmpty(0)
+                .Max();
+
+            bool jeFinaleNoge = mec.Noga != null && mec.Runda == maxRundaUNogi && !mec.JeFinale && !mec.JeTreceMesto;
+
+            if (mec.JeFinale || mec.JeTreceMesto)
+            {
+                // Grand final or 3rd place: no further advancement
+            }
+            else if (dveNoge && jeFinaleNoge)
+            {
+                // Leg final: winner → grand final, loser → grand 3rd place
+                var grandFinale = sviMecevi.FirstOrDefault(m => m.JeFinale);
+                var grandTrece = sviMecevi.FirstOrDefault(m => m.JeTreceMesto);
+
+                if (grandFinale != null)
+                {
+                    if (mec.Noga == 1) grandFinale.Takmicar1Id = pobednikId;
+                    else grandFinale.Takmicar2Id = pobednikId;
+                }
+                if (grandTrece != null && loserId != null)
+                {
+                    if (mec.Noga == 1) grandTrece.Takmicar1Id = loserId;
+                    else grandTrece.Takmicar2Id = loserId;
+                }
+            }
+            else
+            {
+                // Regular match: winner advances to next round
+                int sledecaRunda = mec.Runda + 1;
+                int sledeciBrojMeca = (mec.BrojMecaURundi + 1) / 2;
+                var sledeci = sviMecevi.FirstOrDefault(m =>
+                    m.Noga == mec.Noga &&
+                    m.Runda == sledecaRunda &&
+                    m.BrojMecaURundi == sledeciBrojMeca &&
+                    !m.JeFinale && !m.JeTreceMesto);
+
+                if (sledeci != null)
+                {
+                    if (mec.BrojMecaURundi % 2 == 1) sledeci.Takmicar1Id = pobednikId;
+                    else sledeci.Takmicar2Id = pobednikId;
+                }
+
+                // If this is the semifinal round (round before the leg final), loser → 3rd place
+                bool jePolufinale = !dveNoge && mec.Runda == maxRundaUNogi - 1;
+                if (jePolufinale && loserId != null)
+                {
+                    var treceMesto = sviMecevi.FirstOrDefault(m => m.JeTreceMesto && m.Noga == mec.Noga);
+                    if (treceMesto != null)
+                    {
+                        if (mec.BrojMecaURundi % 2 == 1) treceMesto.Takmicar1Id = loserId;
+                        else treceMesto.Takmicar2Id = loserId;
+                    }
+                }
+            }
+
+            await _mecRepozitorijum.SnimiPromeneAsync();
+
+            // Reload to get fresh navigation properties after save
+            var azurirani = await _mecRepozitorijum.DajZaKategorijuAsync(mec.ZrebKategorijaId);
+            return azurirani.Select(UMecDto).ToList();
+        }
+
+        // ── Bracket generation ───────────────────────────────────────────────────
+
+        private static List<MecZrebanja> GenerisiBracketZaKategoriju(
+            int kategorijaId, List<PrijavaZrebanja> prijave, Random rng)
+        {
+            int n = prijave.Count;
+            if (n <= 1) return new List<MecZrebanja>();
+
+            int bracketVelicina = SljedecaStepenaDvojke(n);
+            bool dveNoge = bracketVelicina > 16;
+            var sviMecevi = new List<MecZrebanja>();
+
+            if (dveNoge)
+            {
+                int legSize = bracketVelicina / 2;
+                var noga1 = prijave.Take(legSize).ToList();
+                var noga2 = prijave.Skip(legSize).ToList();
+
+                sviMecevi.AddRange(GenerisiBracketNoge(kategorijaId, 1, noga1, legSize, rng));
+                sviMecevi.AddRange(GenerisiBracketNoge(kategorijaId, 2, noga2, legSize, rng));
+
+                sviMecevi.Add(new MecZrebanja
+                {
+                    ZrebKategorijaId = kategorijaId,
+                    Noga = null, Runda = 1, BrojMecaURundi = 1,
+                    JeFinale = true
+                });
+                sviMecevi.Add(new MecZrebanja
+                {
+                    ZrebKategorijaId = kategorijaId,
+                    Noga = null, Runda = 1, BrojMecaURundi = 2,
+                    JeTreceMesto = true
+                });
+            }
+            else
+            {
+                sviMecevi.AddRange(GenerisiBracketNoge(kategorijaId, 1, prijave, bracketVelicina, rng));
+
+                if (n >= 4)
+                {
+                    int totalRundi = (int)Math.Log2(bracketVelicina);
+                    sviMecevi.Add(new MecZrebanja
+                    {
+                        ZrebKategorijaId = kategorijaId,
+                        Noga = 1, Runda = totalRundi, BrojMecaURundi = 2,
+                        JeTreceMesto = true
+                    });
+                }
+            }
+
+            return sviMecevi;
+        }
+
+        private static List<MecZrebanja> GenerisiBracketNoge(
+            int kategorijaId, int noga,
+            List<PrijavaZrebanja> takmicari, int velicina, Random rng)
+        {
+            // Build slot array: contestants first, then BYEs; then shuffle
+            var slotovi = new (PrijavaZrebanja? prijava, bool jeBye)[velicina];
+            for (int i = 0; i < takmicari.Count; i++) slotovi[i] = (takmicari[i], false);
+            for (int i = takmicari.Count; i < velicina; i++) slotovi[i] = (null, true);
+
+            for (int i = velicina - 1; i > 0; i--)
+            {
+                int j = rng.Next(i + 1);
+                (slotovi[i], slotovi[j]) = (slotovi[j], slotovi[i]);
+            }
+
+            int totalRundi = (int)Math.Log2(velicina);
+            var mecevi = new List<MecZrebanja>();
+
+            // Round 1
+            for (int i = 0; i < velicina / 2; i++)
+            {
+                var (p1, bye1) = slotovi[i * 2];
+                var (p2, bye2) = slotovi[i * 2 + 1];
+
+                var mec = new MecZrebanja
+                {
+                    ZrebKategorijaId = kategorijaId,
+                    Noga = noga, Runda = 1, BrojMecaURundi = i + 1,
+                    Takmicar1Id = p1?.Id, Takmicar1JeBye = bye1,
+                    Takmicar2Id = p2?.Id, Takmicar2JeBye = bye2
+                };
+
+                if (bye1 && p2 != null) mec.PobednikId = p2.Id;
+                else if (bye2 && p1 != null) mec.PobednikId = p1.Id;
+
+                mecevi.Add(mec);
+            }
+
+            // Rounds 2..totalRundi (placeholders)
+            for (int runda = 2; runda <= totalRundi; runda++)
+            {
+                int matchCount = velicina / (int)Math.Pow(2, runda);
+                for (int j = 1; j <= matchCount; j++)
+                    mecevi.Add(new MecZrebanja
+                    {
+                        ZrebKategorijaId = kategorijaId,
+                        Noga = noga, Runda = runda, BrojMecaURundi = j
+                    });
+            }
+
+            PropagujByePobedeUBracketu(mecevi);
+            return mecevi;
+        }
+
+        private static void PropagujByePobedeUBracketu(List<MecZrebanja> mecevi)
+        {
+            var redni = mecevi
+                .Where(m => !m.JeFinale && !m.JeTreceMesto)
+                .OrderBy(m => m.Runda).ThenBy(m => m.BrojMecaURundi)
+                .ToList();
+
+            int maxRunda = redni.Max(m => m.Runda);
+
+            for (int runda = 1; runda < maxRunda; runda++)
+            {
+                foreach (var mec in redni.Where(m => m.Runda == runda && m.PobednikId != null))
+                {
+                    int sledecaRunda = runda + 1;
+                    int sledeciBrojMeca = (mec.BrojMecaURundi + 1) / 2;
+                    var sledeci = redni.FirstOrDefault(m =>
+                        m.Runda == sledecaRunda && m.BrojMecaURundi == sledeciBrojMeca);
+
+                    if (sledeci == null) continue;
+
+                    if (mec.BrojMecaURundi % 2 == 1) sledeci.Takmicar1Id = mec.PobednikId;
+                    else sledeci.Takmicar2Id = mec.PobednikId;
+
+                    // Propagate if next match also became a BYE
+                    if (sledeci.Takmicar1JeBye && sledeci.Takmicar2Id != null)
+                        sledeci.PobednikId = sledeci.Takmicar2Id;
+                    else if (sledeci.Takmicar2JeBye && sledeci.Takmicar1Id != null)
+                        sledeci.PobednikId = sledeci.Takmicar1Id;
+                }
+            }
+        }
+
+        private static int SljedecaStepenaDvojke(int n)
+        {
+            int v = 1;
+            while (v < n) v <<= 1;
+            return v;
+        }
+
+        // ── DTO mapping ──────────────────────────────────────────────────────────
+
+        private static MecZrebanjaDto UMecDto(MecZrebanja m) => new()
+        {
+            Id = m.Id,
+            Noga = m.Noga,
+            Runda = m.Runda,
+            BrojMecaURundi = m.BrojMecaURundi,
+            Takmicar1 = UMecTakmicarDto(m.Takmicar1),
+            Takmicar1JeBye = m.Takmicar1JeBye,
+            Takmicar2 = UMecTakmicarDto(m.Takmicar2),
+            Takmicar2JeBye = m.Takmicar2JeBye,
+            Pobednik = UMecTakmicarDto(m.Pobednik),
+            JeTreceMesto = m.JeTreceMesto,
+            JeFinale = m.JeFinale
+        };
+
+        private static MecTakmicarDto? UMecTakmicarDto(PrijavaZrebanja? p)
+        {
+            if (p?.Takmicar == null) return null;
+            return new MecTakmicarDto
+            {
+                PrijavaId = p.Id,
+                TakmicarId = p.TakmicarId,
+                Ime = p.Takmicar.Ime,
+                Prezime = p.Takmicar.Prezime,
+                Klub = p.Takmicar.Klub?.Naziv,
+                Pozicija = p.Pozicija
+            };
+        }
+
+        // ── SKS category name helpers (unchanged) ────────────────────────────────
+
         private static UzrasnaKategorija? NadjiUzrast(IEnumerable<UzrasnaKategorija> uzrasne, Disciplina disciplina, int godiste)
         {
             return uzrasne

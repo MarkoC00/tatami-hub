@@ -1,0 +1,7 @@
+diplomski-frontend/node_modules/
+diplomski-frontend/dist/
+diplomski-frontend/.angular/
+*/obj/
+*/bin/
+*.db-shm
+*.db-wal

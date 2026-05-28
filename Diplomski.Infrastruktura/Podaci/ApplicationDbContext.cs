@@ -21,6 +21,7 @@ namespace Diplomski.Infrastruktura.Podaci
         public DbSet<Diplomski.Domen.Entiteti.TezinskaKategorija> TezinskeKategorije { get; set; } = null!;
         public DbSet<Diplomski.Domen.Entiteti.KataKategorija> KataKategorije { get; set; } = null!;
         public DbSet<Diplomski.Domen.Entiteti.KataKategorijaKlasa> KataKategorijaKlase { get; set; } = null!;
+        public DbSet<Diplomski.Domen.Entiteti.MecZrebanja> MeceviZrebanja { get; set; } = null!;
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -202,6 +203,27 @@ namespace Diplomski.Infrastruktura.Podaci
                   .WithMany(k => k.Klase)
                   .HasForeignKey(kk => kk.KataKategorijaId)
                   .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            modelBuilder.Entity<Diplomski.Domen.Entiteti.MecZrebanja>(eb =>
+            {
+                eb.HasKey(m => m.Id);
+                eb.HasOne(m => m.ZrebKategorija)
+                  .WithMany(k => k.Mecevi)
+                  .HasForeignKey(m => m.ZrebKategorijaId)
+                  .OnDelete(DeleteBehavior.Cascade);
+                eb.HasOne(m => m.Takmicar1)
+                  .WithMany()
+                  .HasForeignKey(m => m.Takmicar1Id)
+                  .OnDelete(DeleteBehavior.SetNull);
+                eb.HasOne(m => m.Takmicar2)
+                  .WithMany()
+                  .HasForeignKey(m => m.Takmicar2Id)
+                  .OnDelete(DeleteBehavior.SetNull);
+                eb.HasOne(m => m.Pobednik)
+                  .WithMany()
+                  .HasForeignKey(m => m.PobednikId)
+                  .OnDelete(DeleteBehavior.SetNull);
             });
         }
     }

@@ -33,6 +33,7 @@ export class TurniriListComponent implements OnInit {
 
   ucitajTurnire(): void {
     this.ucitava = true;
+    this.turnirService.ucitajSveTurnire();
     this.turnirService.uzmiSveTurnire().subscribe({
       next: (turniri) => {
         this.turniri = turniri;

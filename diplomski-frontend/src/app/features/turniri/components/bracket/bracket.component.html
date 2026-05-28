@@ -1,0 +1,183 @@
+<div class="bracket-wrapper">
+
+  <!-- Single-leg bracket (≤16 contestants) -->
+  <ng-container *ngIf="!dveNoge">
+    <div class="single-bracket">
+      <div class="rounds-row">
+        <div *ngFor="let r of runde1" class="round-col">
+          <div class="round-label">{{ rundsLabel(r, runde1.length) }}</div>
+          <div class="matches-col">
+            <div *ngFor="let mec of meceviRunde(1, r)" class="match-card"
+                 [class.active]="jeAktivan(mec)">
+              <div class="match-slot"
+                   [class.pobednik]="jePobednik(mec, mec.takmicar1)"
+                   [class.gubitnik]="jeGubitnik(mec, mec.takmicar1)"
+                   [class.clickable]="mozeBitiPobednik(mec, mec.takmicar1)"
+                   (click)="mec.takmicar1 && odaberiPobednika(mec, mec.takmicar1)">
+                <span class="slot-name">{{ imeTakmicara(mec.takmicar1, mec.takmicar1JeBye) }}</span>
+                <span *ngIf="jePobednik(mec, mec.takmicar1)" class="pobednik-ikona">✓</span>
+              </div>
+              <div class="match-divider"></div>
+              <div class="match-slot"
+                   [class.pobednik]="jePobednik(mec, mec.takmicar2)"
+                   [class.gubitnik]="jeGubitnik(mec, mec.takmicar2)"
+                   [class.clickable]="mozeBitiPobednik(mec, mec.takmicar2)"
+                   (click)="mec.takmicar2 && odaberiPobednika(mec, mec.takmicar2)">
+                <span class="slot-name">{{ imeTakmicara(mec.takmicar2, mec.takmicar2JeBye) }}</span>
+                <span *ngIf="jePobednik(mec, mec.takmicar2)" class="pobednik-ikona">✓</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3rd place match (single leg) -->
+      <ng-container *ngIf="treceMestoJednaNoga as tm">
+        <div class="special-match-row">
+          <div class="special-match-label">Meč za 3. mesto</div>
+          <div class="match-card special-match"
+               [class.active]="jeAktivan(tm)">
+            <div class="match-slot"
+                 [class.pobednik]="jePobednik(tm, tm.takmicar1)"
+                 [class.gubitnik]="jeGubitnik(tm, tm.takmicar1)"
+                 [class.clickable]="mozeBitiPobednik(tm, tm.takmicar1)"
+                 (click)="tm.takmicar1 && odaberiPobednika(tm, tm.takmicar1)">
+              <span class="slot-name">{{ imeTakmicara(tm.takmicar1, tm.takmicar1JeBye) }}</span>
+              <span *ngIf="jePobednik(tm, tm.takmicar1)" class="pobednik-ikona">✓</span>
+            </div>
+            <div class="match-divider"></div>
+            <div class="match-slot"
+                 [class.pobednik]="jePobednik(tm, tm.takmicar2)"
+                 [class.gubitnik]="jeGubitnik(tm, tm.takmicar2)"
+                 [class.clickable]="mozeBitiPobednik(tm, tm.takmicar2)"
+                 (click)="tm.takmicar2 && odaberiPobednika(tm, tm.takmicar2)">
+              <span class="slot-name">{{ imeTakmicara(tm.takmicar2, tm.takmicar2JeBye) }}</span>
+              <span *ngIf="jePobednik(tm, tm.takmicar2)" class="pobednik-ikona">✓</span>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </ng-container>
+
+  <!-- Two-leg bracket (17–32 contestants) -->
+  <ng-container *ngIf="dveNoge">
+    <div class="two-leg-bracket">
+
+      <!-- Left leg -->
+      <div class="leg-section">
+        <div class="leg-title">Noga 1</div>
+        <div class="rounds-row">
+          <div *ngFor="let r of runde1" class="round-col">
+            <div class="round-label">{{ rundsLabel(r, runde1.length) }}</div>
+            <div class="matches-col">
+              <div *ngFor="let mec of meceviRunde(1, r)" class="match-card"
+                   [class.active]="jeAktivan(mec)">
+                <div class="match-slot"
+                     [class.pobednik]="jePobednik(mec, mec.takmicar1)"
+                     [class.gubitnik]="jeGubitnik(mec, mec.takmicar1)"
+                     [class.clickable]="mozeBitiPobednik(mec, mec.takmicar1)"
+                     (click)="mec.takmicar1 && odaberiPobednika(mec, mec.takmicar1)">
+                  <span class="slot-name">{{ imeTakmicara(mec.takmicar1, mec.takmicar1JeBye) }}</span>
+                  <span *ngIf="jePobednik(mec, mec.takmicar1)" class="pobednik-ikona">✓</span>
+                </div>
+                <div class="match-divider"></div>
+                <div class="match-slot"
+                     [class.pobednik]="jePobednik(mec, mec.takmicar2)"
+                     [class.gubitnik]="jeGubitnik(mec, mec.takmicar2)"
+                     [class.clickable]="mozeBitiPobednik(mec, mec.takmicar2)"
+                     (click)="mec.takmicar2 && odaberiPobednika(mec, mec.takmicar2)">
+                  <span class="slot-name">{{ imeTakmicara(mec.takmicar2, mec.takmicar2JeBye) }}</span>
+                  <span *ngIf="jePobednik(mec, mec.takmicar2)" class="pobednik-ikona">✓</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center: grand final + grand 3rd place -->
+      <div class="center-section">
+        <ng-container *ngIf="grandFinale as gf">
+          <div class="center-label">Grand Finale</div>
+          <div class="match-card finale-card" [class.active]="jeAktivan(gf)">
+            <div class="match-slot"
+                 [class.pobednik]="jePobednik(gf, gf.takmicar1)"
+                 [class.gubitnik]="jeGubitnik(gf, gf.takmicar1)"
+                 [class.clickable]="mozeBitiPobednik(gf, gf.takmicar1)"
+                 (click)="gf.takmicar1 && odaberiPobednika(gf, gf.takmicar1)">
+              <span class="slot-name">{{ imeTakmicara(gf.takmicar1, gf.takmicar1JeBye) }}</span>
+              <span *ngIf="jePobednik(gf, gf.takmicar1)" class="pobednik-ikona">✓</span>
+            </div>
+            <div class="match-divider"></div>
+            <div class="match-slot"
+                 [class.pobednik]="jePobednik(gf, gf.takmicar2)"
+                 [class.gubitnik]="jeGubitnik(gf, gf.takmicar2)"
+                 [class.clickable]="mozeBitiPobednik(gf, gf.takmicar2)"
+                 (click)="gf.takmicar2 && odaberiPobednika(gf, gf.takmicar2)">
+              <span class="slot-name">{{ imeTakmicara(gf.takmicar2, gf.takmicar2JeBye) }}</span>
+              <span *ngIf="jePobednik(gf, gf.takmicar2)" class="pobednik-ikona">✓</span>
+            </div>
+          </div>
+        </ng-container>
+
+        <ng-container *ngIf="treceMestoGrand as tm">
+          <div class="center-label trece-label">Meč za 3. mesto</div>
+          <div class="match-card trece-card" [class.active]="jeAktivan(tm)">
+            <div class="match-slot"
+                 [class.pobednik]="jePobednik(tm, tm.takmicar1)"
+                 [class.gubitnik]="jeGubitnik(tm, tm.takmicar1)"
+                 [class.clickable]="mozeBitiPobednik(tm, tm.takmicar1)"
+                 (click)="tm.takmicar1 && odaberiPobednika(tm, tm.takmicar1)">
+              <span class="slot-name">{{ imeTakmicara(tm.takmicar1, tm.takmicar1JeBye) }}</span>
+              <span *ngIf="jePobednik(tm, tm.takmicar1)" class="pobednik-ikona">✓</span>
+            </div>
+            <div class="match-divider"></div>
+            <div class="match-slot"
+                 [class.pobednik]="jePobednik(tm, tm.takmicar2)"
+                 [class.gubitnik]="jeGubitnik(tm, tm.takmicar2)"
+                 [class.clickable]="mozeBitiPobednik(tm, tm.takmicar2)"
+                 (click)="tm.takmicar2 && odaberiPobednika(tm, tm.takmicar2)">
+              <span class="slot-name">{{ imeTakmicara(tm.takmicar2, tm.takmicar2JeBye) }}</span>
+              <span *ngIf="jePobednik(tm, tm.takmicar2)" class="pobednik-ikona">✓</span>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+
+      <!-- Right leg -->
+      <div class="leg-section leg-right">
+        <div class="leg-title">Noga 2</div>
+        <div class="rounds-row rounds-row-right">
+          <div *ngFor="let r of runde2" class="round-col">
+            <div class="round-label">{{ rundsLabel(r, runde2.length) }}</div>
+            <div class="matches-col">
+              <div *ngFor="let mec of meceviRunde(2, r)" class="match-card"
+                   [class.active]="jeAktivan(mec)">
+                <div class="match-slot"
+                     [class.pobednik]="jePobednik(mec, mec.takmicar1)"
+                     [class.gubitnik]="jeGubitnik(mec, mec.takmicar1)"
+                     [class.clickable]="mozeBitiPobednik(mec, mec.takmicar1)"
+                     (click)="mec.takmicar1 && odaberiPobednika(mec, mec.takmicar1)">
+                  <span class="slot-name">{{ imeTakmicara(mec.takmicar1, mec.takmicar1JeBye) }}</span>
+                  <span *ngIf="jePobednik(mec, mec.takmicar1)" class="pobednik-ikona">✓</span>
+                </div>
+                <div class="match-divider"></div>
+                <div class="match-slot"
+                     [class.pobednik]="jePobednik(mec, mec.takmicar2)"
+                     [class.gubitnik]="jeGubitnik(mec, mec.takmicar2)"
+                     [class.clickable]="mozeBitiPobednik(mec, mec.takmicar2)"
+                     (click)="mec.takmicar2 && odaberiPobednika(mec, mec.takmicar2)">
+                  <span class="slot-name">{{ imeTakmicara(mec.takmicar2, mec.takmicar2JeBye) }}</span>
+                  <span *ngIf="jePobednik(mec, mec.takmicar2)" class="pobednik-ikona">✓</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </ng-container>
+
+</div>

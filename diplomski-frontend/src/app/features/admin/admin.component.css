@@ -255,6 +255,20 @@
   border: 1px solid rgba(76, 175, 80, 0.2);
 }
 
+.status-utoku {
+  background: rgba(33, 150, 243, 0.12);
+  color: #64b5f6;
+  border: 1px solid rgba(33, 150, 243, 0.3);
+}
+
+.request-card-utoku {
+  border-color: rgba(33, 150, 243, 0.2);
+}
+
+.request-card-utoku:hover {
+  border-color: rgba(33, 150, 243, 0.4);
+}
+
 /* ── Action buttons ─────────────────────────── */
 .btn-success {
   background: rgba(76, 175, 80, 0.15);

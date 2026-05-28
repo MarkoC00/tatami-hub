@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { ApiService } from './api.service';
-import { Turnir, ITurnir, TipPrijave } from '../models/turnir.model';
+import { Turnir, ITurnir, TipPrijave, StatusTurnira } from '../models/turnir.model';
+import { RezultatiZreba, MecZrebanja } from '../models/mec-zrebanja.model';
 import { Observable, BehaviorSubject } from 'rxjs';
 import { tap } from 'rxjs/operators';
 
@@ -17,9 +18,7 @@ export class TurnirService {
   private ucitavanjeIzvor = new BehaviorSubject<boolean>(false);
   public ucitavanje$ = this.ucitavanjeIzvor.asObservable();
 
-  constructor(private apiService: ApiService) {
-    this.ucitajSveTurnire();
-  }
+  constructor(private apiService: ApiService) {}
 
   ucitajSveTurnire(): void {
     this.ucitavanjeIzvor.next(true);
@@ -103,8 +102,16 @@ export class TurnirService {
     );
   }
 
-  uzmiZreb(turnirId: number): Observable<any> {
-    return this.apiService.get<any>(`/turniri/${turnirId}/draw`);
+  uzmiZreb(turnirId: number): Observable<RezultatiZreba> {
+    return this.apiService.get<RezultatiZreba>(`/turniri/${turnirId}/draw`);
+  }
+
+  postavljPobednika(mecId: number, pobednikId: number): Observable<MecZrebanja[]> {
+    return this.apiService.put<MecZrebanja[]>(`/turniri/mecevi/${mecId}/pobednik`, { pobednikId });
+  }
+
+  postaviStatusTurnira(turnirId: number, status: StatusTurnira): Observable<any> {
+    return this.apiService.put<any>(`/turniri/${turnirId}/status`, { status });
   }
 
   getZahtevi(): Observable<Turnir[]> {

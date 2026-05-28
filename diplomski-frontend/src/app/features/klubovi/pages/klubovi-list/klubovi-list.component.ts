@@ -33,6 +33,7 @@ export class KlubowiListComponent implements OnInit {
 
   ucitajKlubove(): void {
     this.ucitava = true;
+    this.klubService.ucitajSveKlubove();
     this.klubService.uzmiSveKlubove().subscribe({
       next: (klubovi) => {
         this.klubovi = klubovi;

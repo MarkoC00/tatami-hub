@@ -114,7 +114,7 @@
 
         <section class="requests-section">
           <div class="section-header">
-            <h2 class="section-title">Aktivni turniri</h2>
+            <h2 class="section-title">Turniri</h2>
             <span class="count-badge tab-badge-muted">{{ aktivniTurniri.length }}</span>
           </div>
 
@@ -123,11 +123,13 @@
           </div>
 
           <div *ngIf="aktivniTurniri.length > 0" class="requests-list">
-            <div *ngFor="let t of aktivniTurniri" class="request-card">
+            <div *ngFor="let t of aktivniTurniri" class="request-card"
+                 [class.request-card-utoku]="t.status === StatusTurnira.UToku">
               <div class="request-info">
                 <div class="request-header">
                   <span class="request-name">{{ t.naziv }}</span>
-                  <span class="status-badge status-aktivan">Aktivan</span>
+                  <span *ngIf="t.status === StatusTurnira.Aktivan" class="status-badge status-aktivan">Aktivan</span>
+                  <span *ngIf="t.status === StatusTurnira.UToku" class="status-badge status-utoku">U toku</span>
                 </div>
                 <div class="request-meta">
                   <span class="meta-item"><span class="meta-label">Datum turnira:</span> {{ t.datumOdrzavanja | date:'dd/MM/yyyy' }}</span>
@@ -153,13 +155,19 @@
               </div>
 
               <div class="request-actions draw-actions">
+                <button class="btn btn-success btn-sm"
+                  *ngIf="mozePokrenutiTurnir(t)"
+                  [disabled]="pokreniAkcijaUToku"
+                  (click)="zapocniPokreni(t)">
+                  Pokreni turnir
+                </button>
                 <button class="btn btn-primary btn-sm"
                   [disabled]="!mozeGenerisati(t) || zrebAkcijaUToku"
                   (click)="zapocniZrebAkciju(t, 'generisi')">
                   Generiši izvlačenje
                 </button>
                 <button class="btn btn-danger btn-sm"
-                  [disabled]="ucitavanjeStatusaZreba || !imaZreb(t.id) || zrebAkcijaUToku"
+                  [disabled]="ucitavanjeStatusaZreba || !imaZreb(t.id) || zrebAkcijaUToku || t.status === StatusTurnira.UToku"
                   (click)="zapocniZrebAkciju(t, 'obrisi')">
                   Obriši izvlačenje
                 </button>
@@ -259,6 +267,19 @@
           (click)="izvrsiZrebAkciju()"
           [disabled]="zrebAkcijaUToku">
           {{ zrebAkcijaUToku ? 'Čekaj...' : (potvrdaZreba.akcija === 'generisi' ? 'Generiši' : 'Obriši') }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="potvrdaPokreni" class="confirm-overlay">
+    <div class="confirm-dialog">
+      <p class="confirm-title">{{ potvrdaPokreni.naziv }}</p>
+      <p class="confirm-text">Pokrenuti turnir? Status će biti promenjen u "U toku" i izvlačenje više neće moći biti obrisano.</p>
+      <div class="confirm-actions">
+        <button class="btn btn-secondary btn-sm" (click)="otkaziPokreni()" [disabled]="pokreniAkcijaUToku">Odustani</button>
+        <button class="btn btn-success btn-sm" (click)="izvrsiPokreni()" [disabled]="pokreniAkcijaUToku">
+          {{ pokreniAkcijaUToku ? 'Čekaj...' : 'Pokreni' }}
         </button>
       </div>
     </div>

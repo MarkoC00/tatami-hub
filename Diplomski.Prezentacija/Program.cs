@@ -86,6 +86,7 @@ builder.Services.AddSingleton<Diplomski.Prezentacija.Mapiranje.IMapiranje<Turnir
 
 builder.Services.AddScoped<ITurnirServisZrebanja, Diplomski.Aplikacija.Servisi.TurnirServisZrebanja>();
 builder.Services.AddScoped<IZrebRepozitorijum, Diplomski.Infrastruktura.Repos.ZrebRepozitorijum>();
+builder.Services.AddScoped<IMecZrebanjaRepozitorijum, Diplomski.Infrastruktura.Repos.MecZrebanjaRepozitorijum>();
 
 builder.Services.AddScoped<ISezonaRepozitorijum, Diplomski.Infrastruktura.Repos.SezonaRepozitorijum>();
 builder.Services.AddScoped<IUzrasnaKategorijaRepozitorijum, Diplomski.Infrastruktura.Repos.UzrasnaKategorijaRepozitorijum>();
@@ -133,6 +134,9 @@ using (var opseg = app.Services.CreateScope())
     // Seed SKS kategorijskog sistema (sezona 2025/2026) ako jos ne postoji
     SksSeed.Seed(baza);
 }
+
+// Seed demo Kup turnira sa generisanim zebom (UToku) za testiranje
+await DemoZrebSeed.SeedAsync(app.Services);
 
 if (app.Environment.IsDevelopment())
 {

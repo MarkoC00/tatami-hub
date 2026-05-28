@@ -37,6 +37,9 @@ export class AdminComponent implements OnInit {
   mapaZrebova: Record<number, string | null> = {};
   ucitavanjeStatusaZreba = false;
 
+  potvrdaPokreni: { id: number; naziv: string } | null = null;
+  pokreniAkcijaUToku = false;
+
   klubovi: Klub[] = [];
   ucitavanjeKlubova = false;
   greskaKlubova = '';
@@ -113,9 +116,12 @@ export class AdminComponent implements OnInit {
   ucitajTurnire(): void {
     this.ucitavanjeTurnira = true;
     this.greskaTurnira = '';
+    this.turnirService.ucitajSveTurnire();
     this.turnirService.uzmiSveTurnire().subscribe({
       next: turniri => {
-        this.aktivniTurniri = turniri.filter(t => t.status === StatusTurnira.Aktivan);
+        this.aktivniTurniri = turniri.filter(
+          t => t.status === StatusTurnira.Aktivan || t.status === StatusTurnira.UToku
+        );
         this.ucitavanjeTurnira = false;
         this.ucitajStatuseZrebova();
       },
@@ -192,9 +198,47 @@ export class AdminComponent implements OnInit {
     });
   }
 
+  mozePokrenutiTurnir(t: Turnir): boolean {
+    return t.status === StatusTurnira.Aktivan &&
+      this.imaZreb(t.id) &&
+      this.prijaveSuZavrsene(t) &&
+      !this.ucitavanjeStatusaZreba;
+  }
+
+  zapocniPokreni(t: Turnir): void {
+    this.potvrdaPokreni = { id: t.id, naziv: t.naziv };
+  }
+
+  otkaziPokreni(): void {
+    this.potvrdaPokreni = null;
+  }
+
+  izvrsiPokreni(): void {
+    if (!this.potvrdaPokreni) return;
+    const { id } = this.potvrdaPokreni;
+    this.pokreniAkcijaUToku = true;
+
+    this.turnirService.postaviStatusTurnira(id, StatusTurnira.UToku).subscribe({
+      next: () => {
+        this.pokreniAkcijaUToku = false;
+        this.potvrdaPokreni = null;
+        this.toast.show('Turnir je pokrenut.', 'success');
+        this.mapaZrebova = {};
+        this.turnirService.ucitajSveTurnire();
+        this.ucitajTurnire();
+      },
+      error: () => {
+        this.pokreniAkcijaUToku = false;
+        this.potvrdaPokreni = null;
+        this.toast.show('Greška pri pokretanju turnira.', 'error');
+      }
+    });
+  }
+
   ucitajKlubove(): void {
     this.ucitavanjeKlubova = true;
     this.greskaKlubova = '';
+    this.klubService.ucitajSveKlubove();
     this.klubService.uzmiSveKlubove().subscribe({
       next: klubovi => { this.klubovi = klubovi; this.ucitavanjeKlubova = false; },
       error: () => { this.greskaKlubova = 'Greška pri učitavanju klubova.'; this.ucitavanjeKlubova = false; }
