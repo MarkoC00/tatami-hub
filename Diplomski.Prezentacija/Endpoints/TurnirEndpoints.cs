@@ -192,7 +192,6 @@ namespace Diplomski.Prezentacija.Endpoints
             app.MapGet("/turniri/{id:int}/draw", async (int id, ITurnirServisZrebanja zrebServis) =>
             {
                 var zreb = await zrebServis.DajZrebAsync(id);
-                if (zreb == null) return Results.NotFound();
                 return Results.Ok(zreb);
             });
 
