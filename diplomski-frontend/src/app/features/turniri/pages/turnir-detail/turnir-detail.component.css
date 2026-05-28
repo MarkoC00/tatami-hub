@@ -497,7 +497,7 @@
   padding: 3px;
   gap: 3px;
   margin-bottom: var(--spacing-md);
-  width: fit-content;
+  width: 100%;
 }
 
 .tip-btn {
