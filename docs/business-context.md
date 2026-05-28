@@ -16,6 +16,8 @@ Entity and property names are Serbian.
 | `UzrasnaKategorija`  | Age cohort         |
 | `TezinskaKategorija` | Weight category    |
 | `KataKategorija`     | Kata category      |
+| `ZrebKategorija`     | Category within a draw |
+| `PrijavaZrebanja`    | Competitor entry in draw category |
 
 ## Important Enums
 
@@ -28,6 +30,9 @@ Entity and property names are Serbian.
 | `TipTakmicenja` | Tournament type  |
 | `Klasa`         | A–E class        |
 | `StatusTurnira` | Tournament state |
+| `Uloga`         | User role: Admin / Klub |
+| `TezinskaKlasa` | Weight tier: A / B |
+| `Valuta`        | Currency: EUR / RSD / USD |
 
 ## Enrollment Design
 
@@ -45,22 +50,20 @@ row.
 
 ## Tournament Status Flow
 
-Important statuses:
-
 ```text
-NaCekanju
-Aktivan
-UToku
-Odbijen
+NaCekanju  → submitted by Klub, awaiting admin review
+Aktivan    → approved by admin (or created directly by admin); open for enrollment
+UToku      → tournament in progress; draw locked
+Odbijen    → rejected by admin
 ```
 
 ### UToku Rules
 
 When `StatusTurnira.UToku` is set:
 
-* draw becomes locked
-* draw deletion is blocked
-* admins may set winners through bracket UI
+- draw becomes locked
+- draw deletion is blocked
+- admins may set match winners through bracket UI
 
 ## SKS Category System
 

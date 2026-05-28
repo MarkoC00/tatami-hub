@@ -30,7 +30,7 @@ describe('StampanjeService', () => {
 
     const appendSpy = vi.spyOn(document.body, 'appendChild');
     const removeSpy = vi.spyOn(document.body, 'removeChild');
-    vi.spyOn(servis as any, 'pozoviHtml2pdf').mockResolvedValue(undefined);
+    vi.spyOn(servis as any, 'generisiPdf').mockResolvedValue(undefined);
 
     await servis.stampaj(element, meta);
 
@@ -48,13 +48,13 @@ describe('StampanjeService', () => {
     const element = document.createElement('div');
     const removeSpy = vi.spyOn(document.body, 'removeChild').mockImplementation((_node) => _node as any);
     vi.spyOn(document.body, 'appendChild').mockImplementation((_node) => _node as any);
-    vi.spyOn(servis as any, 'pozoviHtml2pdf').mockRejectedValue(new Error('pdf error'));
+    vi.spyOn(servis as any, 'generisiPdf').mockRejectedValue(new Error('pdf error'));
 
     await expect(servis.stampaj(element, meta)).rejects.toThrow('pdf error');
     expect(removeSpy).toHaveBeenCalled();
   });
 
-  it('pozoviHtml2pdf treba da sanitizuje naziv kategorije u imenu fajla', () => {
+  it('generisiPdf treba da sanitizuje naziv kategorije u imenu fajla', () => {
     // Test the sanitization logic directly
     const testName = 'Kata / Open: -57kg';
     const sanitizovano = testName.replace(/[/\\:*?"<>|]/g, '-');

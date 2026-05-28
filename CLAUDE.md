@@ -2,17 +2,29 @@
 
 This repository uses modular Claude documentation. Load only the relevant files for the current task.
 ## Tech Stack
--Frontend (Angular 21)
--Backend (.NET 10)
--Database SQLlite
 
-## Commands 
- - dotnet build - build server
- - serves on (http://localhost:5000, https://localhost:5001) cd Diplomski.Prezentacija dotnet run - Run API
- - cd diplomski-frontend 
- -npm install 
- -npm start 
- -ng serve → http://localhost:4200
+- Frontend: Angular 21 (standalone components, no NgModules)
+- Backend: .NET 10 (ASP.NET Core Minimal APIs)
+- Database: SQLite (EF Core 10)
+
+## Commands
+
+**Backend**
+
+```bash
+dotnet build
+cd Diplomski.Prezentacija && dotnet run
+# API: http://localhost:5000 / https://localhost:5001
+```
+
+**Frontend**
+
+```bash
+cd diplomski-frontend
+npm install
+ng serve
+# App: http://localhost:4200
+```
 ## Documentation Map
 
 ### Core Architecture

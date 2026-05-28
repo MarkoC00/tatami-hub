@@ -4,7 +4,8 @@
   <ng-container *ngIf="!dveNoge">
     <div class="single-bracket">
       <div class="rounds-row">
-        <div *ngFor="let r of runde1; let rLast = last" class="round-col">
+        <div *ngFor="let r of runde1; let rLast = last; let rFirst = first"
+             class="round-col" [class.first-round]="rFirst">
           <div class="round-label">{{ rundsLabel(r, runde1.length) }}</div>
           <div class="matches-col">
             <div *ngFor="let par of paroviMeceva(1, r)" class="match-pair" [class.no-connector]="rLast">

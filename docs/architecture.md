@@ -18,9 +18,14 @@ diplomski-frontend       → Angular 21 SPA
 
 Endpoints are registered as extension methods:
 
+* `MapAuthEndpoints`
 * `MapKlubEndpoints`
+* `MapTakmicarEndpoints`
 * `MapTurnirEndpoints`
+* `MapPrijaveEndpoints`
+* `MapAdminEndpoints`
 * `MapSksEndpoints`
+* `MapStatistikeEndpoints`
 
 Defined in `Program.cs`.
 
@@ -43,8 +48,10 @@ Manual mapping only.
 Pattern:
 
 ```csharp
-IMapper<TEntity, TDto>
+IMapiranje<TEntity, TDto>
 ```
+
+Interface methods: `UDto()` and `UEntitet()`.
 
 Location:
 
@@ -64,17 +71,11 @@ Diplomski.Aplikacija/Validacija/
 
 ## Tournament Draw System
 
-Primary service:
+**Services** (`Diplomski.Aplikacija/Servisi/`):
 
-```text
-TurnirServisZrebanja
-```
-
-Location:
-
-```text
-Diplomski.Aplikacija/Servisi/
-```
+- `TurnirServisZrebanja` — bracket generation, draw retrieval, winner propagation
+- `TurnirServis` — enrollment date validation (`MozeLiTakmicarDaSePrijavi`)
+- `AuthServis` — registration, login, JWT generation
 
 Hierarchy:
 
