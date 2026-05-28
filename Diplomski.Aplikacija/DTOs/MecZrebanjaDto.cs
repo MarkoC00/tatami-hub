@@ -7,6 +7,7 @@ namespace Diplomski.Aplikacija.DTOs
         public string Ime { get; set; } = null!;
         public string Prezime { get; set; } = null!;
         public string? Klub { get; set; }
+        public string? Grad { get; set; }
         public int Pozicija { get; set; }
     }
 

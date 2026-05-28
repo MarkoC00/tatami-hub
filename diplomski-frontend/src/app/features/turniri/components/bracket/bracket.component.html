@@ -4,27 +4,61 @@
   <ng-container *ngIf="!dveNoge">
     <div class="single-bracket">
       <div class="rounds-row">
-        <div *ngFor="let r of runde1" class="round-col">
+        <div *ngFor="let r of runde1; let rLast = last" class="round-col">
           <div class="round-label">{{ rundsLabel(r, runde1.length) }}</div>
           <div class="matches-col">
-            <div *ngFor="let mec of meceviRunde(1, r)" class="match-card"
-                 [class.active]="jeAktivan(mec)">
-              <div class="match-slot"
-                   [class.pobednik]="jePobednik(mec, mec.takmicar1)"
-                   [class.gubitnik]="jeGubitnik(mec, mec.takmicar1)"
-                   [class.clickable]="mozeBitiPobednik(mec, mec.takmicar1)"
-                   (click)="mec.takmicar1 && odaberiPobednika(mec, mec.takmicar1)">
-                <span class="slot-name">{{ imeTakmicara(mec.takmicar1, mec.takmicar1JeBye) }}</span>
-                <span *ngIf="jePobednik(mec, mec.takmicar1)" class="pobednik-ikona">✓</span>
+            <div *ngFor="let par of paroviMeceva(1, r)" class="match-pair" [class.no-connector]="rLast">
+              <div class="match-card"
+                   [class.active]="jeAktivan(par[0])">
+                <div class="match-slot"
+                     [class.pobednik]="jePobednik(par[0], par[0].takmicar1)"
+                     [class.gubitnik]="jeGubitnik(par[0], par[0].takmicar1)"
+                     [class.clickable]="mozeBitiPobednik(par[0], par[0].takmicar1)"
+                     (click)="par[0].takmicar1 && odaberiPobednika(par[0], par[0].takmicar1)">
+                  <div class="slot-info">
+                    <span class="slot-name">{{ imeTakmicara(par[0].takmicar1, par[0].takmicar1JeBye) }}</span>
+                    <span class="slot-klub" *ngIf="par[0].takmicar1?.klub">{{ par[0].takmicar1!.klub }}{{ par[0].takmicar1!.grad ? ' · ' + par[0].takmicar1!.grad : '' }}</span>
+                  </div>
+                  <span *ngIf="jePobednik(par[0], par[0].takmicar1)" class="pobednik-ikona">✓</span>
+                </div>
+                <div class="match-divider"></div>
+                <div class="match-slot"
+                     [class.pobednik]="jePobednik(par[0], par[0].takmicar2)"
+                     [class.gubitnik]="jeGubitnik(par[0], par[0].takmicar2)"
+                     [class.clickable]="mozeBitiPobednik(par[0], par[0].takmicar2)"
+                     (click)="par[0].takmicar2 && odaberiPobednika(par[0], par[0].takmicar2)">
+                  <div class="slot-info">
+                    <span class="slot-name">{{ imeTakmicara(par[0].takmicar2, par[0].takmicar2JeBye) }}</span>
+                    <span class="slot-klub" *ngIf="par[0].takmicar2?.klub">{{ par[0].takmicar2!.klub }}{{ par[0].takmicar2!.grad ? ' · ' + par[0].takmicar2!.grad : '' }}</span>
+                  </div>
+                  <span *ngIf="jePobednik(par[0], par[0].takmicar2)" class="pobednik-ikona">✓</span>
+                </div>
               </div>
-              <div class="match-divider"></div>
-              <div class="match-slot"
-                   [class.pobednik]="jePobednik(mec, mec.takmicar2)"
-                   [class.gubitnik]="jeGubitnik(mec, mec.takmicar2)"
-                   [class.clickable]="mozeBitiPobednik(mec, mec.takmicar2)"
-                   (click)="mec.takmicar2 && odaberiPobednika(mec, mec.takmicar2)">
-                <span class="slot-name">{{ imeTakmicara(mec.takmicar2, mec.takmicar2JeBye) }}</span>
-                <span *ngIf="jePobednik(mec, mec.takmicar2)" class="pobednik-ikona">✓</span>
+              <div *ngIf="par[1]" class="match-card"
+                   [class.active]="jeAktivan(par[1])">
+                <div class="match-slot"
+                     [class.pobednik]="jePobednik(par[1], par[1].takmicar1)"
+                     [class.gubitnik]="jeGubitnik(par[1], par[1].takmicar1)"
+                     [class.clickable]="mozeBitiPobednik(par[1], par[1].takmicar1)"
+                     (click)="par[1].takmicar1 && odaberiPobednika(par[1], par[1].takmicar1)">
+                  <div class="slot-info">
+                    <span class="slot-name">{{ imeTakmicara(par[1].takmicar1, par[1].takmicar1JeBye) }}</span>
+                    <span class="slot-klub" *ngIf="par[1].takmicar1?.klub">{{ par[1].takmicar1!.klub }}{{ par[1].takmicar1!.grad ? ' · ' + par[1].takmicar1!.grad : '' }}</span>
+                  </div>
+                  <span *ngIf="jePobednik(par[1], par[1].takmicar1)" class="pobednik-ikona">✓</span>
+                </div>
+                <div class="match-divider"></div>
+                <div class="match-slot"
+                     [class.pobednik]="jePobednik(par[1], par[1].takmicar2)"
+                     [class.gubitnik]="jeGubitnik(par[1], par[1].takmicar2)"
+                     [class.clickable]="mozeBitiPobednik(par[1], par[1].takmicar2)"
+                     (click)="par[1].takmicar2 && odaberiPobednika(par[1], par[1].takmicar2)">
+                  <div class="slot-info">
+                    <span class="slot-name">{{ imeTakmicara(par[1].takmicar2, par[1].takmicar2JeBye) }}</span>
+                    <span class="slot-klub" *ngIf="par[1].takmicar2?.klub">{{ par[1].takmicar2!.klub }}{{ par[1].takmicar2!.grad ? ' · ' + par[1].takmicar2!.grad : '' }}</span>
+                  </div>
+                  <span *ngIf="jePobednik(par[1], par[1].takmicar2)" class="pobednik-ikona">✓</span>
+                </div>
               </div>
             </div>
           </div>
@@ -42,7 +76,10 @@
                  [class.gubitnik]="jeGubitnik(tm, tm.takmicar1)"
                  [class.clickable]="mozeBitiPobednik(tm, tm.takmicar1)"
                  (click)="tm.takmicar1 && odaberiPobednika(tm, tm.takmicar1)">
-              <span class="slot-name">{{ imeTakmicara(tm.takmicar1, tm.takmicar1JeBye) }}</span>
+              <div class="slot-info">
+                <span class="slot-name">{{ imeTakmicara(tm.takmicar1, tm.takmicar1JeBye) }}</span>
+                <span class="slot-klub" *ngIf="tm.takmicar1?.klub">{{ tm.takmicar1!.klub }}{{ tm.takmicar1!.grad ? ' · ' + tm.takmicar1!.grad : '' }}</span>
+              </div>
               <span *ngIf="jePobednik(tm, tm.takmicar1)" class="pobednik-ikona">✓</span>
             </div>
             <div class="match-divider"></div>
@@ -51,7 +88,10 @@
                  [class.gubitnik]="jeGubitnik(tm, tm.takmicar2)"
                  [class.clickable]="mozeBitiPobednik(tm, tm.takmicar2)"
                  (click)="tm.takmicar2 && odaberiPobednika(tm, tm.takmicar2)">
-              <span class="slot-name">{{ imeTakmicara(tm.takmicar2, tm.takmicar2JeBye) }}</span>
+              <div class="slot-info">
+                <span class="slot-name">{{ imeTakmicara(tm.takmicar2, tm.takmicar2JeBye) }}</span>
+                <span class="slot-klub" *ngIf="tm.takmicar2?.klub">{{ tm.takmicar2!.klub }}{{ tm.takmicar2!.grad ? ' · ' + tm.takmicar2!.grad : '' }}</span>
+              </div>
               <span *ngIf="jePobednik(tm, tm.takmicar2)" class="pobednik-ikona">✓</span>
             </div>
           </div>
@@ -68,27 +108,61 @@
       <div class="leg-section">
         <div class="leg-title">Noga 1</div>
         <div class="rounds-row">
-          <div *ngFor="let r of runde1" class="round-col">
+          <div *ngFor="let r of runde1; let rLast = last" class="round-col">
             <div class="round-label">{{ rundsLabel(r, runde1.length) }}</div>
             <div class="matches-col">
-              <div *ngFor="let mec of meceviRunde(1, r)" class="match-card"
-                   [class.active]="jeAktivan(mec)">
-                <div class="match-slot"
-                     [class.pobednik]="jePobednik(mec, mec.takmicar1)"
-                     [class.gubitnik]="jeGubitnik(mec, mec.takmicar1)"
-                     [class.clickable]="mozeBitiPobednik(mec, mec.takmicar1)"
-                     (click)="mec.takmicar1 && odaberiPobednika(mec, mec.takmicar1)">
-                  <span class="slot-name">{{ imeTakmicara(mec.takmicar1, mec.takmicar1JeBye) }}</span>
-                  <span *ngIf="jePobednik(mec, mec.takmicar1)" class="pobednik-ikona">✓</span>
+              <div *ngFor="let par of paroviMeceva(1, r)" class="match-pair" [class.no-connector]="rLast">
+                <div class="match-card"
+                     [class.active]="jeAktivan(par[0])">
+                  <div class="match-slot"
+                       [class.pobednik]="jePobednik(par[0], par[0].takmicar1)"
+                       [class.gubitnik]="jeGubitnik(par[0], par[0].takmicar1)"
+                       [class.clickable]="mozeBitiPobednik(par[0], par[0].takmicar1)"
+                       (click)="par[0].takmicar1 && odaberiPobednika(par[0], par[0].takmicar1)">
+                    <div class="slot-info">
+                      <span class="slot-name">{{ imeTakmicara(par[0].takmicar1, par[0].takmicar1JeBye) }}</span>
+                      <span class="slot-klub" *ngIf="par[0].takmicar1?.klub">{{ par[0].takmicar1!.klub }}{{ par[0].takmicar1!.grad ? ' · ' + par[0].takmicar1!.grad : '' }}</span>
+                    </div>
+                    <span *ngIf="jePobednik(par[0], par[0].takmicar1)" class="pobednik-ikona">✓</span>
+                  </div>
+                  <div class="match-divider"></div>
+                  <div class="match-slot"
+                       [class.pobednik]="jePobednik(par[0], par[0].takmicar2)"
+                       [class.gubitnik]="jeGubitnik(par[0], par[0].takmicar2)"
+                       [class.clickable]="mozeBitiPobednik(par[0], par[0].takmicar2)"
+                       (click)="par[0].takmicar2 && odaberiPobednika(par[0], par[0].takmicar2)">
+                    <div class="slot-info">
+                      <span class="slot-name">{{ imeTakmicara(par[0].takmicar2, par[0].takmicar2JeBye) }}</span>
+                      <span class="slot-klub" *ngIf="par[0].takmicar2?.klub">{{ par[0].takmicar2!.klub }}{{ par[0].takmicar2!.grad ? ' · ' + par[0].takmicar2!.grad : '' }}</span>
+                    </div>
+                    <span *ngIf="jePobednik(par[0], par[0].takmicar2)" class="pobednik-ikona">✓</span>
+                  </div>
                 </div>
-                <div class="match-divider"></div>
-                <div class="match-slot"
-                     [class.pobednik]="jePobednik(mec, mec.takmicar2)"
-                     [class.gubitnik]="jeGubitnik(mec, mec.takmicar2)"
-                     [class.clickable]="mozeBitiPobednik(mec, mec.takmicar2)"
-                     (click)="mec.takmicar2 && odaberiPobednika(mec, mec.takmicar2)">
-                  <span class="slot-name">{{ imeTakmicara(mec.takmicar2, mec.takmicar2JeBye) }}</span>
-                  <span *ngIf="jePobednik(mec, mec.takmicar2)" class="pobednik-ikona">✓</span>
+                <div *ngIf="par[1]" class="match-card"
+                     [class.active]="jeAktivan(par[1])">
+                  <div class="match-slot"
+                       [class.pobednik]="jePobednik(par[1], par[1].takmicar1)"
+                       [class.gubitnik]="jeGubitnik(par[1], par[1].takmicar1)"
+                       [class.clickable]="mozeBitiPobednik(par[1], par[1].takmicar1)"
+                       (click)="par[1].takmicar1 && odaberiPobednika(par[1], par[1].takmicar1)">
+                    <div class="slot-info">
+                      <span class="slot-name">{{ imeTakmicara(par[1].takmicar1, par[1].takmicar1JeBye) }}</span>
+                      <span class="slot-klub" *ngIf="par[1].takmicar1?.klub">{{ par[1].takmicar1!.klub }}{{ par[1].takmicar1!.grad ? ' · ' + par[1].takmicar1!.grad : '' }}</span>
+                    </div>
+                    <span *ngIf="jePobednik(par[1], par[1].takmicar1)" class="pobednik-ikona">✓</span>
+                  </div>
+                  <div class="match-divider"></div>
+                  <div class="match-slot"
+                       [class.pobednik]="jePobednik(par[1], par[1].takmicar2)"
+                       [class.gubitnik]="jeGubitnik(par[1], par[1].takmicar2)"
+                       [class.clickable]="mozeBitiPobednik(par[1], par[1].takmicar2)"
+                       (click)="par[1].takmicar2 && odaberiPobednika(par[1], par[1].takmicar2)">
+                    <div class="slot-info">
+                      <span class="slot-name">{{ imeTakmicara(par[1].takmicar2, par[1].takmicar2JeBye) }}</span>
+                      <span class="slot-klub" *ngIf="par[1].takmicar2?.klub">{{ par[1].takmicar2!.klub }}{{ par[1].takmicar2!.grad ? ' · ' + par[1].takmicar2!.grad : '' }}</span>
+                    </div>
+                    <span *ngIf="jePobednik(par[1], par[1].takmicar2)" class="pobednik-ikona">✓</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -106,7 +180,10 @@
                  [class.gubitnik]="jeGubitnik(gf, gf.takmicar1)"
                  [class.clickable]="mozeBitiPobednik(gf, gf.takmicar1)"
                  (click)="gf.takmicar1 && odaberiPobednika(gf, gf.takmicar1)">
-              <span class="slot-name">{{ imeTakmicara(gf.takmicar1, gf.takmicar1JeBye) }}</span>
+              <div class="slot-info">
+                <span class="slot-name">{{ imeTakmicara(gf.takmicar1, gf.takmicar1JeBye) }}</span>
+                <span class="slot-klub" *ngIf="gf.takmicar1?.klub">{{ gf.takmicar1!.klub }}{{ gf.takmicar1!.grad ? ' · ' + gf.takmicar1!.grad : '' }}</span>
+              </div>
               <span *ngIf="jePobednik(gf, gf.takmicar1)" class="pobednik-ikona">✓</span>
             </div>
             <div class="match-divider"></div>
@@ -115,7 +192,10 @@
                  [class.gubitnik]="jeGubitnik(gf, gf.takmicar2)"
                  [class.clickable]="mozeBitiPobednik(gf, gf.takmicar2)"
                  (click)="gf.takmicar2 && odaberiPobednika(gf, gf.takmicar2)">
-              <span class="slot-name">{{ imeTakmicara(gf.takmicar2, gf.takmicar2JeBye) }}</span>
+              <div class="slot-info">
+                <span class="slot-name">{{ imeTakmicara(gf.takmicar2, gf.takmicar2JeBye) }}</span>
+                <span class="slot-klub" *ngIf="gf.takmicar2?.klub">{{ gf.takmicar2!.klub }}{{ gf.takmicar2!.grad ? ' · ' + gf.takmicar2!.grad : '' }}</span>
+              </div>
               <span *ngIf="jePobednik(gf, gf.takmicar2)" class="pobednik-ikona">✓</span>
             </div>
           </div>
@@ -129,7 +209,10 @@
                  [class.gubitnik]="jeGubitnik(tm, tm.takmicar1)"
                  [class.clickable]="mozeBitiPobednik(tm, tm.takmicar1)"
                  (click)="tm.takmicar1 && odaberiPobednika(tm, tm.takmicar1)">
-              <span class="slot-name">{{ imeTakmicara(tm.takmicar1, tm.takmicar1JeBye) }}</span>
+              <div class="slot-info">
+                <span class="slot-name">{{ imeTakmicara(tm.takmicar1, tm.takmicar1JeBye) }}</span>
+                <span class="slot-klub" *ngIf="tm.takmicar1?.klub">{{ tm.takmicar1!.klub }}{{ tm.takmicar1!.grad ? ' · ' + tm.takmicar1!.grad : '' }}</span>
+              </div>
               <span *ngIf="jePobednik(tm, tm.takmicar1)" class="pobednik-ikona">✓</span>
             </div>
             <div class="match-divider"></div>
@@ -138,7 +221,10 @@
                  [class.gubitnik]="jeGubitnik(tm, tm.takmicar2)"
                  [class.clickable]="mozeBitiPobednik(tm, tm.takmicar2)"
                  (click)="tm.takmicar2 && odaberiPobednika(tm, tm.takmicar2)">
-              <span class="slot-name">{{ imeTakmicara(tm.takmicar2, tm.takmicar2JeBye) }}</span>
+              <div class="slot-info">
+                <span class="slot-name">{{ imeTakmicara(tm.takmicar2, tm.takmicar2JeBye) }}</span>
+                <span class="slot-klub" *ngIf="tm.takmicar2?.klub">{{ tm.takmicar2!.klub }}{{ tm.takmicar2!.grad ? ' · ' + tm.takmicar2!.grad : '' }}</span>
+              </div>
               <span *ngIf="jePobednik(tm, tm.takmicar2)" class="pobednik-ikona">✓</span>
             </div>
           </div>
@@ -149,27 +235,61 @@
       <div class="leg-section leg-right">
         <div class="leg-title">Noga 2</div>
         <div class="rounds-row rounds-row-right">
-          <div *ngFor="let r of runde2" class="round-col">
+          <div *ngFor="let r of runde2; let rLast = last" class="round-col">
             <div class="round-label">{{ rundsLabel(r, runde2.length) }}</div>
             <div class="matches-col">
-              <div *ngFor="let mec of meceviRunde(2, r)" class="match-card"
-                   [class.active]="jeAktivan(mec)">
-                <div class="match-slot"
-                     [class.pobednik]="jePobednik(mec, mec.takmicar1)"
-                     [class.gubitnik]="jeGubitnik(mec, mec.takmicar1)"
-                     [class.clickable]="mozeBitiPobednik(mec, mec.takmicar1)"
-                     (click)="mec.takmicar1 && odaberiPobednika(mec, mec.takmicar1)">
-                  <span class="slot-name">{{ imeTakmicara(mec.takmicar1, mec.takmicar1JeBye) }}</span>
-                  <span *ngIf="jePobednik(mec, mec.takmicar1)" class="pobednik-ikona">✓</span>
+              <div *ngFor="let par of paroviMeceva(2, r)" class="match-pair" [class.no-connector]="rLast">
+                <div class="match-card"
+                     [class.active]="jeAktivan(par[0])">
+                  <div class="match-slot"
+                       [class.pobednik]="jePobednik(par[0], par[0].takmicar1)"
+                       [class.gubitnik]="jeGubitnik(par[0], par[0].takmicar1)"
+                       [class.clickable]="mozeBitiPobednik(par[0], par[0].takmicar1)"
+                       (click)="par[0].takmicar1 && odaberiPobednika(par[0], par[0].takmicar1)">
+                    <div class="slot-info">
+                      <span class="slot-name">{{ imeTakmicara(par[0].takmicar1, par[0].takmicar1JeBye) }}</span>
+                      <span class="slot-klub" *ngIf="par[0].takmicar1?.klub">{{ par[0].takmicar1!.klub }}{{ par[0].takmicar1!.grad ? ' · ' + par[0].takmicar1!.grad : '' }}</span>
+                    </div>
+                    <span *ngIf="jePobednik(par[0], par[0].takmicar1)" class="pobednik-ikona">✓</span>
+                  </div>
+                  <div class="match-divider"></div>
+                  <div class="match-slot"
+                       [class.pobednik]="jePobednik(par[0], par[0].takmicar2)"
+                       [class.gubitnik]="jeGubitnik(par[0], par[0].takmicar2)"
+                       [class.clickable]="mozeBitiPobednik(par[0], par[0].takmicar2)"
+                       (click)="par[0].takmicar2 && odaberiPobednika(par[0], par[0].takmicar2)">
+                    <div class="slot-info">
+                      <span class="slot-name">{{ imeTakmicara(par[0].takmicar2, par[0].takmicar2JeBye) }}</span>
+                      <span class="slot-klub" *ngIf="par[0].takmicar2?.klub">{{ par[0].takmicar2!.klub }}{{ par[0].takmicar2!.grad ? ' · ' + par[0].takmicar2!.grad : '' }}</span>
+                    </div>
+                    <span *ngIf="jePobednik(par[0], par[0].takmicar2)" class="pobednik-ikona">✓</span>
+                  </div>
                 </div>
-                <div class="match-divider"></div>
-                <div class="match-slot"
-                     [class.pobednik]="jePobednik(mec, mec.takmicar2)"
-                     [class.gubitnik]="jeGubitnik(mec, mec.takmicar2)"
-                     [class.clickable]="mozeBitiPobednik(mec, mec.takmicar2)"
-                     (click)="mec.takmicar2 && odaberiPobednika(mec, mec.takmicar2)">
-                  <span class="slot-name">{{ imeTakmicara(mec.takmicar2, mec.takmicar2JeBye) }}</span>
-                  <span *ngIf="jePobednik(mec, mec.takmicar2)" class="pobednik-ikona">✓</span>
+                <div *ngIf="par[1]" class="match-card"
+                     [class.active]="jeAktivan(par[1])">
+                  <div class="match-slot"
+                       [class.pobednik]="jePobednik(par[1], par[1].takmicar1)"
+                       [class.gubitnik]="jeGubitnik(par[1], par[1].takmicar1)"
+                       [class.clickable]="mozeBitiPobednik(par[1], par[1].takmicar1)"
+                       (click)="par[1].takmicar1 && odaberiPobednika(par[1], par[1].takmicar1)">
+                    <div class="slot-info">
+                      <span class="slot-name">{{ imeTakmicara(par[1].takmicar1, par[1].takmicar1JeBye) }}</span>
+                      <span class="slot-klub" *ngIf="par[1].takmicar1?.klub">{{ par[1].takmicar1!.klub }}{{ par[1].takmicar1!.grad ? ' · ' + par[1].takmicar1!.grad : '' }}</span>
+                    </div>
+                    <span *ngIf="jePobednik(par[1], par[1].takmicar1)" class="pobednik-ikona">✓</span>
+                  </div>
+                  <div class="match-divider"></div>
+                  <div class="match-slot"
+                       [class.pobednik]="jePobednik(par[1], par[1].takmicar2)"
+                       [class.gubitnik]="jeGubitnik(par[1], par[1].takmicar2)"
+                       [class.clickable]="mozeBitiPobednik(par[1], par[1].takmicar2)"
+                       (click)="par[1].takmicar2 && odaberiPobednika(par[1], par[1].takmicar2)">
+                    <div class="slot-info">
+                      <span class="slot-name">{{ imeTakmicara(par[1].takmicar2, par[1].takmicar2JeBye) }}</span>
+                      <span class="slot-klub" *ngIf="par[1].takmicar2?.klub">{{ par[1].takmicar2!.klub }}{{ par[1].takmicar2!.grad ? ' · ' + par[1].takmicar2!.grad : '' }}</span>
+                    </div>
+                    <span *ngIf="jePobednik(par[1], par[1].takmicar2)" class="pobednik-ikona">✓</span>
+                  </div>
                 </div>
               </div>
             </div>

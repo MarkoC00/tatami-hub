@@ -47,6 +47,15 @@ export class BracketComponent {
       .sort((a, b) => a.brojMecaURundi - b.brojMecaURundi);
   }
 
+  paroviMeceva(noga: number, runda: number): [MecZrebanja, MecZrebanja | null][] {
+    const mecevi = this.meceviRunde(noga, runda);
+    const parovi: [MecZrebanja, MecZrebanja | null][] = [];
+    for (let i = 0; i < mecevi.length; i += 2) {
+      parovi.push([mecevi[i], mecevi[i + 1] ?? null]);
+    }
+    return parovi;
+  }
+
   get grandFinale(): MecZrebanja | null {
     return this.mecevi.find(m => m.jeFinale) ?? null;
   }

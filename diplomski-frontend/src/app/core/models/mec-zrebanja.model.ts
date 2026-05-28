@@ -4,6 +4,7 @@ export interface MecTakmicar {
   ime: string;
   prezime: string;
   klub?: string;
+  grad?: string;
   pozicija: number;
 }
 
@@ -33,6 +34,8 @@ export interface ZrebPrijava {
   takmicarId: number;
   ime: string | null;
   prezime: string | null;
+  klub?: string | null;
+  grad?: string | null;
 }
 
 export interface RezultatiZreba {

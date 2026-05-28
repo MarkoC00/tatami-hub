@@ -488,6 +488,75 @@
   white-space: nowrap;
 }
 
+/* ── Category tabs ──────────────────────────── */
+.kategorija-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.kat-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 99px;
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+
+.kat-tab:hover {
+  background: rgba(196, 30, 58, 0.1);
+  border-color: rgba(196, 30, 58, 0.3);
+  color: var(--text-primary);
+}
+
+.kat-tab.active {
+  background: rgba(196, 30, 58, 0.18);
+  border-color: rgba(196, 30, 58, 0.5);
+  color: var(--primary-red-light);
+  font-weight: 600;
+}
+
+.kat-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 99px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-disabled);
+}
+
+.kat-tab.active .kat-tab-count {
+  background: rgba(196, 30, 58, 0.25);
+  color: var(--primary-red-light);
+}
+
+/* ── Kate list item: name + club info ───────── */
+.draw-name {
+  flex: 1;
+}
+
+.draw-klub {
+  font-size: 0.7rem;
+  color: var(--text-disabled);
+  white-space: nowrap;
+}
+
+
 /* ── Empty / Loading ────────────────────────── */
 .empty-draw,
 .no-data {

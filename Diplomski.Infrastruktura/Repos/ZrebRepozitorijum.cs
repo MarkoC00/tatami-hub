@@ -24,7 +24,8 @@ namespace Diplomski.Infrastruktura.Repos
             return await _baza.Zreb
                 .Include(z => z.Kategorije!)
                     .ThenInclude(k => k.Prijave!)
-                        .ThenInclude(p => p.Takmicar)
+                        .ThenInclude(p => p.Takmicar!)
+                            .ThenInclude(t => t.Klub)
                 .FirstOrDefaultAsync(z => z.TurnirId == turnirId);
         }
 

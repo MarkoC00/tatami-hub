@@ -32,6 +32,7 @@ import { Takmicar } from '../../../../core/models/takmicar.model';
 export class TurnirDetailComponent implements OnInit {
   turnir: Turnir | null = null;
   zreb: RezultatiZreba | null = null;
+  izabranaKategorijaId: number | null = null;
   ucitava = false;
   ucitavanjeZreba = false;
   greska = false;
@@ -183,6 +184,7 @@ export class TurnirDetailComponent implements OnInit {
         this.zreb = podaci;
         this.prikaziZreb = true;
         this.ucitavanjeZreba = false;
+        this.izabranaKategorijaId = podaci.kategorije[0]?.id ?? null;
       },
       error: (err) => {
         this.ucitavanjeZreba = false;
@@ -193,6 +195,14 @@ export class TurnirDetailComponent implements OnInit {
         }
       }
     });
+  }
+
+  odaberiKategoriju(id: number): void {
+    this.izabranaKategorijaId = id;
+  }
+
+  get izabranaKategorija(): ZrebKategorija | null {
+    return this.zreb?.kategorije.find(k => k.id === this.izabranaKategorijaId) ?? null;
   }
 
   jeBorbenaKategorija(kat: ZrebKategorija): boolean {

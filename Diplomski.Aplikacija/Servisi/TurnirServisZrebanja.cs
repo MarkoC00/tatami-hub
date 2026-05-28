@@ -111,7 +111,7 @@ namespace Diplomski.Aplikacija.Servisi
                 foreach (var takmicar in izmesano)
                 {
                     kategorija.Prijave.Add(new PrijavaZrebanja { TakmicarId = takmicar.Id, Pozicija = pozicija });
-                    dtoPrijave.Add(new ZrebDto { Pozicija = pozicija, TakmicarId = takmicar.Id, Ime = takmicar.Ime, Prezime = takmicar.Prezime });
+                    dtoPrijave.Add(new ZrebDto { Pozicija = pozicija, TakmicarId = takmicar.Id, Ime = takmicar.Ime, Prezime = takmicar.Prezime, Klub = takmicar.Klub?.Naziv, Grad = takmicar.Klub?.Grad });
                     pozicija++;
                 }
                 kategorije.Add(kategorija);
@@ -175,7 +175,9 @@ namespace Diplomski.Aplikacija.Servisi
                         Pozicija = p.Pozicija,
                         TakmicarId = p.TakmicarId,
                         Ime = p.Takmicar?.Ime,
-                        Prezime = p.Takmicar?.Prezime
+                        Prezime = p.Takmicar?.Prezime,
+                        Klub = p.Takmicar?.Klub?.Naziv,
+                        Grad = p.Takmicar?.Klub?.Grad
                     }).ToList() ?? new List<ZrebDto>()
                 };
 
@@ -446,6 +448,7 @@ namespace Diplomski.Aplikacija.Servisi
                 Ime = p.Takmicar.Ime,
                 Prezime = p.Takmicar.Prezime,
                 Klub = p.Takmicar.Klub?.Naziv,
+                Grad = p.Takmicar.Klub?.Grad,
                 Pozicija = p.Pozicija
             };
         }

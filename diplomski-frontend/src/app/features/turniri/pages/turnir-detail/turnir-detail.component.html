@@ -179,31 +179,46 @@
         <p>Nema kategorija u izvlačenju</p>
       </div>
 
-      <div *ngFor="let kat of zreb.kategorije" class="kategorija-blok">
-        <div class="kategorija-header">
-          <h3 class="kategorija-naziv">{{ kat.naziv }}</h3>
-          <span class="kategorija-count">{{ kat.prijave.length }} takmičara</span>
+      <ng-container *ngIf="zreb.kategorije.length > 0">
+        <!-- Category tab strip -->
+        <div class="kategorija-tabs">
+          <button *ngFor="let kat of zreb.kategorije"
+            class="kat-tab"
+            [class.active]="kat.id === izabranaKategorijaId"
+            (click)="odaberiKategoriju(kat.id)">
+            {{ kat.naziv }}
+            <span class="kat-tab-count">{{ kat.prijave.length }}</span>
+          </button>
         </div>
 
-        <!-- Borbe category: show bracket -->
-        <ng-container *ngIf="jeBorbenaKategorija(kat)">
-          <app-bracket
-            [mecevi]="kat.mecevi!"
-            [isAdmin]="auth.jeAdmin()"
-            (pobednikIzabran)="onPobednikIzabran($event, kat.id)">
-          </app-bracket>
-        </ng-container>
+        <!-- Selected category content -->
+        <div *ngIf="izabranaKategorija as kat" class="kategorija-blok">
+          <div class="kategorija-header">
+            <h3 class="kategorija-naziv">{{ kat.naziv }}</h3>
+            <span class="kategorija-count">{{ kat.prijave.length }} takmičara</span>
+          </div>
 
-        <!-- Kate category: flat draw list -->
-        <ng-container *ngIf="!jeBorbenaKategorija(kat)">
-          <ul class="contestants-list">
-            <li *ngFor="let p of kat.prijave">
-              <span class="draw-position">{{ p.pozicija }}</span>
-              {{ p.ime }} {{ p.prezime }}
-            </li>
-          </ul>
-        </ng-container>
-      </div>
+          <!-- Borbe category: show bracket -->
+          <ng-container *ngIf="jeBorbenaKategorija(kat)">
+            <app-bracket
+              [mecevi]="kat.mecevi!"
+              [isAdmin]="auth.jeAdmin()"
+              (pobednikIzabran)="onPobednikIzabran($event, kat.id)">
+            </app-bracket>
+          </ng-container>
+
+          <!-- Kate category: flat draw list -->
+          <ng-container *ngIf="!jeBorbenaKategorija(kat)">
+            <ul class="contestants-list">
+              <li *ngFor="let p of kat.prijave">
+                <span class="draw-position">{{ p.pozicija }}</span>
+                <span class="draw-name">{{ p.ime }} {{ p.prezime }}</span>
+                <span class="draw-klub" *ngIf="p.klub">{{ p.klub }}{{ p.grad ? ' · ' + p.grad : '' }}</span>
+              </li>
+            </ul>
+          </ng-container>
+        </div>
+      </ng-container>
     </div>
 
   </div>
