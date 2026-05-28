@@ -74,11 +74,11 @@ export class StampanjeService {
   }
 
   private pozoviHtml2pdf(element: HTMLElement, naziv: string): Promise<void> {
-    const bezbranicaHtml2pdf = naziv.replace(/[/\\:*?"<>|]/g, '-');
+    const sanitizovanoIme = naziv.replace(/[/\\:*?"<>|]/g, '-');
     return html2pdf()
       .set({
         margin: 10,
-        filename: `${bezbranicaHtml2pdf}.pdf`,
+        filename: `${sanitizovanoIme}.pdf`,
         image: { type: 'jpeg', quality: 0.98 },
         html2canvas: { scale: 2, useCORS: true },
         jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' }
