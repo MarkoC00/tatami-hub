@@ -17,9 +17,7 @@ export class KlubService {
   private ucitavanjeIzvor = new BehaviorSubject<boolean>(false);
   public ucitavanje$ = this.ucitavanjeIzvor.asObservable();
 
-  constructor(private apiService: ApiService) {
-    this.ucitajSveKlubove();
-  }
+  constructor(private apiService: ApiService) {}
 
   ucitajSveKlubove(): void {
     this.ucitavanjeIzvor.next(true);

@@ -9,5 +9,6 @@ namespace Diplomski.Domen.Entiteti
         public Zreb? Zreb { get; set; }
         public string Naziv { get; set; } = null!;
         public ICollection<PrijavaZrebanja>? Prijave { get; set; }
+        public ICollection<MecZrebanja>? Mecevi { get; set; }
     }
 }

@@ -1,0 +1,177 @@
+.bracket-wrapper {
+  overflow-x: auto;
+  padding-bottom: var(--spacing-md);
+}
+
+/* ── Match card ──────────────────────────────────── */
+.match-card {
+  background: var(--bg-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+  min-width: 180px;
+  transition: border-color 0.15s;
+}
+
+.match-card.active {
+  border-color: rgba(196, 30, 58, 0.35);
+}
+
+.match-slot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  padding: 8px 12px;
+  min-height: 36px;
+  cursor: default;
+  transition: background 0.12s;
+}
+
+.match-slot.clickable {
+  cursor: pointer;
+}
+
+.match-slot.clickable:hover {
+  background: rgba(196, 30, 58, 0.12);
+}
+
+.match-slot.pobednik {
+  background: rgba(212, 175, 55, 0.12);
+  border-left: 3px solid var(--accent-gold);
+}
+
+.match-slot.gubitnik {
+  opacity: 0.45;
+}
+
+.slot-name {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+
+.match-slot.pobednik .slot-name {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.pobednik-ikona {
+  font-size: 0.7rem;
+  color: var(--accent-gold);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.match-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* ── Single-leg layout ───────────────────────────── */
+.single-bracket {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+}
+
+.rounds-row {
+  display: flex;
+  gap: var(--spacing-lg);
+  align-items: flex-start;
+}
+
+.round-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  min-width: 190px;
+}
+
+.round-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-disabled);
+  padding: 0 4px 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  margin-bottom: var(--spacing-xs);
+}
+
+.matches-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+/* ── Special matches (3rd place, finale) ────────── */
+.special-match-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  align-items: flex-start;
+}
+
+.special-match-label,
+.center-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-disabled);
+  padding: 0 4px 6px;
+}
+
+.trece-label {
+  margin-top: var(--spacing-lg);
+}
+
+/* ── Two-leg layout ──────────────────────────────── */
+.two-leg-bracket {
+  display: flex;
+  gap: var(--spacing-xl);
+  align-items: flex-start;
+}
+
+.leg-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.leg-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--primary-red-light);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding-bottom: var(--spacing-sm);
+  border-bottom: 1px solid rgba(196, 30, 58, 0.25);
+}
+
+.leg-right .rounds-row {
+  flex-direction: row-reverse;
+}
+
+.center-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding-top: 40px;
+  min-width: 200px;
+}
+
+.finale-card {
+  border-color: rgba(212, 175, 55, 0.35);
+  box-shadow: 0 0 16px rgba(212, 175, 55, 0.08);
+}
+
+.trece-card {
+  border-color: rgba(205, 127, 50, 0.35);
+}

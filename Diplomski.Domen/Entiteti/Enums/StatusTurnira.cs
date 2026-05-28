@@ -4,6 +4,7 @@ namespace Diplomski.Domen.Entiteti
     {
         NaCekanju,
         Aktivan,
-        Odbijen
+        Odbijen,
+        UToku
     }
 }

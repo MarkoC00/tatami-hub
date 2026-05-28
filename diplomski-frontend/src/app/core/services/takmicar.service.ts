@@ -17,9 +17,7 @@ export class TakmicarService {
   private ucitavanjeIzvor = new BehaviorSubject<boolean>(false);
   public ucitavanje$ = this.ucitavanjeIzvor.asObservable();
 
-  constructor(private apiService: ApiService) {
-    this.ucitajSveTakmicara();
-  }
+  constructor(private apiService: ApiService) {}
 
   ucitajSveTakmicara(): void {
     this.ucitavanjeIzvor.next(true);

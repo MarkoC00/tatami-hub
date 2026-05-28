@@ -8,7 +8,8 @@ export enum TipPrijave {
 export enum StatusTurnira {
   NaCekanju = 'NaCekanju',
   Aktivan = 'Aktivan',
-  Odbijen = 'Odbijen'
+  Odbijen = 'Odbijen',
+  UToku = 'UToku'
 }
 
 export enum Valuta {

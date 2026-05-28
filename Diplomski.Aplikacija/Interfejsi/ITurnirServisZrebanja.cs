@@ -1,10 +1,10 @@
-using Diplomski.Domen.Entiteti;
-
 namespace Diplomski.Aplikacija.Interfejsi
 {
     public interface ITurnirServisZrebanja
     {
-        // Returns DTO results and persists draw to database. If draw already exists for the turnir, throws InvalidOperationException.
         Task<DTOs.RezultatiZrebaDto> NapraviZrebAsync(int turnirId);
+        Task<DTOs.RezultatiZrebaDto?> DajZrebAsync(int turnirId);
+        // Sets the winner of a match, cascades to next round, returns updated match list for the category.
+        Task<List<DTOs.MecZrebanjaDto>> PostaviPobednikaAsync(int mecId, int pobednikId);
     }
 }

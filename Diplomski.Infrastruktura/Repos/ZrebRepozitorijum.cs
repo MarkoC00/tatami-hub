@@ -21,7 +21,11 @@ namespace Diplomski.Infrastruktura.Repos
 
         public async Task<Diplomski.Domen.Entiteti.Zreb?> DajPoTurniruAsync(int turnirId)
         {
-            return await _baza.Zreb.Include(z => z.Kategorije!).ThenInclude(k => k.Prijave!).FirstOrDefaultAsync(z => z.TurnirId == turnirId);
+            return await _baza.Zreb
+                .Include(z => z.Kategorije!)
+                    .ThenInclude(k => k.Prijave!)
+                        .ThenInclude(p => p.Takmicar)
+                .FirstOrDefaultAsync(z => z.TurnirId == turnirId);
         }
 
         public async Task ObrisiAsync(int zrebId)

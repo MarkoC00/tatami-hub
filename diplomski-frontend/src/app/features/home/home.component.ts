@@ -47,6 +47,7 @@ export class HomeComponent implements OnInit {
 
   ucitajTurnire(): void {
     this.ucitavanjeTurnira = true;
+    this.turnirService.ucitajSveTurnire();
     this.turnirService.uzmiSveTurnire().subscribe({
       next: (turniri: Turnir[]) => {
         this.turniri = turniri.slice(0, 3);
@@ -60,6 +61,7 @@ export class HomeComponent implements OnInit {
 
   ucitajKlubove(): void {
     this.ucitavanjeKlubova = true;
+    this.klubService.ucitajSveKlubove();
     this.klubService.uzmiSveKlubove().subscribe({
       next: (klubovi: Klub[]) => {
         this.klubovi = klubovi.slice(0, 6);
