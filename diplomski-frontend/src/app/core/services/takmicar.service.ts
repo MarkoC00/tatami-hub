@@ -8,119 +8,83 @@ import { tap } from 'rxjs/operators';
   providedIn: 'root'
 })
 export class TakmicarService {
-  private takmicariaBehavior = new BehaviorSubject<Takmicar[]>([]);
-  public takmicari$ = this.takmicariaBehavior.asObservable();
+  private takmicariIzvor = new BehaviorSubject<Takmicar[]>([]);
+  public takmicari$ = this.takmicariIzvor.asObservable();
 
-  private selectedTakmicarBehavior = new BehaviorSubject<Takmicar | null>(null);
-  public selectedTakmicar$ = this.selectedTakmicarBehavior.asObservable();
+  private izabraniTakmicarIzvor = new BehaviorSubject<Takmicar | null>(null);
+  public izabraniTakmicar$ = this.izabraniTakmicarIzvor.asObservable();
 
-  private loadingBehavior = new BehaviorSubject<boolean>(false);
-  public loading$ = this.loadingBehavior.asObservable();
+  private ucitavanjeIzvor = new BehaviorSubject<boolean>(false);
+  public ucitavanje$ = this.ucitavanjeIzvor.asObservable();
 
   constructor(private apiService: ApiService) {
-    this.loadAllTakmicari();
+    this.ucitajSveTakmicara();
   }
 
-  /**
-   * Load all competitors from the backend
-   */
-  loadAllTakmicari(): void {
-    this.loadingBehavior.next(true);
+  ucitajSveTakmicara(): void {
+    this.ucitavanjeIzvor.next(true);
     this.apiService.get<Takmicar[]>('/takmicari')
       .pipe(
         tap(takmicari => {
-          this.takmicariaBehavior.next(takmicari);
-          this.loadingBehavior.next(false);
+          this.takmicariIzvor.next(takmicari);
+          this.ucitavanjeIzvor.next(false);
         })
       )
       .subscribe({
-        error: (err) => {
-          console.error('Error loading competitors:', err);
-          this.loadingBehavior.next(false);
-        }
+        error: () => this.ucitavanjeIzvor.next(false)
       });
   }
 
-  /**
-   * Get all competitors (from cache)
-   */
-  getAllTakmicari(): Observable<Takmicar[]> {
+  uzmiSveTakmicara(): Observable<Takmicar[]> {
     return this.takmicari$;
   }
 
-  /**
-   * Get competitor by ID
-   */
-  getTakmicarById(id: number): Observable<Takmicar> {
+  uzmiTakmicaraPoId(id: number): Observable<Takmicar> {
     return this.apiService.get<Takmicar>(`/takmicari/${id}`);
   }
 
-  /**
-   * Get competitors filtered by club ID
-   */
-  getTakmicarByKlubId(klubId: number): Observable<Takmicar[]> {
+  uzmiTakmicareZaKlub(klubId: number): Observable<Takmicar[]> {
     return this.apiService.get<Takmicar[]>(`/takmicari?klubId=${klubId}`);
   }
 
-  /**
-   * Reload competitors for a specific club into the shared stream
-   */
-  loadTakmicariZaKlub(klubId: number): void {
-    this.loadingBehavior.next(true);
-    this.getTakmicarByKlubId(klubId).subscribe({
-      next: t => { this.takmicariaBehavior.next(t); this.loadingBehavior.next(false); },
-      error: () => this.loadingBehavior.next(false)
+  ucitajTakmicareZaKlub(klubId: number): void {
+    this.ucitavanjeIzvor.next(true);
+    this.uzmiTakmicareZaKlub(klubId).subscribe({
+      next: t => { this.takmicariIzvor.next(t); this.ucitavanjeIzvor.next(false); },
+      error: () => this.ucitavanjeIzvor.next(false)
     });
   }
 
-  /**
-   * Select a competitor
-   */
-  selectTakmicar(takmicar: Takmicar | null): void {
-    this.selectedTakmicarBehavior.next(takmicar);
+  izaberiTakmicara(takmicar: Takmicar | null): void {
+    this.izabraniTakmicarIzvor.next(takmicar);
   }
 
-  /**
-   * Get selected competitor
-   */
-  getSelectedTakmicar(): Observable<Takmicar | null> {
-    return this.selectedTakmicar$;
+  uzmiIzabranogTakmicara(): Observable<Takmicar | null> {
+    return this.izabraniTakmicar$;
   }
 
-  /**
-   * Create a new competitor
-   */
-  createTakmicar(takmicar: ITakmicar): Observable<Takmicar> {
+  kreirajTakmicara(takmicar: ITakmicar): Observable<Takmicar> {
     return this.apiService.post<Takmicar>('/takmicari', takmicar)
       .pipe(
-        tap(() => this.loadAllTakmicari())
+        tap(() => this.ucitajSveTakmicara())
       );
   }
 
-  /**
-   * Update an existing competitor
-   */
-  updateTakmicar(id: number, takmicar: ITakmicar): Observable<Takmicar> {
+  azurirajTakmicara(id: number, takmicar: ITakmicar): Observable<Takmicar> {
     return this.apiService.put<Takmicar>(`/takmicari/${id}`, takmicar)
       .pipe(
-        tap(() => this.loadAllTakmicari())
+        tap(() => this.ucitajSveTakmicara())
       );
   }
 
-  /**
-   * Delete a competitor
-   */
-  deleteTakmicar(id: number): Observable<any> {
+  obrisiTakmicara(id: number): Observable<any> {
     return this.apiService.delete<any>(`/takmicari/${id}`)
       .pipe(
-        tap(() => this.loadAllTakmicari())
+        tap(() => this.ucitajSveTakmicara())
       );
   }
 
-  /**
-   * Search competitors by name
-   */
-  searchTakmicari(query: string): Observable<Takmicar[]> {
-    return this.apiService.get<Takmicar[]>(`/takmicari?search=${query}`);
+  pretraziTakmicara(upit: string): Observable<Takmicar[]> {
+    return this.apiService.get<Takmicar[]>(`/takmicari?search=${upit}`);
   }
 }

@@ -65,7 +65,10 @@ var konekcioniString = builder.Configuration.GetConnectionString("DefaultConnect
 if (string.IsNullOrWhiteSpace(konekcioniString))
     konekcioniString = $"Data Source={putanjaSqlite}";
 
-builder.Services.AddDbContext<ApplicationDbContext>(opcije => opcije.UseSqlite(konekcioniString));
+builder.Services.AddDbContext<ApplicationDbContext>(opcije => opcije.UseSqlite(konekcioniString)
+    // Seed turnira koristi relativne datume (DateTime.Today), pa se model "menja" svakog dana.
+    // Time se izbegava lazno PendingModelChangesWarning pri Migrate().
+    .ConfigureWarnings(w => w.Ignore(Microsoft.EntityFrameworkCore.Diagnostics.RelationalEventId.PendingModelChangesWarning)));
 builder.Services.AddValidatorsFromAssembly(typeof(Diplomski.Aplikacija.Validacija.KlubValidator).Assembly);
 
 builder.Services.AddScoped<IKlubRepozitorijum, Diplomski.Infrastruktura.Repos.KlubRepozitorijum>();
@@ -84,6 +87,11 @@ builder.Services.AddSingleton<Diplomski.Prezentacija.Mapiranje.IMapiranje<Turnir
 builder.Services.AddScoped<ITurnirServisZrebanja, Diplomski.Aplikacija.Servisi.TurnirServisZrebanja>();
 builder.Services.AddScoped<IZrebRepozitorijum, Diplomski.Infrastruktura.Repos.ZrebRepozitorijum>();
 
+builder.Services.AddScoped<ISezonaRepozitorijum, Diplomski.Infrastruktura.Repos.SezonaRepozitorijum>();
+builder.Services.AddScoped<IUzrasnaKategorijaRepozitorijum, Diplomski.Infrastruktura.Repos.UzrasnaKategorijaRepozitorijum>();
+builder.Services.AddScoped<ITezinskaKategorijaRepozitorijum, Diplomski.Infrastruktura.Repos.TezinskaKategorijaRepozitorijum>();
+builder.Services.AddScoped<IKataKategorijaRepozitorijum, Diplomski.Infrastruktura.Repos.KataKategorijaRepozitorijum>();
+
 var app = builder.Build();
 
 using (var opseg = app.Services.CreateScope())
@@ -91,10 +99,11 @@ using (var opseg = app.Services.CreateScope())
     var baza = opseg.ServiceProvider.GetRequiredService<ApplicationDbContext>();
     baza.Database.Migrate();
 
+    var korisnikRepo = opseg.ServiceProvider.GetRequiredService<IKorisnikRepozitorijum>();
+
     // Seed admin korisnik
     var adminIme = app.Configuration["Admin:KorisnikIme"]!;
     var adminLozinka = app.Configuration["Admin:Lozinka"]!;
-    var korisnikRepo = opseg.ServiceProvider.GetRequiredService<IKorisnikRepozitorijum>();
     if (!await korisnikRepo.PostojiKorisnikImeAsync(adminIme))
     {
         await korisnikRepo.DodajAsync(new Korisnik
@@ -105,6 +114,24 @@ using (var opseg = app.Services.CreateScope())
         });
         await korisnikRepo.SnimiPromeneAsync();
     }
+
+    // Seed Judo Klub Beograda korisnik (KlubId = 1)
+    var judoIme = app.Configuration["JudoKlubBeograda:KorisnikIme"]!;
+    var judoLozinka = app.Configuration["JudoKlubBeograda:Lozinka"]!;
+    if (!await korisnikRepo.PostojiKorisnikImeAsync(judoIme))
+    {
+        await korisnikRepo.DodajAsync(new Korisnik
+        {
+            KorisnikIme = judoIme,
+            LozinkaHash = BCrypt.Net.BCrypt.HashPassword(judoLozinka),
+            Uloga = Uloga.Klub,
+            KlubId = 1
+        });
+        await korisnikRepo.SnimiPromeneAsync();
+    }
+
+    // Seed SKS kategorijskog sistema (sezona 2025/2026) ako jos ne postoji
+    SksSeed.Seed(baza);
 }
 
 if (app.Environment.IsDevelopment())
@@ -133,5 +160,6 @@ app.MapKlubEndpoints();
 app.MapTakmicarEndpoints();
 app.MapTurnirEndpoints();
 app.MapPrijaveEndpoints();
+app.MapSksEndpoints();
 
 app.Run();

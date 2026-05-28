@@ -24,7 +24,7 @@ namespace Diplomski.Tests.Repos
             var takmicar = new Takmicar { KlubId = klub.Id, Ime = "Pera", Prezime = "Peric", DatumRodjenja = System.DateTime.Today.AddYears(-20), Pol = Pol.muski, Tezina = 70, Pojas = Pojas.beli };
             db.Takmicari.Add(takmicar);
             await db.SaveChangesAsync();
-            var turnir = new Turnir { Naziv = "T1", Grad = "G", Drzava = "D", MestoOdrzavanja = "M", DatumPocetkaPrijave = System.DateTime.Today, DatumZavrsetkaPrijave = System.DateTime.Today.AddDays(1), DatumOdrzavanja = System.DateTime.Today.AddDays(10), DuzinaTrajanja = 1, Organizator = "Org", Email = "a@a.com", KontaktTelefon = "123", TipPrijave = TipPrijave.PojedinacneBorbe };
+            var turnir = new Turnir { Naziv = "T1", Grad = "G", Drzava = "D", MestoOdrzavanja = "M", DatumPocetkaPrijave = System.DateTime.Today, DatumZavrsetkaPrijave = System.DateTime.Today.AddDays(1), DatumOdrzavanja = System.DateTime.Today.AddDays(10), DuzinaTrajanja = 1, Organizator = "Org", Email = "a@a.com", KontaktTelefon = "123" };
             db.Turniri.Add(turnir);
             await db.SaveChangesAsync();
 

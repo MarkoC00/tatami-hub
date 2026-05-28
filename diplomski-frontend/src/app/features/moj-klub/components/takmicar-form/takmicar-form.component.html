@@ -1,27 +1,35 @@
-<form [formGroup]="form" (ngSubmit)="submit()" class="takmicar-form">
+<form [formGroup]="forma" (ngSubmit)="potvrdi()" class="takmicar-form">
   <div class="form-row">
     <div class="form-group">
       <label>Ime *</label>
-      <input formControlName="ime" type="text" placeholder="Ime" [class.invalid]="err('ime')">
-      <span class="field-error" *ngIf="err('ime')">Ime je obavezno (min. 2 slova)</span>
+      <input formControlName="ime" type="text" placeholder="Ime" [class.invalid]="jeNeispravno('ime')">
+      <span class="field-error" *ngIf="imaGresku('ime', 'required')">Ime je obavezno.</span>
+      <span class="field-error" *ngIf="imaGresku('ime', 'minlength')">Ime mora imati najmanje 2 slova.</span>
+      <span class="field-error" *ngIf="imaGresku('ime', 'pocetnoVelikoSlovo')">Ime mora počinjati velikim slovom.</span>
+      <span class="field-error" *ngIf="imaGresku('ime', 'samoSlova')">Ime sme sadržati samo slova, razmake i crte.</span>
     </div>
     <div class="form-group">
       <label>Prezime *</label>
-      <input formControlName="prezime" type="text" placeholder="Prezime" [class.invalid]="err('prezime')">
-      <span class="field-error" *ngIf="err('prezime')">Prezime je obavezno (min. 2 slova)</span>
+      <input formControlName="prezime" type="text" placeholder="Prezime" [class.invalid]="jeNeispravno('prezime')">
+      <span class="field-error" *ngIf="imaGresku('prezime', 'required')">Prezime je obavezno.</span>
+      <span class="field-error" *ngIf="imaGresku('prezime', 'minlength')">Prezime mora imati najmanje 2 slova.</span>
+      <span class="field-error" *ngIf="imaGresku('prezime', 'pocetnoVelikoSlovo')">Prezime mora počinjati velikim slovom.</span>
+      <span class="field-error" *ngIf="imaGresku('prezime', 'samoSlova')">Prezime sme sadržati samo slova, razmake i crte.</span>
     </div>
   </div>
 
   <div class="form-row">
     <div class="form-group">
       <label>Datum Rođenja *</label>
-      <input formControlName="datumRodjenja" type="date" dir="ltr" [class.invalid]="err('datumRodjenja')">
-      <span class="field-error" *ngIf="err('datumRodjenja')">Datum je obavezan</span>
+      <input formControlName="datumRodjenja" type="date" dir="ltr" [class.invalid]="jeNeispravno('datumRodjenja')">
+      <span class="field-error" *ngIf="imaGresku('datumRodjenja', 'required')">Datum je obavezan.</span>
+      <span class="field-error" *ngIf="imaGresku('datumRodjenja', 'premlad')">Takmičar mora imati najmanje 5 godina.</span>
+      <span class="field-error" *ngIf="imaGresku('datumRodjenja', 'prestaro')">Unesite ispravan datum rođenja (maks. 80 godina).</span>
     </div>
     <div class="form-group">
       <label>Pol *</label>
       <select formControlName="pol">
-        <option *ngFor="let p of polValues" [value]="p.value">{{ p.label }}</option>
+        <option *ngFor="let p of vrednostiPola" [value]="p.value">{{ p.label }}</option>
       </select>
     </div>
   </div>
@@ -29,21 +37,23 @@
   <div class="form-row">
     <div class="form-group">
       <label>Težina (kg) *</label>
-      <input formControlName="tezina" type="number" placeholder="npr. 65" [class.invalid]="err('tezina')">
-      <span class="field-error" *ngIf="err('tezina')">Unesite težinu (20–200 kg)</span>
+      <input formControlName="tezina" type="number" step="0.01" placeholder="npr. 65.50" [class.invalid]="jeNeispravno('tezina')">
+      <span class="field-error" *ngIf="imaGresku('tezina', 'required')">Težina je obavezna.</span>
+      <span class="field-error" *ngIf="imaGresku('tezina', 'min') || imaGresku('tezina', 'max')">Težina mora biti između 20 i 200 kg.</span>
+      <span class="field-error" *ngIf="imaGresku('tezina', 'maxDveDecimale')">Težina sme imati najviše 2 decimale.</span>
     </div>
     <div class="form-group">
       <label>Pojas *</label>
       <select formControlName="pojas">
-        <option *ngFor="let p of pojasValues" [value]="p.value">{{ p.label }}</option>
+        <option *ngFor="let p of vrednostiPojasa" [value]="p.value">{{ p.label }}</option>
       </select>
     </div>
   </div>
 
   <div class="form-actions">
-    <button type="button" class="btn btn-secondary" (click)="cancelled.emit()">Otkaži</button>
+    <button type="button" class="btn btn-secondary" (click)="otkazano.emit()">Otkaži</button>
     <button type="submit" class="btn btn-primary">
-      {{ editMode ? 'Sačuvaj izmene' : 'Dodaj takmičara' }}
+      {{ rezimUredjivanja ? 'Sačuvaj izmene' : 'Dodaj takmičara' }}
     </button>
   </div>
 </form>

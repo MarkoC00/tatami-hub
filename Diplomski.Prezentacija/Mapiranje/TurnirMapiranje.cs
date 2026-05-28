@@ -22,11 +22,14 @@ namespace Diplomski.Prezentacija.Mapiranje
             OrganizatorKlub = turnir.OrganizatorKlub,
             Email = turnir.Email,
             KontaktTelefon = turnir.KontaktTelefon,
-            Kontenzacija = turnir.Kontenzacija,
-            TipPrijave = turnir.TipPrijave,
+            KontenzacijaPojedinacne = turnir.KontenzacijaPojedinacne,
+            KontenzacijaEkipne = turnir.KontenzacijaEkipne,
+            Valuta = turnir.Valuta,
             BrojPrijavljenih = turnir.PrijavljeniTakmicari?.Count ?? 0,
             Status = turnir.Status,
-            PodnosilacKlubId = turnir.PodnosilacKlubId
+            PodnosilacKlubId = turnir.PodnosilacKlubId,
+            SezonaId = turnir.SezonaId,
+            TipTakmicenja = turnir.TipTakmicenja
         };
 
         public Turnir UEntitet(TurnirDto dto) => new Turnir
@@ -46,8 +49,11 @@ namespace Diplomski.Prezentacija.Mapiranje
             OrganizatorKlub = dto.OrganizatorKlub,
             Email = dto.Email,
             KontaktTelefon = dto.KontaktTelefon,
-            Kontenzacija = dto.Kontenzacija,
-            TipPrijave = dto.TipPrijave
+            KontenzacijaPojedinacne = dto.KontenzacijaPojedinacne,
+            KontenzacijaEkipne = dto.KontenzacijaEkipne,
+            Valuta = dto.Valuta,
+            SezonaId = dto.SezonaId,
+            TipTakmicenja = dto.TipTakmicenja
         };
     }
 }

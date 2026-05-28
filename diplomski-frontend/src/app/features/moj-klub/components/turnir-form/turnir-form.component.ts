@@ -1,7 +1,8 @@
 import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { Turnir, ITurnir, TipPrijave } from '../../../../core/models/turnir.model';
+import { Turnir, ITurnir, Valuta, TipTakmicenja } from '../../../../core/models/turnir.model';
+import { SrpskiValidatori } from '../../../../core/validators/srpski-validatori';
 
 @Component({
   selector: 'app-turnir-form',
@@ -12,47 +13,80 @@ import { Turnir, ITurnir, TipPrijave } from '../../../../core/models/turnir.mode
 })
 export class TurnirFormComponent implements OnInit {
   @Input() turnir?: Turnir;
-  @Output() saved = new EventEmitter<Partial<ITurnir>>();
-  @Output() cancelled = new EventEmitter<void>();
+  @Output() sacuvano = new EventEmitter<Partial<ITurnir>>();
+  @Output() otkazano = new EventEmitter<void>();
 
-  form!: FormGroup;
-  tipPrijaveOptions = [
-    { value: TipPrijave.PojedinacneKate, label: 'Pojedinačne Kate' },
-    { value: TipPrijave.PojedinacneBorbe, label: 'Pojedinačne Borbe' },
-    { value: TipPrijave.EkipnoKate, label: 'Ekipno Kate' },
-    { value: TipPrijave.EkipnoBorbe, label: 'Ekipno Borbe' }
+  forma!: FormGroup;
+
+  valute = [
+    { vrednost: Valuta.EUR, oznaka: 'EUR (€)' },
+    { vrednost: Valuta.RSD, oznaka: 'RSD (din)' },
+    { vrednost: Valuta.USD, oznaka: 'USD ($)' }
   ];
 
-  get editMode() { return !!this.turnir; }
+  tipoviTakmicenja = [
+    { vrednost: TipTakmicenja.Prvenstvo, oznaka: 'Prvenstvo' },
+    { vrednost: TipTakmicenja.Kup, oznaka: 'Kup' },
+    { vrednost: TipTakmicenja.Pozivni, oznaka: 'Pozivni turnir' }
+  ];
+
+  get rezimUredjivanja() { return !!this.turnir; }
 
   constructor(private fb: FormBuilder) {}
 
   ngOnInit(): void {
     const t = this.turnir;
-    this.form = this.fb.group({
-      naziv: [t?.naziv ?? '', Validators.required],
-      grad: [t?.grad ?? '', Validators.required],
-      drzava: [t?.drzava ?? '', Validators.required],
+    this.forma = this.fb.group({
+      naziv: [t?.naziv ?? '', [
+        Validators.required,
+        Validators.minLength(3),
+        SrpskiValidatori.pocetnoVelikoSlovo()
+      ]],
+      grad: [t?.grad ?? '', [
+        Validators.required,
+        SrpskiValidatori.pocetnoVelikoSlovo(),
+        SrpskiValidatori.samoSlova()
+      ]],
+      drzava: [t?.drzava ?? '', [
+        Validators.required,
+        SrpskiValidatori.pocetnoVelikoSlovo(),
+        SrpskiValidatori.samoSlova()
+      ]],
       adresa: [t?.adresa ?? ''],
       mestoOdrzavanja: [t?.mestoOdrzavanja ?? '', Validators.required],
-      datumOdrzavanja: [t ? this.toDateString(t.datumOdrzavanja) : '', Validators.required],
+      datumOdrzavanja: [t ? this.formatDatum(t.datumOdrzavanja) : '', [
+        Validators.required,
+        SrpskiValidatori.datumUBuducnosti()
+      ]],
       duzinaTrajanja: [t?.duzinaTrajanja ?? 1, [Validators.required, Validators.min(1)]],
-      datumPocetkaPrijave: [t ? this.toDateTimeString(t.datumPocetkaPrijave) : '', Validators.required],
-      datumZavrsetkaPrijave: [t ? this.toDateTimeString(t.datumZavrsetkaPrijave) : '', Validators.required],
-      tipPrijave: [t?.tipPrijave ?? TipPrijave.PojedinacneKate, Validators.required],
+      datumPocetkaPrijave: [t ? this.formatDatum(t.datumPocetkaPrijave) : '', [
+        Validators.required,
+        SrpskiValidatori.pocetakPreKraja('datumZavrsetkaPrijave'),
+        SrpskiValidatori.pocetakPreTurnira('datumOdrzavanja')
+      ]],
+      datumZavrsetkaPrijave: [t ? this.formatDatum(t.datumZavrsetkaPrijave) : '', [
+        Validators.required,
+        SrpskiValidatori.krajPrijavePreTurnira('datumOdrzavanja')
+      ]],
       organizator: [t?.organizator ?? '', Validators.required],
       organizatorKlub: [t?.organizatorKlub ?? ''],
       email: [t?.email ?? '', [Validators.required, Validators.email]],
-      kontaktTelefon: [t?.kontaktTelefon ?? '', Validators.required],
+      kontaktTelefon: [t?.kontaktTelefon ?? '', [
+        Validators.required,
+        SrpskiValidatori.telefon()
+      ]],
       opis: [t?.opis ?? ''],
-      kontenzacija: [t?.kontenzacija ?? '']
+      valuta: [t?.valuta ?? Valuta.EUR, Validators.required],
+      tipTakmicenja: [t?.tipTakmicenja ?? TipTakmicenja.Prvenstvo, Validators.required],
+      kontenzacijaPojedinacne: [t?.kontenzacijaPojedinacne ?? 0, [Validators.required, Validators.min(0)]],
+      kontenzacijaEkipne: [t?.kontenzacijaEkipne ?? 0, [Validators.required, Validators.min(0)]]
     });
   }
 
-  submit(): void {
-    if (this.form.invalid) { this.form.markAllAsTouched(); return; }
-    const v = this.form.value;
-    this.saved.emit({
+  potvrdi(): void {
+    if (this.forma.invalid) { this.forma.markAllAsTouched(); return; }
+    const v = this.forma.value;
+    this.sacuvano.emit({
       id: this.turnir?.id ?? 0,
       naziv: v.naziv,
       grad: v.grad,
@@ -63,29 +97,30 @@ export class TurnirFormComponent implements OnInit {
       duzinaTrajanja: +v.duzinaTrajanja,
       datumPocetkaPrijave: v.datumPocetkaPrijave,
       datumZavrsetkaPrijave: v.datumZavrsetkaPrijave,
-      tipPrijave: v.tipPrijave,
       organizator: v.organizator,
       organizatorKlub: v.organizatorKlub || undefined,
       email: v.email,
       kontaktTelefon: v.kontaktTelefon,
       opis: v.opis || undefined,
-      kontenzacija: v.kontenzacija ? +v.kontenzacija : undefined
+      valuta: v.valuta,
+      tipTakmicenja: v.tipTakmicenja,
+      kontenzacijaPojedinacne: +v.kontenzacijaPojedinacne,
+      kontenzacijaEkipne: +v.kontenzacijaEkipne
     });
   }
 
-  private toDateString(d: string | Date): string {
+  private formatDatum(d: string | Date): string {
     if (!d) return '';
     return new Date(d).toISOString().split('T')[0];
   }
 
-  private toDateTimeString(d: string | Date): string {
-    if (!d) return '';
-    const s = new Date(d).toISOString();
-    return s.slice(0, 16);
+  jeNeispravno(polje: string): boolean {
+    const c = this.forma.get(polje);
+    return !!(c?.invalid && c?.touched);
   }
 
-  err(field: string): boolean {
-    const c = this.form.get(field);
-    return !!(c?.invalid && c?.touched);
+  imaGresku(polje: string, tip: string): boolean {
+    const c = this.forma.get(polje);
+    return !!(c?.touched && c?.hasError(tip));
   }
 }

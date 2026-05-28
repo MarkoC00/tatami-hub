@@ -26,7 +26,7 @@ namespace Diplomski.Tests.Services
         {
             var mockTurnirRepo = new Mock<ITurnirRepozitorijum>();
             var mockTakmicarRepo = new Mock<ITakmicarRepozitorijum>();
-            mockTurnirRepo.Setup(r => r.DajPoIdAsync(It.IsAny<int>())).ReturnsAsync(new Turnir { Id = 1, Naziv = "T" });
+            mockTurnirRepo.Setup(r => r.DajPoIdAsync(It.IsAny<int>())).ReturnsAsync(new Turnir { Id = 1, Naziv = "T", DatumPocetkaPrijave = DateTime.Now.AddDays(-1), DatumZavrsetkaPrijave = DateTime.Now.AddDays(1) });
             mockTakmicarRepo.Setup(r => r.DajPoIdAsync(It.IsAny<int>())).ReturnsAsync(new Takmicar { Id = 1, Ime = "Pera", Prezime = "Peric" });
 
             var servis = new TurnirServis(mockTurnirRepo.Object, mockTakmicarRepo.Object);

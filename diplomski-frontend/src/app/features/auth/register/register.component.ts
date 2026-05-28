@@ -40,7 +40,7 @@ export class RegisterComponent {
     this.greska = null;
 
     const vrednosti = this.forma.value;
-    this.auth.register({
+    this.auth.registruj({
       ...vrednosti,
       postanskiBroj: parseInt(vrednosti.postanskiBroj, 10)
     }).subscribe({

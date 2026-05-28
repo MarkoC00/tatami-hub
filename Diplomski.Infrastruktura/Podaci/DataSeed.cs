@@ -167,8 +167,8 @@ namespace Diplomski.Infrastruktura.Podaci
                     int range = (maxDate - minDate).Days;
                     DateTime datumRodjenja = minDate.AddDays(random.Next(range));
 
-                    // Weight between 40kg and 120kg
-                    decimal tezina = (decimal)(40 + random.NextDouble() * 80);
+                    // Weight between 40kg and 120kg, rounded to 2 decimals
+                    decimal tezina = Math.Round((decimal)(40 + random.NextDouble() * 80), 2);
 
                     takmicari.Add(new Takmicar
                     {
@@ -207,8 +207,9 @@ namespace Diplomski.Infrastruktura.Podaci
                     OrganizatorKlub = "Judo Klub Beograda",
                     Email = "svetsko2026@judosrb.rs",
                     KontaktTelefon = "+381 11 100-0001",
-                    Kontenzacija = 500,
-                    TipPrijave = TipPrijave.PojedinacneKate
+                    KontenzacijaPojedinacne = 500,
+                    KontenzacijaEkipne = 800,
+                    Valuta = Valuta.EUR
                 },
                 new Turnir
                 {
@@ -227,8 +228,9 @@ namespace Diplomski.Infrastruktura.Podaci
                     OrganizatorKlub = "Karate Klub Vojin",
                     Email = "balkan2026@karate.rs",
                     KontaktTelefon = "+381 21 200-0002",
-                    Kontenzacija = 300,
-                    TipPrijave = TipPrijave.EkipnoKate
+                    KontenzacijaPojedinacne = 300,
+                    KontenzacijaEkipne = 500,
+                    Valuta = Valuta.EUR
                 }
             };
 

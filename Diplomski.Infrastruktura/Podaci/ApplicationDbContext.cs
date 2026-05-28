@@ -16,6 +16,11 @@ namespace Diplomski.Infrastruktura.Podaci
         public DbSet<Diplomski.Domen.Entiteti.Zreb> Zreb { get; set; } = null!;
         public DbSet<Diplomski.Domen.Entiteti.ZrebKategorija> ZrebKategorija { get; set; } = null!;
         public DbSet<Diplomski.Domen.Entiteti.PrijavaZrebanja> PrijaveZrebanja { get; set; } = null!;
+        public DbSet<Diplomski.Domen.Entiteti.Sezona> Sezone { get; set; } = null!;
+        public DbSet<Diplomski.Domen.Entiteti.UzrasnaKategorija> UzrasneKategorije { get; set; } = null!;
+        public DbSet<Diplomski.Domen.Entiteti.TezinskaKategorija> TezinskeKategorije { get; set; } = null!;
+        public DbSet<Diplomski.Domen.Entiteti.KataKategorija> KataKategorije { get; set; } = null!;
+        public DbSet<Diplomski.Domen.Entiteti.KataKategorijaKlasa> KataKategorijaKlase { get; set; } = null!;
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -116,8 +121,11 @@ namespace Diplomski.Infrastruktura.Podaci
                 eb.Property(t => t.OrganizatorKlub).HasMaxLength(100);
                 eb.Property(t => t.Email).IsRequired().HasMaxLength(50);
                 eb.Property(t => t.KontaktTelefon).IsRequired().HasMaxLength(30);
-                eb.Property(t => t.BrojTezinskihKovala).HasColumnName("WeightBucketCount");
-                eb.Property(t => t.SpecifikacijaGodineGrupa).HasColumnName("AgeBracketsSpec");
+                eb.Property(t => t.TipTakmicenja).IsRequired();
+                eb.HasOne(t => t.Sezona)
+                  .WithMany()
+                  .HasForeignKey(t => t.SezonaId)
+                  .OnDelete(DeleteBehavior.SetNull);
             });
 
             modelBuilder.Entity<Diplomski.Domen.Entiteti.TurnirTakmicar>(eb =>
@@ -132,6 +140,68 @@ namespace Diplomski.Infrastruktura.Podaci
                   .HasForeignKey(tt => tt.TakmicarId)
                   .OnDelete(DeleteBehavior.Cascade);
                 eb.Property(tt => tt.TipPrijave).IsRequired();
+            });
+
+            modelBuilder.Entity<Diplomski.Domen.Entiteti.Sezona>(eb =>
+            {
+                eb.HasKey(s => s.Id);
+                eb.Property(s => s.Naziv).IsRequired().HasMaxLength(50);
+                eb.Property(s => s.Aktivna).IsRequired();
+            });
+
+            modelBuilder.Entity<Diplomski.Domen.Entiteti.UzrasnaKategorija>(eb =>
+            {
+                eb.HasKey(u => u.Id);
+                eb.Property(u => u.Naziv).IsRequired().HasMaxLength(50);
+                eb.Property(u => u.Disciplina).IsRequired();
+                eb.HasOne(u => u.Sezona)
+                  .WithMany(s => s.UzrasneKategorije)
+                  .HasForeignKey(u => u.SezonaId)
+                  .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            modelBuilder.Entity<Diplomski.Domen.Entiteti.TezinskaKategorija>(eb =>
+            {
+                eb.HasKey(t => t.Id);
+                eb.Property(t => t.Oznaka).IsRequired().HasMaxLength(20);
+                eb.Property(t => t.Pol).IsRequired();
+                eb.Property(t => t.TipTakmicenja).IsRequired();
+                eb.Property(t => t.GranicaDo).HasPrecision(10, 2);
+                eb.HasOne(t => t.Sezona)
+                  .WithMany(s => s.TezinskeKategorije)
+                  .HasForeignKey(t => t.SezonaId)
+                  .OnDelete(DeleteBehavior.Cascade);
+                eb.HasOne(t => t.UzrasnaKategorija)
+                  .WithMany()
+                  .HasForeignKey(t => t.UzrasnaKategorijaId)
+                  .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            modelBuilder.Entity<Diplomski.Domen.Entiteti.KataKategorija>(eb =>
+            {
+                eb.HasKey(k => k.Id);
+                eb.Property(k => k.Oznaka).IsRequired().HasMaxLength(50);
+                eb.Property(k => k.TipTakmicenja).IsRequired();
+                eb.Property(k => k.Apsolutno).IsRequired();
+                eb.Property(k => k.Ekipno).IsRequired();
+                eb.HasOne(k => k.Sezona)
+                  .WithMany(s => s.KataKategorije)
+                  .HasForeignKey(k => k.SezonaId)
+                  .OnDelete(DeleteBehavior.Cascade);
+                eb.HasOne(k => k.UzrasnaKategorija)
+                  .WithMany()
+                  .HasForeignKey(k => k.UzrasnaKategorijaId)
+                  .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            modelBuilder.Entity<Diplomski.Domen.Entiteti.KataKategorijaKlasa>(eb =>
+            {
+                eb.HasKey(kk => kk.Id);
+                eb.Property(kk => kk.Klasa).IsRequired();
+                eb.HasOne(kk => kk.KataKategorija)
+                  .WithMany(k => k.Klase)
+                  .HasForeignKey(kk => kk.KataKategorijaId)
+                  .OnDelete(DeleteBehavior.Cascade);
             });
         }
     }

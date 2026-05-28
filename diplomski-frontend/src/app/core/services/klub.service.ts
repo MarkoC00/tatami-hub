@@ -8,101 +8,71 @@ import { tap } from 'rxjs/operators';
   providedIn: 'root'
 })
 export class KlubService {
-  private kluboviBehavior = new BehaviorSubject<Klub[]>([]);
-  public klubovi$ = this.kluboviBehavior.asObservable();
+  private kluboviIzvor = new BehaviorSubject<Klub[]>([]);
+  public klubovi$ = this.kluboviIzvor.asObservable();
 
-  private selectedKlubBehavior = new BehaviorSubject<Klub | null>(null);
-  public selectedKlub$ = this.selectedKlubBehavior.asObservable();
+  private izabraniKlubIzvor = new BehaviorSubject<Klub | null>(null);
+  public izabraniKlub$ = this.izabraniKlubIzvor.asObservable();
 
-  private loadingBehavior = new BehaviorSubject<boolean>(false);
-  public loading$ = this.loadingBehavior.asObservable();
+  private ucitavanjeIzvor = new BehaviorSubject<boolean>(false);
+  public ucitavanje$ = this.ucitavanjeIzvor.asObservable();
 
   constructor(private apiService: ApiService) {
-    this.loadAllKlubovi();
+    this.ucitajSveKlubove();
   }
 
-  /**
-   * Load all clubs from the backend
-   */
-  loadAllKlubovi(): void {
-    this.loadingBehavior.next(true);
+  ucitajSveKlubove(): void {
+    this.ucitavanjeIzvor.next(true);
     this.apiService.get<Klub[]>('/klubovi')
       .pipe(
         tap(klubovi => {
-          this.kluboviBehavior.next(klubovi);
-          this.loadingBehavior.next(false);
+          this.kluboviIzvor.next(klubovi);
+          this.ucitavanjeIzvor.next(false);
         })
       )
       .subscribe({
-        error: (err) => {
-          console.error('Error loading clubs:', err);
-          this.loadingBehavior.next(false);
-        }
+        error: () => this.ucitavanjeIzvor.next(false)
       });
   }
 
-  /**
-   * Get all clubs (from cache)
-   */
-  getAllKlubovi(): Observable<Klub[]> {
+  uzmiSveKlubove(): Observable<Klub[]> {
     return this.klubovi$;
   }
 
-  /**
-   * Get club by ID
-   */
-  getKlubById(id: number): Observable<Klub> {
+  uzmiKlubPoId(id: number): Observable<Klub> {
     return this.apiService.get<Klub>(`/klubovi/${id}`);
   }
 
-  /**
-   * Select a club
-   */
-  selectKlub(klub: Klub | null): void {
-    this.selectedKlubBehavior.next(klub);
+  izaberiKlub(klub: Klub | null): void {
+    this.izabraniKlubIzvor.next(klub);
   }
 
-  /**
-   * Get selected club
-   */
-  getSelectedKlub(): Observable<Klub | null> {
-    return this.selectedKlub$;
+  uzmiIzabraniKlub(): Observable<Klub | null> {
+    return this.izabraniKlub$;
   }
 
-  /**
-   * Create a new club
-   */
-  createKlub(klub: IKlub): Observable<Klub> {
+  kreirajKlub(klub: IKlub): Observable<Klub> {
     return this.apiService.post<Klub>('/klubovi', klub)
       .pipe(
-        tap(() => this.loadAllKlubovi())
+        tap(() => this.ucitajSveKlubove())
       );
   }
 
-  /**
-   * Update an existing club
-   */
-  updateKlub(id: number, klub: IKlub): Observable<Klub> {
+  azurirajKlub(id: number, klub: IKlub): Observable<Klub> {
     return this.apiService.put<Klub>(`/klubovi/${id}`, klub)
       .pipe(
-        tap(() => this.loadAllKlubovi())
+        tap(() => this.ucitajSveKlubove())
       );
   }
 
-  /**
-   * Delete a club
-   */
-  deleteKlub(id: number): Observable<any> {
+  obrisiKlub(id: number): Observable<any> {
     return this.apiService.delete<any>(`/klubovi/${id}`)
       .pipe(
-        tap(() => this.loadAllKlubovi())
+        tap(() => this.ucitajSveKlubove())
       );
   }
 
-  /**
-   * Search clubs by name or location
-   */
-  searchKlubovi(query: string): Observable<Klub[]> {
-    return this.apiService.get<Klub[]>(`/klubovi?search=${query}`);
+  pretraziKlubove(upit: string): Observable<Klub[]> {
+    return this.apiService.get<Klub[]>(`/klubovi?search=${upit}`);
   }
 }

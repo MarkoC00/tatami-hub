@@ -26,8 +26,8 @@ import { Takmicar } from '../../../../core/models/takmicar.model';
 export class KlubDetailComponent implements OnInit {
   klub: Klub | null = null;
   takmicari: Takmicar[] = [];
-  loading = false;
-  error = false;
+  ucitava = false;
+  greska = false;
 
   constructor(
     private route: ActivatedRoute,
@@ -39,34 +39,33 @@ export class KlubDetailComponent implements OnInit {
   ngOnInit(): void {
     this.route.params.subscribe(params => {
       if (params['id']) {
-        this.loadKlub(parseInt(params['id']));
+        this.ucitajKlub(parseInt(params['id']));
       }
     });
   }
 
-  loadKlub(id: number): void {
-    this.loading = true;
-    this.klubService.getKlubById(id).subscribe({
+  ucitajKlub(id: number): void {
+    this.ucitava = true;
+    this.klubService.uzmiKlubPoId(id).subscribe({
       next: (klub) => {
         this.klub = klub;
-        this.loadTakmicari(id);
+        this.ucitajTakmicara(id);
       },
-      error: (err) => {
-        console.error('Error loading club:', err);
-        this.error = true;
-        this.loading = false;
+      error: () => {
+        this.greska = true;
+        this.ucitava = false;
       }
     });
   }
 
-  loadTakmicari(klubId: number): void {
-    this.takmicarService.getTakmicarByKlubId(klubId).subscribe({
+  ucitajTakmicara(klubId: number): void {
+    this.takmicarService.uzmiTakmicareZaKlub(klubId).subscribe({
       next: (takmicari) => {
         this.takmicari = takmicari;
-        this.loading = false;
+        this.ucitava = false;
       },
       error: () => {
-        this.loading = false;
+        this.ucitava = false;
         this.toast.show('Greška pri učitavanju takmičara.', 'error');
       }
     });

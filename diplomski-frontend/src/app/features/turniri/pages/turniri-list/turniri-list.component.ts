@@ -21,58 +21,50 @@ import { Turnir } from '../../../../core/models/turnir.model';
 })
 export class TurniriListComponent implements OnInit {
   turniri: Turnir[] = [];
-  filteredTurniri: Turnir[] = [];
-  loading = false;
-  searchTerm = '';
-  filterType = '';
+  filtriraniTurniri: Turnir[] = [];
+  ucitava = false;
+  termPretraga = '';
 
   constructor(private turnirService: TurnirService, private toast: ToastService) { }
 
   ngOnInit(): void {
-    this.loadTurniri();
+    this.ucitajTurnire();
   }
 
-  loadTurniri(): void {
-    this.loading = true;
-    this.turnirService.getAllTurniri().subscribe({
+  ucitajTurnire(): void {
+    this.ucitava = true;
+    this.turnirService.uzmiSveTurnire().subscribe({
       next: (turniri) => {
         this.turniri = turniri;
-        this.applyFilters();
-        this.loading = false;
+        this.primeniFiltre();
+        this.ucitava = false;
       },
       error: () => {
-        this.loading = false;
+        this.ucitava = false;
         this.toast.show('Greška pri učitavanju turnira.', 'error');
       }
     });
   }
 
-  applyFilters(): void {
-    this.filteredTurniri = this.turniri.filter(t => {
-      const matchesSearch = t.naziv.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
-                           t.grad.toLowerCase().includes(this.searchTerm.toLowerCase());
-      const matchesType = !this.filterType || t.tipPrijave === this.filterType;
-      return matchesSearch && matchesType;
-    });
+  primeniFiltre(): void {
+    this.filtriraniTurniri = this.turniri.filter(t =>
+      t.naziv.toLowerCase().includes(this.termPretraga.toLowerCase()) ||
+      t.grad.toLowerCase().includes(this.termPretraga.toLowerCase())
+    );
   }
 
-  onSearchChange(searchTerm: string): void {
-    this.searchTerm = searchTerm;
-    this.applyFilters();
+  priPromeniPretragu(termin: string): void {
+    this.termPretraga = termin;
+    this.primeniFiltre();
   }
 
-  onFilterChange(filterType: string): void {
-    this.filterType = filterType;
-    this.applyFilters();
-  }
-
-  getTournamentStatus(turnir: Turnir): string {
+  statusTurnira(turnir: Turnir): string {
     const now = new Date();
-    const regEnd = new Date(turnir.datumZavrsetkaPrijave);
-    const tournamentDate = new Date(turnir.datumOdrzavanja);
+    const krajPrijava = new Date(turnir.datumZavrsetkaPrijave);
+    const datumTurnira = new Date(turnir.datumOdrzavanja);
 
-    if (now > regEnd && now < tournamentDate) return 'Prijave zatvorene';
-    if (now > tournamentDate) return 'Završen';
+    if (now > krajPrijava && now < datumTurnira) return 'Prijave zatvorene';
+    if (now > datumTurnira) return 'Završen';
     return 'Aktivna prijava';
   }
 }

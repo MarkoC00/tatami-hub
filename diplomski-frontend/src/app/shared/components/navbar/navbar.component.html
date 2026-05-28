@@ -16,17 +16,17 @@
 
     <!-- Desktop auth section -->
     <div class="nav-auth nav-desktop">
-      @if (auth.isLoggedIn()) {
+      @if (auth.jePrijavljen()) {
         <div class="nav-user">
           <span class="nav-user-dot"></span>
           <span class="nav-user-name">{{ auth.korisnikIme() }}</span>
-          @if (auth.isAdmin()) {
+          @if (auth.jeAdmin()) {
             <span class="nav-role-badge nav-role-admin">Admin</span>
           } @else if (auth.isKlub()) {
             <span class="nav-role-badge nav-role-klub">Klub</span>
           }
         </div>
-        @if (auth.isAdmin()) {
+        @if (auth.jeAdmin()) {
           <a routerLink="/admin" class="btn-panel btn-panel-admin">Admin konzola</a>
         }
         @if (auth.isKlub()) {
@@ -40,7 +40,7 @@
     </div>
 
     <!-- Mobile menu button -->
-    <button class="hamburger nav-mobile" (click)="toggleMenu()" [class.active]="isMenuOpen" aria-label="Menu">
+    <button class="hamburger nav-mobile" (click)="preklopiMeni()" [class.active]="menuOtvoren" aria-label="Menu">
       <span class="hamburger-line"></span>
       <span class="hamburger-line"></span>
       <span class="hamburger-line"></span>
@@ -48,19 +48,19 @@
   </div>
 
   <!-- Mobile menu -->
-  <div class="nav-mobile-menu" [class.active]="isMenuOpen">
+  <div class="nav-mobile-menu" [class.active]="menuOtvoren">
     <ul class="nav-links-mobile">
-      <li><a routerLink="/turniri" routerLinkActive="active" (click)="closeMenu()">Turniri</a></li>
-      <li><a routerLink="/klubovi" routerLinkActive="active" (click)="closeMenu()">Klubovi</a></li>
+      <li><a routerLink="/turniri" routerLinkActive="active" (click)="zatvoriMeni()">Turniri</a></li>
+      <li><a routerLink="/klubovi" routerLinkActive="active" (click)="zatvoriMeni()">Klubovi</a></li>
     </ul>
 
     <div class="nav-mobile-auth">
-      @if (auth.isLoggedIn()) {
+      @if (auth.jePrijavljen()) {
         <div class="mobile-user-info">Prijavljeni kao <strong>{{ auth.korisnikIme() }}</strong></div>
         <button class="btn-logout-mobile" (click)="odjavi()">Odjavi se</button>
       } @else {
-        <a routerLink="/login" class="btn-login-mobile" (click)="closeMenu()">Prijava</a>
-        <a routerLink="/registracija" class="btn-register-mobile" (click)="closeMenu()">Registracija kluba</a>
+        <a routerLink="/login" class="btn-login-mobile" (click)="zatvoriMeni()">Prijava</a>
+        <a routerLink="/registracija" class="btn-register-mobile" (click)="zatvoriMeni()">Registracija kluba</a>
       }
     </div>
   </div>

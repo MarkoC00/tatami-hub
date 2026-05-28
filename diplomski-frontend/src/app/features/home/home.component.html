@@ -1,5 +1,4 @@
 <div class="home">
-  <!-- Hero Section -->
   <section class="hero">
     <div class="hero-content">
       <h1 class="hero-title">DIPLOMSKI KARATE</h1>
@@ -11,7 +10,6 @@
     </div>
   </section>
 
-  <!-- Statistics Section -->
   <section class="stats-section container mt-xl">
     <div class="stats-grid">
       <div class="stat-card">
@@ -29,15 +27,14 @@
     </div>
   </section>
 
-  <!-- Latest Tournaments Section -->
   <section class="tournaments-section container mt-xl">
     <h2 class="section-title">Nadolazeći Turniri</h2>
 
-    <div *ngIf="loadingTurniri" class="loading-container">
+    <div *ngIf="ucitavanjeTurnira" class="loading-container">
       <app-loading message="Učitavanje turnira..."></app-loading>
     </div>
 
-    <div *ngIf="!loadingTurniri && turniri.length > 0" class="tournaments-grid">
+    <div *ngIf="!ucitavanjeTurnira && turniri.length > 0" class="tournaments-grid">
       <app-card *ngFor="let turnir of turniri" [title]="turnir.naziv">
         <div class="tournament-info">
           <p class="info-item">
@@ -54,8 +51,8 @@
           </p>
           <p class="info-item">
             <span class="label">Status:</span>
-            <span class="value status-badge" [class.active]="getTournamentStatus(turnir) === 'Aktivna prijava'">
-              {{ getTournamentStatus(turnir) }}
+            <span class="value status-badge" [class.active]="statusTurnira(turnir) === 'Aktivna prijava'">
+              {{ statusTurnira(turnir) }}
             </span>
           </p>
         </div>
@@ -65,20 +62,19 @@
       </app-card>
     </div>
 
-    <div *ngIf="!loadingTurniri && turniri.length === 0" class="no-data">
+    <div *ngIf="!ucitavanjeTurnira && turniri.length === 0" class="no-data">
       <p>Nema dostupnih turnira</p>
     </div>
   </section>
 
-  <!-- Featured Clubs Section -->
   <section class="clubs-section container mt-xl">
     <h2 class="section-title">Partneri - Klubovi</h2>
 
-    <div *ngIf="loadingKlubovi" class="loading-container">
+    <div *ngIf="ucitavanjeKlubova" class="loading-container">
       <app-loading message="Učitavanje klubova..."></app-loading>
     </div>
 
-    <div *ngIf="!loadingKlubovi && klubovi.length > 0" class="clubs-grid">
+    <div *ngIf="!ucitavanjeKlubova && klubovi.length > 0" class="clubs-grid">
       <app-card *ngFor="let klub of klubovi" [title]="klub.naziv" [noHover]="false">
         <div class="klub-info">
           <p class="info-item">
@@ -100,12 +96,11 @@
       </app-card>
     </div>
 
-    <div *ngIf="!loadingKlubovi && klubovi.length === 0" class="no-data">
+    <div *ngIf="!ucitavanjeKlubova && klubovi.length === 0" class="no-data">
       <p>Nema dostupnih klubova</p>
     </div>
   </section>
 
-  <!-- CTA Section -->
   <section class="cta-section container mt-xl">
     <div class="cta-content">
       <h2>Spreman za takmičenje?</h2>

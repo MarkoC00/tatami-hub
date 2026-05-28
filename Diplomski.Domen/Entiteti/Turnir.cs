@@ -17,12 +17,17 @@ namespace Diplomski.Domen.Entiteti
         public string? OrganizatorKlub { get; set; }
         public string Email { get; set; } = null!;
         public string KontaktTelefon { get; set; } = null!;
-        public int? Kontenzacija { get; set; }
-        public TipPrijave TipPrijave { get; set; }
-        public int BrojTezinskihKovala { get; set; } = 5;
-        public string? SpecifikacijaGodineGrupa { get; set; }
+        public int KontenzacijaPojedinacne { get; set; }
+        public int KontenzacijaEkipne { get; set; }
+        public Valuta Valuta { get; set; } = Valuta.EUR;
         public StatusTurnira Status { get; set; } = StatusTurnira.Aktivan;
         public int? PodnosilacKlubId { get; set; }
+
+        // Sezona ciji se kategorijski sistem koristi pri zrebanju.
+        public int? SezonaId { get; set; }
+        public Sezona? Sezona { get; set; }
+        // Odredjuje koju tabelu kategorija (prvenstvo/kup/pozivni) zreb koristi.
+        public TipTakmicenja TipTakmicenja { get; set; } = TipTakmicenja.Prvenstvo;
 
         public ICollection<TurnirTakmicar>? PrijavljeniTakmicari { get; set; }
     }

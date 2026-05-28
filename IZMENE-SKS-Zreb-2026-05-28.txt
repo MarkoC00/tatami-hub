@@ -1,0 +1,128 @@
+================================================================================
+IZMENE: Sistem zrebanja po SKS kategorijama (Karate savez Srbije)
+Datum: 2026-05-28
+================================================================================
+
+CILJ
+--------------------------------------------------------------------------------
+Zreb turnira preraditi tako da prati zvanicni kategorijski sistem Karate saveza
+Srbije (SKS) za sezonu 2025/2026, uz mogucnost da administrator konfigurise
+kategorije po sezoni. Izvor: slika "Uzrasne i tezinske kategorije za takmicarsku
+2025./2026." + pravilnik (PDF: 2025-08-31-TAKMICARSKI-PRAVILNIK-KFS.pdf).
+
+Stari sistem (dinamicki opseg tezina, uzrast po "U-pragovima", grupisanje po
+svakom pojasu) zamenjen je SKS sistemom.
+
+
+BACKEND — DOMEN (Diplomski.Domen)
+--------------------------------------------------------------------------------
+Novi enumi (Entiteti/Enums/):
+  - Disciplina      { Borbe, Kate }
+  - TipTakmicenja   { Prvenstvo, Kup, Pozivni }
+  - Klasa           { A, B, C, D, E }   (kata klasa pojasa)
+  - TezinskaKlasa   { A, B }            (podela kadeta za borbe)
+
+Novi entiteti (Entiteti/):
+  - Sezona                 (Naziv, Aktivna + kolekcije kategorija)
+  - UzrasnaKategorija      (SezonaId, Naziv, Disciplina, GodisteMin?, GodisteMax?, Redosled)
+  - TezinskaKategorija     (SezonaId, UzrasnaKategorijaId, Pol, TipTakmicenja, Klasa?, Oznaka, GranicaDo?, Redosled)
+  - KataKategorija         (SezonaId, UzrasnaKategorijaId, TipTakmicenja, Apsolutno, Ekipno, Oznaka, Redosled)
+  - KataKategorijaKlasa    (join: KataKategorijaId, Klasa)
+
+Izmena Turnir.cs:
+  - DODATO:   SezonaId (int?, FK), Sezona nav, TipTakmicenja (default Prvenstvo)
+  - UKLONJENO: BrojTezinskihKovala, SpecifikacijaGodineGrupa (vise se ne koriste)
+
+
+BACKEND — APLIKACIJA (Diplomski.Aplikacija)
+--------------------------------------------------------------------------------
+  - Servisi/KlasaPojasaHelper.cs  — preslikavanje Pojas -> Klasa (kata) i Pojas ->
+                                    TezinskaKlasa (kadeti A/B). Staticko.
+  - Servisi/TurnirServisZrebanja.cs  — KOMPLETNO PREPISANO:
+        * koristi konfiguraciju sezone (dodeljene ili aktivne);
+        * uzrast po godistu rodjenja (overlap se resava najvecim GodisteMin);
+        * kata grupisanje po klasi / "svi pojasevi"; ekipno po uzrastu;
+        * borbe po fiksnim tezinskim kategorijama; EkipnoBorbe bez tezine;
+        * naziv kategorije citljiv (npr. "Borbe • Kadeti • M • A klasa • -52").
+  - Interfejsi/  — ISezonaRepozitorijum, IUzrasnaKategorijaRepozitorijum,
+                   ITezinskaKategorijaRepozitorijum, IKataKategorijaRepozitorijum
+                   (poslednji + ObrisiKlaseAsync).
+  - DTOs/  — SezonaDto, UzrasnaKategorijaDto, TezinskaKategorijaDto,
+             KataKategorijaDto, SezonaKonfiguracijaDto.
+             TurnirDto prosiren sa SezonaId + TipTakmicenja.
+
+
+BACKEND — INFRASTRUKTURA (Diplomski.Infrastruktura)
+--------------------------------------------------------------------------------
+  - Podaci/ApplicationDbContext.cs  — novi DbSet-ovi i Fluent konfiguracija za
+        sve nove entitete; Turnir -> Sezona veza; uklonjene mapiranja starih polja.
+  - Podaci/SksSeed.cs  — runtime seed (samo ako tabela Sezona prazna) sezone
+        2025/2026: 18 uzrasnih, 224 tezinskih (sva 3 tipa takmicenja), 122 kata
+        kategorije; postojeci turniri bez sezone dobijaju aktivnu sezonu.
+  - Repos/  — SezonaRepozitorijum, UzrasnaKategorijaRepozitorijum,
+              TezinskaKategorijaRepozitorijum, KataKategorijaRepozitorijum.
+  - Migrations/  — nova migracija SksKategorijskiSistem (rucno ispravljena da
+        se WeightBucketCount NE preimenuje u TipTakmicenja, vec da se obrise i
+        doda nova kolona sa default vrednoscu 0 = Prvenstvo).
+
+
+BACKEND — PREZENTACIJA (Diplomski.Prezentacija)
+--------------------------------------------------------------------------------
+  - Endpoints/SksEndpoints.cs (MapSksEndpoints)  — admin CRUD pod /sezone:
+        sezone, uzrasne, tezinske, kata (+ ObrisiKlaseAsync pri izmeni kata da
+        se ne ostavljaju siroce veze).
+  - Endpoints/TurnirEndpoints.cs  — PUT /turniri/{id} podrzava TipTakmicenja
+        (svi) i SezonaId (samo admin).
+  - Mapiranje/TurnirMapiranje.cs  — mapira SezonaId + TipTakmicenja.
+  - Program.cs:
+        * registrovani novi repozitorijumi i MapSksEndpoints;
+        * poziv SksSeed.Seed(...) posle Database.Migrate();
+        * ConfigureWarnings(... Ignore(PendingModelChangesWarning)) — jer
+          DataSeed koristi relativne datume (DateTime.Today), pa se model
+          "menja" svakog dana i Migrate() bi inace pucao.
+
+
+FRONTEND (diplomski-frontend)
+--------------------------------------------------------------------------------
+  - core/models/sezona.model.ts  — enumi i interfejsi za SKS konfiguraciju.
+  - core/services/sezona.service.ts  — CRUD pozivi ka /sezone API-ju.
+  - features/admin/sezone/sezone-admin.component.{ts,html,css}  — nova
+        komponenta: lista sezona (kreiranje/aktiviranje/brisanje) + podtabovi
+        Uzrasne / Tezinske / Kata sa dodavanjem i brisanjem.
+  - features/admin/admin.component.{ts,html}  — novi tab "Sezone i kategorije".
+  - core/models/turnir.model.ts  — dodat TipTakmicenja enum + polja na Turnir.
+  - features/moj-klub/components/turnir-form/  — dodat izbor "Tip takmicenja".
+
+
+VERIFIKACIJA
+--------------------------------------------------------------------------------
+  - dotnet build: prolazi (0 gresaka).
+  - dotnet test: 14/14 prolazi (ukljucujuci novi test za zreb i test koji
+    potvrdjuje da izmena kata kategorije ne ostavlja siroce veze).
+  - Migracija primenjena; aplikacija se pokrece i seeduje SKS podatke.
+  - Zreb proverava end-to-end: daje SKS kategorije
+    (npr. "Kate • Seniori • svi pojasevi", "Borbe • Seniori • M • -67").
+  - Frontend se kompajlira bez TS/NG gresaka.
+
+
+POPRAVLJENI PROBLEMI
+--------------------------------------------------------------------------------
+  - Pad pri pokretanju: Database.Migrate() je bacao PendingModelChangesWarning
+    zbog relativnih datuma u seed-u (pojavilo se nakon prelaska ponoci).
+    Reseno suzbijanjem tog upozorenja (datumi su namerno relativni).
+  - API bug: PUT /kata/{id} je ostavljao siroce KataKategorijaKlasa redove pri
+    svakoj izmeni. Dodato ObrisiKlaseAsync + regresioni test.
+
+
+POZNATA OGRANICENJA / NIJE URADJENO
+--------------------------------------------------------------------------------
+  - Mehanika zreba iz pravilnika (slobodni prolazi/BYE, nosioci, repasaz) nije
+    implementirana — to je sledeca faza.
+  - Admin UI za kategorije podrzava dodavanje/brisanje (izmena = obrisi+dodaj).
+  - PDF pravilnik: cirilicni tekst se ne ekstrahuje kao tekst; alat za render
+    PDF -> slika (pdftoppm) nije instaliran.
+  - Predpostojeci pad: IntegrationTests.GetKlubovi_ReturnsOk (konflikt dva DB
+    provajdera u test fabrici) — nije vezano za ove izmene.
+  - npm run build pada samo na predpostojecem CSS budget-u (moj-klub.component.css);
+    npm start (radni tok projekta) radi normalno.
+================================================================================

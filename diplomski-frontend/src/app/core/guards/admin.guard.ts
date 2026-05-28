@@ -6,8 +6,8 @@ export const adminGuard: CanActivateFn = () => {
   const auth = inject(AuthService);
   const router = inject(Router);
 
-  if (auth.isAdmin()) return true;
+  if (auth.jeAdmin()) return true;
 
-  router.navigate([auth.isLoggedIn() ? '/' : '/login']);
+  router.navigate([auth.jePrijavljen() ? '/' : '/login']);
   return false;
 };
