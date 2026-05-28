@@ -10,6 +10,10 @@ describe('StampanjeService', () => {
     servis = TestBed.inject(StampanjeService);
   });
 
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   it('treba da se kreira', () => {
     expect(servis).toBeTruthy();
   });
@@ -26,7 +30,7 @@ describe('StampanjeService', () => {
 
     const appendSpy = vi.spyOn(document.body, 'appendChild');
     const removeSpy = vi.spyOn(document.body, 'removeChild');
-    vi.spyOn(servis as any, 'pozovihHtml2pdf').mockResolvedValue(undefined);
+    vi.spyOn(servis as any, 'pozoviHtml2pdf').mockResolvedValue(undefined);
 
     await servis.stampaj(element, meta);
 
