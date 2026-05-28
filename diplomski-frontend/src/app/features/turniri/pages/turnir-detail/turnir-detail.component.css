@@ -1,6 +1,6 @@
 .turnir-detail {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1600px;
   margin: 0 auto;
   padding: var(--spacing-xl) var(--spacing-lg);
 }
@@ -488,13 +488,127 @@
   white-space: nowrap;
 }
 
+/* ── Discipline type selector (segmented control) */
+.tip-selector {
+  display: flex;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--border-radius-md);
+  padding: 3px;
+  gap: 3px;
+  margin-bottom: var(--spacing-md);
+  width: fit-content;
+}
+
+.tip-btn {
+  padding: 8px 28px;
+  border-radius: calc(var(--border-radius-md) - 2px);
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--font-size-base);
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
+  white-space: nowrap;
+}
+
+.tip-btn:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+}
+
+.tip-btn.active {
+  background: var(--primary-red);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(196, 30, 58, 0.4);
+}
+
+.tip-spacer {
+  flex: 1;
+}
+
+.stampaj-btn {
+  padding: 7px 14px;
+  border-radius: 6px;
+  border: 1.5px solid #555;
+  background: transparent;
+  color: #ccc;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.stampaj-btn:hover:not(:disabled) {
+  border-color: #aaa;
+  color: #fff;
+}
+
+.stampaj-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* ── Age group segmented control ────────────── */
+.uzrast-tabs {
+  display: flex;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: var(--border-radius-md);
+  padding: 3px;
+  gap: 3px;
+  margin-bottom: var(--spacing-md);
+  width: fit-content;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+
+.uzrast-tab {
+  padding: 6px 18px;
+  border-radius: calc(var(--border-radius-md) - 2px);
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  font-family: inherit;
+  font-weight: 400;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
+  white-space: nowrap;
+}
+
+.uzrast-tab:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+}
+
+.uzrast-tab.active {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text-primary);
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
 /* ── Category tabs ──────────────────────────── */
 .kategorija-tabs {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  overflow-x: auto;
   gap: var(--spacing-sm);
   padding-bottom: var(--spacing-md);
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  scrollbar-width: none;
+}
+
+.kategorija-tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .kat-tab {
