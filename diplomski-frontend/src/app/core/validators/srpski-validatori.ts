@@ -48,27 +48,35 @@ export class SrpskiValidatori {
     return (control: AbstractControl): ValidationErrors | null => {
       const v = control.value;
       if (!v) return null;
-      return new Date(v) > new Date() ? null : { datumUBuducnosti: true };
+      const datum = this.parseDateTimeLocal(v);
+      if (datum === null) return null;
+      return new Date(datum) > new Date() ? null : { datumUBuducnosti: true };
     };
   }
 
   static krajPrijavePreTurnira(kontrolaDatumaTurnira: string): ValidatorFn {
     return (control: AbstractControl): ValidationErrors | null => {
       if (!control.parent) return null;
-      const krajPrijave = control.value;
-      const datumTurnira = control.parent.get(kontrolaDatumaTurnira)?.value;
-      if (!krajPrijave || !datumTurnira) return null;
-      return new Date(krajPrijave) < new Date(datumTurnira) ? null : { krajPrijavePreTurnira: true };
+      const krajPrijaveRaw = control.value;
+      const datumTurniraRaw = control.parent.get(kontrolaDatumaTurnira)?.value;
+      if (!krajPrijaveRaw || !datumTurniraRaw) return null;
+      const krajPrijave = this.parseDateTimeLocal(krajPrijaveRaw);
+      const datumTurnira = this.parseDateTimeLocal(datumTurniraRaw);
+      if (krajPrijave === null || datumTurnira === null) return null;
+      return krajPrijave < datumTurnira ? null : { krajPrijavePreTurnira: true };
     };
   }
 
   static pocetakPreKraja(kontrolaKraja: string): ValidatorFn {
     return (control: AbstractControl): ValidationErrors | null => {
       if (!control.parent) return null;
-      const pocetak = control.value;
-      const kraj = control.parent.get(kontrolaKraja)?.value;
-      if (!pocetak || !kraj) return null;
-      return new Date(pocetak) < new Date(kraj) ? null : { pocetakPreKraja: true };
+      const pocetakRaw = control.value;
+      const krajRaw = control.parent.get(kontrolaKraja)?.value;
+      if (!pocetakRaw || !krajRaw) return null;
+      const pocetak = this.parseDateTimeLocal(pocetakRaw);
+      const kraj = this.parseDateTimeLocal(krajRaw);
+      if (pocetak === null || kraj === null) return null;
+      return pocetak < kraj ? null : { pocetakPreKraja: true };
     };
   }
 
@@ -84,10 +92,26 @@ export class SrpskiValidatori {
   static pocetakPreTurnira(kontrolaDatumaTurnira: string): ValidatorFn {
     return (control: AbstractControl): ValidationErrors | null => {
       if (!control.parent) return null;
-      const pocetak = control.value;
-      const datumTurnira = control.parent.get(kontrolaDatumaTurnira)?.value;
-      if (!pocetak || !datumTurnira) return null;
-      return new Date(pocetak) < new Date(datumTurnira) ? null : { pocetakPreTurnira: true };
+      const pocetakRaw = control.value;
+      const datumTurniraRaw = control.parent.get(kontrolaDatumaTurnira)?.value;
+      if (!pocetakRaw || !datumTurniraRaw) return null;
+      const pocetak = this.parseDateTimeLocal(pocetakRaw);
+      const datumTurnira = this.parseDateTimeLocal(datumTurniraRaw);
+      if (pocetak === null || datumTurnira === null) return null;
+      return pocetak < datumTurnira ? null : { pocetakPreTurnira: true };
     };
   }
+  private static parseDateTimeLocal(value: string): number | null {
+  if (!value) return null;
+
+  // datetime-local format is "YYYY-MM-DDTHH:mm"
+  // normalize to include seconds for consistent parsing
+  const normalized = value.length === 16 ? value + ":00" : value;
+
+  const date = new Date(normalized);
+
+  if (isNaN(date.getTime())) return null;
+
+  return date.getTime();
+}
 }
