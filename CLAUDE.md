@@ -114,3 +114,16 @@ Load files selectively:
 | General onboarding | development-workflow + architecture        |
 
 Prefer minimal context loading to reduce noise and improve response quality.
+
+## Docs Maintenance Rule
+
+After any code change, update the corresponding doc before finishing:
+
+| Changed | Update |
+|---------|--------|
+| Endpoint added/modified/removed | `docs/api-reference.md` |
+| New DTO or DTO field change | `docs/api-reference.md` (DTO Field Reference section) |
+| New Angular component, service, model, or route | `docs/frontend-guide.md` |
+| New domain entity, enum value, or service method | `docs/architecture.md` |
+| Tournament status or enrollment rule change | `docs/business-context.md` |
+| Seed data or migration change | `docs/database-notes.md` + `docs/development-workflow.md` |

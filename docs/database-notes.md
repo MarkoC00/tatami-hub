@@ -39,7 +39,7 @@ The `.db` file is excluded from git via `.gitignore`. It is created automaticall
 
 Location: `Diplomski.Infrastruktura/Migrations/`
 
-13 applied migrations. Latest: `DodajMeceveZrebanja`
+Latest migration: `ZavrsenStatusISeedTurnir3` (adds Zavrsen enum value + tournament 3 seed data)
 
 **Add migration:**
 
@@ -66,7 +66,8 @@ dotnet ef database update \
 Run once inside a migration's `Up()` method. Seeds:
 
 - 10 clubs with 20–50 competitors each (fixed random seed `42` for reproducibility)
-- 2 tournaments with enrollments
+- 60 fixed competitors (IDs 1001–1060) assigned to club 5, all born 2001, controlled age/weight for demo brackets
+- 3 tournaments with enrollments: 2 upcoming + 1 seeded `UToku` ("Mali Karate Kup 2026")
 
 ### SksSeed (runtime, idempotent)
 

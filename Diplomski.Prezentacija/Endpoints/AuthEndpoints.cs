@@ -7,7 +7,7 @@ namespace Diplomski.Prezentacija.Endpoints
     {
         public static void MapAuthEndpoints(this WebApplication app)
         {
-            var grupa = app.MapGroup("/auth");
+            var grupa = app.MapGroup("/auth").RequireRateLimiting("auth");
 
             grupa.MapPost("/registracija", async (RegistracijaDto dto, IAuthServis authServis) =>
             {

@@ -5,6 +5,7 @@ namespace Diplomski.Domen.Entiteti
         NaCekanju,
         Aktivan,
         Odbijen,
-        UToku
+        UToku,
+        Zavrsen
     }
 }

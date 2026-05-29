@@ -147,7 +147,7 @@ namespace Diplomski.Infrastruktura.Podaci
             var zenskaImena = new[] { "Ana", "Milica", "Vesna", "Jelena", "Dragana", "Natasa", "Marija", "Ivana", "Dubravka", "Aleksandra", "Katarina", "Sonja", "Zorica", "Tatjana", "Svetlana" };
             var prezimena = new[] { "Marković", "Anić", "Ivanović", "Petrović", "Stefanović", "Aleksić", "Nikolić", "Dragić", "Radovanović", "Veljković", "Bojanić", "Slobodanović", "Zoranović", "Šaš", "Milošević" };
 
-            var pojasiList = new[] { Pojas.beli, Pojas.zuti, Pojas.narandzasti, Pojas.zeleni, Pojas.plavi, Pojas.crveni, Pojas.braon, Pojas.crni };
+            var pojasiList = new[] { Pojas.beli, Pojas.zuti, Pojas.narandzasti, Pojas.zeleni, Pojas.plavi, Pojas.braon, Pojas.crni };
             var random = new Random(42); // Fixed seed for reproducible data
 
             // Create competitors for each club
@@ -184,9 +184,48 @@ namespace Diplomski.Infrastruktura.Podaci
                 }
             }
 
+            // ===== SEED TAKMICARI ZA MALI KUP (60 fixed competitors, IDs 1001-1060) =====
+            // All born 2001 → Seniori; males 65 kg → -67 class; females 53 kg → -55 class; plavi belt → Kata B
+            var musMalihKupImena = new[] { "Jovan", "Luka", "Nemanja", "Uroš", "Vuk", "Goran", "Darko", "Igor", "Mladen", "Branko",
+                                           "Dragan", "Vojislav", "Srdjan", "Mirko", "Danilo", "Radomir", "Predrag", "Nebojša", "Zorislav", "Zdravko",
+                                           "Slavko", "Đorđe", "Bogdan", "Milovan", "Čedomir", "Radoslav", "Velimir", "Tomislav", "Dobrivoje", "Dragoslav" };
+            var zenMalihKupImena = new[] { "Maja", "Tamara", "Snežana", "Biljana", "Gordana", "Radmila", "Slavica", "Dijana", "Mirjana", "Branka",
+                                           "Violeta", "Dragica", "Jasmina", "Ljiljana", "Neda", "Rada", "Bojana", "Tijana", "Andrijana", "Valerija",
+                                           "Milena", "Zorana", "Olga", "Svetlana", "Dubravka", "Kristina", "Emilija", "Vesna", "Sanja", "Nevena" };
+            var datumMalihKup = new DateTime(2001, 6, 15);
+
+            for (int i = 0; i < 30; i++)
+            {
+                takmicari.Add(new Takmicar
+                {
+                    Id = 1001 + i,
+                    KlubId = 5,
+                    Ime = musMalihKupImena[i],
+                    Prezime = prezimena[i % prezimena.Length],
+                    DatumRodjenja = datumMalihKup,
+                    Pol = Pol.muski,
+                    Tezina = 65.00m,
+                    Pojas = Pojas.plavi
+                });
+            }
+            for (int i = 0; i < 30; i++)
+            {
+                takmicari.Add(new Takmicar
+                {
+                    Id = 1031 + i,
+                    KlubId = 5,
+                    Ime = zenMalihKupImena[i],
+                    Prezime = prezimena[i % prezimena.Length],
+                    DatumRodjenja = datumMalihKup,
+                    Pol = Pol.zenski,
+                    Tezina = 53.00m,
+                    Pojas = Pojas.plavi
+                });
+            }
+
             modelBuilder.Entity<Takmicar>().HasData(takmicari);
 
-            // ===== SEED TURNIRI (2 tournaments) =====
+            // ===== SEED TURNIRI (3 tournaments) =====
             var today = DateTime.Today;
             var turniri = new List<Turnir>
             {
@@ -231,6 +270,29 @@ namespace Diplomski.Infrastruktura.Podaci
                     KontenzacijaPojedinacne = 300,
                     KontenzacijaEkipne = 500,
                     Valuta = Valuta.EUR
+                },
+                new Turnir
+                {
+                    Id = 3,
+                    Naziv = "Mali Karate Kup 2026",
+                    Opis = "Gradski karate kup sa pojedinačnim borbama i katom, seniorske kategorije",
+                    Grad = "Kragujevac",
+                    Drzava = "Srbija",
+                    Adresa = "Trg Slobode 1",
+                    MestoOdrzavanja = "Sportska hala Šumadija",
+                    DatumPocetkaPrijave = today.AddDays(-60),
+                    DatumZavrsetkaPrijave = today.AddDays(-30),
+                    DatumOdrzavanja = today.AddDays(-7),
+                    DuzinaTrajanja = 1,
+                    Organizator = "Karate Savez Srbije",
+                    OrganizatorKlub = "Kickboxing Club Thunder",
+                    Email = "malikup2026@karate.rs",
+                    KontaktTelefon = "+381 34 300-0003",
+                    KontenzacijaPojedinacne = 200,
+                    KontenzacijaEkipne = 350,
+                    Valuta = Valuta.EUR,
+                    Status = StatusTurnira.UToku,
+                    TipTakmicenja = TipTakmicenja.Kup
                 }
             };
 
@@ -270,6 +332,26 @@ namespace Diplomski.Infrastruktura.Podaci
                     TurnirId = 2,
                     TakmicarId = takmicar.Id,
                     TipPrijave = TipPrijave.EkipnoKate
+                });
+            }
+
+            // Tournament 3 (Mali Karate Kup): all 60 fixed competitors, both Borbe and Kate
+            var maliKupTakmicari = takmicari.Where(t => t.Id >= 1001 && t.Id <= 1060).ToList();
+            foreach (var takmicar in maliKupTakmicari)
+            {
+                turnirTakmicari.Add(new TurnirTakmicar
+                {
+                    Id = registrationId++,
+                    TurnirId = 3,
+                    TakmicarId = takmicar.Id,
+                    TipPrijave = TipPrijave.PojedinacneBorbe
+                });
+                turnirTakmicari.Add(new TurnirTakmicar
+                {
+                    Id = registrationId++,
+                    TurnirId = 3,
+                    TakmicarId = takmicar.Id,
+                    TipPrijave = TipPrijave.PojedinacneKate
                 });
             }
 

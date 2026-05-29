@@ -16,22 +16,40 @@
 ```text
 diplomski-frontend/src/app/
 ├── core/
-│   ├── guards/         # authGuard, adminGuard, klubGuard
-│   ├── interceptors/   # authInterceptor (JWT + error handling)
-│   ├── services/       # ApiService, AuthService, KlubService, TakmicarService, TurnirService, SezonaService, ToastService
-│   └── validators/     # srpski-validatori.ts (custom form validators)
+│   ├── guards/             # auth.guard.ts, admin.guard.ts, klub.guard.ts
+│   ├── interceptors/       # auth.interceptor.ts (JWT injection + error handling)
+│   ├── models/             # auth.model.ts, klub.model.ts, takmicar.model.ts,
+│   │                       # turnir.model.ts, sezona.model.ts,
+│   │                       # mec-zrebanja.model.ts, turnir-takmicar.model.ts
+│   ├── services/           # api.service.ts, auth.service.ts, klub.service.ts,
+│   │                       # takmicar.service.ts, turnir.service.ts,
+│   │                       # sezona.service.ts, toast.service.ts,
+│   │                       # stampanje.service.ts
+│   └── validators/         # srpski-validatori.ts (custom form validators)
 ├── shared/
-│   └── components/     # Card, Loading, Alert, Navbar, Footer, Toast
+│   └── components/         # card/, loading/, alert/, navbar/, footer/, toast/
 ├── features/
-│   ├── auth/           # LoginComponent, RegisterComponent
-│   ├── home/           # HomeComponent (stats + recent tournaments)
-│   ├── turniri/        # TurniriListComponent, TurnirDetailComponent, BracketComponent
-│   ├── klubovi/        # KlubowiListComponent, KlubDetailComponent
-│   ├── moj-klub/       # MojKlubComponent (club admin: competitors, tournaments)
-│   ├── admin/          # AdminComponent (requests, draws, clubs, seasons)
-│   └── not-found/      # NotFoundComponent (wildcard 404)
+│   ├── auth/
+│   │   ├── login/login.component.ts
+│   │   └── register/register.component.ts
+│   ├── home/home.component.ts
+│   ├── turniri/
+│   │   ├── pages/turniri-list/turniri-list.component.ts
+│   │   ├── pages/turnir-detail/turnir-detail.component.ts
+│   │   └── components/bracket/bracket.component.ts
+│   ├── klubovi/
+│   │   ├── pages/klubovi-list/klubovi-list.component.ts
+│   │   └── pages/klub-detail/klub-detail.component.ts
+│   ├── moj-klub/
+│   │   ├── moj-klub.component.ts           (tabs: klub | takmicari | turniri | prijavljeni)
+│   │   ├── components/takmicar-form/takmicar-form.component.ts
+│   │   └── components/turnir-form/turnir-form.component.ts
+│   ├── admin/
+│   │   ├── admin.component.ts              (tabs: zahtevi | turniri | klubovi | sezone)
+│   │   └── sezone/sezone-admin.component.ts
+│   └── not-found/not-found.component.ts
 ├── layouts/
-│   └── main-layout/    # MainLayoutComponent (navbar + footer wrapper)
+│   └── main-layout/main-layout.component.ts
 ├── app.routes.ts
 ├── app.config.ts
 └── app.ts
@@ -107,6 +125,7 @@ Token and user info persisted in `localStorage` under keys:
 | `KlubService` | RxJS BehaviorSubject | Club list / selected club |
 | `TakmicarService` | RxJS BehaviorSubject | Competitor list / selected competitor |
 | `TurnirService` | RxJS BehaviorSubject | Tournament list / selected tournament |
+| `StampanjeService` | — | PDF export of bracket zones (html2canvas + jsPDF) |
 
 **Rule:** Use Signals for new services. Do not mix Signals and BehaviorSubject within one service.
 
@@ -148,10 +167,22 @@ Location: `core/validators/srpski-validatori.ts`
 - Renders tournament draw with single-leg or two-leg support
 - Finals, semi-finals, and 3rd-place matches handled automatically
 - BYE slots displayed visually
-- Admin-only winner selection emits `(pobednikIzabran)` output event
-- Category type detected from `ZrebKategorija.Naziv` prefix:
-  - `Borbe •` / `Ekipno borbe •` → bracket view
-  - `Kate •` / `Ekipno kate •` → flat draw list
+- Admin-only winner selection emits `(pobednikIzabran)` output event; disabled when `[isAdmin]="false"`
+- Both Borbe and Kate use bracket view when `mecevi` array is non-empty
+- Flat draw list is fallback only for "Neraspoređeni" (unassigned) categories with no matches
+
+## TurnirDetailComponent — Key Methods
+
+`TurnirDetailComponent` (`features/turniri/pages/turnir-detail/`):
+
+| Method / Getter | Purpose |
+|----------------|---------|
+| `ucitajZreb()` | Fetch draw; auto-called on load when status is UToku or Zavrsen |
+| `onPobednikIzabran(event, kategorijaId)` | Admin selects a match winner; cascades via service |
+| `sviFinaliImaoPobednika()` | Returns true when every category final has a winner |
+| `zavrsiTurnir()` | Sets status to Zavrsen via PUT /turniri/{id}/status |
+| `get rezultatiKategorija` | Extracts 1st/2nd/3rd place per category from loaded draw |
+| `stampajRaspored()` | PDF export of selected bracket zone |
 
 ---
 

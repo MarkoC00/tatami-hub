@@ -1,6 +1,7 @@
 using Diplomski.Aplikacija.DTOs;
 using Diplomski.Aplikacija.Interfejsi;
 using Diplomski.Domen.Entiteti;
+using Microsoft.Extensions.Logging;
 
 namespace Diplomski.Aplikacija.Servisi
 {
@@ -12,6 +13,7 @@ namespace Diplomski.Aplikacija.Servisi
         private readonly IZrebRepozitorijum _zrebRepozitorijum;
         private readonly ISezonaRepozitorijum _sezonaRepozitorijum;
         private readonly IMecZrebanjaRepozitorijum _mecRepozitorijum;
+        private readonly ILogger<TurnirServisZrebanja> _log;
 
         public TurnirServisZrebanja(
             ITurnirTakmicarRepozitorijum prijaveRepozitorijum,
@@ -19,7 +21,8 @@ namespace Diplomski.Aplikacija.Servisi
             ITurnirRepozitorijum turnirRepozitorijum,
             IZrebRepozitorijum zrebRepozitorijum,
             ISezonaRepozitorijum sezonaRepozitorijum,
-            IMecZrebanjaRepozitorijum mecRepozitorijum)
+            IMecZrebanjaRepozitorijum mecRepozitorijum,
+            ILogger<TurnirServisZrebanja> log)
         {
             _prijaveRepozitorijum = prijaveRepozitorijum;
             _takmicarRepozitorijum = takmicarRepozitorijum;
@@ -27,15 +30,21 @@ namespace Diplomski.Aplikacija.Servisi
             _zrebRepozitorijum = zrebRepozitorijum;
             _sezonaRepozitorijum = sezonaRepozitorijum;
             _mecRepozitorijum = mecRepozitorijum;
+            _log = log;
         }
 
         public async Task<RezultatiZrebaDto> NapraviZrebAsync(int turnirId)
         {
+            _log.LogInformation("Kreiranje žreba za turnir {TurnirId}", turnirId);
+
             var turnir = await _turnirRepozitorijum.DajPoIdAsync(turnirId);
             if (turnir == null) return new RezultatiZrebaDto();
 
             if (await _zrebRepozitorijum.PostojiZaTurnirAsync(turnirId))
+            {
+                _log.LogWarning("Žreb za turnir {TurnirId} već postoji", turnirId);
                 throw new InvalidOperationException("Zrebovanje je vec odradjeno za ovaj turnir");
+            }
 
             Sezona? sezona;
             if (turnir.SezonaId != null)
@@ -46,7 +55,10 @@ namespace Diplomski.Aplikacija.Servisi
                 sezona = aktivna == null ? null : await _sezonaRepozitorijum.DajSaKonfiguracijomAsync(aktivna.Id);
             }
             if (sezona == null)
+            {
+                _log.LogWarning("Nije pronađena sezona za turnir {TurnirId}", turnirId);
                 throw new InvalidOperationException("Nije pronadjena sezona za turnir. Dodelite sezonu ili aktivirajte jednu sezonu.");
+            }
 
             var tip = turnir.TipTakmicenja;
             var uzrasne = sezona.UzrasneKategorije?.ToList() ?? new List<UzrasnaKategorija>();
@@ -150,6 +162,8 @@ namespace Diplomski.Aplikacija.Servisi
                 }
             }
 
+            _log.LogInformation("Žreb za turnir {TurnirId} uspešno kreiran ({BrojKategorija} kategorija)", turnirId, dtoKategorije.Count);
+
             return new RezultatiZrebaDto
             {
                 TurnirId = turnirId,
@@ -198,10 +212,19 @@ namespace Diplomski.Aplikacija.Servisi
         public async Task<List<MecZrebanjaDto>> PostaviPobednikaAsync(int mecId, int pobednikId)
         {
             var mec = await _mecRepozitorijum.DajPoIdAsync(mecId);
-            if (mec == null) throw new InvalidOperationException("Meč nije pronađen.");
+            if (mec == null)
+            {
+                _log.LogWarning("Postavljanje pobednika: meč {MecId} nije pronađen", mecId);
+                throw new InvalidOperationException("Meč nije pronađen.");
+            }
 
             if (mec.Takmicar1Id != pobednikId && mec.Takmicar2Id != pobednikId)
+            {
+                _log.LogWarning("Postavljanje pobednika: nevažeći pobednik {PobednikId} za meč {MecId}", pobednikId, mecId);
                 throw new InvalidOperationException("Pobednik mora biti jedan od učesnika meča.");
+            }
+
+            _log.LogInformation("Pobednik meča {MecId} postavljen: takmicar {PobednikId}", mecId, pobednikId);
 
             mec.PobednikId = pobednikId;
             int? loserId = mec.Takmicar1Id == pobednikId ? mec.Takmicar2Id : mec.Takmicar1Id;

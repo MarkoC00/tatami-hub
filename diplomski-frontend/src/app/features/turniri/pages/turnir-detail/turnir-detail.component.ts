@@ -12,7 +12,7 @@ import { AuthService } from '../../../../core/services/auth.service';
 import { ToastService } from '../../../../core/services/toast.service';
 import { StampanjeService, StampanjeMeta } from '../../../../core/services/stampanje.service';
 import { Turnir, StatusTurnira, TipPrijave } from '../../../../core/models/turnir.model';
-import { RezultatiZreba, ZrebKategorija } from '../../../../core/models/mec-zrebanja.model';
+import { RezultatiZreba, ZrebKategorija, MecTakmicar } from '../../../../core/models/mec-zrebanja.model';
 import { Takmicar } from '../../../../core/models/takmicar.model';
 
 @Component({
@@ -89,6 +89,7 @@ export class TurnirDetailComponent implements OnInit {
         if (this.auth.isKlub() && turnir.status === StatusTurnira.Aktivan) {
           this.ucitajMojeTakmicara();
         }
+        this.ucitajZreb();
       },
       error: () => {
         this.greska = true;
@@ -187,9 +188,10 @@ export class TurnirDetailComponent implements OnInit {
     this.prikaziZreb = false;
     this.turnirService.uzmiZreb(this.turnir.id).subscribe({
       next: (podaci) => {
+        this.ucitavanjeZreba = false;
+        if (!podaci) return;
         this.zreb = podaci;
         this.prikaziZreb = true;
-        this.ucitavanjeZreba = false;
         const prva = podaci.kategorije[0];
         this.izabraniTip = prva && this.jeBorbenaKategorija(prva) ? 'borbe' : 'kate';
         this.izabranaUzrasnaGrupa = prva ? this.uzrasnaGrupaIzNaziva(prva.naziv) : null;
@@ -197,9 +199,7 @@ export class TurnirDetailComponent implements OnInit {
       },
       error: (err) => {
         this.ucitavanjeZreba = false;
-        if (err.status === 404) {
-          this.greskaZreba = 'Izvlačenje još nije napravljeno za ovaj turnir.';
-        } else {
+        if (err.status !== 404) {
           this.toast.show('Greška pri učitavanju izvlačenja.', 'error');
         }
       }
@@ -276,6 +276,54 @@ export class TurnirDetailComponent implements OnInit {
         this.toast.show('Pobednik je postavljen.', 'success');
       },
       error: (err) => this.toast.show(err?.error ?? 'Greška pri postavljanju pobednika.', 'error')
+    });
+  }
+
+  sviFinaliImaoPobednika(): boolean {
+    if (!this.zreb || this.zreb.kategorije.length === 0) return false;
+    return this.zreb.kategorije.every(kat => {
+      if (!kat.mecevi) return false;
+      const dveNoge = kat.mecevi.some(m => m.noga === 2);
+      if (dveNoge) {
+        const finale = kat.mecevi.find(m => m.jeFinale);
+        return finale != null && finale.pobednik != null;
+      }
+      const maxRunda = Math.max(...kat.mecevi.filter(m => !m.jeTreceMesto && !m.jeFinale).map(m => m.runda));
+      const finale = kat.mecevi.find(m => !m.jeTreceMesto && !m.jeFinale && m.runda === maxRunda);
+      return finale != null && finale.pobednik != null;
+    });
+  }
+
+  zavrsiTurnir(): void {
+    if (!this.turnir) return;
+    this.turnirService.postaviStatusTurnira(this.turnir.id, StatusTurnira.Zavrsen).subscribe({
+      next: () => {
+        this.toast.show('Turnir je završen i rezultati su sačuvani.', 'success');
+        this.ucitajTurnir(this.turnir!.id);
+      },
+      error: () => this.toast.show('Greška pri završavanju turnira.', 'error')
+    });
+  }
+
+  get rezultatiKategorija(): { naziv: string; prvo: MecTakmicar | null; drugo: MecTakmicar | null; trece: MecTakmicar | null }[] {
+    if (!this.zreb) return [];
+    return this.zreb.kategorije.map(kat => {
+      if (!kat.mecevi) return { naziv: kat.naziv, prvo: null, drugo: null, trece: null };
+      const dveNoge = kat.mecevi.some(m => m.noga === 2);
+      let finale = dveNoge
+        ? kat.mecevi.find(m => m.jeFinale)
+        : (() => {
+            const maxR = Math.max(...kat.mecevi!.filter(m => !m.jeTreceMesto && !m.jeFinale).map(m => m.runda));
+            return kat.mecevi!.find(m => !m.jeTreceMesto && !m.jeFinale && m.runda === maxR);
+          })();
+      const treceMec = kat.mecevi.find(m => m.jeTreceMesto);
+      const prvo = finale?.pobednik ?? null;
+      const drugoId = finale?.pobednik?.prijavaId === finale?.takmicar1?.prijavaId
+        ? finale?.takmicar2
+        : finale?.takmicar1;
+      const drugo = finale ? (drugoId ?? null) : null;
+      const trece = treceMec?.pobednik ?? null;
+      return { naziv: kat.naziv, prvo, drugo, trece };
     });
   }
 

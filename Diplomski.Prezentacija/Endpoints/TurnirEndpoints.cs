@@ -17,7 +17,7 @@ namespace Diplomski.Prezentacija.Endpoints
                 var svi = await repozitorijum.DajSveAsync();
                 var filtrirani = JeAdmin(korisnik)
                     ? svi
-                    : svi.Where(t => t.Status == StatusTurnira.Aktivan);
+                    : svi.Where(t => t.Status == StatusTurnira.Aktivan || t.Status == StatusTurnira.Zavrsen);
                 return Results.Ok(filtrirani.Select(t => mapiranje.UDto(t)));
             });
 
@@ -26,7 +26,7 @@ namespace Diplomski.Prezentacija.Endpoints
             {
                 var turnir = await repozitorijum.DajPoIdAsync(id);
                 if (turnir == null) return Results.NotFound();
-                if (!JeAdmin(korisnik) && turnir.Status != StatusTurnira.Aktivan)
+                if (!JeAdmin(korisnik) && turnir.Status != StatusTurnira.Aktivan && turnir.Status != StatusTurnira.Zavrsen)
                     return Results.NotFound();
                 return Results.Ok(mapiranje.UDto(turnir));
             });

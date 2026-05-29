@@ -1,169 +1,85 @@
-using System.Text;
-using Diplomski.Aplikacija.Interfejsi;
+using System.Text.Json.Serialization;
 using Diplomski.Prezentacija;
-using Diplomski.Infrastruktura.Podaci;
-using FluentValidation;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.IdentityModel.Tokens;
-using Diplomski.Prezentacija.Endpoints;
-using Diplomski.Domen.Entiteti;
+using Diplomski.Prezentacija.Extensions;
+using Serilog;
 
-var builder = WebApplication.CreateBuilder(args);
+Log.Logger = new LoggerConfiguration()
+    .WriteTo.Console()
+    .CreateBootstrapLogger();
 
-builder.WebHost.ConfigureKestrel((context, opcije) =>
+try
 {
-    opcije.ListenLocalhost(5000);
-    opcije.ListenLocalhost(5001, listenOpcije =>
+    var builder = WebApplication.CreateBuilder(args);
+
+    builder.Host.UseSerilog((ctx, services, config) => config
+        .ReadFrom.Configuration(ctx.Configuration)
+        .ReadFrom.Services(services)
+        .MinimumLevel.Information()
+        .MinimumLevel.Override("Microsoft", Serilog.Events.LogEventLevel.Warning)
+        .MinimumLevel.Override("Microsoft.EntityFrameworkCore", Serilog.Events.LogEventLevel.Warning)
+        .WriteTo.Console()
+        .WriteTo.File("logs/diplomski-.log", rollingInterval: RollingInterval.Day));
+
+    builder.WebHost.ConfigureKestrel((context, opcije) =>
     {
-        listenOpcije.UseHttps();
+        opcije.ListenLocalhost(5000);
+        opcije.ListenLocalhost(5001, listenOpcije => listenOpcije.UseHttps());
     });
-});
 
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen(opcije =>
-{
-    opcije.SchemaFilter<EnumiKaoStringFilter>();
-});
-
-builder.Services.ConfigureHttpJsonOptions(opcije =>
-{
-    opcije.SerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter());
-    opcije.SerializerOptions.ReferenceHandler = System.Text.Json.Serialization.ReferenceHandler.IgnoreCycles;
-});
-
-var jwtKljuc = builder.Configuration["Jwt:Kljuc"]!;
-builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-    .AddJwtBearer(opcije =>
+    builder.Services.AddEndpointsApiExplorer();
+    builder.Services.AddSwaggerGen(opcije => opcije.SchemaFilter<EnumiKaoStringFilter>());
+    builder.Services.ConfigureHttpJsonOptions(opcije =>
     {
-        opcije.TokenValidationParameters = new TokenValidationParameters
+        opcije.SerializerOptions.Converters.Add(new JsonStringEnumConverter());
+        opcije.SerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
+    });
+
+    builder.Services.DodajBazuPodataka(builder.Configuration, builder.Environment);
+    builder.Services.DodajAutentikaciju(builder.Configuration);
+    builder.Services.DodajKors();
+    builder.Services.DodajRepozitorijume();
+    builder.Services.DodajServise();
+    builder.Services.DodajMapiranje();
+    builder.Services.DodajOgranicavanjeBrzine();
+    builder.Services.DodajKompresijuOdgovora();
+    builder.Services.DodajRukovanjeGreskama();
+
+    var app = builder.Build();
+
+    await app.SeedujBazuAsync();
+
+    app.UseExceptionHandler();
+
+    if (!app.Environment.IsDevelopment())
+        app.UseHttpsRedirection();
+
+    app.UseResponseCompression();
+    app.UseSerilogRequestLogging();
+
+    if (app.Environment.IsDevelopment())
+    {
+        app.UseSwagger();
+        app.UseSwaggerUI(opcije =>
         {
-            ValidateIssuer = true,
-            ValidateAudience = true,
-            ValidateLifetime = true,
-            ValidateIssuerSigningKey = true,
-            ValidIssuer = builder.Configuration["Jwt:Izdavac"],
-            ValidAudience = builder.Configuration["Jwt:Primalac"],
-            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKljuc))
-        };
-    });
-
-builder.Services.AddAuthorization();
-
-builder.Services.AddCors(opcije =>
-{
-    opcije.AddDefaultPolicy(polisa =>
-    {
-        polisa.WithOrigins("http://localhost:4200")
-              .AllowAnyHeader()
-              .AllowAnyMethod();
-    });
-});
-
-var putanjaSqlite = Path.Combine(builder.Environment.ContentRootPath, "diplomski.db");
-var konekcioniString = builder.Configuration.GetConnectionString("DefaultConnection");
-if (string.IsNullOrWhiteSpace(konekcioniString))
-    konekcioniString = $"Data Source={putanjaSqlite}";
-
-builder.Services.AddDbContext<ApplicationDbContext>(opcije => opcije.UseSqlite(konekcioniString)
-    // Seed turnira koristi relativne datume (DateTime.Today), pa se model "menja" svakog dana.
-    // Time se izbegava lazno PendingModelChangesWarning pri Migrate().
-    .ConfigureWarnings(w => w.Ignore(Microsoft.EntityFrameworkCore.Diagnostics.RelationalEventId.PendingModelChangesWarning)));
-builder.Services.AddValidatorsFromAssembly(typeof(Diplomski.Aplikacija.Validacija.KlubValidator).Assembly);
-
-builder.Services.AddScoped<IKlubRepozitorijum, Diplomski.Infrastruktura.Repos.KlubRepozitorijum>();
-builder.Services.AddScoped<ITakmicarRepozitorijum, Diplomski.Infrastruktura.Repos.TakmicarRepozitorijum>();
-builder.Services.AddScoped<ITurnirRepozitorijum, Diplomski.Infrastruktura.Repos.TurnirRepozitorijum>();
-builder.Services.AddScoped<ITurnirTakmicarRepozitorijum, Diplomski.Infrastruktura.Repos.TurnirTakmicarRepozitorijum>();
-builder.Services.AddScoped<IKorisnikRepozitorijum, Diplomski.Infrastruktura.Repos.KorisnikRepozitorijum>();
-
-builder.Services.AddScoped<ITurnirServis, Diplomski.Aplikacija.Servisi.TurnirServis>();
-builder.Services.AddScoped<IAuthServis, Diplomski.Aplikacija.Servisi.AuthServis>();
-
-builder.Services.AddSingleton<Diplomski.Prezentacija.Mapiranje.IMapiranje<Klub, Diplomski.Aplikacija.DTOs.KlubDto>, Diplomski.Prezentacija.Mapiranje.KlubMapiranje>();
-builder.Services.AddSingleton<Diplomski.Prezentacija.Mapiranje.IMapiranje<Takmicar, Diplomski.Aplikacija.DTOs.TakmicarDto>, Diplomski.Prezentacija.Mapiranje.TakmicarMapiranje>();
-builder.Services.AddSingleton<Diplomski.Prezentacija.Mapiranje.IMapiranje<Turnir, Diplomski.Aplikacija.DTOs.TurnirDto>, Diplomski.Prezentacija.Mapiranje.TurnirMapiranje>();
-
-builder.Services.AddScoped<ITurnirServisZrebanja, Diplomski.Aplikacija.Servisi.TurnirServisZrebanja>();
-builder.Services.AddScoped<IZrebRepozitorijum, Diplomski.Infrastruktura.Repos.ZrebRepozitorijum>();
-builder.Services.AddScoped<IMecZrebanjaRepozitorijum, Diplomski.Infrastruktura.Repos.MecZrebanjaRepozitorijum>();
-
-builder.Services.AddScoped<ISezonaRepozitorijum, Diplomski.Infrastruktura.Repos.SezonaRepozitorijum>();
-builder.Services.AddScoped<IUzrasnaKategorijaRepozitorijum, Diplomski.Infrastruktura.Repos.UzrasnaKategorijaRepozitorijum>();
-builder.Services.AddScoped<ITezinskaKategorijaRepozitorijum, Diplomski.Infrastruktura.Repos.TezinskaKategorijaRepozitorijum>();
-builder.Services.AddScoped<IKataKategorijaRepozitorijum, Diplomski.Infrastruktura.Repos.KataKategorijaRepozitorijum>();
-
-var app = builder.Build();
-
-using (var opseg = app.Services.CreateScope())
-{
-    var baza = opseg.ServiceProvider.GetRequiredService<ApplicationDbContext>();
-    baza.Database.Migrate();
-
-    var korisnikRepo = opseg.ServiceProvider.GetRequiredService<IKorisnikRepozitorijum>();
-
-    // Seed admin korisnik
-    var adminIme = app.Configuration["Admin:KorisnikIme"]!;
-    var adminLozinka = app.Configuration["Admin:Lozinka"]!;
-    if (!await korisnikRepo.PostojiKorisnikImeAsync(adminIme))
-    {
-        await korisnikRepo.DodajAsync(new Korisnik
-        {
-            KorisnikIme = adminIme,
-            LozinkaHash = BCrypt.Net.BCrypt.HashPassword(adminLozinka),
-            Uloga = Uloga.Admin
+            opcije.SwaggerEndpoint("/swagger/v1/swagger.json", "Diplomski API v1");
+            opcije.RoutePrefix = string.Empty;
         });
-        await korisnikRepo.SnimiPromeneAsync();
     }
 
-    // Seed Judo Klub Beograda korisnik (KlubId = 1)
-    var judoIme = app.Configuration["JudoKlubBeograda:KorisnikIme"]!;
-    var judoLozinka = app.Configuration["JudoKlubBeograda:Lozinka"]!;
-    if (!await korisnikRepo.PostojiKorisnikImeAsync(judoIme))
-    {
-        await korisnikRepo.DodajAsync(new Korisnik
-        {
-            KorisnikIme = judoIme,
-            LozinkaHash = BCrypt.Net.BCrypt.HashPassword(judoLozinka),
-            Uloga = Uloga.Klub,
-            KlubId = 1
-        });
-        await korisnikRepo.SnimiPromeneAsync();
-    }
+    app.UseCors();
+    app.UseRateLimiter();
+    app.UseAuthentication();
+    app.UseAuthorization();
 
-    // Seed SKS kategorijskog sistema (sezona 2025/2026) ako jos ne postoji
-    SksSeed.Seed(baza);
+    app.MapSveEndpoints();
+
+    app.Run();
 }
-
-// Seed demo Kup turnira sa generisanim zebom (UToku) za testiranje
-await DemoZrebSeed.SeedAsync(app.Services);
-
-if (app.Environment.IsDevelopment())
+catch (Exception ex)
 {
-    app.UseSwagger();
-    app.UseSwaggerUI(opcije =>
-    {
-        opcije.SwaggerEndpoint("/swagger/v1/swagger.json", "Diplomski API v1");
-        opcije.RoutePrefix = string.Empty;
-    });
+    Log.Fatal(ex, "Aplikacija se srušila pri pokretanju");
 }
-
-app.UseCors();
-
-app.UseAuthentication();
-app.UseAuthorization();
-
-app.MapTestPodaciEndpoints();
-
-app.MapAuthEndpoints();
-app.MapAdminEndpoints();
-
-app.MapStatistikeEndpoints();
-
-app.MapKlubEndpoints();
-app.MapTakmicarEndpoints();
-app.MapTurnirEndpoints();
-app.MapPrijaveEndpoints();
-app.MapSksEndpoints();
-
-app.Run();
+finally
+{
+    Log.CloseAndFlush();
+}

@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging.Abstractions;
 using Xunit;
 using Diplomski.Infrastruktura.Podaci;
 using Diplomski.Domen.Entiteti;
@@ -60,7 +61,7 @@ namespace Diplomski.Tests.Services
 
             var drawRepo = new Diplomski.Infrastruktura.Repos.ZrebRepozitorijum(db);
             var mecRepo = new Diplomski.Infrastruktura.Repos.MecZrebanjaRepozitorijum(db);
-            var drawService = new TurnirServisZrebanja(prijavaRepo, takRepo, turnirRepo, drawRepo, sezonaRepo, mecRepo);
+            var drawService = new TurnirServisZrebanja(prijavaRepo, takRepo, turnirRepo, drawRepo, sezonaRepo, mecRepo, NullLogger<TurnirServisZrebanja>.Instance);
             var result = await drawService.NapraviZrebAsync(t.Id);
 
             Assert.NotNull(result);

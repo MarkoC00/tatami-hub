@@ -5,7 +5,7 @@ import { CardComponent } from '../../../../shared/components/card/card.component
 import { LoadingComponent } from '../../../../shared/components/loading/loading.component';
 import { TurnirService } from '../../../../core/services/turnir.service';
 import { ToastService } from '../../../../core/services/toast.service';
-import { Turnir } from '../../../../core/models/turnir.model';
+import { Turnir, StatusTurnira } from '../../../../core/models/turnir.model';
 
 @Component({
   selector: 'app-turniri-list',
@@ -60,6 +60,9 @@ export class TurniriListComponent implements OnInit {
   }
 
   statusTurnira(turnir: Turnir): string {
+    if (turnir.status === StatusTurnira.Zavrsen) return 'Završen';
+    if (turnir.status === StatusTurnira.UToku) return 'U toku';
+
     const now = new Date();
     const krajPrijava = new Date(turnir.datumZavrsetkaPrijave);
     const datumTurnira = new Date(turnir.datumOdrzavanja);

@@ -67,8 +67,8 @@ All protected routes require `Authorization: Bearer <token>`.
 
 | Method | Route | Auth | Description |
 |--------|-------|------|-------------|
-| GET | `/turniri` | None | List tournaments (public sees only Aktivan; Admin sees all) |
-| GET | `/turniri/{id}` | None | Get tournament details |
+| GET | `/turniri` | None | List tournaments (public sees Aktivan + Zavrsen; Admin sees all) |
+| GET | `/turniri/{id}` | None | Get tournament details (404 for non-Aktivan/non-Zavrsen to non-admins) |
 | POST | `/turniri` | Authenticated | Create tournament (Klub → NaCekanju; Admin → Aktivan) |
 | PUT | `/turniri/{id}` | Admin or club owner | Update tournament |
 | DELETE | `/turniri/{id}` | Admin or club owner | Delete tournament |
@@ -83,6 +83,8 @@ All protected routes require `Authorization: Bearer <token>`.
 ```json
 { "Status": "UToku" }
 ```
+
+`StatusTurnira` values: `NaCekanju` | `Aktivan` | `Odbijen` | `UToku` | `Zavrsen`
 
 **PUT `/turniri/mecevi/{mecId}/pobednik` body:**
 
@@ -187,3 +189,27 @@ All SKS endpoints require Admin role.
 - Mapper location: `Diplomski.Prezentacija/Mapiranje/`
 - FluentValidation validators in `Diplomski.Aplikacija/Validacija/`
 - Request validation errors return HTTP 400 with FluentValidation problem details
+
+---
+
+## DTO Field Reference
+
+| DTO | Key Fields |
+|-----|------------|
+| `RegistracijaDto` | KorisnikIme, Lozinka, KlubNaziv, Grad, Drzava, Adresa, PostanskiBroj, BrojTelefona, Email?, Trener? |
+| `PrijavaDto` | KorisnikIme, Lozinka |
+| `TokenOdgovorDto` | Token, KorisnikIme, Uloga, KlubId? |
+| `TurnirDto` | Id, Naziv, Opis?, Grad, Drzava, Adresa?, MestoOdrzavanja, DatumPocetkaPrijave, DatumZavrsetkaPrijave, DatumOdrzavanja, DuzinaTrajanja, Organizator, OrganizatorKlub?, Email, KontaktTelefon, KontenzacijaPojedinacne, KontenzacijaEkipne, Valuta, BrojPrijavljenih, Status, PodnosilacKlubId?, SezonaId?, TipTakmicenja |
+| `TurnirPrijavaDto` | TakmicarId, TipoviPrijave (List\<TipPrijave\>) |
+| `KlubDto` | Id, Naziv, Grad, Drzava, Adresa, PostanskiBroj, Email?, BrojTelefona, Trener? |
+| `TakmicarDto` | Id, KlubId, Ime, Prezime, DatumRodjenja, Pol, Tezina, Pojas, KlubNaziv? |
+| `SezonaDto` | Id, Naziv, Aktivna |
+| `SezonaKonfiguracijaDto` | Sezona, UzrasneKategorije[], TezinskeKategorije[], KataKategorije[] |
+| `UzrasnaKategorijaDto` | Id, SezonaId, Naziv, Disciplina, GodisteMin?, GodisteMax?, Redosled |
+| `TezinskaKategorijaDto` | Id, SezonaId, UzrasnaKategorijaId, Pol, TipTakmicenja, Klasa?, Oznaka, GranicaDo?, Redosled |
+| `KataKategorijaDto` | Id, SezonaId, UzrasnaKategorijaId, TipTakmicenja, Apsolutno, Ekipno, Oznaka, Redosled, Klase[] |
+| `ZrebDto` | Pozicija, TakmicarId, Ime?, Prezime?, Klub?, Grad? |
+| `MecTakmicarDto` | PrijavaId, TakmicarId, Ime, Prezime, Klub?, Grad?, Pozicija |
+| `MecZrebanjaDto` | Id, Noga?, Runda, BrojMecaURundi, Takmicar1?, Takmicar1JeBye, Takmicar2?, Takmicar2JeBye, Pobednik?, JeTreceMesto, JeFinale |
+| `RezultatiZrebaDto` | TurnirId, Napravljeno, Kategorije[] |
+| `ZrebKategorijaDto` | Id, Naziv, Prijave[], Mecevi[]? |

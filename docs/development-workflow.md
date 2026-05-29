@@ -80,7 +80,7 @@ Three seed strategies run automatically on startup:
 
 | Seed | Trigger | Content |
 |------|---------|---------|
-| `DataSeed` | Migration-time (in migration Up()) | 10 clubs, ~20–50 competitors each, 2 tournaments |
+| `DataSeed` | Migration-time (in migration Up()) | 10 clubs, ~20–50 competitors each + 60 fixed competitors (IDs 1001–1060), 3 tournaments (2 upcoming + 1 UToku) |
 | `SksSeed` | Runtime, idempotent (skips if Sezone not empty) | Full SKS 2025/2026 season: 18 age categories, 224 weight categories, 122 kata categories |
 | `DemoZrebSeed` | Runtime, idempotent (skips if demo tournament exists) | Demo tournament "Kup Srbije 2026 – Demo" with UToku status and bracket for UI testing |
 

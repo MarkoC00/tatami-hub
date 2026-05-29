@@ -111,6 +111,39 @@ MecZrebanja.Noga
 * `1` or `2` = bracket leg
 * `null` = grand final / grand 3rd place
 
+## Domain Entities
+
+| Entity | Key Fields | Relations |
+|--------|-----------|-----------|
+| `Klub` | Id, Naziv, Grad, Drzava, Adresa, PostanskiBroj, Email, BrojTelefona, Trener | → Takmicar, → Turnir |
+| `Korisnik` | Id, KorisnikIme, LozinkaHash, Uloga, KlubId | → Klub |
+| `Takmicar` | Id, KlubId, Ime, Prezime, DatumRodjenja, Pol, Tezina, Pojas | → TurnirTakmicar |
+| `Turnir` | Id, Naziv, Grad, Status, TipTakmicenja, DatumOdrzavanja, SezonaId, PodnosilacKlubId | → TurnirTakmicar, → Zreb |
+| `TurnirTakmicar` | Id, TurnirId, TakmicarId, TipPrijave | join table |
+| `Sezona` | Id, Naziv, Aktivna | → UzrasnaKategorija, TezinskaKategorija, KataKategorija |
+| `Zreb` | Id, TurnirId, NapravljenoU | → ZrebKategorija |
+| `ZrebKategorija` | Id, ZrebId, Naziv | → PrijavaZrebanja, MecZrebanja |
+| `PrijavaZrebanja` | Id, ZrebKategorijaId, TakmicarId, Pozicija | draw seed slot |
+| `MecZrebanja` | Id, ZrebKategorijaId, Noga?, Runda, BrojMecaURundi, Takmicar1Id, Takmicar2Id, PobednikId, JeFinale, JeTreceMesto | |
+| `UzrasnaKategorija` | Id, SezonaId, Naziv, Disciplina, GodisteMin?, GodisteMax?, Redosled | |
+| `TezinskaKategorija` | Id, SezonaId, UzrasnaKategorijaId, Pol, TipTakmicenja, Klasa?, Oznaka, GranicaDo? | |
+| `KataKategorija` | Id, SezonaId, UzrasnaKategorijaId, TipTakmicenja, Apsolutno, Ekipno, Oznaka | → KataKategorijaKlasa |
+
+## Enums
+
+| Enum | Values |
+|------|--------|
+| `StatusTurnira` | NaCekanju, Aktivan, Odbijen, UToku, Zavrsen |
+| `TipPrijave` | PojedinacneKate, PojedinacneBorbe, EkipnoKate, EkipnoBorbe |
+| `TipTakmicenja` | Prvenstvo, Kup, Pozivni |
+| `Disciplina` | Borbe, Kate |
+| `Pol` | muski, zenski |
+| `Pojas` | beli, zuti, narandzasti, zeleni, plavi, braon, crni |
+| `Klasa` | A, B, C, D, E (kata belt classes) |
+| `TezinskaKlasa` | A, B (cadet weight classes only) |
+| `Uloga` | Admin, Klub |
+| `Valuta` | EUR, RSD, USD |
+
 ## Category Detection
 
 Based on `ZrebKategorija.Naziv` prefix:

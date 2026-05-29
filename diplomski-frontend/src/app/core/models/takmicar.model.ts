@@ -9,7 +9,6 @@ export enum Pojas {
   narandzasti = 'narandzasti',
   zeleni = 'zeleni',
   plavi = 'plavi',
-  crveni = 'crveni',
   braon = 'braon',
   crni = 'crni'
 }

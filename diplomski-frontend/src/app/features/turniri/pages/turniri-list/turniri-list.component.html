@@ -24,7 +24,10 @@
     <app-card *ngFor="let turnir of filtriraniTurniri" [title]="turnir.naziv">
       <div class="tournament-card-content">
         <div class="tournament-header">
-          <span class="status-badge" [class.closed]="statusTurnira(turnir) === 'Prijave zatvorene'">
+          <span class="status-badge"
+            [class.closed]="statusTurnira(turnir) === 'Prijave zatvorene'"
+            [class.finished]="statusTurnira(turnir) === 'Završen'"
+            [class.in-progress]="statusTurnira(turnir) === 'U toku'">
             {{ statusTurnira(turnir) }}
           </span>
         </div>

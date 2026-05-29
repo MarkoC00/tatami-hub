@@ -14,7 +14,7 @@ Run all tests:
 dotnet test
 ```
 
-Status as of 2026-05-28: **14/14 tests pass.**
+Run `dotnet test` to see current pass count. `TurnirDrawServiceTests.cs` is the authoritative test for bracket generation correctness.
 
 ---
 

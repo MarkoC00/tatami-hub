@@ -5,6 +5,7 @@ using Diplomski.Aplikacija.DTOs;
 using Diplomski.Aplikacija.Interfejsi;
 using Diplomski.Domen.Entiteti;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
 using Microsoft.IdentityModel.Tokens;
 
 namespace Diplomski.Aplikacija.Servisi
@@ -14,18 +15,27 @@ namespace Diplomski.Aplikacija.Servisi
         private readonly IKorisnikRepozitorijum _korisnikRepozitorijum;
         private readonly IKlubRepozitorijum _klubRepozitorijum;
         private readonly IConfiguration _konfiguracija;
+        private readonly ILogger<AuthServis> _log;
 
-        public AuthServis(IKorisnikRepozitorijum korisnikRepozitorijum, IKlubRepozitorijum klubRepozitorijum, IConfiguration konfiguracija)
+        public AuthServis(
+            IKorisnikRepozitorijum korisnikRepozitorijum,
+            IKlubRepozitorijum klubRepozitorijum,
+            IConfiguration konfiguracija,
+            ILogger<AuthServis> log)
         {
             _korisnikRepozitorijum = korisnikRepozitorijum;
             _klubRepozitorijum = klubRepozitorijum;
             _konfiguracija = konfiguracija;
+            _log = log;
         }
 
         public async Task<TokenOdgovorDto?> RegistrujAsync(RegistracijaDto dto)
         {
             if (await _korisnikRepozitorijum.PostojiKorisnikImeAsync(dto.KorisnikIme))
+            {
+                _log.LogWarning("Registracija odbijena: korisničko ime '{KorisnikIme}' već zauzeto", dto.KorisnikIme);
                 return null;
+            }
 
             var klub = new Klub
             {
@@ -53,6 +63,8 @@ namespace Diplomski.Aplikacija.Servisi
             await _korisnikRepozitorijum.DodajAsync(korisnik);
             await _korisnikRepozitorijum.SnimiPromeneAsync();
 
+            _log.LogInformation("Registrovan novi korisnik: '{KorisnikIme}'", korisnik.KorisnikIme);
+
             return new TokenOdgovorDto
             {
                 Token = GenerisiToken(korisnik),
@@ -65,8 +77,19 @@ namespace Diplomski.Aplikacija.Servisi
         public async Task<TokenOdgovorDto?> PrijaviAsync(PrijavaDto dto)
         {
             var korisnik = await _korisnikRepozitorijum.DajPoKorisnikImenuAsync(dto.KorisnikIme);
-            if (korisnik == null || !BCrypt.Net.BCrypt.Verify(dto.Lozinka, korisnik.LozinkaHash))
+            if (korisnik == null)
+            {
+                _log.LogWarning("Neuspela prijava: korisnik '{KorisnikIme}' ne postoji", dto.KorisnikIme);
                 return null;
+            }
+
+            if (!BCrypt.Net.BCrypt.Verify(dto.Lozinka, korisnik.LozinkaHash))
+            {
+                _log.LogWarning("Neuspela prijava: pogrešna lozinka za '{KorisnikIme}'", dto.KorisnikIme);
+                return null;
+            }
+
+            _log.LogInformation("Uspešna prijava: '{KorisnikIme}' ({Uloga})", korisnik.KorisnikIme, korisnik.Uloga);
 
             return new TokenOdgovorDto
             {

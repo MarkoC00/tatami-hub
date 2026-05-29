@@ -35,7 +35,7 @@
     </div>
 
     <div *ngIf="!ucitavanjeTurnira && turniri.length > 0" class="tournaments-grid">
-      <app-card *ngFor="let turnir of turniri" [title]="turnir.naziv">
+      <app-card *ngFor="let turnir of turniri" [title]="turnir.naziv" [footer]="true">
         <div class="tournament-info">
           <p class="info-item">
             <span class="label">Grad:</span>
@@ -67,37 +67,37 @@
     </div>
   </section>
 
-  <section class="clubs-section container mt-xl">
-    <h2 class="section-title">Partneri - Klubovi</h2>
+  <section class="tournaments-section container mt-xl">
+    <h2 class="section-title">Završeni Turniri</h2>
 
-    <div *ngIf="ucitavanjeKlubova" class="loading-container">
-      <app-loading message="Učitavanje klubova..."></app-loading>
+    <div *ngIf="ucitavanjeTurnira" class="loading-container">
+      <app-loading message="Učitavanje turnira..."></app-loading>
     </div>
 
-    <div *ngIf="!ucitavanjeKlubova && klubovi.length > 0" class="clubs-grid">
-      <app-card *ngFor="let klub of klubovi" [title]="klub.naziv" [noHover]="false">
-        <div class="klub-info">
+    <div *ngIf="!ucitavanjeTurnira && zavrsenirTurniri.length > 0" class="tournaments-grid">
+      <app-card *ngFor="let turnir of zavrsenirTurniri" [title]="turnir.naziv" [footer]="true">
+        <div class="tournament-info">
           <p class="info-item">
-            <span class="label">Lokacija:</span>
-            <span class="value">{{ klub.grad }}, {{ klub.drzava }}</span>
+            <span class="label">Grad:</span>
+            <span class="value">{{ turnir.grad }}, {{ turnir.drzava }}</span>
           </p>
           <p class="info-item">
-            <span class="label">Email:</span>
-            <a [href]="'mailto:' + klub.email" class="value link">{{ klub.email }}</a>
+            <span class="label">Datum:</span>
+            <span class="value">{{ turnir.datumOdrzavanja | date: 'dd/MM/yyyy' }}</span>
           </p>
           <p class="info-item">
-            <span class="label">Telefon:</span>
-            <a [href]="'tel:' + klub.brojTelefona" class="value link">{{ klub.brojTelefona }}</a>
+            <span class="label">Mesto:</span>
+            <span class="value">{{ turnir.mestoOdrzavanja }}</span>
           </p>
         </div>
         <div card-footer class="card-actions">
-          <button class="btn btn-secondary btn-sm" [routerLink]="['/klubovi', klub.id]">Detaljnije</button>
+          <button class="btn btn-primary btn-sm" [routerLink]="['/turniri', turnir.id]">Detaljnije</button>
         </div>
       </app-card>
     </div>
 
-    <div *ngIf="!ucitavanjeKlubova && klubovi.length === 0" class="no-data">
-      <p>Nema dostupnih klubova</p>
+    <div *ngIf="!ucitavanjeTurnira && zavrsenirTurniri.length === 0" class="no-data">
+      <p>Nema završenih turnira</p>
     </div>
   </section>
 

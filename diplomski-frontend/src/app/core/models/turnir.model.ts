@@ -9,7 +9,8 @@ export enum StatusTurnira {
   NaCekanju = 'NaCekanju',
   Aktivan = 'Aktivan',
   Odbijen = 'Odbijen',
-  UToku = 'UToku'
+  UToku = 'UToku',
+  Zavrsen = 'Zavrsen'
 }
 
 export enum Valuta {

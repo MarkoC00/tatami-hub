@@ -74,7 +74,7 @@ export class TakmicarFormComponent implements OnInit {
   private oznakaPojasa(p: string): string {
     const mapa: Record<string, string> = {
       beli: 'Beli', zuti: 'Žuti', narandzasti: 'Narandžasti',
-      zeleni: 'Zeleni', plavi: 'Plavi', crveni: 'Crveni', braon: 'Braon', crni: 'Crni'
+      zeleni: 'Zeleni', plavi: 'Plavi', braon: 'Braon', crni: 'Crni'
     };
     return mapa[p] ?? p;
   }

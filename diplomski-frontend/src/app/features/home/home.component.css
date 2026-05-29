@@ -136,20 +136,17 @@
 }
 
 /* ── Grids ────────────────────────────────────── */
-.tournaments-section,
-.clubs-section {
+.tournaments-section {
   padding-bottom: var(--spacing-xxl);
 }
 
-.tournaments-grid,
-.clubs-grid {
+.tournaments-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: var(--spacing-lg);
 }
 
-.tournament-info,
-.klub-info {
+.tournament-info {
   display: flex;
   flex-direction: column;
   gap: 0.625rem;
@@ -176,16 +173,6 @@
   color: var(--text-secondary);
   flex: 1;
   word-break: break-word;
-}
-
-.value.link {
-  color: var(--primary-red-light);
-  text-decoration: none;
-  transition: color var(--transition-fast);
-}
-
-.value.link:hover {
-  color: var(--text-primary);
 }
 
 /* Status badge */
@@ -267,8 +254,7 @@
     gap: var(--spacing-md);
   }
 
-  .tournaments-grid,
-  .clubs-grid {
+  .tournaments-grid {
     grid-template-columns: 1fr;
   }
 }

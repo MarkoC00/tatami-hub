@@ -7,7 +7,6 @@ namespace Diplomski.Domen.Entiteti
         narandzasti,
         zeleni,
         plavi,
-        crveni,
         braon,
         crni
     }

@@ -238,7 +238,7 @@ export class MojKlubComponent implements OnInit {
   oznakaPojasa(p: string): string {
     const mapa: Record<string, string> = {
       beli: 'Beli', zuti: 'Žuti', narandzasti: 'Narandžasti',
-      zeleni: 'Zeleni', plavi: 'Plavi', crveni: 'Crveni', braon: 'Braon', crni: 'Crni'
+      zeleni: 'Zeleni', plavi: 'Plavi', braon: 'Braon', crni: 'Crni'
     };
     return mapa[p] ?? p;
   }
@@ -346,7 +346,8 @@ export class MojKlubComponent implements OnInit {
       [StatusTurnira.NaCekanju]: 'Na čekanju',
       [StatusTurnira.Aktivan]: 'Odobreno',
       [StatusTurnira.Odbijen]: 'Odbijeno',
-      [StatusTurnira.UToku]: 'U toku'
+      [StatusTurnira.UToku]: 'U toku',
+      [StatusTurnira.Zavrsen]: 'Završen'
     };
     return mapa[s] ?? s;
   }

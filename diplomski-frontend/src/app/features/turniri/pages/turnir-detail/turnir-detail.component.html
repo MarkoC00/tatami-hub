@@ -18,6 +18,7 @@
       <div class="header-badges">
         <span class="days-badge">{{ daniDoTurnira() }} dana do turnira</span>
         <span *ngIf="turnir.status === StatusTurnira.UToku" class="status-badge utoku-badge">U toku</span>
+        <span *ngIf="turnir.status === StatusTurnira.Zavrsen" class="status-badge zavrsen-badge">Završen</span>
         <span class="stat-badge" *ngIf="ucesnici?.ukupnoTakmicara > 0">
           <strong>{{ ucesnici.ukupnoTakmicara }}</strong> takmičara
         </span>
@@ -157,19 +158,8 @@
       </div>
     </div>
 
-    <!-- Draw section -->
-    <div class="actions-section">
-      <button class="btn btn-primary btn-lg" (click)="ucitajZreb()" [disabled]="ucitavanjeZreba">
-        {{ ucitavanjeZreba ? 'Učitavam...' : prikaziZreb ? 'Osveži izvlačenje' : 'Pogledaj izvlačenje' }}
-      </button>
-    </div>
-
     <div *ngIf="ucitavanjeZreba" class="draw-loading">
       <app-loading message="Učitavanje izvlačenja..."></app-loading>
-    </div>
-
-    <div *ngIf="greskaZreba" class="empty-draw">
-      <p>{{ greskaZreba }}</p>
     </div>
 
     <div *ngIf="prikaziZreb && zreb && !ucitavanjeZreba" class="draw-section">
@@ -222,7 +212,7 @@
           <ng-container *ngIf="kat.mecevi && kat.mecevi.length > 0">
             <app-bracket
               [mecevi]="kat.mecevi!"
-              [isAdmin]="auth.jeAdmin()"
+              [isAdmin]="auth.jeAdmin() && turnir!.status !== StatusTurnira.Zavrsen"
               (pobednikIzabran)="onPobednikIzabran($event, kat.id)">
             </app-bracket>
           </ng-container>
@@ -239,6 +229,40 @@
           </ng-container>
         </div>
       </ng-container>
+    </div>
+
+    <!-- Zavrsi turnir button (admin, UToku, draw loaded) -->
+    <div *ngIf="auth.jeAdmin() && turnir.status === StatusTurnira.UToku && prikaziZreb" class="zavrsi-section">
+      <button class="btn btn-zavrsi"
+        [disabled]="!sviFinaliImaoPobednika()"
+        (click)="zavrsiTurnir()">
+        {{ sviFinaliImaoPobednika() ? 'Završi turnir i sačuvaj rezultate' : 'Postavite sve pobednike finalnih mečeva' }}
+      </button>
+    </div>
+
+    <!-- Rezultati (prikazuje se kad je turnir Zavrsen) -->
+    <div *ngIf="turnir.status === StatusTurnira.Zavrsen && rezultatiKategorija.length > 0" class="rezultati-section">
+      <h2 class="section-heading">Rezultati</h2>
+      <div *ngFor="let kat of rezultatiKategorija" class="rezultati-kategorija">
+        <h3 class="rezultati-kat-naziv">{{ kat.naziv }}</h3>
+        <div class="podijum">
+          <div *ngIf="kat.prvo" class="mesto mesto-1">
+            <span class="mesto-label">1. mesto</span>
+            <span class="takmicar-ime">{{ kat.prvo.ime }} {{ kat.prvo.prezime }}</span>
+            <span *ngIf="kat.prvo.klub" class="takmicar-klub">{{ kat.prvo.klub }}</span>
+          </div>
+          <div *ngIf="kat.drugo" class="mesto mesto-2">
+            <span class="mesto-label">2. mesto</span>
+            <span class="takmicar-ime">{{ kat.drugo.ime }} {{ kat.drugo.prezime }}</span>
+            <span *ngIf="kat.drugo.klub" class="takmicar-klub">{{ kat.drugo.klub }}</span>
+          </div>
+          <div *ngIf="kat.trece" class="mesto mesto-3">
+            <span class="mesto-label">3. mesto</span>
+            <span class="takmicar-ime">{{ kat.trece.ime }} {{ kat.trece.prezime }}</span>
+            <span *ngIf="kat.trece.klub" class="takmicar-klub">{{ kat.trece.klub }}</span>
+          </div>
+        </div>
+      </div>
     </div>
 
   </div>

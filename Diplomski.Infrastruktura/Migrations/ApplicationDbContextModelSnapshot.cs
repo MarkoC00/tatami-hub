@@ -425,7 +425,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1994, 12, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Vesna",
                             KlubId = 1,
-                            Pojas = 4,
+                            Pojas = 3,
                             Pol = 1,
                             Prezime = "Slobodanović",
                             Tezina = 60.59m
@@ -436,7 +436,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2000, 11, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milan",
                             KlubId = 1,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 0,
                             Prezime = "Petrović",
                             Tezina = 42.83m
@@ -447,7 +447,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1991, 11, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Natasa",
                             KlubId = 1,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 1,
                             Prezime = "Ivanović",
                             Tezina = 96.41m
@@ -458,7 +458,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1993, 2, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ana",
                             KlubId = 1,
-                            Pojas = 5,
+                            Pojas = 4,
                             Pol = 1,
                             Prezime = "Bojanić",
                             Tezina = 112.50m
@@ -469,7 +469,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1996, 6, 21, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Vesna",
                             KlubId = 1,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 1,
                             Prezime = "Marković",
                             Tezina = 86.65m
@@ -546,7 +546,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1990, 1, 24, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Zoran",
                             KlubId = 1,
-                            Pojas = 5,
+                            Pojas = 4,
                             Pol = 0,
                             Prezime = "Marković",
                             Tezina = 45.10m
@@ -568,7 +568,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1999, 3, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milan",
                             KlubId = 1,
-                            Pojas = 4,
+                            Pojas = 3,
                             Pol = 0,
                             Prezime = "Ivanović",
                             Tezina = 103.38m
@@ -667,7 +667,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2009, 6, 13, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Tatjana",
                             KlubId = 1,
-                            Pojas = 2,
+                            Pojas = 1,
                             Pol = 1,
                             Prezime = "Petrović",
                             Tezina = 107.62m
@@ -689,7 +689,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2010, 9, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Stefan",
                             KlubId = 1,
-                            Pojas = 1,
+                            Pojas = 0,
                             Pol = 0,
                             Prezime = "Milošević",
                             Tezina = 102.53m
@@ -700,7 +700,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 10, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Vesna",
                             KlubId = 1,
-                            Pojas = 5,
+                            Pojas = 4,
                             Pol = 1,
                             Prezime = "Stefanović",
                             Tezina = 84.50m
@@ -722,7 +722,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2009, 11, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Marija",
                             KlubId = 1,
-                            Pojas = 1,
+                            Pojas = 0,
                             Pol = 1,
                             Prezime = "Radovanović",
                             Tezina = 104.83m
@@ -733,7 +733,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2009, 9, 29, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Marko",
                             KlubId = 1,
-                            Pojas = 3,
+                            Pojas = 2,
                             Pol = 0,
                             Prezime = "Ivanović",
                             Tezina = 97.61m
@@ -744,7 +744,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2009, 2, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Marija",
                             KlubId = 1,
-                            Pojas = 7,
+                            Pojas = 6,
                             Pol = 1,
                             Prezime = "Anić",
                             Tezina = 117.11m
@@ -755,7 +755,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2002, 12, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milan",
                             KlubId = 1,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 0,
                             Prezime = "Radovanović",
                             Tezina = 115.39m
@@ -777,7 +777,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1995, 10, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandra",
                             KlubId = 1,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 1,
                             Prezime = "Ivanović",
                             Tezina = 58.28m
@@ -788,7 +788,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2006, 11, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milica",
                             KlubId = 1,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 1,
                             Prezime = "Nikolić",
                             Tezina = 110.41m
@@ -821,7 +821,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2005, 2, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Natasa",
                             KlubId = 1,
-                            Pojas = 4,
+                            Pojas = 3,
                             Pol = 1,
                             Prezime = "Dragić",
                             Tezina = 56.03m
@@ -843,7 +843,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1996, 2, 13, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandar",
                             KlubId = 1,
-                            Pojas = 7,
+                            Pojas = 6,
                             Pol = 0,
                             Prezime = "Ivanović",
                             Tezina = 61.65m
@@ -898,7 +898,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2004, 3, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Saša",
                             KlubId = 2,
-                            Pojas = 7,
+                            Pojas = 6,
                             Pol = 0,
                             Prezime = "Nikolić",
                             Tezina = 92.44m
@@ -909,7 +909,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1990, 8, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Miloš",
                             KlubId = 2,
-                            Pojas = 5,
+                            Pojas = 4,
                             Pol = 0,
                             Prezime = "Slobodanović",
                             Tezina = 67.26m
@@ -964,7 +964,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1994, 3, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Vesna",
                             KlubId = 2,
-                            Pojas = 5,
+                            Pojas = 4,
                             Pol = 1,
                             Prezime = "Veljković",
                             Tezina = 91.35m
@@ -986,7 +986,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2004, 2, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dubravka",
                             KlubId = 2,
-                            Pojas = 5,
+                            Pojas = 4,
                             Pol = 1,
                             Prezime = "Radovanović",
                             Tezina = 72.91m
@@ -997,7 +997,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1996, 7, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Katarina",
                             KlubId = 2,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 1,
                             Prezime = "Petrović",
                             Tezina = 83.23m
@@ -1008,7 +1008,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2005, 10, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dragana",
                             KlubId = 2,
-                            Pojas = 7,
+                            Pojas = 6,
                             Pol = 1,
                             Prezime = "Radovanović",
                             Tezina = 76.12m
@@ -1041,7 +1041,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1992, 1, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Bojan",
                             KlubId = 2,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 0,
                             Prezime = "Nikolić",
                             Tezina = 55.07m
@@ -1052,7 +1052,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2000, 7, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Saša",
                             KlubId = 2,
-                            Pojas = 7,
+                            Pojas = 6,
                             Pol = 0,
                             Prezime = "Milošević",
                             Tezina = 56.67m
@@ -1074,7 +1074,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2003, 2, 19, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ivan",
                             KlubId = 2,
-                            Pojas = 4,
+                            Pojas = 3,
                             Pol = 0,
                             Prezime = "Šaš",
                             Tezina = 113.56m
@@ -1096,7 +1096,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2009, 3, 31, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ana",
                             KlubId = 2,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 1,
                             Prezime = "Petrović",
                             Tezina = 106.17m
@@ -1107,7 +1107,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2006, 8, 21, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Radovan",
                             KlubId = 2,
-                            Pojas = 4,
+                            Pojas = 3,
                             Pol = 0,
                             Prezime = "Anić",
                             Tezina = 63.08m
@@ -1118,7 +1118,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1991, 12, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Marko",
                             KlubId = 2,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 0,
                             Prezime = "Veljković",
                             Tezina = 82.43m
@@ -1140,7 +1140,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2007, 9, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Zoran",
                             KlubId = 2,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 0,
                             Prezime = "Slobodanović",
                             Tezina = 115.32m
@@ -1162,7 +1162,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2007, 2, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Svetlana",
                             KlubId = 2,
-                            Pojas = 7,
+                            Pojas = 6,
                             Pol = 1,
                             Prezime = "Zoranović",
                             Tezina = 75.51m
@@ -1173,7 +1173,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1997, 7, 26, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandar",
                             KlubId = 2,
-                            Pojas = 7,
+                            Pojas = 6,
                             Pol = 0,
                             Prezime = "Zoranović",
                             Tezina = 86.03m
@@ -1184,7 +1184,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1997, 4, 19, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ana",
                             KlubId = 2,
-                            Pojas = 3,
+                            Pojas = 2,
                             Pol = 1,
                             Prezime = "Zoranović",
                             Tezina = 108.01m
@@ -1195,7 +1195,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2008, 7, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Miloš",
                             KlubId = 2,
-                            Pojas = 7,
+                            Pojas = 6,
                             Pol = 0,
                             Prezime = "Anić",
                             Tezina = 80.99m
@@ -1217,7 +1217,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1999, 10, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milica",
                             KlubId = 2,
-                            Pojas = 4,
+                            Pojas = 3,
                             Pol = 1,
                             Prezime = "Ivanović",
                             Tezina = 70.58m
@@ -1228,7 +1228,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2000, 2, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dragana",
                             KlubId = 3,
-                            Pojas = 4,
+                            Pojas = 3,
                             Pol = 1,
                             Prezime = "Milošević",
                             Tezina = 89.52m
@@ -1239,7 +1239,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2009, 6, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandar",
                             KlubId = 3,
-                            Pojas = 7,
+                            Pojas = 6,
                             Pol = 0,
                             Prezime = "Šaš",
                             Tezina = 110.53m
@@ -1261,7 +1261,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2006, 6, 13, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Marija",
                             KlubId = 3,
-                            Pojas = 2,
+                            Pojas = 1,
                             Pol = 1,
                             Prezime = "Zoranović",
                             Tezina = 111.19m
@@ -1272,7 +1272,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2002, 11, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Vesna",
                             KlubId = 3,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 1,
                             Prezime = "Veljković",
                             Tezina = 76.78m
@@ -1294,7 +1294,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1997, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dragana",
                             KlubId = 3,
-                            Pojas = 5,
+                            Pojas = 4,
                             Pol = 0,
                             Prezime = "Dragić",
                             Tezina = 77.48m
@@ -1305,7 +1305,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1997, 6, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Veljko",
                             KlubId = 3,
-                            Pojas = 7,
+                            Pojas = 6,
                             Pol = 0,
                             Prezime = "Slobodanović",
                             Tezina = 105.16m
@@ -1349,7 +1349,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1996, 3, 9, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Svetlana",
                             KlubId = 3,
-                            Pojas = 3,
+                            Pojas = 2,
                             Pol = 1,
                             Prezime = "Anić",
                             Tezina = 97.71m
@@ -1360,7 +1360,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1993, 3, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ivana",
                             KlubId = 3,
-                            Pojas = 2,
+                            Pojas = 1,
                             Pol = 1,
                             Prezime = "Milošević",
                             Tezina = 90.36m
@@ -1547,7 +1547,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2000, 4, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Marko",
                             KlubId = 3,
-                            Pojas = 7,
+                            Pojas = 6,
                             Pol = 0,
                             Prezime = "Nikolić",
                             Tezina = 117.44m
@@ -1569,7 +1569,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2004, 7, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milan",
                             KlubId = 3,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 0,
                             Prezime = "Nikolić",
                             Tezina = 65.40m
@@ -1624,7 +1624,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2002, 12, 29, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Vesna",
                             KlubId = 3,
-                            Pojas = 5,
+                            Pojas = 4,
                             Pol = 1,
                             Prezime = "Anić",
                             Tezina = 83.06m
@@ -1635,7 +1635,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2003, 2, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dubravka",
                             KlubId = 3,
-                            Pojas = 5,
+                            Pojas = 4,
                             Pol = 1,
                             Prezime = "Aleksić",
                             Tezina = 53.46m
@@ -1646,7 +1646,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2002, 5, 29, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Marija",
                             KlubId = 3,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 1,
                             Prezime = "Marković",
                             Tezina = 116.11m
@@ -1668,7 +1668,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2010, 1, 24, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Zorica",
                             KlubId = 3,
-                            Pojas = 5,
+                            Pojas = 4,
                             Pol = 1,
                             Prezime = "Šaš",
                             Tezina = 119.17m
@@ -1679,7 +1679,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1998, 12, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Jelena",
                             KlubId = 3,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 1,
                             Prezime = "Nikolić",
                             Tezina = 46.15m
@@ -1712,7 +1712,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1995, 3, 13, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ivan",
                             KlubId = 3,
-                            Pojas = 3,
+                            Pojas = 2,
                             Pol = 0,
                             Prezime = "Bojanić",
                             Tezina = 51.01m
@@ -1734,7 +1734,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2004, 11, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Svetlana",
                             KlubId = 3,
-                            Pojas = 7,
+                            Pojas = 6,
                             Pol = 1,
                             Prezime = "Radovanović",
                             Tezina = 104.72m
@@ -1756,7 +1756,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1990, 9, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Nikola",
                             KlubId = 3,
-                            Pojas = 7,
+                            Pojas = 6,
                             Pol = 0,
                             Prezime = "Slobodanović",
                             Tezina = 88.62m
@@ -1767,7 +1767,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2008, 4, 29, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milan",
                             KlubId = 3,
-                            Pojas = 7,
+                            Pojas = 6,
                             Pol = 0,
                             Prezime = "Stefanović",
                             Tezina = 81.94m
@@ -1778,7 +1778,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2006, 3, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milica",
                             KlubId = 4,
-                            Pojas = 5,
+                            Pojas = 4,
                             Pol = 1,
                             Prezime = "Marković",
                             Tezina = 101.33m
@@ -1789,7 +1789,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1994, 11, 29, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Jelena",
                             KlubId = 4,
-                            Pojas = 4,
+                            Pojas = 3,
                             Pol = 1,
                             Prezime = "Šaš",
                             Tezina = 102.58m
@@ -1800,7 +1800,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1997, 9, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandar",
                             KlubId = 4,
-                            Pojas = 5,
+                            Pojas = 4,
                             Pol = 0,
                             Prezime = "Zoranović",
                             Tezina = 42.82m
@@ -1811,7 +1811,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1993, 4, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandar",
                             KlubId = 4,
-                            Pojas = 5,
+                            Pojas = 4,
                             Pol = 0,
                             Prezime = "Bojanić",
                             Tezina = 97.51m
@@ -1822,7 +1822,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2004, 9, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Katarina",
                             KlubId = 4,
-                            Pojas = 3,
+                            Pojas = 2,
                             Pol = 1,
                             Prezime = "Anić",
                             Tezina = 68.12m
@@ -1833,7 +1833,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2005, 9, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ivana",
                             KlubId = 4,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 1,
                             Prezime = "Veljković",
                             Tezina = 59.25m
@@ -1844,7 +1844,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2000, 8, 21, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Bojan",
                             KlubId = 4,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 0,
                             Prezime = "Radovanović",
                             Tezina = 47.14m
@@ -1855,7 +1855,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 1, 24, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Petar",
                             KlubId = 4,
-                            Pojas = 5,
+                            Pojas = 4,
                             Pol = 0,
                             Prezime = "Milošević",
                             Tezina = 79.75m
@@ -1910,7 +1910,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2007, 8, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Bojan",
                             KlubId = 4,
-                            Pojas = 4,
+                            Pojas = 3,
                             Pol = 0,
                             Prezime = "Ivanović",
                             Tezina = 119.67m
@@ -1932,7 +1932,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1991, 4, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Veljko",
                             KlubId = 4,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 0,
                             Prezime = "Ivanović",
                             Tezina = 76.77m
@@ -1954,7 +1954,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2003, 11, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandra",
                             KlubId = 4,
-                            Pojas = 1,
+                            Pojas = 0,
                             Pol = 1,
                             Prezime = "Zoranović",
                             Tezina = 94.74m
@@ -2020,7 +2020,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1991, 6, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ana",
                             KlubId = 4,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 1,
                             Prezime = "Nikolić",
                             Tezina = 107.69m
@@ -2042,7 +2042,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1999, 9, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Radovan",
                             KlubId = 4,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 0,
                             Prezime = "Anić",
                             Tezina = 93.65m
@@ -2053,7 +2053,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1991, 6, 24, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dragana",
                             KlubId = 4,
-                            Pojas = 7,
+                            Pojas = 6,
                             Pol = 0,
                             Prezime = "Stefanović",
                             Tezina = 80.86m
@@ -2064,7 +2064,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1996, 3, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milan",
                             KlubId = 4,
-                            Pojas = 4,
+                            Pojas = 3,
                             Pol = 0,
                             Prezime = "Slobodanović",
                             Tezina = 47.91m
@@ -2075,7 +2075,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1991, 7, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dragana",
                             KlubId = 4,
-                            Pojas = 5,
+                            Pojas = 4,
                             Pol = 1,
                             Prezime = "Radovanović",
                             Tezina = 49.46m
@@ -2086,7 +2086,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2009, 9, 26, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Sonja",
                             KlubId = 4,
-                            Pojas = 1,
+                            Pojas = 0,
                             Pol = 1,
                             Prezime = "Stefanović",
                             Tezina = 112.95m
@@ -2108,7 +2108,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1990, 7, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milan",
                             KlubId = 4,
-                            Pojas = 3,
+                            Pojas = 2,
                             Pol = 0,
                             Prezime = "Šaš",
                             Tezina = 111.43m
@@ -2141,7 +2141,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1999, 1, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milan",
                             KlubId = 4,
-                            Pojas = 7,
+                            Pojas = 6,
                             Pol = 0,
                             Prezime = "Nikolić",
                             Tezina = 104.48m
@@ -2152,7 +2152,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1993, 3, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandar",
                             KlubId = 4,
-                            Pojas = 7,
+                            Pojas = 6,
                             Pol = 0,
                             Prezime = "Radovanović",
                             Tezina = 110.61m
@@ -2229,7 +2229,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1998, 2, 19, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dragana",
                             KlubId = 4,
-                            Pojas = 7,
+                            Pojas = 6,
                             Pol = 1,
                             Prezime = "Aleksić",
                             Tezina = 65.17m
@@ -2240,7 +2240,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1990, 3, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Jelena",
                             KlubId = 4,
-                            Pojas = 5,
+                            Pojas = 4,
                             Pol = 1,
                             Prezime = "Stefanović",
                             Tezina = 64.79m
@@ -2251,7 +2251,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2009, 11, 21, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandra",
                             KlubId = 4,
-                            Pojas = 5,
+                            Pojas = 4,
                             Pol = 1,
                             Prezime = "Nikolić",
                             Tezina = 51.42m
@@ -2262,7 +2262,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1990, 9, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Marko",
                             KlubId = 4,
-                            Pojas = 7,
+                            Pojas = 6,
                             Pol = 0,
                             Prezime = "Šaš",
                             Tezina = 56.76m
@@ -2295,7 +2295,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2008, 5, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Veljko",
                             KlubId = 4,
-                            Pojas = 2,
+                            Pojas = 1,
                             Pol = 0,
                             Prezime = "Šaš",
                             Tezina = 102.14m
@@ -2306,7 +2306,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2008, 12, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Radovan",
                             KlubId = 4,
-                            Pojas = 7,
+                            Pojas = 6,
                             Pol = 0,
                             Prezime = "Veljković",
                             Tezina = 45.89m
@@ -2350,7 +2350,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2005, 2, 26, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Slobodan",
                             KlubId = 5,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 0,
                             Prezime = "Zoranović",
                             Tezina = 81.47m
@@ -2361,7 +2361,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2008, 1, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Stefan",
                             KlubId = 5,
-                            Pojas = 2,
+                            Pojas = 1,
                             Pol = 0,
                             Prezime = "Veljković",
                             Tezina = 92.94m
@@ -2383,7 +2383,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2007, 9, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Svetlana",
                             KlubId = 5,
-                            Pojas = 4,
+                            Pojas = 3,
                             Pol = 1,
                             Prezime = "Bojanić",
                             Tezina = 114.29m
@@ -2394,7 +2394,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1992, 9, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Marija",
                             KlubId = 5,
-                            Pojas = 3,
+                            Pojas = 2,
                             Pol = 1,
                             Prezime = "Petrović",
                             Tezina = 86.87m
@@ -2416,7 +2416,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1996, 5, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Petar",
                             KlubId = 5,
-                            Pojas = 4,
+                            Pojas = 3,
                             Pol = 0,
                             Prezime = "Petrović",
                             Tezina = 65.63m
@@ -2438,7 +2438,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2007, 7, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Radovan",
                             KlubId = 5,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 0,
                             Prezime = "Stefanović",
                             Tezina = 100.89m
@@ -2504,7 +2504,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1991, 3, 31, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Petar",
                             KlubId = 5,
-                            Pojas = 7,
+                            Pojas = 6,
                             Pol = 0,
                             Prezime = "Nikolić",
                             Tezina = 49.33m
@@ -2548,7 +2548,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1990, 3, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milan",
                             KlubId = 5,
-                            Pojas = 3,
+                            Pojas = 2,
                             Pol = 0,
                             Prezime = "Slobodanović",
                             Tezina = 60.19m
@@ -2581,7 +2581,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1996, 2, 13, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ivana",
                             KlubId = 6,
-                            Pojas = 5,
+                            Pojas = 4,
                             Pol = 1,
                             Prezime = "Nikolić",
                             Tezina = 44.85m
@@ -2592,7 +2592,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1992, 10, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Zoran",
                             KlubId = 6,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 0,
                             Prezime = "Ivanović",
                             Tezina = 77.70m
@@ -2625,7 +2625,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2010, 5, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Bojan",
                             KlubId = 6,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 0,
                             Prezime = "Nikolić",
                             Tezina = 73.45m
@@ -2636,7 +2636,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2006, 2, 21, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Stefan",
                             KlubId = 6,
-                            Pojas = 7,
+                            Pojas = 6,
                             Pol = 0,
                             Prezime = "Zoranović",
                             Tezina = 97.47m
@@ -2669,7 +2669,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2006, 10, 29, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Nikola",
                             KlubId = 6,
-                            Pojas = 5,
+                            Pojas = 4,
                             Pol = 0,
                             Prezime = "Slobodanović",
                             Tezina = 99.13m
@@ -2680,7 +2680,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 10, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Nikola",
                             KlubId = 6,
-                            Pojas = 3,
+                            Pojas = 2,
                             Pol = 0,
                             Prezime = "Anić",
                             Tezina = 40.85m
@@ -2702,7 +2702,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2010, 10, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Natasa",
                             KlubId = 6,
-                            Pojas = 5,
+                            Pojas = 4,
                             Pol = 1,
                             Prezime = "Bojanić",
                             Tezina = 57.57m
@@ -2724,7 +2724,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1993, 1, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ivana",
                             KlubId = 6,
-                            Pojas = 7,
+                            Pojas = 6,
                             Pol = 1,
                             Prezime = "Bojanić",
                             Tezina = 114.40m
@@ -2735,7 +2735,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1993, 12, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Stefan",
                             KlubId = 6,
-                            Pojas = 2,
+                            Pojas = 1,
                             Pol = 0,
                             Prezime = "Dragić",
                             Tezina = 71.79m
@@ -2746,7 +2746,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1997, 1, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Vesna",
                             KlubId = 6,
-                            Pojas = 7,
+                            Pojas = 6,
                             Pol = 1,
                             Prezime = "Anić",
                             Tezina = 47.72m
@@ -2757,7 +2757,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2004, 7, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ivan",
                             KlubId = 6,
-                            Pojas = 4,
+                            Pojas = 3,
                             Pol = 0,
                             Prezime = "Ivanović",
                             Tezina = 100.63m
@@ -2768,7 +2768,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1992, 8, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ana",
                             KlubId = 6,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 1,
                             Prezime = "Petrović",
                             Tezina = 64.84m
@@ -2790,7 +2790,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1998, 4, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milica",
                             KlubId = 6,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 1,
                             Prezime = "Petrović",
                             Tezina = 62.44m
@@ -2823,7 +2823,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1993, 4, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Stefan",
                             KlubId = 6,
-                            Pojas = 7,
+                            Pojas = 6,
                             Pol = 0,
                             Prezime = "Slobodanović",
                             Tezina = 84.84m
@@ -2834,7 +2834,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2004, 4, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Svetlana",
                             KlubId = 6,
-                            Pojas = 2,
+                            Pojas = 1,
                             Pol = 1,
                             Prezime = "Milošević",
                             Tezina = 49.78m
@@ -2889,7 +2889,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2002, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dragana",
                             KlubId = 7,
-                            Pojas = 7,
+                            Pojas = 6,
                             Pol = 0,
                             Prezime = "Aleksić",
                             Tezina = 67.20m
@@ -2900,7 +2900,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 9, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Bojan",
                             KlubId = 7,
-                            Pojas = 4,
+                            Pojas = 3,
                             Pol = 0,
                             Prezime = "Bojanić",
                             Tezina = 62.12m
@@ -2922,7 +2922,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2002, 1, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Jelena",
                             KlubId = 7,
-                            Pojas = 7,
+                            Pojas = 6,
                             Pol = 1,
                             Prezime = "Zoranović",
                             Tezina = 74.77m
@@ -2955,7 +2955,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1999, 4, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Petar",
                             KlubId = 7,
-                            Pojas = 2,
+                            Pojas = 1,
                             Pol = 0,
                             Prezime = "Dragić",
                             Tezina = 118.64m
@@ -2966,7 +2966,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2002, 9, 19, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dubravka",
                             KlubId = 7,
-                            Pojas = 5,
+                            Pojas = 4,
                             Pol = 1,
                             Prezime = "Veljković",
                             Tezina = 89.39m
@@ -2988,7 +2988,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1997, 8, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Tatjana",
                             KlubId = 7,
-                            Pojas = 7,
+                            Pojas = 6,
                             Pol = 1,
                             Prezime = "Anić",
                             Tezina = 117.44m
@@ -3032,7 +3032,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1992, 1, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Marko",
                             KlubId = 7,
-                            Pojas = 7,
+                            Pojas = 6,
                             Pol = 0,
                             Prezime = "Slobodanović",
                             Tezina = 72.09m
@@ -3043,7 +3043,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1992, 10, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milan",
                             KlubId = 7,
-                            Pojas = 2,
+                            Pojas = 1,
                             Pol = 0,
                             Prezime = "Veljković",
                             Tezina = 117.52m
@@ -3065,7 +3065,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1995, 5, 29, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandar",
                             KlubId = 7,
-                            Pojas = 4,
+                            Pojas = 3,
                             Pol = 0,
                             Prezime = "Radovanović",
                             Tezina = 62.53m
@@ -3087,7 +3087,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1994, 10, 19, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Natasa",
                             KlubId = 7,
-                            Pojas = 7,
+                            Pojas = 6,
                             Pol = 1,
                             Prezime = "Ivanović",
                             Tezina = 41.39m
@@ -3109,7 +3109,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1990, 1, 9, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Vesna",
                             KlubId = 7,
-                            Pojas = 2,
+                            Pojas = 1,
                             Pol = 1,
                             Prezime = "Anić",
                             Tezina = 114.69m
@@ -3186,7 +3186,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2005, 11, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ivan",
                             KlubId = 7,
-                            Pojas = 7,
+                            Pojas = 6,
                             Pol = 0,
                             Prezime = "Marković",
                             Tezina = 113.87m
@@ -3197,7 +3197,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2000, 5, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Marko",
                             KlubId = 7,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 0,
                             Prezime = "Stefanović",
                             Tezina = 73.24m
@@ -3208,7 +3208,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2000, 4, 19, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Vesna",
                             KlubId = 7,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 1,
                             Prezime = "Zoranović",
                             Tezina = 113.80m
@@ -3230,7 +3230,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2004, 1, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milan",
                             KlubId = 7,
-                            Pojas = 2,
+                            Pojas = 1,
                             Pol = 0,
                             Prezime = "Radovanović",
                             Tezina = 103.32m
@@ -3252,7 +3252,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1992, 10, 24, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dragana",
                             KlubId = 7,
-                            Pojas = 2,
+                            Pojas = 1,
                             Pol = 1,
                             Prezime = "Petrović",
                             Tezina = 49.37m
@@ -3285,7 +3285,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2006, 9, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Radovan",
                             KlubId = 7,
-                            Pojas = 4,
+                            Pojas = 3,
                             Pol = 0,
                             Prezime = "Anić",
                             Tezina = 66.19m
@@ -3296,7 +3296,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1990, 10, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dragana",
                             KlubId = 7,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 0,
                             Prezime = "Petrović",
                             Tezina = 40.54m
@@ -3318,7 +3318,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2004, 10, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milica",
                             KlubId = 7,
-                            Pojas = 7,
+                            Pojas = 6,
                             Pol = 1,
                             Prezime = "Nikolić",
                             Tezina = 83.05m
@@ -3340,7 +3340,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2002, 5, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Zoran",
                             KlubId = 8,
-                            Pojas = 1,
+                            Pojas = 0,
                             Pol = 0,
                             Prezime = "Petrović",
                             Tezina = 107.80m
@@ -3373,7 +3373,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2003, 12, 21, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ana",
                             KlubId = 8,
-                            Pojas = 7,
+                            Pojas = 6,
                             Pol = 1,
                             Prezime = "Šaš",
                             Tezina = 97.82m
@@ -3384,7 +3384,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1996, 6, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ana",
                             KlubId = 8,
-                            Pojas = 4,
+                            Pojas = 3,
                             Pol = 1,
                             Prezime = "Ivanović",
                             Tezina = 52.61m
@@ -3395,7 +3395,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1995, 3, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ivan",
                             KlubId = 8,
-                            Pojas = 7,
+                            Pojas = 6,
                             Pol = 0,
                             Prezime = "Aleksić",
                             Tezina = 98.41m
@@ -3417,7 +3417,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2003, 10, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dragana",
                             KlubId = 8,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 1,
                             Prezime = "Zoranović",
                             Tezina = 84.12m
@@ -3428,7 +3428,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2003, 9, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milica",
                             KlubId = 8,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 1,
                             Prezime = "Radovanović",
                             Tezina = 105.70m
@@ -3439,7 +3439,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1996, 9, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandra",
                             KlubId = 8,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 1,
                             Prezime = "Anić",
                             Tezina = 46.45m
@@ -3450,7 +3450,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1992, 10, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ivana",
                             KlubId = 8,
-                            Pojas = 4,
+                            Pojas = 3,
                             Pol = 1,
                             Prezime = "Zoranović",
                             Tezina = 94.27m
@@ -3472,7 +3472,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1995, 12, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milica",
                             KlubId = 8,
-                            Pojas = 3,
+                            Pojas = 2,
                             Pol = 1,
                             Prezime = "Marković",
                             Tezina = 102.67m
@@ -3505,7 +3505,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1991, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandra",
                             KlubId = 8,
-                            Pojas = 4,
+                            Pojas = 3,
                             Pol = 1,
                             Prezime = "Ivanović",
                             Tezina = 82.89m
@@ -3516,7 +3516,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1995, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Sonja",
                             KlubId = 8,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 1,
                             Prezime = "Veljković",
                             Tezina = 117.45m
@@ -3527,7 +3527,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1996, 4, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Radovan",
                             KlubId = 8,
-                            Pojas = 5,
+                            Pojas = 4,
                             Pol = 0,
                             Prezime = "Šaš",
                             Tezina = 116.15m
@@ -3560,7 +3560,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1996, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ivan",
                             KlubId = 8,
-                            Pojas = 4,
+                            Pojas = 3,
                             Pol = 0,
                             Prezime = "Aleksić",
                             Tezina = 51.05m
@@ -3615,7 +3615,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1998, 5, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ana",
                             KlubId = 8,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 1,
                             Prezime = "Radovanović",
                             Tezina = 117.96m
@@ -3659,7 +3659,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2004, 3, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Sonja",
                             KlubId = 8,
-                            Pojas = 7,
+                            Pojas = 6,
                             Pol = 1,
                             Prezime = "Aleksić",
                             Tezina = 119.60m
@@ -3670,7 +3670,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2002, 1, 26, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Petar",
                             KlubId = 8,
-                            Pojas = 4,
+                            Pojas = 3,
                             Pol = 0,
                             Prezime = "Zoranović",
                             Tezina = 97.42m
@@ -3747,7 +3747,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1999, 7, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dragana",
                             KlubId = 8,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 1,
                             Prezime = "Aleksić",
                             Tezina = 101.05m
@@ -3780,7 +3780,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2002, 9, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandar",
                             KlubId = 8,
-                            Pojas = 4,
+                            Pojas = 3,
                             Pol = 0,
                             Prezime = "Bojanić",
                             Tezina = 83.88m
@@ -3791,7 +3791,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1998, 10, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Natasa",
                             KlubId = 8,
-                            Pojas = 7,
+                            Pojas = 6,
                             Pol = 1,
                             Prezime = "Dragić",
                             Tezina = 90.76m
@@ -3802,7 +3802,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2006, 10, 26, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ana",
                             KlubId = 8,
-                            Pojas = 2,
+                            Pojas = 1,
                             Pol = 1,
                             Prezime = "Ivanović",
                             Tezina = 61.70m
@@ -3835,7 +3835,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2000, 6, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ivana",
                             KlubId = 9,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 1,
                             Prezime = "Anić",
                             Tezina = 43.88m
@@ -3879,7 +3879,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2005, 3, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Vesna",
                             KlubId = 9,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 1,
                             Prezime = "Veljković",
                             Tezina = 112.50m
@@ -3901,7 +3901,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1990, 11, 24, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ivana",
                             KlubId = 9,
-                            Pojas = 4,
+                            Pojas = 3,
                             Pol = 1,
                             Prezime = "Anić",
                             Tezina = 58.50m
@@ -3945,7 +3945,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2010, 4, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandar",
                             KlubId = 9,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 0,
                             Prezime = "Zoranović",
                             Tezina = 54.63m
@@ -3956,7 +3956,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1991, 9, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandra",
                             KlubId = 9,
-                            Pojas = 4,
+                            Pojas = 3,
                             Pol = 1,
                             Prezime = "Ivanović",
                             Tezina = 46.74m
@@ -3989,7 +3989,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2000, 6, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ivan",
                             KlubId = 9,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 0,
                             Prezime = "Bojanić",
                             Tezina = 99.44m
@@ -4000,7 +4000,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1994, 7, 31, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Zorica",
                             KlubId = 9,
-                            Pojas = 7,
+                            Pojas = 6,
                             Pol = 1,
                             Prezime = "Radovanović",
                             Tezina = 111.64m
@@ -4011,7 +4011,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1993, 12, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ana",
                             KlubId = 9,
-                            Pojas = 7,
+                            Pojas = 6,
                             Pol = 1,
                             Prezime = "Aleksić",
                             Tezina = 74.21m
@@ -4033,7 +4033,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1995, 2, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Nikola",
                             KlubId = 9,
-                            Pojas = 5,
+                            Pojas = 4,
                             Pol = 0,
                             Prezime = "Ivanović",
                             Tezina = 43.77m
@@ -4055,7 +4055,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1998, 2, 26, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandar",
                             KlubId = 9,
-                            Pojas = 2,
+                            Pojas = 1,
                             Pol = 0,
                             Prezime = "Šaš",
                             Tezina = 64.92m
@@ -4066,7 +4066,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2007, 4, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ana",
                             KlubId = 9,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 1,
                             Prezime = "Milošević",
                             Tezina = 45.52m
@@ -4077,7 +4077,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2004, 8, 26, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Zorica",
                             KlubId = 9,
-                            Pojas = 7,
+                            Pojas = 6,
                             Pol = 1,
                             Prezime = "Šaš",
                             Tezina = 72.08m
@@ -4121,7 +4121,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1997, 3, 31, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Veljko",
                             KlubId = 9,
-                            Pojas = 7,
+                            Pojas = 6,
                             Pol = 0,
                             Prezime = "Marković",
                             Tezina = 51.71m
@@ -4143,7 +4143,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1991, 8, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dubravka",
                             KlubId = 9,
-                            Pojas = 5,
+                            Pojas = 4,
                             Pol = 1,
                             Prezime = "Stefanović",
                             Tezina = 46.96m
@@ -4154,7 +4154,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2002, 6, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Marija",
                             KlubId = 9,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 1,
                             Prezime = "Anić",
                             Tezina = 100.38m
@@ -4176,7 +4176,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2005, 12, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandra",
                             KlubId = 9,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 1,
                             Prezime = "Slobodanović",
                             Tezina = 94.01m
@@ -4187,7 +4187,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1995, 4, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Jelena",
                             KlubId = 9,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 1,
                             Prezime = "Milošević",
                             Tezina = 88.16m
@@ -4198,7 +4198,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2000, 11, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Natasa",
                             KlubId = 9,
-                            Pojas = 3,
+                            Pojas = 2,
                             Pol = 1,
                             Prezime = "Petrović",
                             Tezina = 51.47m
@@ -4231,7 +4231,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1997, 1, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dragana",
                             KlubId = 9,
-                            Pojas = 5,
+                            Pojas = 4,
                             Pol = 1,
                             Prezime = "Dragić",
                             Tezina = 96.92m
@@ -4253,7 +4253,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1997, 2, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandra",
                             KlubId = 9,
-                            Pojas = 3,
+                            Pojas = 2,
                             Pol = 1,
                             Prezime = "Zoranović",
                             Tezina = 92.97m
@@ -4297,7 +4297,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2002, 12, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Radovan",
                             KlubId = 9,
-                            Pojas = 1,
+                            Pojas = 0,
                             Pol = 0,
                             Prezime = "Veljković",
                             Tezina = 43.27m
@@ -4308,7 +4308,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1991, 9, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dragana",
                             KlubId = 9,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 1,
                             Prezime = "Veljković",
                             Tezina = 119.15m
@@ -4319,7 +4319,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2000, 1, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Katarina",
                             KlubId = 9,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 1,
                             Prezime = "Slobodanović",
                             Tezina = 97.32m
@@ -4330,7 +4330,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1998, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Petar",
                             KlubId = 9,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 0,
                             Prezime = "Aleksić",
                             Tezina = 59.58m
@@ -4352,7 +4352,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1992, 6, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Jelena",
                             KlubId = 10,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 1,
                             Prezime = "Radovanović",
                             Tezina = 45.29m
@@ -4385,7 +4385,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2004, 5, 24, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Miloš",
                             KlubId = 10,
-                            Pojas = 7,
+                            Pojas = 6,
                             Pol = 0,
                             Prezime = "Veljković",
                             Tezina = 62.31m
@@ -4418,7 +4418,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2004, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Radovan",
                             KlubId = 10,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 0,
                             Prezime = "Bojanić",
                             Tezina = 103.77m
@@ -4462,7 +4462,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2009, 3, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Katarina",
                             KlubId = 10,
-                            Pojas = 7,
+                            Pojas = 6,
                             Pol = 1,
                             Prezime = "Petrović",
                             Tezina = 64.16m
@@ -4495,7 +4495,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2010, 10, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Zoran",
                             KlubId = 10,
-                            Pojas = 7,
+                            Pojas = 6,
                             Pol = 0,
                             Prezime = "Anić",
                             Tezina = 53.71m
@@ -4528,7 +4528,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2006, 7, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ivana",
                             KlubId = 10,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 1,
                             Prezime = "Veljković",
                             Tezina = 89.87m
@@ -4572,7 +4572,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2003, 4, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Zorica",
                             KlubId = 10,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 1,
                             Prezime = "Veljković",
                             Tezina = 55.78m
@@ -4583,7 +4583,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1991, 6, 26, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Slobodan",
                             KlubId = 10,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 0,
                             Prezime = "Šaš",
                             Tezina = 53.34m
@@ -4594,7 +4594,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1995, 10, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Natasa",
                             KlubId = 10,
-                            Pojas = 7,
+                            Pojas = 6,
                             Pol = 1,
                             Prezime = "Petrović",
                             Tezina = 109.15m
@@ -4605,7 +4605,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2005, 11, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Zoran",
                             KlubId = 10,
-                            Pojas = 5,
+                            Pojas = 4,
                             Pol = 0,
                             Prezime = "Stefanović",
                             Tezina = 46.96m
@@ -4627,7 +4627,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1991, 7, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dragana",
                             KlubId = 10,
-                            Pojas = 6,
+                            Pojas = 5,
                             Pol = 1,
                             Prezime = "Petrović",
                             Tezina = 51.94m
@@ -4660,7 +4660,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2002, 1, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandar",
                             KlubId = 10,
-                            Pojas = 3,
+                            Pojas = 2,
                             Pol = 0,
                             Prezime = "Marković",
                             Tezina = 119.75m
@@ -4682,7 +4682,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1990, 6, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ivana",
                             KlubId = 10,
-                            Pojas = 7,
+                            Pojas = 6,
                             Pol = 1,
                             Prezime = "Nikolić",
                             Tezina = 85.00m
@@ -4697,6 +4697,666 @@ namespace Diplomski.Infrastruktura.Migrations
                             Pol = 1,
                             Prezime = "Ivanović",
                             Tezina = 46.00m
+                        },
+                        new
+                        {
+                            Id = 1001,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Jovan",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 0,
+                            Prezime = "Marković",
+                            Tezina = 65.00m
+                        },
+                        new
+                        {
+                            Id = 1002,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Luka",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 0,
+                            Prezime = "Anić",
+                            Tezina = 65.00m
+                        },
+                        new
+                        {
+                            Id = 1003,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Nemanja",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 0,
+                            Prezime = "Ivanović",
+                            Tezina = 65.00m
+                        },
+                        new
+                        {
+                            Id = 1004,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Uroš",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 0,
+                            Prezime = "Petrović",
+                            Tezina = 65.00m
+                        },
+                        new
+                        {
+                            Id = 1005,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Vuk",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 0,
+                            Prezime = "Stefanović",
+                            Tezina = 65.00m
+                        },
+                        new
+                        {
+                            Id = 1006,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Goran",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 0,
+                            Prezime = "Aleksić",
+                            Tezina = 65.00m
+                        },
+                        new
+                        {
+                            Id = 1007,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Darko",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 0,
+                            Prezime = "Nikolić",
+                            Tezina = 65.00m
+                        },
+                        new
+                        {
+                            Id = 1008,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Igor",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 0,
+                            Prezime = "Dragić",
+                            Tezina = 65.00m
+                        },
+                        new
+                        {
+                            Id = 1009,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Mladen",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 0,
+                            Prezime = "Radovanović",
+                            Tezina = 65.00m
+                        },
+                        new
+                        {
+                            Id = 1010,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Branko",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 0,
+                            Prezime = "Veljković",
+                            Tezina = 65.00m
+                        },
+                        new
+                        {
+                            Id = 1011,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Dragan",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 0,
+                            Prezime = "Bojanić",
+                            Tezina = 65.00m
+                        },
+                        new
+                        {
+                            Id = 1012,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Vojislav",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 0,
+                            Prezime = "Slobodanović",
+                            Tezina = 65.00m
+                        },
+                        new
+                        {
+                            Id = 1013,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Srdjan",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 0,
+                            Prezime = "Zoranović",
+                            Tezina = 65.00m
+                        },
+                        new
+                        {
+                            Id = 1014,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Mirko",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 0,
+                            Prezime = "Šaš",
+                            Tezina = 65.00m
+                        },
+                        new
+                        {
+                            Id = 1015,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Danilo",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 0,
+                            Prezime = "Milošević",
+                            Tezina = 65.00m
+                        },
+                        new
+                        {
+                            Id = 1016,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Radomir",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 0,
+                            Prezime = "Marković",
+                            Tezina = 65.00m
+                        },
+                        new
+                        {
+                            Id = 1017,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Predrag",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 0,
+                            Prezime = "Anić",
+                            Tezina = 65.00m
+                        },
+                        new
+                        {
+                            Id = 1018,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Nebojša",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 0,
+                            Prezime = "Ivanović",
+                            Tezina = 65.00m
+                        },
+                        new
+                        {
+                            Id = 1019,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Zorislav",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 0,
+                            Prezime = "Petrović",
+                            Tezina = 65.00m
+                        },
+                        new
+                        {
+                            Id = 1020,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Zdravko",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 0,
+                            Prezime = "Stefanović",
+                            Tezina = 65.00m
+                        },
+                        new
+                        {
+                            Id = 1021,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Slavko",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 0,
+                            Prezime = "Aleksić",
+                            Tezina = 65.00m
+                        },
+                        new
+                        {
+                            Id = 1022,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Đorđe",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 0,
+                            Prezime = "Nikolić",
+                            Tezina = 65.00m
+                        },
+                        new
+                        {
+                            Id = 1023,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Bogdan",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 0,
+                            Prezime = "Dragić",
+                            Tezina = 65.00m
+                        },
+                        new
+                        {
+                            Id = 1024,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Milovan",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 0,
+                            Prezime = "Radovanović",
+                            Tezina = 65.00m
+                        },
+                        new
+                        {
+                            Id = 1025,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Čedomir",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 0,
+                            Prezime = "Veljković",
+                            Tezina = 65.00m
+                        },
+                        new
+                        {
+                            Id = 1026,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Radoslav",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 0,
+                            Prezime = "Bojanić",
+                            Tezina = 65.00m
+                        },
+                        new
+                        {
+                            Id = 1027,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Velimir",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 0,
+                            Prezime = "Slobodanović",
+                            Tezina = 65.00m
+                        },
+                        new
+                        {
+                            Id = 1028,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Tomislav",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 0,
+                            Prezime = "Zoranović",
+                            Tezina = 65.00m
+                        },
+                        new
+                        {
+                            Id = 1029,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Dobrivoje",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 0,
+                            Prezime = "Šaš",
+                            Tezina = 65.00m
+                        },
+                        new
+                        {
+                            Id = 1030,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Dragoslav",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 0,
+                            Prezime = "Milošević",
+                            Tezina = 65.00m
+                        },
+                        new
+                        {
+                            Id = 1031,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Maja",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 1,
+                            Prezime = "Marković",
+                            Tezina = 53.00m
+                        },
+                        new
+                        {
+                            Id = 1032,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Tamara",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 1,
+                            Prezime = "Anić",
+                            Tezina = 53.00m
+                        },
+                        new
+                        {
+                            Id = 1033,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Snežana",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 1,
+                            Prezime = "Ivanović",
+                            Tezina = 53.00m
+                        },
+                        new
+                        {
+                            Id = 1034,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Biljana",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 1,
+                            Prezime = "Petrović",
+                            Tezina = 53.00m
+                        },
+                        new
+                        {
+                            Id = 1035,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Gordana",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 1,
+                            Prezime = "Stefanović",
+                            Tezina = 53.00m
+                        },
+                        new
+                        {
+                            Id = 1036,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Radmila",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 1,
+                            Prezime = "Aleksić",
+                            Tezina = 53.00m
+                        },
+                        new
+                        {
+                            Id = 1037,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Slavica",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 1,
+                            Prezime = "Nikolić",
+                            Tezina = 53.00m
+                        },
+                        new
+                        {
+                            Id = 1038,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Dijana",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 1,
+                            Prezime = "Dragić",
+                            Tezina = 53.00m
+                        },
+                        new
+                        {
+                            Id = 1039,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Mirjana",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 1,
+                            Prezime = "Radovanović",
+                            Tezina = 53.00m
+                        },
+                        new
+                        {
+                            Id = 1040,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Branka",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 1,
+                            Prezime = "Veljković",
+                            Tezina = 53.00m
+                        },
+                        new
+                        {
+                            Id = 1041,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Violeta",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 1,
+                            Prezime = "Bojanić",
+                            Tezina = 53.00m
+                        },
+                        new
+                        {
+                            Id = 1042,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Dragica",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 1,
+                            Prezime = "Slobodanović",
+                            Tezina = 53.00m
+                        },
+                        new
+                        {
+                            Id = 1043,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Jasmina",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 1,
+                            Prezime = "Zoranović",
+                            Tezina = 53.00m
+                        },
+                        new
+                        {
+                            Id = 1044,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Ljiljana",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 1,
+                            Prezime = "Šaš",
+                            Tezina = 53.00m
+                        },
+                        new
+                        {
+                            Id = 1045,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Neda",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 1,
+                            Prezime = "Milošević",
+                            Tezina = 53.00m
+                        },
+                        new
+                        {
+                            Id = 1046,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Rada",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 1,
+                            Prezime = "Marković",
+                            Tezina = 53.00m
+                        },
+                        new
+                        {
+                            Id = 1047,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Bojana",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 1,
+                            Prezime = "Anić",
+                            Tezina = 53.00m
+                        },
+                        new
+                        {
+                            Id = 1048,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Tijana",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 1,
+                            Prezime = "Ivanović",
+                            Tezina = 53.00m
+                        },
+                        new
+                        {
+                            Id = 1049,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Andrijana",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 1,
+                            Prezime = "Petrović",
+                            Tezina = 53.00m
+                        },
+                        new
+                        {
+                            Id = 1050,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Valerija",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 1,
+                            Prezime = "Stefanović",
+                            Tezina = 53.00m
+                        },
+                        new
+                        {
+                            Id = 1051,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Milena",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 1,
+                            Prezime = "Aleksić",
+                            Tezina = 53.00m
+                        },
+                        new
+                        {
+                            Id = 1052,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Zorana",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 1,
+                            Prezime = "Nikolić",
+                            Tezina = 53.00m
+                        },
+                        new
+                        {
+                            Id = 1053,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Olga",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 1,
+                            Prezime = "Dragić",
+                            Tezina = 53.00m
+                        },
+                        new
+                        {
+                            Id = 1054,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Svetlana",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 1,
+                            Prezime = "Radovanović",
+                            Tezina = 53.00m
+                        },
+                        new
+                        {
+                            Id = 1055,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Dubravka",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 1,
+                            Prezime = "Veljković",
+                            Tezina = 53.00m
+                        },
+                        new
+                        {
+                            Id = 1056,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Kristina",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 1,
+                            Prezime = "Bojanić",
+                            Tezina = 53.00m
+                        },
+                        new
+                        {
+                            Id = 1057,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Emilija",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 1,
+                            Prezime = "Slobodanović",
+                            Tezina = 53.00m
+                        },
+                        new
+                        {
+                            Id = 1058,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Vesna",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 1,
+                            Prezime = "Zoranović",
+                            Tezina = 53.00m
+                        },
+                        new
+                        {
+                            Id = 1059,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Sanja",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 1,
+                            Prezime = "Šaš",
+                            Tezina = 53.00m
+                        },
+                        new
+                        {
+                            Id = 1060,
+                            DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Ime = "Nevena",
+                            KlubId = 5,
+                            Pojas = 4,
+                            Pol = 1,
+                            Prezime = "Milošević",
+                            Tezina = 53.00m
                         });
                 });
 
@@ -4844,9 +5504,9 @@ namespace Diplomski.Infrastruktura.Migrations
                         {
                             Id = 1,
                             Adresa = "Stadion Partizana",
-                            DatumOdrzavanja = new DateTime(2026, 7, 12, 0, 0, 0, 0, DateTimeKind.Local),
-                            DatumPocetkaPrijave = new DateTime(2026, 4, 28, 0, 0, 0, 0, DateTimeKind.Local),
-                            DatumZavrsetkaPrijave = new DateTime(2026, 6, 7, 0, 0, 0, 0, DateTimeKind.Local),
+                            DatumOdrzavanja = new DateTime(2026, 7, 13, 0, 0, 0, 0, DateTimeKind.Local),
+                            DatumPocetkaPrijave = new DateTime(2026, 4, 29, 0, 0, 0, 0, DateTimeKind.Local),
+                            DatumZavrsetkaPrijave = new DateTime(2026, 6, 8, 0, 0, 0, 0, DateTimeKind.Local),
                             Drzava = "Srbija",
                             DuzinaTrajanja = 3,
                             Email = "svetsko2026@judosrb.rs",
@@ -4867,9 +5527,9 @@ namespace Diplomski.Infrastruktura.Migrations
                         {
                             Id = 2,
                             Adresa = "Arena Štark",
-                            DatumOdrzavanja = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Local),
-                            DatumPocetkaPrijave = new DateTime(2026, 5, 8, 0, 0, 0, 0, DateTimeKind.Local),
-                            DatumZavrsetkaPrijave = new DateTime(2026, 6, 12, 0, 0, 0, 0, DateTimeKind.Local),
+                            DatumOdrzavanja = new DateTime(2026, 7, 18, 0, 0, 0, 0, DateTimeKind.Local),
+                            DatumPocetkaPrijave = new DateTime(2026, 5, 9, 0, 0, 0, 0, DateTimeKind.Local),
+                            DatumZavrsetkaPrijave = new DateTime(2026, 6, 13, 0, 0, 0, 0, DateTimeKind.Local),
                             Drzava = "Srbija",
                             DuzinaTrajanja = 2,
                             Email = "balkan2026@karate.rs",
@@ -4884,6 +5544,29 @@ namespace Diplomski.Infrastruktura.Migrations
                             OrganizatorKlub = "Karate Klub Vojin",
                             Status = 1,
                             TipTakmicenja = 0,
+                            Valuta = 0
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Adresa = "Trg Slobode 1",
+                            DatumOdrzavanja = new DateTime(2026, 5, 22, 0, 0, 0, 0, DateTimeKind.Local),
+                            DatumPocetkaPrijave = new DateTime(2026, 3, 30, 0, 0, 0, 0, DateTimeKind.Local),
+                            DatumZavrsetkaPrijave = new DateTime(2026, 4, 29, 0, 0, 0, 0, DateTimeKind.Local),
+                            Drzava = "Srbija",
+                            DuzinaTrajanja = 1,
+                            Email = "malikup2026@karate.rs",
+                            Grad = "Kragujevac",
+                            KontaktTelefon = "+381 34 300-0003",
+                            KontenzacijaEkipne = 350,
+                            KontenzacijaPojedinacne = 200,
+                            MestoOdrzavanja = "Sportska hala Šumadija",
+                            Naziv = "Mali Karate Kup 2026",
+                            Opis = "Gradski karate kup sa pojedinačnim borbama i katom, seniorske kategorije",
+                            Organizator = "Karate Savez Srbije",
+                            OrganizatorKlub = "Kickboxing Club Thunder",
+                            Status = 3,
+                            TipTakmicenja = 1,
                             Valuta = 0
                         });
                 });
@@ -6738,6 +7421,846 @@ namespace Diplomski.Infrastruktura.Migrations
                             TakmicarId = 310,
                             TipPrijave = 2,
                             TurnirId = 2
+                        },
+                        new
+                        {
+                            Id = 262,
+                            TakmicarId = 1001,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 263,
+                            TakmicarId = 1001,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 264,
+                            TakmicarId = 1002,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 265,
+                            TakmicarId = 1002,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 266,
+                            TakmicarId = 1003,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 267,
+                            TakmicarId = 1003,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 268,
+                            TakmicarId = 1004,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 269,
+                            TakmicarId = 1004,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 270,
+                            TakmicarId = 1005,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 271,
+                            TakmicarId = 1005,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 272,
+                            TakmicarId = 1006,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 273,
+                            TakmicarId = 1006,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 274,
+                            TakmicarId = 1007,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 275,
+                            TakmicarId = 1007,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 276,
+                            TakmicarId = 1008,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 277,
+                            TakmicarId = 1008,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 278,
+                            TakmicarId = 1009,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 279,
+                            TakmicarId = 1009,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 280,
+                            TakmicarId = 1010,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 281,
+                            TakmicarId = 1010,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 282,
+                            TakmicarId = 1011,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 283,
+                            TakmicarId = 1011,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 284,
+                            TakmicarId = 1012,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 285,
+                            TakmicarId = 1012,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 286,
+                            TakmicarId = 1013,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 287,
+                            TakmicarId = 1013,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 288,
+                            TakmicarId = 1014,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 289,
+                            TakmicarId = 1014,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 290,
+                            TakmicarId = 1015,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 291,
+                            TakmicarId = 1015,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 292,
+                            TakmicarId = 1016,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 293,
+                            TakmicarId = 1016,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 294,
+                            TakmicarId = 1017,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 295,
+                            TakmicarId = 1017,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 296,
+                            TakmicarId = 1018,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 297,
+                            TakmicarId = 1018,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 298,
+                            TakmicarId = 1019,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 299,
+                            TakmicarId = 1019,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 300,
+                            TakmicarId = 1020,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 301,
+                            TakmicarId = 1020,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 302,
+                            TakmicarId = 1021,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 303,
+                            TakmicarId = 1021,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 304,
+                            TakmicarId = 1022,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 305,
+                            TakmicarId = 1022,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 306,
+                            TakmicarId = 1023,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 307,
+                            TakmicarId = 1023,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 308,
+                            TakmicarId = 1024,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 309,
+                            TakmicarId = 1024,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 310,
+                            TakmicarId = 1025,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 311,
+                            TakmicarId = 1025,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 312,
+                            TakmicarId = 1026,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 313,
+                            TakmicarId = 1026,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 314,
+                            TakmicarId = 1027,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 315,
+                            TakmicarId = 1027,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 316,
+                            TakmicarId = 1028,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 317,
+                            TakmicarId = 1028,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 318,
+                            TakmicarId = 1029,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 319,
+                            TakmicarId = 1029,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 320,
+                            TakmicarId = 1030,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 321,
+                            TakmicarId = 1030,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 322,
+                            TakmicarId = 1031,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 323,
+                            TakmicarId = 1031,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 324,
+                            TakmicarId = 1032,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 325,
+                            TakmicarId = 1032,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 326,
+                            TakmicarId = 1033,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 327,
+                            TakmicarId = 1033,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 328,
+                            TakmicarId = 1034,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 329,
+                            TakmicarId = 1034,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 330,
+                            TakmicarId = 1035,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 331,
+                            TakmicarId = 1035,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 332,
+                            TakmicarId = 1036,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 333,
+                            TakmicarId = 1036,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 334,
+                            TakmicarId = 1037,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 335,
+                            TakmicarId = 1037,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 336,
+                            TakmicarId = 1038,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 337,
+                            TakmicarId = 1038,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 338,
+                            TakmicarId = 1039,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 339,
+                            TakmicarId = 1039,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 340,
+                            TakmicarId = 1040,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 341,
+                            TakmicarId = 1040,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 342,
+                            TakmicarId = 1041,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 343,
+                            TakmicarId = 1041,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 344,
+                            TakmicarId = 1042,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 345,
+                            TakmicarId = 1042,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 346,
+                            TakmicarId = 1043,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 347,
+                            TakmicarId = 1043,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 348,
+                            TakmicarId = 1044,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 349,
+                            TakmicarId = 1044,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 350,
+                            TakmicarId = 1045,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 351,
+                            TakmicarId = 1045,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 352,
+                            TakmicarId = 1046,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 353,
+                            TakmicarId = 1046,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 354,
+                            TakmicarId = 1047,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 355,
+                            TakmicarId = 1047,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 356,
+                            TakmicarId = 1048,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 357,
+                            TakmicarId = 1048,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 358,
+                            TakmicarId = 1049,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 359,
+                            TakmicarId = 1049,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 360,
+                            TakmicarId = 1050,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 361,
+                            TakmicarId = 1050,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 362,
+                            TakmicarId = 1051,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 363,
+                            TakmicarId = 1051,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 364,
+                            TakmicarId = 1052,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 365,
+                            TakmicarId = 1052,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 366,
+                            TakmicarId = 1053,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 367,
+                            TakmicarId = 1053,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 368,
+                            TakmicarId = 1054,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 369,
+                            TakmicarId = 1054,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 370,
+                            TakmicarId = 1055,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 371,
+                            TakmicarId = 1055,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 372,
+                            TakmicarId = 1056,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 373,
+                            TakmicarId = 1056,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 374,
+                            TakmicarId = 1057,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 375,
+                            TakmicarId = 1057,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 376,
+                            TakmicarId = 1058,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 377,
+                            TakmicarId = 1058,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 378,
+                            TakmicarId = 1059,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 379,
+                            TakmicarId = 1059,
+                            TipPrijave = 0,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 380,
+                            TakmicarId = 1060,
+                            TipPrijave = 1,
+                            TurnirId = 3
+                        },
+                        new
+                        {
+                            Id = 381,
+                            TakmicarId = 1060,
+                            TipPrijave = 0,
+                            TurnirId = 3
                         });
                 });
 
