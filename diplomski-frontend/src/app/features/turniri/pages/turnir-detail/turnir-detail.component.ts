@@ -7,14 +7,19 @@ import { LoadingComponent } from '../../../../shared/components/loading/loading.
 import { AlertComponent } from '../../../../shared/components/alert/alert.component';
 import { BracketComponent } from '../../components/bracket/bracket.component';
 import { CountdownComponent } from '../../../../shared/components/countdown/countdown.component';
+import { EkipaFormComponent } from '../../components/ekipa-form/ekipa-form.component';
 import { TurnirService } from '../../../../core/services/turnir.service';
 import { TakmicarService } from '../../../../core/services/takmicar.service';
 import { AuthService } from '../../../../core/services/auth.service';
 import { ToastService } from '../../../../core/services/toast.service';
 import { StampanjeService, StampanjeMeta } from '../../../../core/services/stampanje.service';
+import { EkipaService } from '../../../../core/services/ekipa.service';
+import { SezonaService } from '../../../../core/services/sezona.service';
 import { Turnir, StatusTurnira, TipPrijave } from '../../../../core/models/turnir.model';
 import { RezultatiZreba, ZrebKategorija, MecTakmicar } from '../../../../core/models/mec-zrebanja.model';
 import { Takmicar } from '../../../../core/models/takmicar.model';
+import { IEkipa, IEkipaKreiranje } from '../../../../core/models/ekipa.model';
+import { IUzrasnaKategorija } from '../../../../core/models/sezona.model';
 
 @Component({
   selector: 'app-turnir-detail',
@@ -27,7 +32,8 @@ import { Takmicar } from '../../../../core/models/takmicar.model';
     LoadingComponent,
     AlertComponent,
     BracketComponent,
-    CountdownComponent
+    CountdownComponent,
+    EkipaFormComponent
   ],
   templateUrl: './turnir-detail.component.html',
   styleUrl: './turnir-detail.component.css'
@@ -59,6 +65,11 @@ export class TurnirDetailComponent implements OnInit {
   eligibilneKategorije: TipPrijave[] = [];
   ucitavanjeEligibilnih = false;
 
+  ekipe: IEkipa[] = [];
+  uzrasneKategorije: IUzrasnaKategorija[] = [];
+  prikaziEkipaForm: 'kata' | 'kumite' | null = null;
+  snimanjeEkipe = false;
+
   sveKategorije = [
     { vrednost: TipPrijave.PojedinacneKate, oznaka: 'Pojedinačne Kate' },
     { vrednost: TipPrijave.PojedinacneBorbe, oznaka: 'Pojedinačne Borbe' },
@@ -72,7 +83,9 @@ export class TurnirDetailComponent implements OnInit {
     private takmicarService: TakmicarService,
     public auth: AuthService,
     private toast: ToastService,
-    private stampanjeService: StampanjeService
+    private stampanjeService: StampanjeService,
+    private ekipaService: EkipaService,
+    private sezonaService: SezonaService
   ) { }
 
   ngOnInit(): void {
@@ -95,6 +108,8 @@ export class TurnirDetailComponent implements OnInit {
           this.ucitajMojeTakmicara();
         }
         this.ucitajZreb();
+        this.ucitajEkipe(id);
+        if (turnir.sezonaId) this.ucitajUzrasne(turnir.sezonaId);
       },
       error: () => {
         this.greska = true;
@@ -392,6 +407,62 @@ export class TurnirDetailComponent implements OnInit {
   mozeDaStampa(): boolean {
     const kat = this.izabranaKategorija;
     return !!(kat && kat.mecevi && kat.mecevi.length > 0);
+  }
+
+  ucitajEkipe(turnirId: number): void {
+    this.ekipaService.uzmiZaTurnir(turnirId).subscribe({
+      next: e => this.ekipe = e,
+      error: () => {}
+    });
+  }
+
+  ucitajUzrasne(sezonaId: number): void {
+    this.sezonaService.uzmiKonfiguraciju(sezonaId).subscribe({
+      next: k => this.uzrasneKategorije = k.uzrasneKategorije,
+      error: () => {}
+    });
+  }
+
+  mojeEkipe(): IEkipa[] {
+    const klubId = this.auth.klubId();
+    if (this.auth.jeAdmin()) return this.ekipe;
+    return this.ekipe.filter(e => e.klubId === klubId);
+  }
+
+  pokreniEkipaForm(tip: 'kata' | 'kumite'): void { this.prikaziEkipaForm = tip; }
+
+  otkaziEkipaForm(): void { this.prikaziEkipaForm = null; }
+
+  snimiEkipu(dto: IEkipaKreiranje): void {
+    if (!this.turnir || !this.prikaziEkipaForm) return;
+    const tip = this.prikaziEkipaForm;
+    this.snimanjeEkipe = true;
+    const obs = tip === 'kata'
+      ? this.ekipaService.kreirajKata(this.turnir.id, dto)
+      : this.ekipaService.kreirajKumite(this.turnir.id, dto);
+    obs.subscribe({
+      next: () => {
+        this.snimanjeEkipe = false;
+        this.prikaziEkipaForm = null;
+        this.toast.show(`${tip === 'kata' ? 'Kata' : 'Kumite'} ekipa je registrovana.`, 'success');
+        if (this.turnir) this.ucitajEkipe(this.turnir.id);
+      },
+      error: err => {
+        this.snimanjeEkipe = false;
+        this.toast.show(err?.error ?? 'Greška pri registraciji ekipe.', 'error');
+      }
+    });
+  }
+
+  obrisiEkipu(id: number): void {
+    if (!confirm('Ukloniti ovu ekipu?')) return;
+    this.ekipaService.obrisi(id).subscribe({
+      next: () => {
+        this.toast.show('Ekipa uklonjena.', 'info');
+        if (this.turnir) this.ucitajEkipe(this.turnir.id);
+      },
+      error: () => this.toast.show('Greška pri brisanju ekipe.', 'error')
+    });
   }
 
   async stampajRaspored(): Promise<void> {

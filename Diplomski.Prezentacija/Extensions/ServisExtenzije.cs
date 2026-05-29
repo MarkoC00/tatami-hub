@@ -90,6 +90,7 @@ internal static class ServisExtenzije
         services.AddScoped<IUzrasnaKategorijaRepozitorijum, UzrasnaKategorijaRepozitorijum>();
         services.AddScoped<ITezinskaKategorijaRepozitorijum, TezinskaKategorijaRepozitorijum>();
         services.AddScoped<IKataKategorijaRepozitorijum, KataKategorijaRepozitorijum>();
+        services.AddScoped<IEkipaRepozitorijum, EkipaRepozitorijum>();
 
         return services;
     }
@@ -99,6 +100,7 @@ internal static class ServisExtenzije
         services.AddScoped<ITurnirServis, TurnirServis>();
         services.AddScoped<IAuthServis, AuthServis>();
         services.AddScoped<ITurnirServisZrebanja, TurnirServisZrebanja>();
+        services.AddScoped<IEkipaServis, EkipaServis>();
 
         return services;
     }

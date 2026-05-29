@@ -24,6 +24,8 @@ namespace Diplomski.Infrastruktura.Podaci
         public DbSet<Diplomski.Domen.Entiteti.MecZrebanja> MeceviZrebanja { get; set; } = null!;
         public DbSet<Diplomski.Domen.Entiteti.TurnirOrganizator> TurnirOrganizatori { get; set; } = null!;
         public DbSet<Diplomski.Domen.Entiteti.UzrasnaKategorijaTemplate> UzrasneKategorijeTemplate { get; set; } = null!;
+        public DbSet<Diplomski.Domen.Entiteti.Ekipa> Ekipe { get; set; } = null!;
+        public DbSet<Diplomski.Domen.Entiteti.EkipaTakmicar> EkipaTakmicari { get; set; } = null!;
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -231,6 +233,40 @@ namespace Diplomski.Infrastruktura.Podaci
                 eb.HasOne(t => t.Korisnik)
                   .WithMany()
                   .HasForeignKey(t => t.KorisnikId)
+                  .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            modelBuilder.Entity<Diplomski.Domen.Entiteti.Ekipa>(eb =>
+            {
+                eb.HasKey(e => e.Id);
+                eb.Property(e => e.Naziv).IsRequired().HasMaxLength(100);
+                eb.Property(e => e.TipPrijave).IsRequired();
+                eb.Property(e => e.Pol).IsRequired();
+                eb.HasOne(e => e.Klub)
+                  .WithMany()
+                  .HasForeignKey(e => e.KlubId)
+                  .OnDelete(DeleteBehavior.Cascade);
+                eb.HasOne(e => e.Turnir)
+                  .WithMany()
+                  .HasForeignKey(e => e.TurnirId)
+                  .OnDelete(DeleteBehavior.Cascade);
+                eb.HasOne(e => e.UzrasnaKategorija)
+                  .WithMany()
+                  .HasForeignKey(e => e.UzrasnaKategorijaId)
+                  .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            modelBuilder.Entity<Diplomski.Domen.Entiteti.EkipaTakmicar>(eb =>
+            {
+                eb.HasKey(e => e.Id);
+                eb.HasIndex(e => new { e.EkipaId, e.TakmicarId }).IsUnique();
+                eb.HasOne(e => e.Ekipa)
+                  .WithMany(t => t.Clanovi)
+                  .HasForeignKey(e => e.EkipaId)
+                  .OnDelete(DeleteBehavior.Cascade);
+                eb.HasOne(e => e.Takmicar)
+                  .WithMany()
+                  .HasForeignKey(e => e.TakmicarId)
                   .OnDelete(DeleteBehavior.Cascade);
             });
 

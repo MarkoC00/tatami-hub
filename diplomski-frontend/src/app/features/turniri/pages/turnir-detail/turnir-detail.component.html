@@ -175,6 +175,42 @@
       </div>
     </div>
 
+    <div *ngIf="(auth.isKlub() || auth.jeAdmin()) && turnir.status === StatusTurnira.Aktivan" class="ekipe-section">
+      <h2 class="section-heading">Ekipe</h2>
+
+      <div *ngIf="auth.isKlub() && !prikaziEkipaForm" class="ekipe-akcije">
+        <button class="btn btn-secondary" (click)="pokreniEkipaForm('kata')"
+                [disabled]="uzrasneKategorije.length === 0">Registruj kata ekipu</button>
+        <button class="btn btn-secondary" (click)="pokreniEkipaForm('kumite')"
+                [disabled]="uzrasneKategorije.length === 0">Registruj kumite ekipu</button>
+        <span *ngIf="uzrasneKategorije.length === 0" class="hint">Sezona turnira nema definisane uzrasne kategorije.</span>
+      </div>
+
+      <app-ekipa-form *ngIf="prikaziEkipaForm"
+                      [tip]="prikaziEkipaForm"
+                      [takmicari]="mojeTakmicari"
+                      [uzrasneKategorije]="uzrasneKategorije"
+                      (sacuvano)="snimiEkipu($event)"
+                      (otkazano)="otkaziEkipaForm()"></app-ekipa-form>
+
+      <div *ngIf="mojeEkipe().length > 0" class="ekipe-list">
+        <h3 class="prijave-heading">Prijavljene ekipe ({{ mojeEkipe().length }})</h3>
+        <div class="prijave-grid">
+          <div *ngFor="let e of mojeEkipe()" class="prijava-item">
+            <span class="prijava-id">{{ e.naziv }}</span>
+            <span class="prijava-tip">
+              {{ e.tipPrijave === 'EkipnoKate' ? 'Kata' : 'Kumite' }} •
+              {{ e.uzrasnaKategorijaNaziv }} •
+              {{ e.pol === 'muski' ? 'M' : 'Ž' }}
+            </span>
+            <span class="prijava-tip">{{ e.clanovi.length }} clana</span>
+            <button *ngIf="auth.isKlub() || auth.jeAdmin()" class="link-danger prijava-del"
+                    (click)="obrisiEkipu(e.id)" title="Obrisi ekipu">×</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div *ngIf="ucitavanjeZreba" class="draw-loading">
       <app-loading message="Učitavanje izvlačenja..."></app-loading>
     </div>

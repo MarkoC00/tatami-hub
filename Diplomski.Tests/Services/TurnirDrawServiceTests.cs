@@ -61,7 +61,8 @@ namespace Diplomski.Tests.Services
 
             var drawRepo = new Diplomski.Infrastruktura.Repos.ZrebRepozitorijum(db);
             var mecRepo = new Diplomski.Infrastruktura.Repos.MecZrebanjaRepozitorijum(db);
-            var drawService = new TurnirServisZrebanja(prijavaRepo, takRepo, turnirRepo, drawRepo, sezonaRepo, mecRepo, NullLogger<TurnirServisZrebanja>.Instance);
+            var ekipaRepo = new Diplomski.Infrastruktura.Repos.EkipaRepozitorijum(db);
+            var drawService = new TurnirServisZrebanja(prijavaRepo, takRepo, turnirRepo, drawRepo, sezonaRepo, mecRepo, ekipaRepo, NullLogger<TurnirServisZrebanja>.Instance);
             var result = await drawService.NapraviZrebAsync(t.Id);
 
             Assert.NotNull(result);

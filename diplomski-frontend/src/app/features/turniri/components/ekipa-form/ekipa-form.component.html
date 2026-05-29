@@ -1,0 +1,60 @@
+<div class="ekipa-form">
+  <h3>Registracija {{ tip === 'kata' ? 'kata' : 'kumite' }} ekipe — korak {{ korak }}/{{ tip === 'kumite' ? 4 : 3 }}</h3>
+
+  <div *ngIf="greska" class="greska">{{ greska }}</div>
+
+  <!-- Korak 1: uzrasna kategorija -->
+  <div *ngIf="korak === 1" class="korak">
+    <label>Uzrasna kategorija</label>
+    <select [(ngModel)]="uzrasnaKategorijaId">
+      <option [ngValue]="null" disabled>-- odaberi --</option>
+      <option *ngFor="let u of uzrasneZaDisciplinu" [ngValue]="u.id">
+        {{ u.naziv }}
+        <span *ngIf="u.godisteMin || u.godisteMax">
+          ({{ u.godisteMin ?? '?' }}–{{ u.godisteMax ?? '?' }})
+        </span>
+      </option>
+    </select>
+  </div>
+
+  <!-- Korak 2: pol (samo kumite) -->
+  <div *ngIf="korak === 2 && tip === 'kumite'" class="korak">
+    <label>Pol ekipe</label>
+    <div class="opcije">
+      <label><input type="radio" name="pol" [value]="Pol.muski" [(ngModel)]="polKumite"> Muški</label>
+      <label><input type="radio" name="pol" [value]="Pol.zenski" [(ngModel)]="polKumite"> Ženski</label>
+    </div>
+  </div>
+
+  <!-- Korak 3: izbor clanova -->
+  <div *ngIf="korak === 3" class="korak">
+    <p>Odaberi tačno 3 takmičara ({{ izabraniIds.length }}/3 izabrano).</p>
+    <ul class="lista">
+      <li *ngFor="let t of podobni" [class.aktivan]="jeIzabran(t.id)">
+        <label>
+          <input type="checkbox" [checked]="jeIzabran(t.id)" (change)="preklopi(t.id)"
+                 [disabled]="!jeIzabran(t.id) && izabraniIds.length >= 3" />
+          {{ t.ime }} {{ t.prezime }} ({{ t.pol === 'muski' ? 'M' : 'Ž' }})
+        </label>
+      </li>
+      <li *ngIf="podobni.length === 0" class="prazno">Nema podobnih takmičara za ovu uzrasnu kategoriju.</li>
+    </ul>
+    <p *ngIf="tip === 'kata' && izabraniTakmicari.length === 3" class="info">
+      Pol ekipe (po većini): {{ izvedeniPol === Pol.muski ? 'Muški' : (izvedeniPol === Pol.zenski ? 'Ženski' : '?') }}
+      — sastav {{ brM }}M / {{ brZ }}Ž
+    </p>
+  </div>
+
+  <!-- Korak 4: naziv -->
+  <div *ngIf="korak === 4" class="korak">
+    <label>Naziv ekipe</label>
+    <input type="text" [(ngModel)]="naziv" maxlength="100" placeholder="npr. Ekipa A" />
+  </div>
+
+  <div class="akcije">
+    <button type="button" (click)="otkazi()">Otkaži</button>
+    <button type="button" *ngIf="korak > 1" (click)="nazad()">Nazad</button>
+    <button type="button" *ngIf="korak < 4" (click)="napred()">Dalje</button>
+    <button type="button" *ngIf="korak === 4" (click)="sacuvaj()" class="primarno">Registruj ekipu</button>
+  </div>
+</div>

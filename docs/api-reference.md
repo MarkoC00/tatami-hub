@@ -174,6 +174,26 @@ All SKS endpoints require Admin role.
 
 ---
 
+### Teams — `/ekipe`, `/turniri/{id}/ekipe*`
+
+Team (Ekipa) = 3 competitors registered as a unit for `EkipnoKate` or `EkipnoBorbe`.
+- **Kata team:** allowed gender mixes 3M, 3F, 2M+1F, 2F+1M; team gender = majority.
+- **Kumite team:** all members same gender; admin/club picks gender up front.
+- All members must be from the same club and same age category (`UzrasnaKategorija.GodisteMin/Max`).
+
+| Method | Route | Auth | Description |
+|--------|-------|------|-------------|
+| GET | `/turniri/{turnirId}/ekipe` | Any | List teams for tournament |
+| POST | `/turniri/{turnirId}/ekipe/kata` | Klub/Admin | Register kata team |
+| POST | `/turniri/{turnirId}/ekipe/kumite` | Klub/Admin | Register kumite team |
+| POST | `/turniri/{turnirId}/zreb-ekipa` | Any | Generate non-persistent team draw (returns `EkipniZrebDto`) |
+| PUT | `/ekipe/{id}` | Owning Klub/Admin | Replace team roster + name + age category |
+| DELETE | `/ekipe/{id}` | Owning Klub/Admin | Delete team |
+
+`EkipaKreiranjeDto`: `Naziv`, `UzrasnaKategorijaId`, `Pol?` (required for kumite, ignored for kata — server derives), `TakmicarIds[3]`.
+
+---
+
 ### Statistics — `/statistike`
 
 | Method | Route | Auth | Description |
@@ -213,3 +233,7 @@ All SKS endpoints require Admin role.
 | `MecZrebanjaDto` | Id, Noga?, Runda, BrojMecaURundi, Takmicar1?, Takmicar1JeBye, Takmicar2?, Takmicar2JeBye, Pobednik?, JeTreceMesto, JeFinale |
 | `RezultatiZrebaDto` | TurnirId, Napravljeno, Kategorije[] |
 | `ZrebKategorijaDto` | Id, Naziv, Prijave[], Mecevi[]? |
+| `EkipaDto` | Id, Naziv, KlubId, KlubNaziv?, TurnirId, TipPrijave, Pol, UzrasnaKategorijaId, UzrasnaKategorijaNaziv?, Clanovi[] |
+| `EkipaClanDto` | TakmicarId, Ime, Prezime, Pol |
+| `EkipaKreiranjeDto` | Naziv, UzrasnaKategorijaId, Pol? (kumite only), TakmicarIds[3] |
+| `EkipniZrebDto` | TurnirId, Generisano, Kategorije[] (each: Naziv, TipPrijave, Pol, UzrasnaKategorijaId, Ekipe[], Mecevi[]) |

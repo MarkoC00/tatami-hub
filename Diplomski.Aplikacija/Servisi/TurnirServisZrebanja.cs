@@ -13,6 +13,7 @@ namespace Diplomski.Aplikacija.Servisi
         private readonly IZrebRepozitorijum _zrebRepozitorijum;
         private readonly ISezonaRepozitorijum _sezonaRepozitorijum;
         private readonly IMecZrebanjaRepozitorijum _mecRepozitorijum;
+        private readonly IEkipaRepozitorijum _ekipaRepozitorijum;
         private readonly ILogger<TurnirServisZrebanja> _log;
 
         public TurnirServisZrebanja(
@@ -22,6 +23,7 @@ namespace Diplomski.Aplikacija.Servisi
             IZrebRepozitorijum zrebRepozitorijum,
             ISezonaRepozitorijum sezonaRepozitorijum,
             IMecZrebanjaRepozitorijum mecRepozitorijum,
+            IEkipaRepozitorijum ekipaRepozitorijum,
             ILogger<TurnirServisZrebanja> log)
         {
             _prijaveRepozitorijum = prijaveRepozitorijum;
@@ -30,6 +32,7 @@ namespace Diplomski.Aplikacija.Servisi
             _zrebRepozitorijum = zrebRepozitorijum;
             _sezonaRepozitorijum = sezonaRepozitorijum;
             _mecRepozitorijum = mecRepozitorijum;
+            _ekipaRepozitorijum = ekipaRepozitorijum;
             _log = log;
         }
 
@@ -612,6 +615,132 @@ namespace Diplomski.Aplikacija.Servisi
         private static string NazivBorbeEkipno(UzrasnaKategorija uzrast, Pol pol)
         {
             return $"Ekipno borbe • {uzrast.Naziv} • {PolOznaka(pol)}";
+        }
+
+        // Ekipni zreb (non-persistentno): grupisanje po (TipPrijave, UzrasnaKategorijaId, Pol),
+        // klubska separacija unutar kategorije, slot-based bracket sa BYE pozicijama. Reuse
+        // RasporediSaSeparacijomKlubova generalizovan na bilo koju listu sa KlubId.
+        public async Task<EkipniZrebDto> NapraviEkipniZrebAsync(int turnirId)
+        {
+            _log.LogInformation("Kreiranje ekipnog zreba za turnir {TurnirId}", turnirId);
+
+            var ekipe = (await _ekipaRepozitorijum.DajZaTurnirAsync(turnirId)).ToList();
+            var rng = new Random();
+            var rezultat = new EkipniZrebDto { TurnirId = turnirId, Generisano = DateTime.UtcNow };
+
+            // Grupisanje po (TipPrijave, UzrasnaKategorijaId, Pol).
+            var grupe = ekipe.GroupBy(e => (e.TipPrijave, e.UzrasnaKategorijaId, e.Pol));
+            foreach (var grupa in grupe)
+            {
+                var prvi = grupa.First();
+                var uzrastNaziv = prvi.UzrasnaKategorija?.Naziv ?? $"#{prvi.UzrasnaKategorijaId}";
+                var disciplinaNaziv = prvi.TipPrijave == TipPrijave.EkipnoKate ? "Ekipno kate" : "Ekipno borbe";
+                var naziv = $"{disciplinaNaziv} • {uzrastNaziv} • {PolOznaka(prvi.Pol)}";
+
+                var izmesane = RasporediSaSeparacijomKlubovaGenericki(grupa, e => e.KlubId, rng);
+                var kategorija = new EkipnaKategorijaDto
+                {
+                    Naziv = naziv,
+                    TipPrijave = prvi.TipPrijave,
+                    Pol = prvi.Pol,
+                    UzrasnaKategorijaId = prvi.UzrasnaKategorijaId
+                };
+                int pozicija = 1;
+                foreach (var e in izmesane)
+                {
+                    kategorija.Ekipe.Add(new EkipaUZrebuDto
+                    {
+                        EkipaId = e.Id, Naziv = e.Naziv, KlubId = e.KlubId, KlubNaziv = e.Klub?.Naziv, Pozicija = pozicija++
+                    });
+                }
+                kategorija.Mecevi = GenerisiEkipniBracket(kategorija.Ekipe, rng);
+                rezultat.Kategorije.Add(kategorija);
+            }
+
+            _log.LogInformation("Ekipni zreb generisan: {Br} kategorija, {Ek} ekipa", rezultat.Kategorije.Count, ekipe.Count);
+            return rezultat;
+        }
+
+        // Generic verzija RasporediSaSeparacijomKlubova: round-robin po klubu, najveca grupa prva.
+        private static List<T> RasporediSaSeparacijomKlubovaGenericki<T>(IEnumerable<T> items, Func<T, int> klubSelector, Random rng)
+        {
+            var grupe = items
+                .GroupBy(klubSelector)
+                .Select(g => new Queue<T>(g.OrderBy(_ => rng.Next())))
+                .OrderByDescending(q => q.Count)
+                .ToList();
+            var rezultat = new List<T>();
+            while (grupe.Any(q => q.Count > 0))
+            {
+                foreach (var grupa in grupe)
+                    if (grupa.Count > 0) rezultat.Add(grupa.Dequeue());
+            }
+            return rezultat;
+        }
+
+        private static List<EkipniMecDto> GenerisiEkipniBracket(List<EkipaUZrebuDto> ekipe, Random rng)
+        {
+            int n = ekipe.Count;
+            var mecevi = new List<EkipniMecDto>();
+            if (n <= 1) return mecevi;
+
+            int velicina = SljedecaStepenaDvojke(n);
+            bool dveNoge = velicina > 16;
+
+            if (dveNoge)
+            {
+                int legSize = velicina / 2;
+                var n1 = ekipe.Take(legSize).ToList();
+                var n2 = ekipe.Skip(legSize).ToList();
+                mecevi.AddRange(GenerisiEkipniBracketNoge(1, n1, legSize, rng));
+                mecevi.AddRange(GenerisiEkipniBracketNoge(2, n2, legSize, rng));
+                mecevi.Add(new EkipniMecDto { Noga = null, Runda = 1, BrojMecaURundi = 1, JeFinale = true });
+                mecevi.Add(new EkipniMecDto { Noga = null, Runda = 1, BrojMecaURundi = 2, JeTreceMesto = true });
+            }
+            else
+            {
+                mecevi.AddRange(GenerisiEkipniBracketNoge(1, ekipe, velicina, rng));
+                if (n >= 4)
+                {
+                    int totalRundi = (int)Math.Log2(velicina);
+                    mecevi.Add(new EkipniMecDto { Noga = 1, Runda = totalRundi, BrojMecaURundi = 2, JeTreceMesto = true });
+                }
+            }
+
+            return mecevi;
+        }
+
+        private static List<EkipniMecDto> GenerisiEkipniBracketNoge(int noga, List<EkipaUZrebuDto> ekipe, int velicina, Random rng)
+        {
+            var slotovi = new (EkipaUZrebuDto? ekipa, bool jeBye)[velicina];
+            for (int i = 0; i < ekipe.Count; i++) slotovi[i] = (ekipe[i], false);
+            for (int i = ekipe.Count; i < velicina; i++) slotovi[i] = (null, true);
+            for (int i = velicina - 1; i > 0; i--)
+            {
+                int j = rng.Next(i + 1);
+                (slotovi[i], slotovi[j]) = (slotovi[j], slotovi[i]);
+            }
+
+            int totalRundi = (int)Math.Log2(velicina);
+            var mecevi = new List<EkipniMecDto>();
+            for (int i = 0; i < velicina / 2; i++)
+            {
+                var (e1, b1) = slotovi[i * 2];
+                var (e2, b2) = slotovi[i * 2 + 1];
+                mecevi.Add(new EkipniMecDto
+                {
+                    Noga = noga, Runda = 1, BrojMecaURundi = i + 1,
+                    Ekipa1Id = e1?.EkipaId, Ekipa1Naziv = e1?.Naziv, Ekipa1JeBye = b1,
+                    Ekipa2Id = e2?.EkipaId, Ekipa2Naziv = e2?.Naziv, Ekipa2JeBye = b2
+                });
+            }
+            for (int runda = 2; runda <= totalRundi; runda++)
+            {
+                int matchCount = velicina / (int)Math.Pow(2, runda);
+                for (int j = 1; j <= matchCount; j++)
+                    mecevi.Add(new EkipniMecDto { Noga = noga, Runda = runda, BrojMecaURundi = j });
+            }
+            return mecevi;
         }
     }
 }

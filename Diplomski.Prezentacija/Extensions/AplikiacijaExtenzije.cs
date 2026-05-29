@@ -81,5 +81,6 @@ internal static class AplikiacijaExtenzije
         app.MapTurnirEndpoints();
         app.MapPrijaveEndpoints();
         app.MapSksEndpoints();
+        app.MapEkipaEndpoints();
     }
 }
