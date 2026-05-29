@@ -56,9 +56,12 @@
             </span>
           </p>
         </div>
+        @if (auth.jePrijavljen()) {
+
         <div card-footer class="card-actions">
           <button class="btn btn-primary btn-sm" [routerLink]="['/turniri', turnir.id]">Detaljnije</button>
         </div>
+        }
       </app-card>
     </div>
 
@@ -90,9 +93,11 @@
             <span class="value">{{ turnir.mestoOdrzavanja }}</span>
           </p>
         </div>
+        @if (auth.jePrijavljen()) {
         <div card-footer class="card-actions">
           <button class="btn btn-primary btn-sm" [routerLink]="['/turniri', turnir.id]">Detaljnije</button>
         </div>
+        }
       </app-card>
     </div>
 

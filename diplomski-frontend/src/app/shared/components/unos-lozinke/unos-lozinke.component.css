@@ -1,0 +1,68 @@
+.password-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  width: 100%;
+}
+
+/* INPUT (matches your global form-group input exactly) */
+.password-wrap input {
+  background: #2a2a2a;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: #fff;
+
+  padding: 0.75rem 1rem;
+  padding-right: 2.5rem; /* space for eye icon */
+
+  font-size: 0.95rem;
+  transition: border-color 0.2s;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* FOCUS STATE (same as username input) */
+.password-wrap input:focus {
+  border-color: #c41e3a;
+}
+
+/* INVALID STATE */
+.password-wrap input.invalid {
+  border-color: #f44336;
+}
+
+/* EYE BUTTON */
+.password-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+
+  background: transparent;
+  border: none;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+  color: #888;
+}
+
+.password-toggle:hover {
+  color: #fff;
+}
+
+/* MATERIAL ICON */
+.material-icons {
+  font-size: 20px;
+}
+
+/* ERROR TEXT */
+.field-error {
+  font-size: 0.8rem;
+  color: #f44336;
+}

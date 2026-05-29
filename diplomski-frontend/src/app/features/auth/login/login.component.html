@@ -8,35 +8,24 @@
     <form [formGroup]="forma" (ngSubmit)="prijavaSe()" class="auth-form">
       <div class="form-group">
         <label for="korisnikIme">Korisničko ime</label>
-        <input
-          id="korisnikIme"
-          type="text"
-          formControlName="korisnikIme"
-          placeholder="Unesite korisničko ime"
-          [class.invalid]="forma.get('korisnikIme')?.invalid && forma.get('korisnikIme')?.touched"
-        />
+        <input id="korisnikIme" type="text" formControlName="korisnikIme" placeholder="Unesite korisničko ime"
+          [class.invalid]="forma.get('korisnikIme')?.invalid && forma.get('korisnikIme')?.touched" />
         @if (forma.get('korisnikIme')?.invalid && forma.get('korisnikIme')?.touched) {
-          <span class="field-error">Korisničko ime je obavezno.</span>
+        <span class="field-error">Korisničko ime je obavezno.</span>
         }
       </div>
 
       <div class="form-group">
         <label for="lozinka">Lozinka</label>
-        <input
-          id="lozinka"
-          type="password"
-          formControlName="lozinka"
-          placeholder="Unesite lozinku"
-          [class.invalid]="forma.get('lozinka')?.invalid && forma.get('lozinka')?.touched"
-        />
+        <app-unos-lozinke nazivKontrole="lozinka" placeholder="Unesite lozinku" porukaGreske="Lozinka je obavezna." />
         @if (forma.get('lozinka')?.invalid && forma.get('lozinka')?.touched) {
-          <span class="field-error">Lozinka je obavezna.</span>
+        <span class="field-error">Lozinka je obavezna.</span>
         }
         <a class="forgot-link" (click)="zaboravljenaLozinka($event)" href="#">Zaboravljena lozinka?</a>
       </div>
 
       @if (greska) {
-        <div class="auth-error">{{ greska }}</div>
+      <div class="auth-error">{{ greska }}</div>
       }
 
       <button type="submit" class="btn-primary" [disabled]="ucitava">

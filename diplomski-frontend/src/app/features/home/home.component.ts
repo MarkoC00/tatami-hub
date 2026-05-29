@@ -5,6 +5,7 @@ import { CardComponent } from '../../shared/components/card/card.component';
 import { TurnirService } from '../../core/services/turnir.service';
 import { Turnir, StatusTurnira } from '../../core/models/turnir.model';
 import { LoadingComponent } from '../../shared/components/loading/loading.component';
+import {AuthService} from "../../core/services/auth.service";
 
 @Component({
   selector: 'app-home',
@@ -20,7 +21,7 @@ export class HomeComponent implements OnInit {
   statistike: { aktivniTurniri: number; ukupnoKlubova: number; ukupnoTakmicara: number } | null = null;
 
   constructor(
-    private turnirService: TurnirService
+    private turnirService: TurnirService, public auth: AuthService
   ) { }
 
   ngOnInit(): void {

@@ -12,23 +12,17 @@
       <div class="form-row">
         <div class="form-group">
           <label>Korisničko ime</label>
-          <input type="text" formControlName="korisnikIme" placeholder="npr. karateclub123" [class.invalid]="jeNeispravno('korisnikIme')" />
+          <input type="text" formControlName="korisnikIme" placeholder="npr. karateclub123"
+            [class.invalid]="jeNeispravno('korisnikIme')" />
           @if (jeNeispravno('korisnikIme')) {
-            <span class="field-error">Minimum 3 karaktera.</span>
+          <span class="field-error">Minimum 3 karaktera.</span>
           }
         </div>
 
         <div class="form-group">
           <label>Lozinka</label>
-          <div class="password-wrap">
-            <input [type]="prikaziLozinku ? 'text' : 'password'" formControlName="lozinka" placeholder="Minimum 4 karaktera" [class.invalid]="jeNeispravno('lozinka')" />
-            <button type="button" class="password-toggle" (click)="preklopiLozinku()">
-              {{ prikaziLozinku ? 'Sakrij' : 'Prikaži' }}
-            </button>
-          </div>
-          @if (jeNeispravno('lozinka')) {
-            <span class="field-error">Minimum 4 karaktera.</span>
-          }
+          <app-unos-lozinke nazivKontrole="lozinka" placeholder="Minimum 4 karaktera"
+            porukaGreske="Minimum 4 karaktera" />
         </div>
       </div>
 
@@ -36,9 +30,10 @@
 
       <div class="form-group">
         <label>Naziv kluba</label>
-        <input type="text" formControlName="klubNaziv" placeholder="Puno ime kluba" [class.invalid]="jeNeispravno('klubNaziv')" />
+        <input type="text" formControlName="klubNaziv" placeholder="Puno ime kluba"
+          [class.invalid]="jeNeispravno('klubNaziv')" />
         @if (jeNeispravno('klubNaziv')) {
-          <span class="field-error">Naziv je obavezan.</span>
+        <span class="field-error">Naziv je obavezan.</span>
         }
       </div>
 
@@ -47,7 +42,7 @@
           <label>Grad</label>
           <input type="text" formControlName="grad" placeholder="Beograd" [class.invalid]="jeNeispravno('grad')" />
           @if (jeNeispravno('grad')) {
-            <span class="field-error">Grad je obavezan.</span>
+          <span class="field-error">Grad je obavezan.</span>
           }
         </div>
 
@@ -55,7 +50,7 @@
           <label>Država</label>
           <input type="text" formControlName="drzava" placeholder="Srbija" [class.invalid]="jeNeispravno('drzava')" />
           @if (jeNeispravno('drzava')) {
-            <span class="field-error">Država je obavezna.</span>
+          <span class="field-error">Država je obavezna.</span>
           }
         </div>
       </div>
@@ -63,17 +58,19 @@
       <div class="form-row">
         <div class="form-group">
           <label>Adresa</label>
-          <input type="text" formControlName="adresa" placeholder="Ulica i broj" [class.invalid]="jeNeispravno('adresa')" />
+          <input type="text" formControlName="adresa" placeholder="Ulica i broj"
+            [class.invalid]="jeNeispravno('adresa')" />
           @if (jeNeispravno('adresa')) {
-            <span class="field-error">Adresa je obavezna.</span>
+          <span class="field-error">Adresa je obavezna.</span>
           }
         </div>
 
         <div class="form-group">
           <label>Poštanski broj</label>
-          <input type="text" formControlName="postanskiBroj" placeholder="11000" [class.invalid]="jeNeispravno('postanskiBroj')" />
+          <input type="text" formControlName="postanskiBroj" placeholder="11000"
+            [class.invalid]="jeNeispravno('postanskiBroj')" />
           @if (jeNeispravno('postanskiBroj')) {
-            <span class="field-error">Unesite validan poštanski broj.</span>
+          <span class="field-error">Unesite validan poštanski broj.</span>
           }
         </div>
       </div>
@@ -81,21 +78,23 @@
       <div class="form-row">
         <div class="form-group">
           <label>Broj telefona</label>
-          <input type="text" formControlName="brojTelefona" placeholder="+381611234567 ili 0611234567" [class.invalid]="jeNeispravno('brojTelefona')" />
+          <input type="text" formControlName="brojTelefona" placeholder="+381611234567 ili 0611234567"
+            [class.invalid]="jeNeispravno('brojTelefona')" />
           @if (imaGresku('brojTelefona', 'required')) {
-            <span class="field-error">Broj telefona je obavezan.</span>
+          <span class="field-error">Broj telefona je obavezan.</span>
           } @else if (imaGresku('brojTelefona', 'pattern')) {
-            <span class="field-error">Format: +381XXXXXXXX ili 0XXXXXXXX (8–9 cifara posle prefiksa).</span>
+          <span class="field-error">Format: +381XXXXXXXX ili 0XXXXXXXX (8–9 cifara posle prefiksa).</span>
           }
         </div>
 
         <div class="form-group">
           <label>Email</label>
-          <input type="email" formControlName="email" placeholder="klub@example.com" [class.invalid]="jeNeispravno('email')" />
+          <input type="email" formControlName="email" placeholder="klub@example.com"
+            [class.invalid]="jeNeispravno('email')" />
           @if (imaGresku('email', 'required')) {
-            <span class="field-error">Email je obavezan.</span>
+          <span class="field-error">Email je obavezan.</span>
           } @else if (imaGresku('email', 'email')) {
-            <span class="field-error">Unesite validan email.</span>
+          <span class="field-error">Unesite validan email.</span>
           }
         </div>
       </div>
@@ -106,7 +105,7 @@
       </div>
 
       @if (greska) {
-        <div class="auth-error">{{ greska }}</div>
+      <div class="auth-error">{{ greska }}</div>
       }
 
       <button type="submit" class="btn-primary" [disabled]="ucitava">

@@ -6,6 +6,7 @@ import { LoadingComponent } from '../../../../shared/components/loading/loading.
 import { TurnirService } from '../../../../core/services/turnir.service';
 import { ToastService } from '../../../../core/services/toast.service';
 import { Turnir, StatusTurnira } from '../../../../core/models/turnir.model';
+import {AuthService} from "../../../../core/services/auth.service";
 
 @Component({
   selector: 'app-turniri-list',
@@ -25,7 +26,7 @@ export class TurniriListComponent implements OnInit {
   ucitava = false;
   termPretraga = '';
 
-  constructor(private turnirService: TurnirService, private toast: ToastService) { }
+  constructor(private turnirService: TurnirService, private toast: ToastService, public auth: AuthService) { }
 
   ngOnInit(): void {
     this.ucitajTurnire();

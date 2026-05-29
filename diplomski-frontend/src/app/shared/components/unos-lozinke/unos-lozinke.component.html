@@ -1,0 +1,27 @@
+<div class="password-wrap">
+
+  <input
+    [type]="prikaziLozinku ? 'text' : 'password'"
+    [formControlName]="nazivKontrole"
+    [placeholder]="placeholder"
+    [class.invalid]="neispravno"
+  />
+
+  <button
+    type="button"
+    class="password-toggle"
+    (click)="preklopiLozinku()">
+
+    <span class="material-icons">
+      {{ prikaziLozinku ? 'visibility_off' : 'visibility' }}
+    </span>
+
+  </button>
+
+</div>
+
+@if (neispravno) {
+  <span class="field-error">
+    {{ porukaGreske }}
+  </span>
+}
