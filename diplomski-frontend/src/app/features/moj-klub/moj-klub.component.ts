@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { SrpskiValidatori } from '../../core/validators/srpski-validatori';
+import { SrpskiValidatori } from '../../core/validators/validators';
 import { RouterLink } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
 import { KlubService } from '../../core/services/klub.service';
@@ -15,8 +15,9 @@ import { LoadingComponent } from '../../shared/components/loading/loading.compon
 import { AlertComponent } from '../../shared/components/alert/alert.component';
 import { TakmicarFormComponent } from './components/takmicar-form/takmicar-form.component';
 import { TurnirFormComponent } from './components/turnir-form/turnir-form.component';
+import { OrganizovaniTurniriComponent } from './components/organizovani-turniri/organizovani-turniri.component';
 
-type Tab = 'klub' | 'takmicari' | 'turniri' | 'prijavljeni';
+type Tab = 'klub' | 'takmicari' | 'turniri' | 'prijavljeni' | 'organizovani';
 
 @Component({
   selector: 'app-moj-klub',
@@ -28,7 +29,8 @@ type Tab = 'klub' | 'takmicari' | 'turniri' | 'prijavljeni';
     LoadingComponent,
     AlertComponent,
     TakmicarFormComponent,
-    TurnirFormComponent
+    TurnirFormComponent,
+    OrganizovaniTurniriComponent
   ],
   templateUrl: './moj-klub.component.html',
   styleUrl: './moj-klub.component.css'

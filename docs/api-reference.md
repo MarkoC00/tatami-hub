@@ -121,6 +121,7 @@ All protected routes require `Authorization: Bearer <token>`.
 |--------|-------|------|-------------|
 | GET | `/moj-klub/turniri` | Klub | Club's own tournament requests |
 | GET | `/moj-klub/prijavljeni-turniri` | Klub | Tournaments club has enrolled competitors in |
+| GET | `/moj-klub/organizovani-turniri` | Klub | Tournaments this user created (organizer role) |
 
 ---
 

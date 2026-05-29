@@ -83,6 +83,10 @@ export class TurnirService {
     return this.apiService.get<any[]>('/moj-klub/prijavljeni-turniri');
   }
 
+  getOrganizovaniTurniri(): Observable<Turnir[]> {
+    return this.apiService.get<Turnir[]>('/moj-klub/organizovani-turniri');
+  }
+
   getStatistike(): Observable<{ aktivniTurniri: number; ukupnoKlubova: number; ukupnoTakmicara: number }> {
     return this.apiService.get('/statistike');
   }

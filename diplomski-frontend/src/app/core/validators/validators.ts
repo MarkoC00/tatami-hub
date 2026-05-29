@@ -101,17 +101,12 @@ export class SrpskiValidatori {
       return pocetak < datumTurnira ? null : { pocetakPreTurnira: true };
     };
   }
+
   private static parseDateTimeLocal(value: string): number | null {
-  if (!value) return null;
-
-  // datetime-local format is "YYYY-MM-DDTHH:mm"
-  // normalize to include seconds for consistent parsing
-  const normalized = value.length === 16 ? value + ":00" : value;
-
-  const date = new Date(normalized);
-
-  if (isNaN(date.getTime())) return null;
-
-  return date.getTime();
-}
+    if (!value) return null;
+    const normalized = value.length === 16 ? value + ':00' : value;
+    const date = new Date(normalized);
+    if (isNaN(date.getTime())) return null;
+    return date.getTime();
+  }
 }

@@ -2,7 +2,7 @@ import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Turnir, ITurnir, Valuta, TipTakmicenja } from '../../../../core/models/turnir.model';
-import { SrpskiValidatori } from '../../../../core/validators/srpski-validatori';
+import { SrpskiValidatori } from '../../../../core/validators/validators';
 
 @Component({
   selector: 'app-turnir-form',
@@ -80,6 +80,16 @@ export class TurnirFormComponent implements OnInit {
       tipTakmicenja: [t?.tipTakmicenja ?? TipTakmicenja.Prvenstvo, Validators.required],
       kontenzacijaPojedinacne: [t?.kontenzacijaPojedinacne ?? 0, [Validators.required, Validators.min(0)]],
       kontenzacijaEkipne: [t?.kontenzacijaEkipne ?? 0, [Validators.required, Validators.min(0)]]
+    });
+
+    const pocetak = this.forma.get('datumPocetkaPrijave')!;
+    const kraj = this.forma.get('datumZavrsetkaPrijave')!;
+    const odrzavanje = this.forma.get('datumOdrzavanja')!;
+
+    kraj.valueChanges.subscribe(() => pocetak.updateValueAndValidity({ emitEvent: false }));
+    odrzavanje.valueChanges.subscribe(() => {
+      pocetak.updateValueAndValidity({ emitEvent: false });
+      kraj.updateValueAndValidity({ emitEvent: false });
     });
   }
 

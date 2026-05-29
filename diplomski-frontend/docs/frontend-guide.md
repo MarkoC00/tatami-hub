@@ -41,9 +41,10 @@ diplomski-frontend/src/app/
 │   │   ├── pages/klubovi-list/klubovi-list.component.ts
 │   │   └── pages/klub-detail/klub-detail.component.ts
 │   ├── moj-klub/
-│   │   ├── moj-klub.component.ts           (tabs: klub | takmicari | turniri | prijavljeni)
+│   │   ├── moj-klub.component.ts           (tabs: klub | takmicari | turniri | prijavljeni | organizovani)
 │   │   ├── components/takmicar-form/takmicar-form.component.ts
-│   │   └── components/turnir-form/turnir-form.component.ts
+│   │   ├── components/turnir-form/turnir-form.component.ts
+│   │   └── components/organizovani-turniri/organizovani-turniri.component.ts
 │   ├── admin/
 │   │   ├── admin.component.ts              (tabs: zahtevi | turniri | klubovi | sezone)
 │   │   └── sezone/sezone-admin.component.ts

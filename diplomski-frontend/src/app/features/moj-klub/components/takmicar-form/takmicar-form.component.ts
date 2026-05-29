@@ -2,7 +2,7 @@ import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Takmicar, ITakmicar, Pol, Pojas } from '../../../../core/models/takmicar.model';
-import { SrpskiValidatori } from '../../../../core/validators/srpski-validatori';
+import { SrpskiValidatori } from '../../../../core/validators/validators';
 
 @Component({
   selector: 'app-takmicar-form',

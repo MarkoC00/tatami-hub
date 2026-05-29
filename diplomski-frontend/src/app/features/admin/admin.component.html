@@ -24,9 +24,6 @@
       <button class="tab-btn" [class.active]="aktivniTab === 'sezone'" (click)="postaviTab('sezone')">
         Sezone i kategorije
       </button>
-      <button class="tab-btn" [class.active]="aktivniTab === 'organizatori'" (click)="postaviTab('organizatori')">
-        Organizatori
-      </button>
     </div>
   </div>
 
@@ -228,11 +225,6 @@
     <!-- ══ SEZONE TAB ════════════════════════════════════════════════ -->
     <ng-container *ngIf="aktivniTab === 'sezone'">
       <app-sezone-admin></app-sezone-admin>
-    </ng-container>
-
-    <!-- ══ ORGANIZATORI TAB ══════════════════════════════════════════ -->
-    <ng-container *ngIf="aktivniTab === 'organizatori'">
-      <app-organizatori-admin></app-organizatori-admin>
     </ng-container>
 
   </div><!-- /tab-content -->

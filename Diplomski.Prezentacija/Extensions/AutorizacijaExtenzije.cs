@@ -7,14 +7,11 @@ using Diplomski.Infrastruktura.Podaci;
 namespace Diplomski.Prezentacija.Extensions
 {
     // Pomocne metode za odredjivanje opsega vidljivosti privatnih podataka prijava.
-    // Admin → sve; Organizator → samo turniri koji su mu dodeljeni; Klub → samo svoj klub.
+    // Admin → sve; Klub koji je kreirao turnir → taj turnir; ostali Klub → samo sopstvene prijave.
     public static class AutorizacijaExtenzije
     {
         public static bool JeAdmin(this ClaimsPrincipal principal) =>
             principal.IsInRole(nameof(Uloga.Admin));
-
-        public static bool JeOrganizator(this ClaimsPrincipal principal) =>
-            principal.IsInRole(nameof(Uloga.Organizator));
 
         public static bool JeKlub(this ClaimsPrincipal principal) =>
             principal.IsInRole(nameof(Uloga.Klub));
@@ -32,11 +29,11 @@ namespace Diplomski.Prezentacija.Extensions
         }
 
         // Da li korisnik moze videti privatne podatke prijava za zadati turnir.
-        // True: admin, ili organizator dodeljen tom turniru.
+        // True: admin, ili klub-korisnik koji je kreirao turnir (upisan u TurnirOrganizatori).
         public static async Task<bool> MozeVidetiPrivatnePrijaveAsync(this ClaimsPrincipal principal, int turnirId, ApplicationDbContext db)
         {
             if (principal.JeAdmin()) return true;
-            if (principal.JeOrganizator())
+            if (principal.JeKlub())
             {
                 var korisnikId = principal.KorisnikId();
                 if (korisnikId == null) return false;

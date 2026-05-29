@@ -35,8 +35,24 @@ namespace Diplomski.Prezentacija.Endpoints
                     }
                 }
 
-                var result = skup
-                    .Select(pt => new
+                if (moze)
+                {
+                    var result = skup.Select(pt => new
+                    {
+                        id = pt.Id,
+                        turnirId = pt.TurnirId,
+                        takmicarId = pt.TakmicarId,
+                        tipPrijave = pt.TipPrijave,
+                        ime = pt.Takmicar?.Ime ?? "",
+                        prezime = pt.Takmicar?.Prezime ?? "",
+                        klubId = pt.Takmicar?.KlubId,
+                        klubNaziv = pt.Takmicar?.Klub?.Naziv ?? ""
+                    });
+                    return Results.Ok(result);
+                }
+                else
+                {
+                    var result = skup.Select(pt => new
                     {
                         id = pt.Id,
                         turnirId = pt.TurnirId,
@@ -45,7 +61,8 @@ namespace Diplomski.Prezentacija.Endpoints
                         ime = pt.Takmicar?.Ime ?? "",
                         prezime = pt.Takmicar?.Prezime ?? ""
                     });
-                return Results.Ok(result);
+                    return Results.Ok(result);
+                }
             }).RequireAuthorization();
 
             app.MapGet("/turniri/{turnirId:int}/ucesnici", async (int turnirId,

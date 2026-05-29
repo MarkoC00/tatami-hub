@@ -23,6 +23,9 @@
         Prijavljeni turniri
         <span class="tab-count" *ngIf="prijavljeniTurniri.length">{{ prijavljeniTurniri.length }}</span>
       </button>
+      <button class="tab-btn" [class.active]="aktivniTab === 'organizovani'" (click)="postaviTab('organizovani')">
+        Organizovani turniri
+      </button>
     </div>
   </div>
 
@@ -301,6 +304,14 @@
       <div *ngIf="!ucitavanjePrijavljenih && prijavljeniTurniri.length === 0" class="empty-state">
         <p>Vaši takmičari nisu prijavljeni ni na jedan turnir.</p>
       </div>
+    </div>
+
+    <!-- ── TAB 5: Organizovani turniri ──────────────────────── -->
+    <div *ngIf="aktivniTab === 'organizovani'" class="tab-panel">
+      <div class="panel-header">
+        <h2>Organizovani turniri</h2>
+      </div>
+      <app-organizovani-turniri [mojKlubId]="auth.klubId()"></app-organizovani-turniri>
     </div>
 
   </div>

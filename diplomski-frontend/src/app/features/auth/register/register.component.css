@@ -153,3 +153,17 @@
 .auth-footer a:hover {
   text-decoration: underline;
 }
+
+.back-link {
+  display: block;
+  text-align: center;
+  margin-top: 1.25rem;
+  color: #888;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  color: #c41e3a;
+  text-decoration: underline;
+}

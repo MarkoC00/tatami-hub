@@ -2,7 +2,9 @@ using System.Security.Claims;
 using Diplomski.Aplikacija.DTOs;
 using Diplomski.Aplikacija.Interfejsi;
 using Diplomski.Domen.Entiteti;
+using Diplomski.Infrastruktura.Podaci;
 using Diplomski.Prezentacija.Mapiranje;
+using Microsoft.EntityFrameworkCore;
 
 namespace Diplomski.Prezentacija.Endpoints
 {
@@ -33,7 +35,8 @@ namespace Diplomski.Prezentacija.Endpoints
 
             // Klub šalje zahtev (NaCekanju), Admin kreira direktno (Aktivan)
             app.MapPost("/turniri", async (TurnirDto dto, ClaimsPrincipal korisnik,
-                ITurnirRepozitorijum repozitorijum, IMapiranje<Turnir, TurnirDto> mapiranje) =>
+                ITurnirRepozitorijum repozitorijum, IMapiranje<Turnir, TurnirDto> mapiranje,
+                ApplicationDbContext db) =>
             {
                 var entitet = mapiranje.UEntitet(dto);
 
@@ -51,6 +54,14 @@ namespace Diplomski.Prezentacija.Endpoints
 
                 await repozitorijum.DodajAsync(entitet);
                 await repozitorijum.SnimiPromeneAsync();
+
+                var korisnikId = DajKorisnikId(korisnik);
+                if (korisnikId != null)
+                {
+                    db.TurnirOrganizatori.Add(new TurnirOrganizator { TurnirId = entitet.Id, KorisnikId = korisnikId.Value });
+                    await db.SaveChangesAsync();
+                }
+
                 return Results.Created($"/turniri/{entitet.Id}", mapiranje.UDto(entitet));
             }).RequireAuthorization();
 
@@ -113,6 +124,21 @@ namespace Diplomski.Prezentacija.Endpoints
                 await repozitorijum.ObrisiAsync(id);
                 await repozitorijum.SnimiPromeneAsync();
                 return Results.NoContent();
+            }).RequireAuthorization();
+
+            // Turniri koje je ovaj korisnik kreirao i za koje je upisan kao organizator
+            app.MapGet("/moj-klub/organizovani-turniri", async (ClaimsPrincipal korisnik,
+                ApplicationDbContext db, IMapiranje<Turnir, TurnirDto> mapiranje) =>
+            {
+                var korisnikId = DajKorisnikId(korisnik);
+                if (korisnikId == null) return Results.Forbid();
+
+                var turniri = await db.TurnirOrganizatori
+                    .Where(to => to.KorisnikId == korisnikId)
+                    .Select(to => to.Turnir!)
+                    .ToListAsync();
+
+                return Results.Ok(turniri.Select(t => mapiranje.UDto(t)));
             }).RequireAuthorization();
 
             // Klub vidi sopstvene zahteve (sve statuse)
@@ -238,6 +264,12 @@ namespace Diplomski.Prezentacija.Endpoints
         private static int? DajKlubId(ClaimsPrincipal korisnik)
         {
             var vrednost = korisnik.FindFirst("KlubId")?.Value;
+            return int.TryParse(vrednost, out var id) ? id : null;
+        }
+
+        private static int? DajKorisnikId(ClaimsPrincipal korisnik)
+        {
+            var vrednost = korisnik.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
             return int.TryParse(vrednost, out var id) ? id : null;
         }
     }
