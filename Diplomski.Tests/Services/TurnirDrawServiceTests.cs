@@ -27,7 +27,7 @@ namespace Diplomski.Tests.Services
         {
             using var db = CreateInMemoryDb();
 
-            var klub = new Klub { Naziv = "K1", Grad = "G", Drzava = "D", Adresa = "A", PostanskiBroj = 1, BrojTelefona = "1" };
+            var klub = new Klub { Naziv = "K1", Grad = "G", Drzava = "D", Adresa = "A", PostanskiBroj = 1, BrojTelefona = "1", Email = "k@t.rs" };
             db.Klubovi.Add(klub);
 
             // Sezona sa jednom (otvorenom) seniorskom uzrasnom kategorijom i tezinama za muskarce

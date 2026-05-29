@@ -57,6 +57,12 @@
 
       <!-- ── UZRASNE ── -->
       <div *ngIf="podTab === 'uzrasne'" class="pod-sadrzaj">
+        <div class="template-action">
+          <button class="btn btn-secondary btn-sm" (click)="popuniIzSablona()" title="Auto-dodaje sve trajne uzrasne kategorije iz šablona; admin samo popunjava godišta">
+            Učitaj iz šablona
+          </button>
+          <span class="hint">— APS pravila i nazivi dolaze iz trajnih šablona; popuni godišta inline</span>
+        </div>
         <div class="inline-form wrap">
           <input type="text" [(ngModel)]="novaUzrasna.naziv" placeholder="Naziv (npr. Kadeti)" />
           <select [(ngModel)]="novaUzrasna.disciplina">
@@ -64,7 +70,6 @@
           </select>
           <input type="number" [(ngModel)]="novaUzrasna.godisteMin" placeholder="Godište min" />
           <input type="number" [(ngModel)]="novaUzrasna.godisteMax" placeholder="Godište max" />
-          <input type="number" [(ngModel)]="novaUzrasna.redosled" placeholder="Redosled" class="uzak" />
           <button class="btn btn-primary btn-sm" (click)="dodajUzrasnu()">Dodaj</button>
         </div>
 
@@ -147,7 +152,6 @@
           <select [(ngModel)]="novaKata.tipTakmicenja">
             <option *ngFor="let t of tipoviList" [ngValue]="t">{{ t }}</option>
           </select>
-          <input type="text" [(ngModel)]="novaKata.oznaka" placeholder="Oznaka (C klasa)" class="uzak" />
           <label class="check"><input type="checkbox" [(ngModel)]="novaKata.apsolutno" /> APS</label>
           <label class="check"><input type="checkbox" [(ngModel)]="novaKata.ekipno" /> Ekipno</label>
           <span class="klase-izbor">

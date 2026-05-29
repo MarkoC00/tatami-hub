@@ -128,7 +128,7 @@ export class MojKlubComponent implements OnInit {
       ]],
       adresa: [k.adresa, Validators.required],
       postanskiBroj: [k.postanskiBroj, [Validators.required, Validators.min(1000), Validators.max(99999)]],
-      email: [k.email ?? '', Validators.email],
+      email: [k.email ?? '', [Validators.required, Validators.email]],
       brojTelefona: [k.brojTelefona, [Validators.required, SrpskiValidatori.telefon()]],
       trener: [k.trener ?? '', [SrpskiValidatori.pocetnoVelikoSlovo(), SrpskiValidatori.samoSlova()]]
     });

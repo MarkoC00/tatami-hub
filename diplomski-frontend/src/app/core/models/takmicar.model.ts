@@ -21,7 +21,7 @@ export interface ITakmicar {
   prezime: string;
   datumRodjenja: string | Date;
   pol: Pol;
-  tezina: number;
+  tezina?: number | null;
   pojas: Pojas;
 }
 
@@ -33,7 +33,7 @@ export class Takmicar implements ITakmicar {
   prezime: string = '';
   datumRodjenja: string | Date = '';
   pol: Pol = Pol.muski;
-  tezina: number = 0;
+  tezina?: number | null = null;
   pojas: Pojas = Pojas.beli;
 
   constructor(data?: Partial<Takmicar>) {

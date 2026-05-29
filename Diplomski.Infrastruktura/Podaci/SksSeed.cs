@@ -11,7 +11,13 @@ namespace Diplomski.Infrastruktura.Podaci
     {
         public static void Seed(ApplicationDbContext db)
         {
-            if (db.Sezone.Any()) return;
+            SeedTemplates(db);
+
+            if (db.Sezone.Any())
+            {
+                BackfillTemplateIds(db);
+                return;
+            }
 
             var sezona = new Sezona { Naziv = "2025/2026", Aktivna = true };
             db.Sezone.Add(sezona);
@@ -21,6 +27,7 @@ namespace Diplomski.Infrastruktura.Podaci
 
             UzrasnaKategorija Uzrast(string naziv, Disciplina disc, int? min, int? max)
             {
+                var tpl = db.UzrasneKategorijeTemplate.FirstOrDefault(t => t.Naziv == naziv && t.Disciplina == disc);
                 var u = new UzrasnaKategorija
                 {
                     Sezona = sezona,
@@ -28,7 +35,8 @@ namespace Diplomski.Infrastruktura.Podaci
                     Disciplina = disc,
                     GodisteMin = min,
                     GodisteMax = max,
-                    Redosled = uzrasniRedosled++
+                    Redosled = uzrasniRedosled++,
+                    Template = tpl
                 };
                 db.UzrasneKategorije.Add(u);
                 return u;
@@ -225,6 +233,74 @@ namespace Diplomski.Infrastruktura.Podaci
             }
 
             db.SaveChanges();
+        }
+
+        // Idempotent: seeduje trajne sablone uzrasnih kategorija (APS pravila kodirana kroz DozvoljeneKlase).
+        private static void SeedTemplates(ApplicationDbContext db)
+        {
+            var postojeci = db.UzrasneKategorijeTemplate
+                .Select(t => new { t.Naziv, t.Disciplina })
+                .ToHashSet();
+
+            void Tpl(string naziv, Disciplina disc, DozvoljeneKlase dozvoljene, int redosled)
+            {
+                if (postojeci.Contains(new { Naziv = naziv, Disciplina = disc })) return;
+                db.UzrasneKategorijeTemplate.Add(new UzrasnaKategorijaTemplate
+                {
+                    Naziv = naziv,
+                    Disciplina = disc,
+                    DozvoljeneKlase = dozvoljene,
+                    Redosled = redosled
+                });
+            }
+
+            // APS pravila iz newFeatures.txt: Poletarci→CDE, Pioniri→BCDE, Nade→ABCDE, Kadeti+→SVE.
+            var poletarci = DozvoljeneKlase.C | DozvoljeneKlase.D | DozvoljeneKlase.E;
+            var pioniri = DozvoljeneKlase.B | DozvoljeneKlase.C | DozvoljeneKlase.D | DozvoljeneKlase.E;
+            var nade = DozvoljeneKlase.Sve;
+            var stariji = DozvoljeneKlase.Sve;
+
+            // Borbe
+            Tpl("Pioniri 2015", Disciplina.Borbe, pioniri, 0);
+            Tpl("Pioniri 2014", Disciplina.Borbe, pioniri, 1);
+            Tpl("Nade 2013", Disciplina.Borbe, nade, 2);
+            Tpl("Nade 2012", Disciplina.Borbe, nade, 3);
+            Tpl("Kadeti", Disciplina.Borbe, stariji, 4);
+            Tpl("Juniori", Disciplina.Borbe, stariji, 5);
+            Tpl("Mladi seniori", Disciplina.Borbe, stariji, 6);
+            Tpl("Seniori", Disciplina.Borbe, stariji, 7);
+
+            // Kate (dodatno Poletarci)
+            Tpl("Poletarci 2017 i mladji", Disciplina.Kate, poletarci, 10);
+            Tpl("Poletarci 2016", Disciplina.Kate, poletarci, 11);
+            Tpl("Pioniri 2015", Disciplina.Kate, pioniri, 12);
+            Tpl("Pioniri 2014", Disciplina.Kate, pioniri, 13);
+            Tpl("Nade 2013", Disciplina.Kate, nade, 14);
+            Tpl("Nade 2012", Disciplina.Kate, nade, 15);
+            Tpl("Kadeti", Disciplina.Kate, stariji, 16);
+            Tpl("Juniori", Disciplina.Kate, stariji, 17);
+            Tpl("Mladi seniori", Disciplina.Kate, stariji, 18);
+            Tpl("Seniori", Disciplina.Kate, stariji, 19);
+
+            db.SaveChanges();
+        }
+
+        // Backfill: postojeci UzrasneKategorije bez TemplateId povezujemo sa sablonom po Naziv+Disciplina.
+        private static void BackfillTemplateIds(ApplicationDbContext db)
+        {
+            var bezSablona = db.UzrasneKategorije
+                .Where(u => u.TemplateId == null)
+                .ToList();
+            if (bezSablona.Count == 0) return;
+
+            var sabloni = db.UzrasneKategorijeTemplate.ToList();
+            bool ima = false;
+            foreach (var u in bezSablona)
+            {
+                var tpl = sabloni.FirstOrDefault(t => t.Naziv == u.Naziv && t.Disciplina == u.Disciplina);
+                if (tpl != null) { u.TemplateId = tpl.Id; ima = true; }
+            }
+            if (ima) db.SaveChanges();
         }
     }
 }

@@ -129,6 +129,14 @@ export class SezoneAdminComponent implements OnInit {
     });
   }
 
+  popuniIzSablona(): void {
+    if (!this.konfig) return;
+    this.servis.popuniUzrasneIzSablona(this.konfig.sezona.id).subscribe({
+      next: r => { this.toast.show(`Dodato ${r.dodato} kategorija iz šablona.`, 'success'); this.osveziKonfig(); },
+      error: () => this.toast.show('Greška pri popunjavanju iz šablona.', 'error')
+    });
+  }
+
   obrisiUzrasnu(id: number): void {
     this.servis.obrisiUzrasnu(id).subscribe({
       next: () => { this.toast.show('Obrisano.', 'info'); this.osveziKonfig(); },
@@ -168,8 +176,12 @@ export class SezoneAdminComponent implements OnInit {
   jeKlasaIzabrana(k: Klasa): boolean { return this.novaKata.klase.includes(k); }
 
   dodajKata(): void {
-    if (!this.konfig || !this.novaKata.uzrasnaKategorijaId || !this.novaKata.oznaka.trim()) {
-      this.toast.show('Uzrast i oznaka su obavezni.', 'error');
+    if (!this.konfig || !this.novaKata.uzrasnaKategorijaId) {
+      this.toast.show('Uzrast je obavezan.', 'error');
+      return;
+    }
+    if (!this.novaKata.apsolutno && this.novaKata.klase.length === 0) {
+      this.toast.show('Izaberi bar jednu klasu ili označi APS.', 'error');
       return;
     }
     this.servis.dodajKata(this.konfig.sezona.id, { ...this.novaKata, klase: [...this.novaKata.klase] }).subscribe({
@@ -192,6 +204,6 @@ export class SezoneAdminComponent implements OnInit {
     return { uzrasnaKategorijaId: 0, pol: Pol.muski, tipTakmicenja: TipTakmicenja.Prvenstvo, klasa: null as TezinskaKlasa | null, oznaka: '', granicaDo: null as number | null, redosled: 0 };
   }
   private praznaKata() {
-    return { uzrasnaKategorijaId: 0, tipTakmicenja: TipTakmicenja.Prvenstvo, apsolutno: false, ekipno: false, oznaka: '', klase: [] as Klasa[], redosled: 0 };
+    return { uzrasnaKategorijaId: 0, tipTakmicenja: TipTakmicenja.Prvenstvo, apsolutno: false, ekipno: false, klase: [] as Klasa[], redosled: 0 };
   }
 }

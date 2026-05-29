@@ -17,6 +17,7 @@
       <p class="turnir-location">{{ turnir.grad }}, {{ turnir.drzava }}</p>
       <div class="header-badges">
         <span class="days-badge">{{ daniDoTurnira() }} dana do turnira</span>
+        <app-countdown *ngIf="turnir.datumZavrsetkaPrijave" [ciljniDatum]="turnir.datumZavrsetkaPrijave"></app-countdown>
         <span *ngIf="turnir.status === StatusTurnira.UToku" class="status-badge utoku-badge">U toku</span>
         <span *ngIf="turnir.status === StatusTurnira.Zavrsen" class="status-badge zavrsen-badge">Završen</span>
         <span class="stat-badge" *ngIf="ucesnici?.ukupnoTakmicara > 0">
@@ -109,30 +110,43 @@
 
       <div class="enroll-form" *ngIf="mojeTakmicari.length > 0; else noTakmicari">
         <div class="enroll-field">
-          <label>Odaberi takmičara</label>
-          <select [ngModel]="izabranTakmicarId" (ngModelChange)="priPromeniTakmicara($event)">
-            <option [ngValue]="null" disabled>— Odaberi —</option>
-            <option *ngFor="let t of mojeTakmicari" [ngValue]="t.id"
-              [disabled]="takmicarPotpunoPrijavljen(t.id)">
-              {{ t.ime }} {{ t.prezime }} ({{ t.tezina | number:'1.0-2' }} kg)
-              {{ takmicarPotpunoPrijavljen(t.id) ? ' — prijavljen u sve kategorije' : '' }}
-            </option>
-          </select>
+          <label>Pretraži takmičara (po imenu/prezimenu)</label>
+          <input type="text" [(ngModel)]="pretragaTakmicara" (ngModelChange)="izabranTakmicarId = null"
+                 placeholder="Počni da kucaš ime ili prezime..." class="search-input" />
+          <ul class="search-results" *ngIf="pretragaTakmicara && !izabranTakmicarId">
+            <li *ngFor="let t of filtriraniTakmicari()"
+                [class.disabled-row]="takmicarPotpunoPrijavljen(t.id)"
+                (click)="!takmicarPotpunoPrijavljen(t.id) && priPromeniTakmicara(t.id)">
+              {{ t.ime }} {{ t.prezime }}{{ t.tezina != null ? ' (' + (t.tezina | number:'1.0-2') + ' kg)' : '' }}
+              <span *ngIf="takmicarPotpunoPrijavljen(t.id)" class="hint">— prijavljen u sve</span>
+            </li>
+            <li *ngIf="filtriraniTakmicari().length === 0" class="empty-row">Nema rezultata.</li>
+          </ul>
+          <div *ngIf="izabranTakmicarId" class="selected-takmicar">
+            Izabran: <strong>{{ imeIzabranog() }}</strong>
+            <button class="link-danger" (click)="otkaziIzbor()">×</button>
+          </div>
         </div>
         <div class="enroll-field" *ngIf="izabranTakmicarId">
-          <label>Kategorije prijave</label>
-          <div class="kategorije-checkboxes">
-            <div *ngFor="let kat of sveKategorije" class="kategorija-checkbox">
+          <label>Eligibilne kategorije <span class="hint">(SKS pravila)</span></label>
+          <div *ngIf="ucitavanjeEligibilnih" class="hint">Učitavanje...</div>
+          <div *ngIf="!ucitavanjeEligibilnih && eligibilneKategorije.length === 0" class="empty-row">
+            Takmičar ne zadovoljava uslove ni za jednu kategoriju.
+          </div>
+          <div class="kategorije-checkboxes" *ngIf="!ucitavanjeEligibilnih && eligibilneKategorije.length > 0">
+            <div *ngFor="let kat of sveKategorije" class="kategorija-checkbox"
+                 [class.ineligible]="!jeEligibilna(kat.vrednost)">
               <input
                 type="checkbox"
                 [id]="'kat-' + kat.vrednost"
                 [checked]="jeKategorijaPrijavljena(kat.vrednost) || jeKategorijaIzabrana(kat.vrednost)"
-                [disabled]="jeKategorijaPrijavljena(kat.vrednost)"
+                [disabled]="jeKategorijaPrijavljena(kat.vrednost) || !jeEligibilna(kat.vrednost)"
                 (change)="!jeKategorijaPrijavljena(kat.vrednost) && preklopiKategoriju(kat.vrednost)"
               >
               <label [for]="'kat-' + kat.vrednost" [class.already-enrolled]="jeKategorijaPrijavljena(kat.vrednost)">
                 {{ kat.oznaka }}
-                <span *ngIf="jeKategorijaPrijavljena(kat.vrednost)" class="enrolled-badge">✓ prijavljen</span>
+                <span *ngIf="jeKategorijaPrijavljena(kat.vrednost)" class="enrolled-badge">prijavljen</span>
+                <span *ngIf="!jeEligibilna(kat.vrednost)" class="hint">— neeligibilna</span>
               </label>
             </div>
           </div>
@@ -153,6 +167,9 @@
           <div *ngFor="let p of prijave" class="prijava-item">
             <span class="prijava-id">{{ p.ime }} {{ p.prezime }}</span>
             <span class="prijava-tip">{{ oznakaTipaPrijave(p.tipPrijave) }}</span>
+            <button *ngIf="mojaPrijava(p)" class="link-danger prijava-del"
+                    (click)="obrisiPrijavu(p.id)"
+                    title="Ukloni ovu prijavu (ispravka)">×</button>
           </div>
         </div>
       </div>

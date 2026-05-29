@@ -28,10 +28,13 @@ namespace Diplomski.Aplikacija.Validacija
                 .LessThanOrEqualTo(DateTime.Today.AddYears(-5)).WithMessage("Takmičar mora imati najmanje 5 godina.")
                 .GreaterThanOrEqualTo(DateTime.Today.AddYears(-80)).WithMessage("Unesite ispravan datum rođenja.");
 
-            RuleFor(t => t.Tezina)
-                .GreaterThanOrEqualTo(20).WithMessage("Težina mora biti najmanje 20 kg.")
-                .LessThanOrEqualTo(200).WithMessage("Težina ne može biti veća od 200 kg.")
-                .Must(t => t == Math.Round(t, 2)).WithMessage("Težina sme imati najviše 2 decimale.");
+            When(t => t.Tezina.HasValue, () =>
+            {
+                RuleFor(t => t.Tezina!.Value)
+                    .GreaterThanOrEqualTo(20).WithMessage("Težina mora biti najmanje 20 kg.")
+                    .LessThanOrEqualTo(200).WithMessage("Težina ne može biti veća od 200 kg.")
+                    .Must(t => t == Math.Round(t, 2)).WithMessage("Težina sme imati najviše 2 decimale.");
+            });
         }
     }
 }

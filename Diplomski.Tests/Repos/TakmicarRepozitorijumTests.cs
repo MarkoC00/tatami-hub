@@ -19,7 +19,7 @@ namespace Diplomski.Tests.Repos
         {
             var db = CreateInMemoryDb();
             var repo = new TakmicarRepozitorijum(db);
-            var klub = new Klub { Naziv = "K", Grad = "G", Drzava = "D", Adresa = "A", PostanskiBroj = 11000, BrojTelefona = "123" };
+            var klub = new Klub { Naziv = "K", Grad = "G", Drzava = "D", Adresa = "A", PostanskiBroj = 11000, BrojTelefona = "123", Email = "k@t.rs" };
             db.Klubovi.Add(klub);
             await db.SaveChangesAsync();
 

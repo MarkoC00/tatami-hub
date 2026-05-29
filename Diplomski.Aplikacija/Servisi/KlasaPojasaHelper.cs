@@ -19,6 +19,26 @@ namespace Diplomski.Aplikacija.Servisi
             _ => Klasa.E
         };
 
+        // Borbe (kumite) klasifikacija po pojasu prati isti SKS mapping kao kata.
+        // Belt→Class (newFeatures.txt): zuti→E, narandzasti→D, zeleni→C, plavi→B, braon+crni→A.
+        public static Klasa KumiteKlasa(Pojas pojas) => KataKlasa(pojas);
+
+        // Provera APS pravila: da li je belt-derivisana klasa takmicara u dozvoljenim klasama uzrasta.
+        public static bool PojasDozvoljenZaUzrast(Pojas pojas, DozvoljeneKlase dozvoljene)
+        {
+            var klasa = KataKlasa(pojas);
+            var flag = klasa switch
+            {
+                Klasa.A => DozvoljeneKlase.A,
+                Klasa.B => DozvoljeneKlase.B,
+                Klasa.C => DozvoljeneKlase.C,
+                Klasa.D => DozvoljeneKlase.D,
+                Klasa.E => DozvoljeneKlase.E,
+                _ => DozvoljeneKlase.Nista
+            };
+            return (dozvoljene & flag) == flag;
+        }
+
         // Kadeti: A klasa = napredni (plavi, braon, crni), B klasa = pocetni (beli, zuti, narandzasti, zeleni).
         public static TezinskaKlasa TezinskaKlasaPojasa(Pojas pojas) => pojas switch
         {

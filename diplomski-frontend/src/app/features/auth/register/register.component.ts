@@ -25,11 +25,14 @@ export class RegisterComponent {
       drzava: ['', [Validators.required]],
       adresa: ['', [Validators.required]],
       postanskiBroj: ['', [Validators.required, Validators.pattern(/^\d+$/)]],
-      brojTelefona: ['', [Validators.required]],
-      email: ['', [Validators.email]],
+      brojTelefona: ['', [Validators.required, Validators.pattern(/^(\+381|0)\d{8,9}$/)]],
+      email: ['', [Validators.required, Validators.email]],
       trener: ['']
     });
   }
+
+  prikaziLozinku = false;
+  preklopiLozinku(): void { this.prikaziLozinku = !this.prikaziLozinku; }
 
   registrujSe(): void {
     if (this.forma.invalid) {
@@ -61,5 +64,10 @@ export class RegisterComponent {
   jeNeispravno(ime: string): boolean {
     const ctrl = this.polje(ime);
     return !!(ctrl?.invalid && ctrl?.touched);
+  }
+
+  imaGresku(ime: string, tip: string): boolean {
+    const ctrl = this.polje(ime);
+    return !!(ctrl?.touched && ctrl?.hasError(tip));
   }
 }

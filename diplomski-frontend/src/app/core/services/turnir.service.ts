@@ -102,6 +102,14 @@ export class TurnirService {
     );
   }
 
+  uzmiEligibilneKategorije(turnirId: number, takmicarId: number): Observable<TipPrijave[]> {
+    return this.apiService.get<TipPrijave[]>(`/turniri/${turnirId}/eligibilne-kategorije?takmicarId=${takmicarId}`);
+  }
+
+  obrisiPrijavu(prijavaId: number): Observable<any> {
+    return this.apiService.delete<any>(`/prijave/${prijavaId}`);
+  }
+
   uzmiZreb(turnirId: number): Observable<RezultatiZreba> {
     return this.apiService.get<RezultatiZreba>(`/turniri/${turnirId}/draw`);
   }

@@ -36,7 +36,7 @@ namespace Diplomski.Tests.Integration
                 // Seed minimal data
                 if (!db.Klubovi.Any())
                 {
-                    db.Klubovi.Add(new Klub { Naziv = "TestKlub", Grad = "TestGrad", Drzava = "TestDrzava", Adresa = "TestAdresa", PostanskiBroj = 11000, BrojTelefona = "123" });
+                    db.Klubovi.Add(new Klub { Naziv = "TestKlub", Grad = "TestGrad", Drzava = "TestDrzava", Adresa = "TestAdresa", PostanskiBroj = 11000, BrojTelefona = "123", Email = "test@k.rs" });
                     db.SaveChanges();
                 }
             });

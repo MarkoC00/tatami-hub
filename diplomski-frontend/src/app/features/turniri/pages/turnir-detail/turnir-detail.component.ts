@@ -6,6 +6,7 @@ import { CardComponent } from '../../../../shared/components/card/card.component
 import { LoadingComponent } from '../../../../shared/components/loading/loading.component';
 import { AlertComponent } from '../../../../shared/components/alert/alert.component';
 import { BracketComponent } from '../../components/bracket/bracket.component';
+import { CountdownComponent } from '../../../../shared/components/countdown/countdown.component';
 import { TurnirService } from '../../../../core/services/turnir.service';
 import { TakmicarService } from '../../../../core/services/takmicar.service';
 import { AuthService } from '../../../../core/services/auth.service';
@@ -25,7 +26,8 @@ import { Takmicar } from '../../../../core/models/takmicar.model';
     CardComponent,
     LoadingComponent,
     AlertComponent,
-    BracketComponent
+    BracketComponent,
+    CountdownComponent
   ],
   templateUrl: './turnir-detail.component.html',
   styleUrl: './turnir-detail.component.css'
@@ -53,6 +55,9 @@ export class TurnirDetailComponent implements OnInit {
   izabraneKategorije: TipPrijave[] = [];
   prijavljivanje = false;
   greskaPrijave = '';
+  pretragaTakmicara = '';
+  eligibilneKategorije: TipPrijave[] = [];
+  ucitavanjeEligibilnih = false;
 
   sveKategorije = [
     { vrednost: TipPrijave.PojedinacneKate, oznaka: 'Pojedinačne Kate' },
@@ -125,6 +130,55 @@ export class TurnirDetailComponent implements OnInit {
     this.izabranTakmicarId = id;
     this.izabraneKategorije = [];
     this.greskaPrijave = '';
+    this.pretragaTakmicara = '';
+    this.eligibilneKategorije = [];
+    if (!this.turnir) return;
+    this.ucitavanjeEligibilnih = true;
+    this.turnirService.uzmiEligibilneKategorije(this.turnir.id, id).subscribe({
+      next: lista => { this.eligibilneKategorije = lista; this.ucitavanjeEligibilnih = false; },
+      error: () => { this.ucitavanjeEligibilnih = false; }
+    });
+  }
+
+  filtriraniTakmicari(): Takmicar[] {
+    const q = this.pretragaTakmicara.trim().toLowerCase();
+    if (!q) return this.mojeTakmicari.slice(0, 10);
+    return this.mojeTakmicari.filter(t =>
+      (t.ime + ' ' + t.prezime).toLowerCase().includes(q) ||
+      t.prezime.toLowerCase().includes(q)
+    ).slice(0, 20);
+  }
+
+  imeIzabranog(): string {
+    const t = this.mojeTakmicari.find(x => x.id === this.izabranTakmicarId);
+    return t ? `${t.ime} ${t.prezime}` : '';
+  }
+
+  otkaziIzbor(): void {
+    this.izabranTakmicarId = null;
+    this.eligibilneKategorije = [];
+    this.izabraneKategorije = [];
+  }
+
+  jeEligibilna(tip: TipPrijave): boolean {
+    return this.eligibilneKategorije.includes(tip);
+  }
+
+  mojaPrijava(p: any): boolean {
+    const klubId = this.auth.klubId();
+    const takmicar = this.mojeTakmicari.find(t => t.id === p.takmicarId);
+    return !!(takmicar && klubId && takmicar.klubId === klubId) || this.auth.jeAdmin();
+  }
+
+  obrisiPrijavu(prijavaId: number): void {
+    if (!confirm('Ukloniti prijavu? Možeš se ponovo prijaviti za ispravan tip.')) return;
+    this.turnirService.obrisiPrijavu(prijavaId).subscribe({
+      next: () => {
+        this.toast.show('Prijava uklonjena.', 'info');
+        if (this.turnir) this.ucitajPrijave(this.turnir.id);
+      },
+      error: () => this.toast.show('Greška pri uklanjanju prijave.', 'error')
+    });
   }
 
   jeKategorijaPrijavljena(tipPrijave: TipPrijave): boolean {

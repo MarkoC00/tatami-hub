@@ -27,7 +27,7 @@ namespace Diplomski.Infrastruktura.Repos
         public async Task<Sezona?> DajSaKonfiguracijomAsync(int id)
         {
             return await _baza.Sezone
-                .Include(s => s.UzrasneKategorije)
+                .Include(s => s.UzrasneKategorije!).ThenInclude(u => u.Template)
                 .Include(s => s.TezinskeKategorije)
                 .Include(s => s.KataKategorije!).ThenInclude(k => k.Klase)
                 .AsSplitQuery()

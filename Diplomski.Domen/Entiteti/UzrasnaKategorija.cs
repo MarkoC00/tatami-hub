@@ -17,5 +17,9 @@ namespace Diplomski.Domen.Entiteti
         public int? GodisteMax { get; set; }
 
         public int Redosled { get; set; }
+
+        // Veza ka trajnom sablonu. null = legacy red koji jos nije pripojen sablonu.
+        public int? TemplateId { get; set; }
+        public UzrasnaKategorijaTemplate? Template { get; set; }
     }
 }

@@ -59,14 +59,14 @@
   <div class="form-row">
     <div class="form-group">
       <label>Početak prijava *</label>
-      <input formControlName="datumPocetkaPrijave" type="date" dir="ltr" [class.invalid]="jeNeispravno('datumPocetkaPrijave')">
+      <input formControlName="datumPocetkaPrijave" type="datetime-local" dir="ltr" [class.invalid]="jeNeispravno('datumPocetkaPrijave')">
       <span class="field-error" *ngIf="imaGresku('datumPocetkaPrijave', 'required')">Obavezno.</span>
       <span class="field-error" *ngIf="imaGresku('datumPocetkaPrijave', 'pocetakPreKraja')">Početak prijava mora biti pre kraja prijava.</span>
       <span class="field-error" *ngIf="imaGresku('datumPocetkaPrijave', 'pocetakPreTurnira')">Početak prijava mora biti pre datuma održavanja.</span>
     </div>
     <div class="form-group">
       <label>Kraj prijava *</label>
-      <input formControlName="datumZavrsetkaPrijave" type="date" dir="ltr" [class.invalid]="jeNeispravno('datumZavrsetkaPrijave')">
+      <input formControlName="datumZavrsetkaPrijave" type="datetime-local" dir="ltr" [class.invalid]="jeNeispravno('datumZavrsetkaPrijave')">
       <span class="field-error" *ngIf="imaGresku('datumZavrsetkaPrijave', 'required')">Obavezno.</span>
       <span class="field-error" *ngIf="imaGresku('datumZavrsetkaPrijave', 'krajPrijavePreTurnira')">Kraj prijava mora biti pre datuma održavanja.</span>
     </div>

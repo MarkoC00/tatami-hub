@@ -3,7 +3,7 @@ import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
 export class SrpskiValidatori {
   private static readonly VELIKO_SLOVO = /^[A-ZŠĐČĆŽ]/;
   private static readonly SAMO_SLOVA = /^[A-Za-zŠĐČĆŽšđčćž\s\-]+$/;
-  private static readonly TELEFON = /^[+0][0-9\s\-\/\(\)]{5,}$/;
+  private static readonly TELEFON = /^(\+381|0)\d{8,9}$/;
 
   static pocetnoVelikoSlovo(): ValidatorFn {
     return (control: AbstractControl): ValidationErrors | null => {

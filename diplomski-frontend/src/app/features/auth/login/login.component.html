@@ -32,6 +32,7 @@
         @if (forma.get('lozinka')?.invalid && forma.get('lozinka')?.touched) {
           <span class="field-error">Lozinka je obavezna.</span>
         }
+        <a class="forgot-link" (click)="zaboravljenaLozinka($event)" href="#">Zaboravljena lozinka?</a>
       </div>
 
       @if (greska) {

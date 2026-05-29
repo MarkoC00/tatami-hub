@@ -170,7 +170,7 @@
           <div class="item-card-body">
             <span class="item-meta">{{ t.datumRodjenja | date:'dd/MM/yyyy' }}</span>
             <span class="item-meta">{{ t.pol === 'muski' ? 'Muški' : 'Ženski' }}</span>
-            <span class="item-meta">{{ t.tezina | number:'1.0-2' }} kg</span>
+            <span class="item-meta">{{ t.tezina != null ? (t.tezina | number:'1.0-2') + ' kg' : '—' }}</span>
           </div>
           <div class="item-card-actions">
             <button class="btn btn-secondary btn-sm" (click)="urediTakmicara(t)">Izmeni</button>

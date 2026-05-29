@@ -23,6 +23,11 @@ export class LoginComponent {
     });
   }
 
+  zaboravljenaLozinka(event: Event): void {
+    event.preventDefault();
+    alert('Funkcionalnost resetovanja lozinke uskoro stiže. Kontaktirajte administratora.');
+  }
+
   prijavaSe(): void {
     if (this.forma.invalid) return;
     this.ucitava = true;

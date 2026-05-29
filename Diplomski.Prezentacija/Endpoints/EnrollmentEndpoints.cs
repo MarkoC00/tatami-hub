@@ -2,6 +2,8 @@ using System.Security.Claims;
 using Diplomski.Aplikacija.DTOs;
 using Diplomski.Aplikacija.Interfejsi;
 using Diplomski.Domen.Entiteti;
+using Diplomski.Infrastruktura.Podaci;
+using Diplomski.Prezentacija.Extensions;
 
 namespace Diplomski.Prezentacija.Endpoints
 {
@@ -10,11 +12,30 @@ namespace Diplomski.Prezentacija.Endpoints
         public static void MapPrijaveEndpoints(this WebApplication app)
         {
             app.MapGet("/turniri/{turnirId:int}/prijave", async (int turnirId,
-                ITurnirTakmicarRepozitorijum prijavaRepozitorijum) =>
+                ClaimsPrincipal korisnik,
+                ITurnirTakmicarRepozitorijum prijavaRepozitorijum,
+                ApplicationDbContext db) =>
             {
                 var prijave = await prijavaRepozitorijum.DajSveAsync();
-                var result = prijave
-                    .Where(pt => pt.TurnirId == turnirId)
+                var skup = prijave.Where(pt => pt.TurnirId == turnirId);
+
+                // Privatnost: Klub vidi samo svoje prijave; ostali (nijedan login) ništa imena ne dobijaju.
+                // Admin i dodeljeni organizator vide sve.
+                var moze = await korisnik.MozeVidetiPrivatnePrijaveAsync(turnirId, db);
+                if (!moze)
+                {
+                    if (korisnik.JeKlub())
+                    {
+                        var klubId = korisnik.KlubId();
+                        skup = skup.Where(pt => pt.Takmicar != null && pt.Takmicar.KlubId == klubId);
+                    }
+                    else
+                    {
+                        skup = skup.Where(_ => false);
+                    }
+                }
+
+                var result = skup
                     .Select(pt => new
                     {
                         id = pt.Id,
@@ -25,13 +46,29 @@ namespace Diplomski.Prezentacija.Endpoints
                         prezime = pt.Takmicar?.Prezime ?? ""
                     });
                 return Results.Ok(result);
-            });
+            }).RequireAuthorization();
 
             app.MapGet("/turniri/{turnirId:int}/ucesnici", async (int turnirId,
-                ITurnirTakmicarRepozitorijum prijavaRepozitorijum) =>
+                ClaimsPrincipal korisnik,
+                ITurnirTakmicarRepozitorijum prijavaRepozitorijum,
+                ApplicationDbContext db) =>
             {
                 var svePrijave = await prijavaRepozitorijum.DajSveAsync();
                 var prijaveZaTurnir = svePrijave.Where(pt => pt.TurnirId == turnirId).ToList();
+
+                var ukupnoTakmicara = prijaveZaTurnir.Select(p => p.TakmicarId).Distinct().Count();
+                var ukupnoKlubova = prijaveZaTurnir
+                    .Where(pt => pt.Takmicar != null)
+                    .Select(pt => pt.Takmicar!.KlubId)
+                    .Distinct()
+                    .Count();
+
+                var moze = await korisnik.MozeVidetiPrivatnePrijaveAsync(turnirId, db);
+                if (!moze)
+                {
+                    // Klubu i javnosti vraćamo samo agregat — bez naziva ostalih klubova.
+                    return Results.Ok(new { ukupnoTakmicara, ukupnoKlubova, klubovi = Array.Empty<object>() });
+                }
 
                 var klubovi = prijaveZaTurnir
                     .Where(pt => pt.Takmicar?.Klub != null)
@@ -45,12 +82,7 @@ namespace Diplomski.Prezentacija.Endpoints
                     .OrderByDescending(k => k.brojTakmicara)
                     .ToList();
 
-                return Results.Ok(new
-                {
-                    ukupnoTakmicara = prijaveZaTurnir.Select(p => p.TakmicarId).Distinct().Count(),
-                    ukupnoKlubova = klubovi.Count,
-                    klubovi
-                });
+                return Results.Ok(new { ukupnoTakmicara, ukupnoKlubova, klubovi });
             });
 
             app.MapPost("/turniri/{turnirId:int}/prijava", async (int turnirId, TurnirPrijavaDto prijava,
@@ -104,6 +136,38 @@ namespace Diplomski.Prezentacija.Endpoints
 
                 await prijavaRepozitorijum.SnimiPromeneAsync();
                 return Results.Ok(new { prijavljenoKategorija = noviTipovi.Count });
+            }).RequireAuthorization();
+
+            // Eligibilne kategorije: SKS pravila (uzrast, APS pojas, pol, tezinska) → lista TipPrijave.
+            app.MapGet("/turniri/{turnirId:int}/eligibilne-kategorije", async (int turnirId, int takmicarId,
+                ITurnirServisZrebanja zrebServis) =>
+            {
+                var lista = await zrebServis.EligibilneKategorijeAsync(turnirId, takmicarId);
+                return Results.Ok(lista);
+            }).RequireAuthorization();
+
+            // Brisanje prijave: vlasnik kluba ili admin. Omogucava ispravku pogresno cekirane
+            // kategorije (npr. takmicar je oznacen za kumite ali ne ucestvuje u kumite).
+            app.MapDelete("/prijave/{id:int}", async (int id,
+                ClaimsPrincipal korisnik,
+                ITurnirTakmicarRepozitorijum prijavaRepo,
+                ITakmicarRepozitorijum takmicarRepo) =>
+            {
+                var prijava = await prijavaRepo.DajPoIdAsync(id);
+                if (prijava == null) return Results.NotFound();
+
+                if (!korisnik.IsInRole("Admin"))
+                {
+                    var takmicar = await takmicarRepo.DajPoIdAsync(prijava.TakmicarId);
+                    if (takmicar == null) return Results.NotFound();
+                    var v = korisnik.FindFirst("KlubId")?.Value;
+                    var klubId = int.TryParse(v, out var k) ? k : (int?)null;
+                    if (klubId == null || takmicar.KlubId != klubId) return Results.Forbid();
+                }
+
+                await prijavaRepo.ObrisiAsync(id);
+                await prijavaRepo.SnimiPromeneAsync();
+                return Results.NoContent();
             }).RequireAuthorization();
         }
     }

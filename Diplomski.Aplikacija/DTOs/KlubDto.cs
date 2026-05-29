@@ -9,7 +9,7 @@ namespace Diplomski.Aplikacija.DTOs
         public string Drzava { get; set; } = null!;
         public string Adresa { get; set; } = null!;
         public int PostanskiBroj { get; set; }
-        public string? Email { get; set; }
+        public string Email { get; set; } = null!;
         public string BrojTelefona { get; set; } = null!;
         public string? Trener { get; set; }
     }

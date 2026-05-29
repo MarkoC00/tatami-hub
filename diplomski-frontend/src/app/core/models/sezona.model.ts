@@ -22,6 +22,25 @@ export enum TezinskaKlasa {
   B = 'B'
 }
 
+// Bitmaska — koristi pojedinacne flag-ove ili Sve.
+export enum DozvoljeneKlase {
+  Nista = 0,
+  A = 1,
+  B = 2,
+  C = 4,
+  D = 8,
+  E = 16,
+  Sve = 31
+}
+
+export interface IUzrasnaKategorijaTemplate {
+  id: number;
+  naziv: string;
+  disciplina: Disciplina;
+  redosled: number;
+  dozvoljeneKlase: DozvoljeneKlase;
+}
+
 export enum Pol {
   muski = 'muski',
   zenski = 'zenski'
@@ -41,6 +60,8 @@ export interface IUzrasnaKategorija {
   godisteMin?: number | null;
   godisteMax?: number | null;
   redosled: number;
+  templateId?: number | null;
+  dozvoljeneKlase?: DozvoljeneKlase;
 }
 
 export interface ITezinskaKategorija {

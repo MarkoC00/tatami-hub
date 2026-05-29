@@ -86,6 +86,12 @@ namespace Diplomski.Aplikacija.Servisi
 
             const string neraspodeljeni = "Neraspoređeni";
 
+            // Pravila grupisanja kategorija (SKS):
+            //   Kata  → uzrasna kategorija + klasa pojasa (preko KataKategorija.Klase, APS spaja klase)
+            //   Borbe → uzrasna kategorija + tezinska kategorija (po polu, cadeti dodatno po klasi A/B)
+            // Klubska separacija: nakon grupisanja, raspored unutar kategorije se vrsi round-robin
+            // po klubu (RasporediSaSeparacijomKlubova) tako da takmicari istog kluba budu maksimalno
+            // razmaknuti — sprecava susrete iz istog kluba u prvom kolu dok god ima drugih protivnika.
             foreach (var u in ucesnici)
             {
                 var takmicar = u.Takmicar;
@@ -116,7 +122,7 @@ namespace Diplomski.Aplikacija.Servisi
 
             foreach (var par in rezultat)
             {
-                var izmesano = par.Value.OrderBy(_ => rng.Next()).ToList();
+                var izmesano = RasporediSaSeparacijomKlubova(par.Value, rng);
                 var kategorija = new ZrebKategorija { Naziv = par.Key, Prijave = new List<PrijavaZrebanja>() };
                 var dtoPrijave = new List<ZrebDto>();
                 int pozicija = 1;
@@ -476,6 +482,48 @@ namespace Diplomski.Aplikacija.Servisi
             };
         }
 
+        // Vraca listu TipPrijave za koje takmicar zadovoljava SKS uslove (uzrast, APS pojas, pol, tezinska).
+        // Koristi se iz UI da admin/klub vidi za koje kategorije moze cekirati prijavu.
+        public async Task<List<TipPrijave>> EligibilneKategorijeAsync(int turnirId, int takmicarId)
+        {
+            var turnir = await _turnirRepozitorijum.DajPoIdAsync(turnirId);
+            if (turnir == null) return new List<TipPrijave>();
+
+            Sezona? sezona;
+            if (turnir.SezonaId != null)
+                sezona = await _sezonaRepozitorijum.DajSaKonfiguracijomAsync(turnir.SezonaId.Value);
+            else
+            {
+                var aktivna = await _sezonaRepozitorijum.DajAktivnuAsync();
+                sezona = aktivna == null ? null : await _sezonaRepozitorijum.DajSaKonfiguracijomAsync(aktivna.Id);
+            }
+            if (sezona == null) return new List<TipPrijave>();
+
+            var takmicar = await _takmicarRepozitorijum.DajPoIdAsync(takmicarId);
+            if (takmicar == null) return new List<TipPrijave>();
+
+            var tip = turnir.TipTakmicenja;
+            var uzrasne = sezona.UzrasneKategorije?.ToList() ?? new List<UzrasnaKategorija>();
+            var tezinske = (sezona.TezinskeKategorije?.Where(t => t.TipTakmicenja == tip) ?? Enumerable.Empty<TezinskaKategorija>()).ToList();
+            var kataKategorije = (sezona.KataKategorije?.Where(k => k.TipTakmicenja == tip) ?? Enumerable.Empty<KataKategorija>()).ToList();
+            var godiste = takmicar.DatumRodjenja.Year;
+
+            var rezultat = new List<TipPrijave>();
+            var uzrastBorbe = NadjiUzrast(uzrasne, Disciplina.Borbe, godiste);
+            var uzrastKate = NadjiUzrast(uzrasne, Disciplina.Kate, godiste);
+
+            if (uzrastKate != null && NazivKataPojedinacno(kataKategorije, uzrastKate, takmicar) != null)
+                rezultat.Add(TipPrijave.PojedinacneKate);
+            if (uzrastBorbe != null && NazivBorbePojedinacno(tezinske, uzrastBorbe, takmicar) != null)
+                rezultat.Add(TipPrijave.PojedinacneBorbe);
+            if (uzrastKate != null && NazivKataEkipno(kataKategorije, uzrastKate) != null)
+                rezultat.Add(TipPrijave.EkipnoKate);
+            if (uzrastBorbe != null)
+                rezultat.Add(TipPrijave.EkipnoBorbe);
+
+            return rezultat;
+        }
+
         // ── SKS category name helpers (unchanged) ────────────────────────────────
 
         private static UzrasnaKategorija? NadjiUzrast(IEnumerable<UzrasnaKategorija> uzrasne, Disciplina disciplina, int godiste)
@@ -492,6 +540,11 @@ namespace Diplomski.Aplikacija.Servisi
 
         private static string? NazivKataPojedinacno(List<KataKategorija> kataKategorije, UzrasnaKategorija uzrast, Takmicar takmicar)
         {
+            // APS pravilo na kategorijskom nivou.
+            var dozvoljene = uzrast.Template?.DozvoljeneKlase ?? DozvoljeneKlase.Sve;
+            if (!KlasaPojasaHelper.PojasDozvoljenZaUzrast(takmicar.Pojas, dozvoljene))
+                return null;
+
             var klasa = KlasaPojasaHelper.KataKlasa(takmicar.Pojas);
             var kat = kataKategorije
                 .Where(k => k.UzrasnaKategorijaId == uzrast.Id && !k.Ekipno && !k.Apsolutno
@@ -507,8 +560,39 @@ namespace Diplomski.Aplikacija.Servisi
             return kat == null ? null : $"Ekipno kate • {uzrast.Naziv}";
         }
 
+        // Raspored sa separacijom klubova: round-robin po klubovima tako da takmicari
+        // iz istog kluba budu maksimalno razmaknuti u zrebu (sprecava susrete u 1. kolu
+        // dok god ima dovoljno protivnika iz drugih klubova). Kapacitet kategorije sa
+        // svim takmicarima iz istog kluba prolazi netaknut (ne moze se izbeci).
+        private static List<Takmicar> RasporediSaSeparacijomKlubova(IEnumerable<Takmicar> takmicari, Random rng)
+        {
+            // Random unutar svake klub-grupe pa round-robin po grupama, najvecu prvo (smanjuje
+            // verovatnocu da se ostanu vise takmicara istog kluba u tail-u).
+            var grupe = takmicari
+                .GroupBy(t => t.KlubId)
+                .Select(g => new Queue<Takmicar>(g.OrderBy(_ => rng.Next())))
+                .OrderByDescending(q => q.Count)
+                .ToList();
+
+            var rezultat = new List<Takmicar>();
+            while (grupe.Any(q => q.Count > 0))
+            {
+                foreach (var grupa in grupe)
+                {
+                    if (grupa.Count > 0) rezultat.Add(grupa.Dequeue());
+                }
+            }
+            return rezultat;
+        }
+
         private static string? NazivBorbePojedinacno(List<TezinskaKategorija> tezinske, UzrasnaKategorija uzrast, Takmicar takmicar)
         {
+            // APS pravilo: belt-derivisana klasa takmicara mora biti u dozvoljenim klasama uzrasta.
+            // Ako sablon nije dodeljen (legacy), default Sve — propusta sve klase.
+            var dozvoljene = uzrast.Template?.DozvoljeneKlase ?? DozvoljeneKlase.Sve;
+            if (!KlasaPojasaHelper.PojasDozvoljenZaUzrast(takmicar.Pojas, dozvoljene))
+                return null;
+
             var klasaPojasa = KlasaPojasaHelper.TezinskaKlasaPojasa(takmicar.Pojas);
             var kandidati = tezinske
                 .Where(t => t.UzrasnaKategorijaId == uzrast.Id && t.Pol == takmicar.Pol

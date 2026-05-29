@@ -59,12 +59,12 @@ export class TurnirFormComponent implements OnInit {
         SrpskiValidatori.datumUBuducnosti()
       ]],
       duzinaTrajanja: [t?.duzinaTrajanja ?? 1, [Validators.required, Validators.min(1)]],
-      datumPocetkaPrijave: [t ? this.formatDatum(t.datumPocetkaPrijave) : '', [
+      datumPocetkaPrijave: [t ? this.formatDatumVreme(t.datumPocetkaPrijave) : '', [
         Validators.required,
         SrpskiValidatori.pocetakPreKraja('datumZavrsetkaPrijave'),
         SrpskiValidatori.pocetakPreTurnira('datumOdrzavanja')
       ]],
-      datumZavrsetkaPrijave: [t ? this.formatDatum(t.datumZavrsetkaPrijave) : '', [
+      datumZavrsetkaPrijave: [t ? this.formatDatumVreme(t.datumZavrsetkaPrijave) : '', [
         Validators.required,
         SrpskiValidatori.krajPrijavePreTurnira('datumOdrzavanja')
       ]],
@@ -112,6 +112,13 @@ export class TurnirFormComponent implements OnInit {
   private formatDatum(d: string | Date): string {
     if (!d) return '';
     return new Date(d).toISOString().split('T')[0];
+  }
+
+  private formatDatumVreme(d: string | Date): string {
+    if (!d) return '';
+    const dt = new Date(d);
+    const pad = (n: number) => n.toString().padStart(2, '0');
+    return `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}T${pad(dt.getHours())}:${pad(dt.getMinutes())}`;
   }
 
   jeNeispravno(polje: string): boolean {

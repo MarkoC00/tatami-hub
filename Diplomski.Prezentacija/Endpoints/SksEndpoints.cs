@@ -1,6 +1,8 @@
 using Diplomski.Aplikacija.DTOs;
 using Diplomski.Aplikacija.Interfejsi;
 using Diplomski.Domen.Entiteti;
+using Diplomski.Infrastruktura.Podaci;
+using Microsoft.EntityFrameworkCore;
 
 namespace Diplomski.Prezentacija.Endpoints
 {
@@ -55,6 +57,52 @@ namespace Diplomski.Prezentacija.Endpoints
                 return Results.NoContent();
             });
 
+            // ===== Trajni sabloni uzrasnih kategorija =====
+            app.MapGet("/uzrasne-templates", async (ApplicationDbContext db) =>
+            {
+                var sve = await db.UzrasneKategorijeTemplate
+                    .OrderBy(t => t.Redosled)
+                    .Select(t => new UzrasnaKategorijaTemplateDto
+                    {
+                        Id = t.Id,
+                        Naziv = t.Naziv,
+                        Disciplina = t.Disciplina,
+                        Redosled = t.Redosled,
+                        DozvoljeneKlase = t.DozvoljeneKlase
+                    })
+                    .ToListAsync();
+                return Results.Ok(sve);
+            }).RequireAuthorization();
+
+            // Auto-popuni novu sezonu praznim UzrasneKategorije za svaki sablon (admin posle unosi godiste).
+            grupa.MapPost("/{sezonaId:int}/uzrasne-iz-sablona", async (int sezonaId, ApplicationDbContext db) =>
+            {
+                if (!await db.Sezone.AnyAsync(s => s.Id == sezonaId)) return Results.NotFound("Sezona ne postoji.");
+                var sabloni = await db.UzrasneKategorijeTemplate.ToListAsync();
+                var postojeci = await db.UzrasneKategorije
+                    .Where(u => u.SezonaId == sezonaId)
+                    .Select(u => new { u.Naziv, u.Disciplina })
+                    .ToListAsync();
+                var postojeciSet = postojeci.Select(p => (p.Naziv, p.Disciplina)).ToHashSet();
+
+                int dodato = 0;
+                foreach (var t in sabloni)
+                {
+                    if (postojeciSet.Contains((t.Naziv, t.Disciplina))) continue;
+                    db.UzrasneKategorije.Add(new UzrasnaKategorija
+                    {
+                        SezonaId = sezonaId,
+                        Naziv = t.Naziv,
+                        Disciplina = t.Disciplina,
+                        Redosled = t.Redosled,
+                        TemplateId = t.Id
+                    });
+                    dodato++;
+                }
+                await db.SaveChangesAsync();
+                return Results.Ok(new { dodato });
+            });
+
             // ===== Uzrasne kategorije =====
             grupa.MapPost("/{sezonaId:int}/uzrasne", async (int sezonaId, UzrasnaKategorijaDto dto, IUzrasnaKategorijaRepozitorijum repo) =>
             {
@@ -65,7 +113,8 @@ namespace Diplomski.Prezentacija.Endpoints
                     Disciplina = dto.Disciplina,
                     GodisteMin = dto.GodisteMin,
                     GodisteMax = dto.GodisteMax,
-                    Redosled = dto.Redosled
+                    Redosled = dto.Redosled,
+                    TemplateId = dto.TemplateId
                 };
                 await repo.DodajAsync(k);
                 await repo.SnimiPromeneAsync();
@@ -81,6 +130,7 @@ namespace Diplomski.Prezentacija.Endpoints
                 k.GodisteMin = dto.GodisteMin;
                 k.GodisteMax = dto.GodisteMax;
                 k.Redosled = dto.Redosled;
+                if (dto.TemplateId.HasValue) k.TemplateId = dto.TemplateId;
                 await repo.AzurirajAsync(k);
                 await repo.SnimiPromeneAsync();
                 return Results.Ok(MapUzrasna(k));
@@ -151,6 +201,7 @@ namespace Diplomski.Prezentacija.Endpoints
             // ===== Kata kategorije =====
             grupa.MapPost("/{sezonaId:int}/kata", async (int sezonaId, KataKategorijaDto dto, IKataKategorijaRepozitorijum repo) =>
             {
+                var klaseUnik = dto.Klase.Distinct().ToList();
                 var k = new KataKategorija
                 {
                     SezonaId = sezonaId,
@@ -158,9 +209,9 @@ namespace Diplomski.Prezentacija.Endpoints
                     TipTakmicenja = dto.TipTakmicenja,
                     Apsolutno = dto.Apsolutno,
                     Ekipno = dto.Ekipno,
-                    Oznaka = dto.Oznaka,
+                    Oznaka = IzracunajOznakuKate(dto.Apsolutno, klaseUnik),
                     Redosled = dto.Redosled,
-                    Klase = dto.Klase.Distinct().Select(kl => new KataKategorijaKlasa { Klasa = kl }).ToList()
+                    Klase = klaseUnik.Select(kl => new KataKategorijaKlasa { Klasa = kl }).ToList()
                 };
                 await repo.DodajAsync(k);
                 await repo.SnimiPromeneAsync();
@@ -171,15 +222,16 @@ namespace Diplomski.Prezentacija.Endpoints
             {
                 var k = await repo.DajPoIdAsync(id);
                 if (k == null) return Results.NotFound();
+                var klaseUnik = dto.Klase.Distinct().ToList();
                 k.UzrasnaKategorijaId = dto.UzrasnaKategorijaId;
                 k.TipTakmicenja = dto.TipTakmicenja;
                 k.Apsolutno = dto.Apsolutno;
                 k.Ekipno = dto.Ekipno;
-                k.Oznaka = dto.Oznaka;
+                k.Oznaka = IzracunajOznakuKate(dto.Apsolutno, klaseUnik);
                 k.Redosled = dto.Redosled;
                 // Ukloni stare veze sa klasama pre nego sto dodelimo nove (inace ostaju siroce).
                 await repo.ObrisiKlaseAsync(id);
-                k.Klase = dto.Klase.Distinct().Select(kl => new KataKategorijaKlasa { Klasa = kl }).ToList();
+                k.Klase = klaseUnik.Select(kl => new KataKategorijaKlasa { Klasa = kl }).ToList();
                 await repo.AzurirajAsync(k);
                 await repo.SnimiPromeneAsync();
                 return Results.Ok(MapKata(k));
@@ -193,6 +245,15 @@ namespace Diplomski.Prezentacija.Endpoints
                 await repo.SnimiPromeneAsync();
                 return Results.NoContent();
             }).RequireAuthorization(p => p.RequireRole("Admin"));
+        }
+
+        // Server-derivisana oznaka kata kategorije: APS ako apsolutno, inace lista klasa npr. "B/C klasa".
+        private static string IzracunajOznakuKate(bool apsolutno, IReadOnlyList<Klasa> klase)
+        {
+            if (apsolutno) return "APS";
+            if (klase.Count == 0) return "—";
+            var sortirane = klase.OrderBy(k => (int)k).Select(k => k.ToString());
+            return string.Join("/", sortirane) + " klasa";
         }
 
         private static async Task DeaktivirajOstale(ISezonaRepozitorijum repo, Sezona aktivna)
@@ -220,7 +281,9 @@ namespace Diplomski.Prezentacija.Endpoints
             Disciplina = u.Disciplina,
             GodisteMin = u.GodisteMin,
             GodisteMax = u.GodisteMax,
-            Redosled = u.Redosled
+            Redosled = u.Redosled,
+            TemplateId = u.TemplateId,
+            DozvoljeneKlase = u.Template?.DozvoljeneKlase ?? DozvoljeneKlase.Sve
         };
 
         private static TezinskaKategorijaDto MapTezinska(TezinskaKategorija t) => new()

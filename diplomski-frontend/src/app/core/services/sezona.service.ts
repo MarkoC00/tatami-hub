@@ -6,7 +6,8 @@ import {
   ISezonaKonfiguracija,
   IUzrasnaKategorija,
   ITezinskaKategorija,
-  IKataKategorija
+  IKataKategorija,
+  IUzrasnaKategorijaTemplate
 } from '../models/sezona.model';
 
 @Injectable({ providedIn: 'root' })
@@ -32,6 +33,15 @@ export class SezonaService {
 
   obrisiSezonu(id: number): Observable<void> {
     return this.api.delete<void>(`/sezone/${id}`);
+  }
+
+  // ===== Sabloni uzrasnih kategorija =====
+  uzmiUzrasneTemplates(): Observable<IUzrasnaKategorijaTemplate[]> {
+    return this.api.get<IUzrasnaKategorijaTemplate[]>('/uzrasne-templates');
+  }
+
+  popuniUzrasneIzSablona(sezonaId: number): Observable<{ dodato: number }> {
+    return this.api.post<{ dodato: number }>(`/sezone/${sezonaId}/uzrasne-iz-sablona`, {});
   }
 
   // ===== Uzrasne kategorije =====

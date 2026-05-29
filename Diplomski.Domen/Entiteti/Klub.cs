@@ -10,7 +10,7 @@ namespace Diplomski.Domen.Entiteti
         public string Drzava { get; set; } = null!; // maksimalno 50
         public string Adresa { get; set; } = null!; // maksimalno 100
         public int PostanskiBroj { get; set; } // maksimalno 20
-        public string? Email { get; set; } // maksimalno 150, valid email format
+        public string Email { get; set; } = null!; // maksimalno 150, valid email format, obavezno
         public string BrojTelefona { get; set; } = null!; // maksimalno 30
         public string? Trener { get; set; } // opcionalno, maksimalno 50
 

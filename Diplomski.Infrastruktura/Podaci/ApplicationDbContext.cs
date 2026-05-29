@@ -22,6 +22,8 @@ namespace Diplomski.Infrastruktura.Podaci
         public DbSet<Diplomski.Domen.Entiteti.KataKategorija> KataKategorije { get; set; } = null!;
         public DbSet<Diplomski.Domen.Entiteti.KataKategorijaKlasa> KataKategorijaKlase { get; set; } = null!;
         public DbSet<Diplomski.Domen.Entiteti.MecZrebanja> MeceviZrebanja { get; set; } = null!;
+        public DbSet<Diplomski.Domen.Entiteti.TurnirOrganizator> TurnirOrganizatori { get; set; } = null!;
+        public DbSet<Diplomski.Domen.Entiteti.UzrasnaKategorijaTemplate> UzrasneKategorijeTemplate { get; set; } = null!;
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -50,7 +52,7 @@ namespace Diplomski.Infrastruktura.Podaci
                 eb.Property(k => k.Drzava).IsRequired().HasMaxLength(50);
                 eb.Property(k => k.Adresa).IsRequired().HasMaxLength(100);
                 eb.Property(k => k.PostanskiBroj).IsRequired();
-                eb.Property(k => k.Email).HasMaxLength(150);
+                eb.Property(k => k.Email).IsRequired().HasMaxLength(150);
                 eb.Property(k => k.BrojTelefona).IsRequired().HasMaxLength(30);
                 eb.Property(k => k.Trener).HasMaxLength(50);
             });
@@ -96,7 +98,7 @@ namespace Diplomski.Infrastruktura.Podaci
                 eb.Property(t => t.Prezime).IsRequired().HasMaxLength(50);
                 eb.Property(t => t.DatumRodjenja).IsRequired();
                 eb.Property(t => t.Pol).IsRequired();
-                eb.Property(t => t.Tezina).HasPrecision(10, 2).IsRequired();
+                eb.Property(t => t.Tezina).HasPrecision(10, 2);
                 eb.Property(t => t.Pojas).IsRequired();
 
                 eb.HasOne(t => t.Klub)
@@ -150,6 +152,15 @@ namespace Diplomski.Infrastruktura.Podaci
                 eb.Property(s => s.Aktivna).IsRequired();
             });
 
+            modelBuilder.Entity<Diplomski.Domen.Entiteti.UzrasnaKategorijaTemplate>(eb =>
+            {
+                eb.HasKey(t => t.Id);
+                eb.Property(t => t.Naziv).IsRequired().HasMaxLength(50);
+                eb.Property(t => t.Disciplina).IsRequired();
+                eb.Property(t => t.DozvoljeneKlase).IsRequired();
+                eb.HasIndex(t => new { t.Naziv, t.Disciplina }).IsUnique();
+            });
+
             modelBuilder.Entity<Diplomski.Domen.Entiteti.UzrasnaKategorija>(eb =>
             {
                 eb.HasKey(u => u.Id);
@@ -159,6 +170,10 @@ namespace Diplomski.Infrastruktura.Podaci
                   .WithMany(s => s.UzrasneKategorije)
                   .HasForeignKey(u => u.SezonaId)
                   .OnDelete(DeleteBehavior.Cascade);
+                eb.HasOne(u => u.Template)
+                  .WithMany()
+                  .HasForeignKey(u => u.TemplateId)
+                  .OnDelete(DeleteBehavior.SetNull);
             });
 
             modelBuilder.Entity<Diplomski.Domen.Entiteti.TezinskaKategorija>(eb =>
@@ -202,6 +217,20 @@ namespace Diplomski.Infrastruktura.Podaci
                 eb.HasOne(kk => kk.KataKategorija)
                   .WithMany(k => k.Klase)
                   .HasForeignKey(kk => kk.KataKategorijaId)
+                  .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            modelBuilder.Entity<Diplomski.Domen.Entiteti.TurnirOrganizator>(eb =>
+            {
+                eb.HasKey(t => t.Id);
+                eb.HasIndex(t => new { t.TurnirId, t.KorisnikId }).IsUnique();
+                eb.HasOne(t => t.Turnir)
+                  .WithMany()
+                  .HasForeignKey(t => t.TurnirId)
+                  .OnDelete(DeleteBehavior.Cascade);
+                eb.HasOne(t => t.Korisnik)
+                  .WithMany()
+                  .HasForeignKey(t => t.KorisnikId)
                   .OnDelete(DeleteBehavior.Cascade);
             });
 

@@ -8,13 +8,14 @@ import { AlertComponent } from '../../shared/components/alert/alert.component';
 import { Turnir, StatusTurnira } from '../../core/models/turnir.model';
 import { Klub } from '../../core/models/klub.model';
 import { SezoneAdminComponent } from './sezone/sezone-admin.component';
+import { OrganizatoriAdminComponent } from './organizatori/organizatori-admin.component';
 
-type Tab = 'zahtevi' | 'turniri' | 'klubovi' | 'sezone';
+type Tab = 'zahtevi' | 'turniri' | 'klubovi' | 'sezone' | 'organizatori';
 
 @Component({
   selector: 'app-admin',
   standalone: true,
-  imports: [CommonModule, LoadingComponent, AlertComponent, SezoneAdminComponent],
+  imports: [CommonModule, LoadingComponent, AlertComponent, SezoneAdminComponent, OrganizatoriAdminComponent],
   templateUrl: './admin.component.html',
   styleUrl: './admin.component.css'
 })

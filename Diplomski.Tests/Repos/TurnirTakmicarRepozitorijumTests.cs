@@ -18,7 +18,7 @@ namespace Diplomski.Tests.Repos
         public async Task DodajPrijavu_Radi()
         {
             var db = CreateInMemoryDb();
-            var klub = new Klub { Naziv = "K", Grad = "G", Drzava = "D", Adresa = "A", PostanskiBroj = 11000, BrojTelefona = "123" };
+            var klub = new Klub { Naziv = "K", Grad = "G", Drzava = "D", Adresa = "A", PostanskiBroj = 11000, BrojTelefona = "123", Email = "k@t.rs" };
             db.Klubovi.Add(klub);
             await db.SaveChangesAsync();
             var takmicar = new Takmicar { KlubId = klub.Id, Ime = "Pera", Prezime = "Peric", DatumRodjenja = System.DateTime.Today.AddYears(-20), Pol = Pol.muski, Tezina = 70, Pojas = Pojas.beli };

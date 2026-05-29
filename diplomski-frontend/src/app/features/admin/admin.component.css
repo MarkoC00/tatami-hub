@@ -29,6 +29,7 @@
 .tab-nav {
   background: var(--bg-secondary);
   border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  position: sticky;
   top: 56px;
   z-index: 50;
 }

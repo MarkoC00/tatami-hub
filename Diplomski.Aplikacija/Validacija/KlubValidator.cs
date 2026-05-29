@@ -7,7 +7,7 @@ namespace Diplomski.Aplikacija.Validacija
     {
         private const string RegexVelikoSlovo = @"^[A-ZŠĐČĆŽ]";
         private const string RegexSamoSlova = @"^[A-Za-zŠĐČĆŽšđčćž\s\-]+$";
-        private const string RegexTelefon = @"^[+0][0-9\s\-\/\(\)]{5,}$";
+        private const string RegexTelefon = @"^(\+381|0)\d{8,9}$";
 
         public KlubValidator()
         {
@@ -39,12 +39,12 @@ namespace Diplomski.Aplikacija.Validacija
             RuleFor(k => k.BrojTelefona)
                 .NotEmpty().WithMessage("Broj telefona je obavezan.")
                 .MaximumLength(30)
-                .Matches(RegexTelefon).WithMessage("Unesite ispravan broj telefona (npr. +381 11 123-4567).");
+                .Matches(RegexTelefon).WithMessage("Format: +381XXXXXXXX ili 0XXXXXXXX (8–9 cifara posle prefiksa).");
 
             RuleFor(k => k.Email)
+                .NotEmpty().WithMessage("Email je obavezan.")
                 .MaximumLength(150)
-                .EmailAddress().WithMessage("Unesite ispravan email.")
-                .When(k => !string.IsNullOrWhiteSpace(k.Email));
+                .EmailAddress().WithMessage("Unesite ispravan email.");
 
             RuleFor(k => k.Trener)
                 .MaximumLength(50)

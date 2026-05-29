@@ -20,7 +20,12 @@
 
         <div class="form-group">
           <label>Lozinka</label>
-          <input type="password" formControlName="lozinka" placeholder="Minimum 4 karaktera" [class.invalid]="jeNeispravno('lozinka')" />
+          <div class="password-wrap">
+            <input [type]="prikaziLozinku ? 'text' : 'password'" formControlName="lozinka" placeholder="Minimum 4 karaktera" [class.invalid]="jeNeispravno('lozinka')" />
+            <button type="button" class="password-toggle" (click)="preklopiLozinku()">
+              {{ prikaziLozinku ? 'Sakrij' : 'Prikaži' }}
+            </button>
+          </div>
           @if (jeNeispravno('lozinka')) {
             <span class="field-error">Minimum 4 karaktera.</span>
           }
@@ -76,16 +81,20 @@
       <div class="form-row">
         <div class="form-group">
           <label>Broj telefona</label>
-          <input type="text" formControlName="brojTelefona" placeholder="+381 11 123 4567" [class.invalid]="jeNeispravno('brojTelefona')" />
-          @if (jeNeispravno('brojTelefona')) {
+          <input type="text" formControlName="brojTelefona" placeholder="+381611234567 ili 0611234567" [class.invalid]="jeNeispravno('brojTelefona')" />
+          @if (imaGresku('brojTelefona', 'required')) {
             <span class="field-error">Broj telefona je obavezan.</span>
+          } @else if (imaGresku('brojTelefona', 'pattern')) {
+            <span class="field-error">Format: +381XXXXXXXX ili 0XXXXXXXX (8–9 cifara posle prefiksa).</span>
           }
         </div>
 
         <div class="form-group">
-          <label>Email <span class="optional">(opciono)</span></label>
+          <label>Email</label>
           <input type="email" formControlName="email" placeholder="klub@example.com" [class.invalid]="jeNeispravno('email')" />
-          @if (jeNeispravno('email')) {
+          @if (imaGresku('email', 'required')) {
+            <span class="field-error">Email je obavezan.</span>
+          } @else if (imaGresku('email', 'email')) {
             <span class="field-error">Unesite validan email.</span>
           }
         </div>
