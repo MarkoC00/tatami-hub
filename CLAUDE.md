@@ -67,12 +67,7 @@ ng serve
 
 ### Frontend
 
-* `docs/frontend-guide.md`
-
-  * Angular architecture
-  * Frontend conventions
-  * Auth patterns
-  * SPA structure
+* `diplomski-frontend/CLAUDE.md` — frontend documentation index (loads `diplomski-frontend/docs/`)
 
 ### Database
 
@@ -95,7 +90,7 @@ ng serve
 
 * `docs/style-guide.md`
 
-  * Naming conventions
+  * Backend naming conventions
   * API patterns
   * Mapping rules
   * Repository/service conventions
@@ -108,7 +103,7 @@ Load files selectively:
 | ------------------ | ------------------------------------------ |
 | New endpoint       | architecture + api-reference + style-guide |
 | Tournament logic   | business-context + architecture            |
-| Angular UI work    | frontend-guide + business-context          |
+| Angular UI work    | diplomski-frontend/CLAUDE.md + business-context |
 | EF migration       | database-notes + architecture              |
 | Debug tests        | testing-guide                              |
 | General onboarding | development-workflow + architecture        |
@@ -123,7 +118,7 @@ After any code change, update the corresponding doc before finishing:
 |---------|--------|
 | Endpoint added/modified/removed | `docs/api-reference.md` |
 | New DTO or DTO field change | `docs/api-reference.md` (DTO Field Reference section) |
-| New Angular component, service, model, or route | `docs/frontend-guide.md` |
+| New Angular component, service, model, or route | `diplomski-frontend/docs/frontend-guide.md` |
 | New domain entity, enum value, or service method | `docs/architecture.md` |
 | Tournament status or enrollment rule change | `docs/business-context.md` |
 | Seed data or migration change | `docs/database-notes.md` + `docs/development-workflow.md` |
