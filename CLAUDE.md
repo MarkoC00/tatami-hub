@@ -122,3 +122,4 @@ After any code change, update the corresponding doc before finishing:
 | New domain entity, enum value, or service method | `docs/architecture.md` |
 | Tournament status or enrollment rule change | `docs/business-context.md` |
 | Seed data or migration change | `docs/database-notes.md` + `docs/development-workflow.md` |
+| Project memory task completed | Remove entry from `~/.claude/projects/.../memory/MEMORY.md` immediately |
