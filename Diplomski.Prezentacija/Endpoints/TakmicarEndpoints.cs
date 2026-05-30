@@ -8,22 +8,25 @@ namespace Diplomski.Prezentacija.Endpoints
 {
     public static class TakmicarEndpoints
     {
-        public static void MapTakmicarEndpoints(this WebApplication app)
+        public static void MapTakmicarEndpoints(this IEndpointRouteBuilder app)
         {
-            app.MapGet("/takmicari", async (int? klubId, ITakmicarRepozitorijum repozitorijum, IMapiranje<Takmicar, TakmicarDto> mapiranje) =>
+            app.MapGet("/takmicari", async (int? klubId, int stranica, int velicinaStranice,
+                ITakmicarRepozitorijum repozitorijum, IMapiranje<Takmicar, TakmicarDto> mapiranje) =>
             {
-                var takmicari = await repozitorijum.DajSveAsync();
-                if (klubId.HasValue)
-                    takmicari = takmicari.Where(t => t.KlubId == klubId.Value).ToList();
-                return Results.Ok(takmicari.Select(t => mapiranje.UDto(t)));
-            });
+                if (stranica < 1) stranica = 1;
+                if (velicinaStranice < 1 || velicinaStranice > 100) velicinaStranice = 20;
+                var svi = await repozitorijum.DajSveAsync();
+                var filtrirani = (klubId.HasValue ? svi.Where(t => t.KlubId == klubId.Value) : svi).ToList();
+                var stavke = filtrirani.Skip((stranica - 1) * velicinaStranice).Take(velicinaStranice).Select(t => mapiranje.UDto(t));
+                return Results.Ok(new PaginiraniOdgovor<TakmicarDto> { Stavke = stavke, Ukupno = filtrirani.Count, Stranica = stranica, VelicinaStranice = velicinaStranice });
+            }).RequireAuthorization();
 
             app.MapGet("/takmicari/{id:int}", async (int id, ITakmicarRepozitorijum repozitorijum, IMapiranje<Takmicar, TakmicarDto> mapiranje) =>
             {
                 var takmicar = await repozitorijum.DajPoIdAsync(id);
                 if (takmicar == null) return Results.NotFound();
                 return Results.Ok(mapiranje.UDto(takmicar));
-            });
+            }).RequireAuthorization();
 
             // Klub može dodati samo svog takmičara; Admin može dodati bilo koga
             app.MapPost("/takmicari", async (TakmicarDto dto, ClaimsPrincipal korisnik,
@@ -40,7 +43,7 @@ namespace Diplomski.Prezentacija.Endpoints
                 await repozitorijum.DodajAsync(entitet);
                 await repozitorijum.SnimiPromeneAsync();
                 return Results.Created($"/takmicari/{entitet.Id}", mapiranje.UDto(entitet));
-            }).RequireAuthorization();
+            }).RequireAuthorization().WithValidation<TakmicarDto>();
 
             // Admin ili vlasnik kluba kome takmicar pripada
             app.MapPut("/takmicari/{id:int}", async (int id, TakmicarDto dto, ClaimsPrincipal korisnik,
@@ -62,7 +65,7 @@ namespace Diplomski.Prezentacija.Endpoints
                 await repozitorijum.AzurirajAsync(takmicar);
                 await repozitorijum.SnimiPromeneAsync();
                 return Results.Ok(mapiranje.UDto(takmicar));
-            }).RequireAuthorization();
+            }).RequireAuthorization().WithValidation<TakmicarDto>();
 
             app.MapDelete("/takmicari/{id:int}", async (int id, ClaimsPrincipal korisnik,
                 ITakmicarRepozitorijum repozitorijum) =>
@@ -73,7 +76,8 @@ namespace Diplomski.Prezentacija.Endpoints
                 if (!JeAdmin(korisnik) && DajKlubId(korisnik) != takmicar.KlubId)
                     return Results.Forbid();
 
-                await repozitorijum.ObrisiAsync(id);
+                takmicar.Obrisan = true;
+                await repozitorijum.AzurirajAsync(takmicar);
                 await repozitorijum.SnimiPromeneAsync();
                 return Results.NoContent();
             }).RequireAuthorization();

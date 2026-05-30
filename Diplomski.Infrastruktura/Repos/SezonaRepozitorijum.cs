@@ -16,7 +16,7 @@ namespace Diplomski.Infrastruktura.Repos
 
         public async Task<IEnumerable<Sezona>> DajSveAsync()
         {
-            return await _baza.Sezone.OrderByDescending(s => s.Id).ToListAsync();
+            return await _baza.Sezone.AsNoTracking().OrderByDescending(s => s.Id).ToListAsync();
         }
 
         public async Task<Sezona?> DajPoIdAsync(int id)
@@ -27,6 +27,7 @@ namespace Diplomski.Infrastruktura.Repos
         public async Task<Sezona?> DajSaKonfiguracijomAsync(int id)
         {
             return await _baza.Sezone
+                .AsNoTracking()
                 .Include(s => s.UzrasneKategorije!).ThenInclude(u => u.Template)
                 .Include(s => s.TezinskeKategorije)
                 .Include(s => s.KataKategorije!).ThenInclude(k => k.Klase)
@@ -36,7 +37,7 @@ namespace Diplomski.Infrastruktura.Repos
 
         public async Task<Sezona?> DajAktivnuAsync()
         {
-            return await _baza.Sezone.FirstOrDefaultAsync(s => s.Aktivna);
+            return await _baza.Sezone.AsNoTracking().FirstOrDefaultAsync(s => s.Aktivna);
         }
 
         public async Task DodajAsync(Sezona sezona)

@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
 import { ApiService } from './api.service';
 import { IEkipa, IEkipaKreiranje } from '../models/ekipa.model';
 
@@ -8,7 +9,11 @@ export class EkipaService {
   constructor(private api: ApiService) {}
 
   uzmiZaTurnir(turnirId: number): Observable<IEkipa[]> {
-    return this.api.get<IEkipa[]>(`/turniri/${turnirId}/ekipe`);
+    return this.api
+      .get<{ stavke: IEkipa[]; ukupno: number; stranica: number; velicinaStranice: number }>(
+        `/turniri/${turnirId}/ekipe?stranica=1&velicinaStranice=1000`
+      )
+      .pipe(map(r => r.stavke));
   }
 
   kreirajKata(turnirId: number, dto: IEkipaKreiranje): Observable<IEkipa> {

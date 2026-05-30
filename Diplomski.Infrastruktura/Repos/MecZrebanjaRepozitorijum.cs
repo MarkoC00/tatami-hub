@@ -22,6 +22,7 @@ namespace Diplomski.Infrastruktura.Repos
         public async Task<List<MecZrebanja>> DajZaKategorijuAsync(int zrebKategorijaId)
         {
             return await _baza.MeceviZrebanja
+                .AsNoTracking()
                 .Include(m => m.Takmicar1).ThenInclude(p => p!.Takmicar).ThenInclude(t => t!.Klub)
                 .Include(m => m.Takmicar2).ThenInclude(p => p!.Takmicar).ThenInclude(t => t!.Klub)
                 .Include(m => m.Pobednik).ThenInclude(p => p!.Takmicar)

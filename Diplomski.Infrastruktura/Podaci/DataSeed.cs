@@ -226,7 +226,7 @@ namespace Diplomski.Infrastruktura.Podaci
             modelBuilder.Entity<Takmicar>().HasData(takmicari);
 
             // ===== SEED TURNIRI (3 tournaments) =====
-            var today = DateTime.Today;
+            var baseDate = new DateTime(2026, 6, 1);
             var turniri = new List<Turnir>
             {
                 new Turnir
@@ -238,9 +238,9 @@ namespace Diplomski.Infrastruktura.Podaci
                     Drzava = "Srbija",
                     Adresa = "Stadion Partizana",
                     MestoOdrzavanja = "Hala Pionir",
-                    DatumPocetkaPrijave = today.AddDays(-30),
-                    DatumZavrsetkaPrijave = today.AddDays(10),
-                    DatumOdrzavanja = today.AddDays(45),
+                    DatumPocetkaPrijave = baseDate.AddDays(-30),
+                    DatumZavrsetkaPrijave = baseDate.AddDays(10),
+                    DatumOdrzavanja = baseDate.AddDays(45),
                     DuzinaTrajanja = 3,
                     Organizator = "Judo Savez Srbije",
                     OrganizatorKlub = "Judo Klub Beograda",
@@ -259,9 +259,9 @@ namespace Diplomski.Infrastruktura.Podaci
                     Drzava = "Srbija",
                     Adresa = "Arena Štark",
                     MestoOdrzavanja = "Dvorana Arena Štark",
-                    DatumPocetkaPrijave = today.AddDays(-20),
-                    DatumZavrsetkaPrijave = today.AddDays(15),
-                    DatumOdrzavanja = today.AddDays(50),
+                    DatumPocetkaPrijave = baseDate.AddDays(-20),
+                    DatumZavrsetkaPrijave = baseDate.AddDays(15),
+                    DatumOdrzavanja = baseDate.AddDays(50),
                     DuzinaTrajanja = 2,
                     Organizator = "Karate Savez Balkana",
                     OrganizatorKlub = "Karate Klub Vojin",
@@ -280,9 +280,9 @@ namespace Diplomski.Infrastruktura.Podaci
                     Drzava = "Srbija",
                     Adresa = "Trg Slobode 1",
                     MestoOdrzavanja = "Sportska hala Šumadija",
-                    DatumPocetkaPrijave = today.AddDays(-60),
-                    DatumZavrsetkaPrijave = today.AddDays(-30),
-                    DatumOdrzavanja = today.AddDays(-7),
+                    DatumPocetkaPrijave = baseDate.AddDays(-60),
+                    DatumZavrsetkaPrijave = baseDate.AddDays(-30),
+                    DatumOdrzavanja = baseDate.AddDays(-7),
                     DuzinaTrajanja = 1,
                     Organizator = "Karate Savez Srbije",
                     OrganizatorKlub = "Kickboxing Club Thunder",

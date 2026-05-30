@@ -3,6 +3,8 @@ using Diplomski.Prezentacija;
 using Diplomski.Prezentacija.Extensions;
 using Serilog;
 
+AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
+
 Log.Logger = new LoggerConfiguration()
     .WriteTo.Console()
     .CreateBootstrapLogger();
@@ -18,7 +20,7 @@ try
         .MinimumLevel.Override("Microsoft", Serilog.Events.LogEventLevel.Warning)
         .MinimumLevel.Override("Microsoft.EntityFrameworkCore", Serilog.Events.LogEventLevel.Warning)
         .WriteTo.Console()
-        .WriteTo.File("logs/diplomski-.log", rollingInterval: RollingInterval.Day));
+        .WriteTo.Async(a => a.File("logs/diplomski-.log", rollingInterval: RollingInterval.Day)));
 
     builder.WebHost.ConfigureKestrel((context, opcije) =>
     {
@@ -36,13 +38,15 @@ try
 
     builder.Services.DodajBazuPodataka(builder.Configuration, builder.Environment);
     builder.Services.DodajAutentikaciju(builder.Configuration);
-    builder.Services.DodajKors();
+    builder.Services.DodajKors(builder.Configuration);
     builder.Services.DodajRepozitorijume();
     builder.Services.DodajServise();
     builder.Services.DodajMapiranje();
     builder.Services.DodajOgranicavanjeBrzine();
     builder.Services.DodajKompresijuOdgovora();
     builder.Services.DodajRukovanjeGreskama();
+    builder.Services.DodajVerzionisanje();
+    builder.Services.DodajTelemetriju(builder.Configuration);
 
     var app = builder.Build();
 
@@ -50,8 +54,18 @@ try
 
     app.UseExceptionHandler();
 
-    if (!app.Environment.IsDevelopment())
-        app.UseHttpsRedirection();
+    app.UseHttpsRedirection();
+
+    app.Use(async (ctx, next) =>
+    {
+        ctx.Response.Headers["X-Content-Type-Options"] = "nosniff";
+        ctx.Response.Headers["X-Frame-Options"] = "DENY";
+        ctx.Response.Headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
+        ctx.Response.Headers["Content-Security-Policy"] = "default-src 'self'; frame-ancestors 'none';";
+        if (app.Environment.IsProduction())
+            ctx.Response.Headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains";
+        await next();
+    });
 
     app.UseResponseCompression();
     app.UseSerilogRequestLogging();
@@ -71,6 +85,7 @@ try
     app.UseAuthentication();
     app.UseAuthorization();
 
+    app.MapZdraveljeEndpoint();
     app.MapSveEndpoints();
 
     app.Run();

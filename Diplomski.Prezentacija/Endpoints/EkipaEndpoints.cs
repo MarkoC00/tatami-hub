@@ -8,12 +8,15 @@ namespace Diplomski.Prezentacija.Endpoints
 {
     public static class EkipaEndpoints
     {
-        public static void MapEkipaEndpoints(this WebApplication app)
+        public static void MapEkipaEndpoints(this IEndpointRouteBuilder app)
         {
-            app.MapGet("/turniri/{turnirId:int}/ekipe", async (int turnirId, IEkipaServis servis) =>
+            app.MapGet("/turniri/{turnirId:int}/ekipe", async (int turnirId, int stranica, int velicinaStranice, IEkipaServis servis) =>
             {
-                var sve = await servis.DajZaTurnirAsync(turnirId);
-                return Results.Ok(sve);
+                if (stranica < 1) stranica = 1;
+                if (velicinaStranice < 1 || velicinaStranice > 100) velicinaStranice = 20;
+                var sve = (await servis.DajZaTurnirAsync(turnirId)).ToList();
+                var stavke = sve.Skip((stranica - 1) * velicinaStranice).Take(velicinaStranice);
+                return Results.Ok(new { stavke, ukupno = sve.Count, stranica, velicinaStranice });
             }).RequireAuthorization();
 
             app.MapPost("/turniri/{turnirId:int}/ekipe/kata", async (int turnirId,
@@ -56,7 +59,7 @@ namespace Diplomski.Prezentacija.Endpoints
             {
                 var rez = await zrebServis.NapraviEkipniZrebAsync(turnirId);
                 return Results.Ok(rez);
-            }).RequireAuthorization();
+            }).RequireAuthorization(p => p.RequireRole("Admin"));
 
             app.MapDelete("/ekipe/{id:int}", async (int id,
                 ClaimsPrincipal korisnik,

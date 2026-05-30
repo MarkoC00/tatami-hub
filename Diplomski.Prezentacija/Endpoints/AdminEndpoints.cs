@@ -6,7 +6,7 @@ namespace Diplomski.Prezentacija.Endpoints
 {
     public static class AdminEndpoints
     {
-        public static void MapAdminEndpoints(this WebApplication app)
+        public static void MapAdminEndpoints(this IEndpointRouteBuilder app)
         {
             var grupa = app.MapGroup("/admin").RequireAuthorization(p => p.RequireRole("Admin"));
 

@@ -1,3 +1,4 @@
+using Diplomski.Domen.Interfejsi;
 using Microsoft.EntityFrameworkCore;
 
 namespace Diplomski.Infrastruktura.Podaci
@@ -27,6 +28,19 @@ namespace Diplomski.Infrastruktura.Podaci
         public DbSet<Diplomski.Domen.Entiteti.Ekipa> Ekipe { get; set; } = null!;
         public DbSet<Diplomski.Domen.Entiteti.EkipaTakmicar> EkipaTakmicari { get; set; } = null!;
 
+        public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+        {
+            var now = DateTime.UtcNow;
+            foreach (var entry in ChangeTracker.Entries<IRevizija>())
+            {
+                if (entry.State == EntityState.Added)
+                    entry.Entity.KreiranoU = now;
+                if (entry.State is EntityState.Added or EntityState.Modified)
+                    entry.Entity.AzuriranjeU = now;
+            }
+            return await base.SaveChangesAsync(cancellationToken);
+        }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -44,6 +58,7 @@ namespace Diplomski.Infrastruktura.Podaci
                   .WithMany()
                   .HasForeignKey(k => k.KlubId)
                   .OnDelete(DeleteBehavior.SetNull);
+                eb.HasIndex(k => k.KlubId);
             });
 
             modelBuilder.Entity<Diplomski.Domen.Entiteti.Klub>(eb =>
@@ -67,6 +82,7 @@ namespace Diplomski.Infrastruktura.Podaci
                   .WithMany()
                   .HasForeignKey(z => z.TurnirId)
                   .OnDelete(DeleteBehavior.Cascade);
+                eb.HasIndex(z => z.TurnirId);
             });
 
             modelBuilder.Entity<Diplomski.Domen.Entiteti.ZrebKategorija>(eb =>
@@ -77,6 +93,7 @@ namespace Diplomski.Infrastruktura.Podaci
                   .WithMany(z => z.Kategorije)
                   .HasForeignKey(k => k.ZrebId)
                   .OnDelete(DeleteBehavior.Cascade);
+                eb.HasIndex(k => k.ZrebId);
             });
 
             modelBuilder.Entity<Diplomski.Domen.Entiteti.PrijavaZrebanja>(eb =>
@@ -91,6 +108,8 @@ namespace Diplomski.Infrastruktura.Podaci
                   .HasForeignKey(p => p.TakmicarId)
                   .OnDelete(DeleteBehavior.Cascade);
                 eb.Property(p => p.Pozicija).IsRequired();
+                eb.HasIndex(p => p.ZrebKategorijaId);
+                eb.HasIndex(p => p.TakmicarId);
             });
 
             modelBuilder.Entity<Diplomski.Domen.Entiteti.Takmicar>(eb =>
@@ -102,11 +121,15 @@ namespace Diplomski.Infrastruktura.Podaci
                 eb.Property(t => t.Pol).IsRequired();
                 eb.Property(t => t.Tezina).HasPrecision(10, 2);
                 eb.Property(t => t.Pojas).IsRequired();
+                eb.Property(t => t.Obrisan).IsRequired().HasDefaultValue(false);
 
                 eb.HasOne(t => t.Klub)
                   .WithMany(k => k.Takmicari)
                   .HasForeignKey(t => t.KlubId)
                   .OnDelete(DeleteBehavior.Cascade);
+                eb.HasIndex(t => t.KlubId);
+
+                eb.HasQueryFilter(t => !t.Obrisan);
             });
 
             modelBuilder.Entity<Diplomski.Domen.Entiteti.Turnir>(eb =>
@@ -127,10 +150,14 @@ namespace Diplomski.Infrastruktura.Podaci
                 eb.Property(t => t.Email).IsRequired().HasMaxLength(50);
                 eb.Property(t => t.KontaktTelefon).IsRequired().HasMaxLength(30);
                 eb.Property(t => t.TipTakmicenja).IsRequired();
+                eb.Property(t => t.Obrisan).IsRequired().HasDefaultValue(false);
                 eb.HasOne(t => t.Sezona)
                   .WithMany()
                   .HasForeignKey(t => t.SezonaId)
                   .OnDelete(DeleteBehavior.SetNull);
+                eb.HasIndex(t => t.SezonaId);
+
+                eb.HasQueryFilter(t => !t.Obrisan);
             });
 
             modelBuilder.Entity<Diplomski.Domen.Entiteti.TurnirTakmicar>(eb =>
@@ -145,6 +172,8 @@ namespace Diplomski.Infrastruktura.Podaci
                   .HasForeignKey(tt => tt.TakmicarId)
                   .OnDelete(DeleteBehavior.Cascade);
                 eb.Property(tt => tt.TipPrijave).IsRequired();
+                eb.HasIndex(tt => tt.TurnirId);
+                eb.HasIndex(tt => tt.TakmicarId);
             });
 
             modelBuilder.Entity<Diplomski.Domen.Entiteti.Sezona>(eb =>
@@ -176,6 +205,8 @@ namespace Diplomski.Infrastruktura.Podaci
                   .WithMany()
                   .HasForeignKey(u => u.TemplateId)
                   .OnDelete(DeleteBehavior.SetNull);
+                eb.HasIndex(u => u.SezonaId);
+                eb.HasIndex(u => u.TemplateId);
             });
 
             modelBuilder.Entity<Diplomski.Domen.Entiteti.TezinskaKategorija>(eb =>
@@ -193,6 +224,8 @@ namespace Diplomski.Infrastruktura.Podaci
                   .WithMany()
                   .HasForeignKey(t => t.UzrasnaKategorijaId)
                   .OnDelete(DeleteBehavior.Restrict);
+                eb.HasIndex(t => t.SezonaId);
+                eb.HasIndex(t => t.UzrasnaKategorijaId);
             });
 
             modelBuilder.Entity<Diplomski.Domen.Entiteti.KataKategorija>(eb =>
@@ -210,6 +243,8 @@ namespace Diplomski.Infrastruktura.Podaci
                   .WithMany()
                   .HasForeignKey(k => k.UzrasnaKategorijaId)
                   .OnDelete(DeleteBehavior.Restrict);
+                eb.HasIndex(k => k.SezonaId);
+                eb.HasIndex(k => k.UzrasnaKategorijaId);
             });
 
             modelBuilder.Entity<Diplomski.Domen.Entiteti.KataKategorijaKlasa>(eb =>
@@ -220,6 +255,7 @@ namespace Diplomski.Infrastruktura.Podaci
                   .WithMany(k => k.Klase)
                   .HasForeignKey(kk => kk.KataKategorijaId)
                   .OnDelete(DeleteBehavior.Cascade);
+                eb.HasIndex(kk => kk.KataKategorijaId);
             });
 
             modelBuilder.Entity<Diplomski.Domen.Entiteti.TurnirOrganizator>(eb =>
@@ -234,6 +270,7 @@ namespace Diplomski.Infrastruktura.Podaci
                   .WithMany()
                   .HasForeignKey(t => t.KorisnikId)
                   .OnDelete(DeleteBehavior.Cascade);
+                eb.HasIndex(t => t.KorisnikId);
             });
 
             modelBuilder.Entity<Diplomski.Domen.Entiteti.Ekipa>(eb =>
@@ -254,6 +291,9 @@ namespace Diplomski.Infrastruktura.Podaci
                   .WithMany()
                   .HasForeignKey(e => e.UzrasnaKategorijaId)
                   .OnDelete(DeleteBehavior.Restrict);
+                eb.HasIndex(e => e.TurnirId);
+                eb.HasIndex(e => e.KlubId);
+                eb.HasIndex(e => e.UzrasnaKategorijaId);
             });
 
             modelBuilder.Entity<Diplomski.Domen.Entiteti.EkipaTakmicar>(eb =>
@@ -268,6 +308,7 @@ namespace Diplomski.Infrastruktura.Podaci
                   .WithMany()
                   .HasForeignKey(e => e.TakmicarId)
                   .OnDelete(DeleteBehavior.Cascade);
+                eb.HasIndex(e => e.TakmicarId);
             });
 
             modelBuilder.Entity<Diplomski.Domen.Entiteti.MecZrebanja>(eb =>
@@ -289,6 +330,7 @@ namespace Diplomski.Infrastruktura.Podaci
                   .WithMany()
                   .HasForeignKey(m => m.PobednikId)
                   .OnDelete(DeleteBehavior.SetNull);
+                eb.HasIndex(m => m.ZrebKategorijaId);
             });
         }
     }

@@ -5,8 +5,6 @@ namespace Diplomski.Aplikacija.Validacija
 {
     public class KlubValidator : AbstractValidator<KlubDto>
     {
-        private const string RegexVelikoSlovo = @"^[A-ZŠĐČĆŽ]";
-        private const string RegexSamoSlova = @"^[A-Za-zŠĐČĆŽšđčćž\s\-]+$";
         private const string RegexTelefon = @"^(\+381|0)\d{8,9}$";
 
         public KlubValidator()
@@ -15,19 +13,19 @@ namespace Diplomski.Aplikacija.Validacija
                 .NotEmpty().WithMessage("Naziv je obavezan.")
                 .MinimumLength(3).WithMessage("Naziv mora imati najmanje 3 karaktera.")
                 .MaximumLength(100)
-                .Matches(RegexVelikoSlovo).WithMessage("Naziv mora počinjati velikim slovom.");
+                .PocinjeSVelikimslovom("Naziv");
 
             RuleFor(k => k.Grad)
                 .NotEmpty().WithMessage("Grad je obavezan.")
                 .MaximumLength(50)
-                .Matches(RegexVelikoSlovo).WithMessage("Grad mora počinjati velikim slovom.")
-                .Matches(RegexSamoSlova).WithMessage("Grad sme sadržati samo slova.");
+                .PocinjeSVelikimslovom("Grad")
+                .SamoSlova("Grad");
 
             RuleFor(k => k.Drzava)
                 .NotEmpty().WithMessage("Država je obavezna.")
                 .MaximumLength(50)
-                .Matches(RegexVelikoSlovo).WithMessage("Država mora počinjati velikim slovom.")
-                .Matches(RegexSamoSlova).WithMessage("Država sme sadržati samo slova.");
+                .PocinjeSVelikimslovom("Država")
+                .SamoSlova("Država");
 
             RuleFor(k => k.Adresa)
                 .NotEmpty().WithMessage("Adresa je obavezna.")
@@ -48,8 +46,8 @@ namespace Diplomski.Aplikacija.Validacija
 
             RuleFor(k => k.Trener)
                 .MaximumLength(50)
-                .Matches(RegexVelikoSlovo).WithMessage("Ime trenera mora počinjati velikim slovom.")
-                .Matches(RegexSamoSlova).WithMessage("Ime trenera sme sadržati samo slova.")
+                .PocinjeSVelikimslovom("Ime trenera")
+                .SamoSlova("Ime trenera")
                 .When(k => !string.IsNullOrWhiteSpace(k.Trener));
         }
     }

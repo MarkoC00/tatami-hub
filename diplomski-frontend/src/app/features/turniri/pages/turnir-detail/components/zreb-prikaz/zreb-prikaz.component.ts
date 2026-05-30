@@ -3,7 +3,6 @@ import {
   ChangeDetectionStrategy, ChangeDetectorRef, DestroyRef
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { DatePipe } from '@angular/common';
 import { Turnir, StatusTurnira } from '../../../../../../core/models/turnir.model';
 import { RezultatiZreba, ZrebKategorija, MecTakmicar } from '../../../../../../core/models/mec-zrebanja.model';
 import { TurnirService } from '../../../../../../core/services/turnir.service';
@@ -17,7 +16,7 @@ import { LoadingComponent } from '../../../../../../shared/components/loading/lo
   selector: 'app-zreb-prikaz',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [BracketComponent, LoadingComponent, DatePipe],
+  imports: [BracketComponent, LoadingComponent],
   templateUrl: './zreb-prikaz.component.html',
 })
 export class ZrebPrikazComponent implements OnInit {

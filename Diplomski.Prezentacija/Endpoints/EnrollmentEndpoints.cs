@@ -9,18 +9,18 @@ namespace Diplomski.Prezentacija.Endpoints
 {
     public static class PrijaveEndpoints
     {
-        public static void MapPrijaveEndpoints(this WebApplication app)
+        public static void MapPrijaveEndpoints(this IEndpointRouteBuilder app)
         {
-            app.MapGet("/turniri/{turnirId:int}/prijave", async (int turnirId,
+            app.MapGet("/turniri/{turnirId:int}/prijave", async (int turnirId, int stranica, int velicinaStranice,
                 ClaimsPrincipal korisnik,
                 ITurnirTakmicarRepozitorijum prijavaRepozitorijum,
                 ApplicationDbContext db) =>
             {
+                if (stranica < 1) stranica = 1;
+                if (velicinaStranice < 1 || velicinaStranice > 100) velicinaStranice = 20;
                 var prijave = await prijavaRepozitorijum.DajSveAsync();
                 var skup = prijave.Where(pt => pt.TurnirId == turnirId);
 
-                // Privatnost: Klub vidi samo svoje prijave; ostali (nijedan login) ništa imena ne dobijaju.
-                // Admin i dodeljeni organizator vide sve.
                 var moze = await korisnik.MozeVidetiPrivatnePrijaveAsync(turnirId, db);
                 if (!moze)
                 {
@@ -35,9 +35,12 @@ namespace Diplomski.Prezentacija.Endpoints
                     }
                 }
 
+                var lista = skup.ToList();
+                var stranica_stavke = lista.Skip((stranica - 1) * velicinaStranice).Take(velicinaStranice);
+
                 if (moze)
                 {
-                    var result = skup.Select(pt => new
+                    var stavke = stranica_stavke.Select(pt => new
                     {
                         id = pt.Id,
                         turnirId = pt.TurnirId,
@@ -48,11 +51,11 @@ namespace Diplomski.Prezentacija.Endpoints
                         klubId = pt.Takmicar?.KlubId,
                         klubNaziv = pt.Takmicar?.Klub?.Naziv ?? ""
                     });
-                    return Results.Ok(result);
+                    return Results.Ok(new { stavke, ukupno = lista.Count, stranica, velicinaStranice });
                 }
                 else
                 {
-                    var result = skup.Select(pt => new
+                    var stavke = stranica_stavke.Select(pt => new
                     {
                         id = pt.Id,
                         turnirId = pt.TurnirId,
@@ -61,7 +64,7 @@ namespace Diplomski.Prezentacija.Endpoints
                         ime = pt.Takmicar?.Ime ?? "",
                         prezime = pt.Takmicar?.Prezime ?? ""
                     });
-                    return Results.Ok(result);
+                    return Results.Ok(new { stavke, ukupno = lista.Count, stranica, velicinaStranice });
                 }
             }).RequireAuthorization();
 

@@ -2,8 +2,9 @@ import { Injectable, signal } from '@angular/core';
 import { ApiService } from './api.service';
 import { Turnir, ITurnir, TipPrijave, StatusTurnira } from '../models/turnir.model';
 import { RezultatiZreba, MecZrebanja } from '../models/mec-zrebanja.model';
+import { PaginiraniOdgovor } from '../models/paginacija.model';
 import { Observable } from 'rxjs';
-import { tap } from 'rxjs/operators';
+import { map, tap } from 'rxjs/operators';
 
 @Injectable({ providedIn: 'root' })
 export class TurnirService {
@@ -15,8 +16,8 @@ export class TurnirService {
 
   ucitajSveTurnire(): void {
     this.ucitavanje.set(true);
-    this.apiService.get<Turnir[]>('/turniri').subscribe({
-      next: t => { this._turniri.set(t); this.ucitavanje.set(false); },
+    this.apiService.get<PaginiraniOdgovor<Turnir>>('/turniri?stranica=1&velicinaStranice=1000').subscribe({
+      next: r => { this._turniri.set(r.stavke); this.ucitavanje.set(false); },
       error: () => this.ucitavanje.set(false)
     });
   }
@@ -60,7 +61,11 @@ export class TurnirService {
   }
 
   getPrijaveZaTurnir(turnirId: number): Observable<unknown[]> {
-    return this.apiService.get<unknown[]>(`/turniri/${turnirId}/prijave`);
+    return this.apiService
+      .get<{ stavke: unknown[]; ukupno: number; stranica: number; velicinaStranice: number }>(
+        `/turniri/${turnirId}/prijave?stranica=1&velicinaStranice=1000`
+      )
+      .pipe(map(r => r.stavke));
   }
 
   getUcesnici(turnirId: number): Observable<unknown> {

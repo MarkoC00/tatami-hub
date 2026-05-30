@@ -14,6 +14,7 @@ namespace Diplomski.Aplikacija.Servisi
         private readonly ISezonaRepozitorijum _sezonaRepozitorijum;
         private readonly IMecZrebanjaRepozitorijum _mecRepozitorijum;
         private readonly IEkipaRepozitorijum _ekipaRepozitorijum;
+        private readonly IUniteDeRada _uniteDeRada;
         private readonly ILogger<TurnirServisZrebanja> _log;
 
         public TurnirServisZrebanja(
@@ -24,6 +25,7 @@ namespace Diplomski.Aplikacija.Servisi
             ISezonaRepozitorijum sezonaRepozitorijum,
             IMecZrebanjaRepozitorijum mecRepozitorijum,
             IEkipaRepozitorijum ekipaRepozitorijum,
+            IUniteDeRada uniteDeRada,
             ILogger<TurnirServisZrebanja> log)
         {
             _prijaveRepozitorijum = prijaveRepozitorijum;
@@ -33,6 +35,7 @@ namespace Diplomski.Aplikacija.Servisi
             _sezonaRepozitorijum = sezonaRepozitorijum;
             _mecRepozitorijum = mecRepozitorijum;
             _ekipaRepozitorijum = ekipaRepozitorijum;
+            _uniteDeRada = uniteDeRada;
             _log = log;
         }
 
@@ -140,18 +143,20 @@ namespace Diplomski.Aplikacija.Servisi
             }
             zreb.Kategorije = kategorije;
 
-            await _zrebRepozitorijum.DodajAsync(zreb);
-            await _zrebRepozitorijum.SnimiPromeneAsync();
-
-            // Generate bracket matches for all categories
-            foreach (var kategorija in zreb.Kategorije!)
+            await _uniteDeRada.IzvrsiUTransakcijiAsync(async () =>
             {
-                var prijaveKat = kategorija.Prijave!.OrderBy(p => p.Pozicija).ToList();
-                var mecevi = GenerisiBracketZaKategoriju(kategorija.Id, prijaveKat, rng);
-                if (mecevi.Count > 0)
-                    await _mecRepozitorijum.DodajViseAsync(mecevi);
-            }
-            await _mecRepozitorijum.SnimiPromeneAsync();
+                await _zrebRepozitorijum.DodajAsync(zreb);
+                await _zrebRepozitorijum.SnimiPromeneAsync();
+
+                foreach (var kategorija in zreb.Kategorije!)
+                {
+                    var prijaveKat = kategorija.Prijave!.OrderBy(p => p.Pozicija).ToList();
+                    var mecevi = GenerisiBracketZaKategoriju(kategorija.Id, prijaveKat, rng);
+                    if (mecevi.Count > 0)
+                        await _mecRepozitorijum.DodajViseAsync(mecevi);
+                }
+                await _mecRepozitorijum.SnimiPromeneAsync();
+            });
 
             // Populate mecevi into DTO
             foreach (var dtoKat in dtoKategorije)

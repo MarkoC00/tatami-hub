@@ -1,15 +1,18 @@
 import { Injectable } from '@angular/core';
 import { ApiService } from './api.service';
 import { Takmicar, ITakmicar } from '../models/takmicar.model';
+import { PaginiraniOdgovor } from '../models/paginacija.model';
 import { Observable } from 'rxjs';
-import { tap } from 'rxjs/operators';
+import { map } from 'rxjs/operators';
 
 @Injectable({ providedIn: 'root' })
 export class TakmicarService {
   constructor(private apiService: ApiService) {}
 
   uzmiTakmicareZaKlub(klubId: number): Observable<Takmicar[]> {
-    return this.apiService.get<Takmicar[]>(`/takmicari?klubId=${klubId}`);
+    return this.apiService
+      .get<PaginiraniOdgovor<Takmicar>>(`/takmicari?klubId=${klubId}&stranica=1&velicinaStranice=1000`)
+      .pipe(map(r => r.stavke));
   }
 
   kreirajTakmicara(takmicar: ITakmicar): Observable<Takmicar> {

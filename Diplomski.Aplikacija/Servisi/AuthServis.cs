@@ -3,6 +3,7 @@ using System.Security.Claims;
 using System.Text;
 using Diplomski.Aplikacija.DTOs;
 using Diplomski.Aplikacija.Interfejsi;
+using Diplomski.Aplikacija.Modeli;
 using Diplomski.Domen.Entiteti;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
@@ -29,12 +30,12 @@ namespace Diplomski.Aplikacija.Servisi
             _log = log;
         }
 
-        public async Task<TokenOdgovorDto?> RegistrujAsync(RegistracijaDto dto)
+        public async Task<Rezultat<TokenOdgovorDto>> RegistrujAsync(RegistracijaDto dto)
         {
             if (await _korisnikRepozitorijum.PostojiKorisnikImeAsync(dto.KorisnikIme))
             {
                 _log.LogWarning("Registracija odbijena: korisničko ime '{KorisnikIme}' već zauzeto", dto.KorisnikIme);
-                return null;
+                return Rezultat<TokenOdgovorDto>.Neuspesno("Korisničko ime je već zauzeto.");
             }
 
             var klub = new Klub
@@ -49,55 +50,54 @@ namespace Diplomski.Aplikacija.Servisi
                 Trener = dto.Trener
             };
 
-            await _klubRepozitorijum.DodajAsync(klub);
-            await _klubRepozitorijum.SnimiPromeneAsync();
-
+            // Set navigation property so EF inserts Klub + Korisnik in one SaveChanges (atomic)
             var korisnik = new Korisnik
             {
                 KorisnikIme = dto.KorisnikIme,
                 LozinkaHash = BCrypt.Net.BCrypt.HashPassword(dto.Lozinka),
                 Uloga = Uloga.Klub,
-                KlubId = klub.Id
+                Klub = klub
             };
 
+            await _klubRepozitorijum.DodajAsync(klub);
             await _korisnikRepozitorijum.DodajAsync(korisnik);
             await _korisnikRepozitorijum.SnimiPromeneAsync();
 
             _log.LogInformation("Registrovan novi korisnik: '{KorisnikIme}'", korisnik.KorisnikIme);
 
-            return new TokenOdgovorDto
+            return Rezultat<TokenOdgovorDto>.Ok(new TokenOdgovorDto
             {
                 Token = GenerisiToken(korisnik),
                 KorisnikIme = korisnik.KorisnikIme,
                 Uloga = korisnik.Uloga.ToString(),
                 KlubId = korisnik.KlubId
-            };
+            });
         }
 
-        public async Task<TokenOdgovorDto?> PrijaviAsync(PrijavaDto dto)
+        public async Task<Rezultat<TokenOdgovorDto>> PrijaviAsync(PrijavaDto dto)
         {
             var korisnik = await _korisnikRepozitorijum.DajPoKorisnikImenuAsync(dto.KorisnikIme);
             if (korisnik == null)
             {
                 _log.LogWarning("Neuspela prijava: korisnik '{KorisnikIme}' ne postoji", dto.KorisnikIme);
-                return null;
+                return Rezultat<TokenOdgovorDto>.Neuspesno("Neispravno korisničko ime ili lozinka.");
             }
 
             if (!BCrypt.Net.BCrypt.Verify(dto.Lozinka, korisnik.LozinkaHash))
             {
                 _log.LogWarning("Neuspela prijava: pogrešna lozinka za '{KorisnikIme}'", dto.KorisnikIme);
-                return null;
+                return Rezultat<TokenOdgovorDto>.Neuspesno("Neispravno korisničko ime ili lozinka.");
             }
 
             _log.LogInformation("Uspešna prijava: '{KorisnikIme}' ({Uloga})", korisnik.KorisnikIme, korisnik.Uloga);
 
-            return new TokenOdgovorDto
+            return Rezultat<TokenOdgovorDto>.Ok(new TokenOdgovorDto
             {
                 Token = GenerisiToken(korisnik),
                 KorisnikIme = korisnik.KorisnikIme,
                 Uloga = korisnik.Uloga.ToString(),
                 KlubId = korisnik.KlubId
-            };
+            });
         }
 
         private string GenerisiToken(Korisnik korisnik)

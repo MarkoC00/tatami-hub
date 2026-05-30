@@ -16,9 +16,16 @@ internal static class AplikiacijaExtenzije
         using (var opseg = app.Services.CreateScope())
         {
             var baza = opseg.ServiceProvider.GetRequiredService<ApplicationDbContext>();
-            log.LogInformation("Primenjivanje migracija baze podataka...");
-            baza.Database.Migrate();
-            log.LogInformation("Migracije primenjene");
+            if (baza.Database.IsRelational())
+            {
+                log.LogInformation("Primenjivanje migracija baze podataka...");
+                baza.Database.Migrate();
+                log.LogInformation("Migracije primenjene");
+            }
+            else
+            {
+                baza.Database.EnsureCreated();
+            }
 
             var korisnikRepo = opseg.ServiceProvider.GetRequiredService<IKorisnikRepozitorijum>();
 
@@ -59,28 +66,59 @@ internal static class AplikiacijaExtenzije
                 log.LogInformation("Korisnik '{JudoIme}' već postoji", judoIme);
             }
 
-            SksSeed.Seed(baza);
-            log.LogInformation("SKS kategorijski sistem seedovan");
+            if (baza.Database.IsRelational())
+            {
+                SksSeed.Seed(baza);
+                log.LogInformation("SKS kategorijski sistem seedovan");
+            }
         }
 
-        await DemoZrebSeed.SeedAsync(app.Services);
-        log.LogInformation("Demo žreb seedovan");
+        using (var proveraOpseg = app.Services.CreateScope())
+        {
+            var proveraBaza = proveraOpseg.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+            if (proveraBaza.Database.IsRelational())
+            {
+                await DemoZrebSeed.SeedAsync(app.Services);
+                log.LogInformation("Demo žreb seedovan");
+            }
+        }
+    }
+
+    internal static void MapZdraveljeEndpoint(this WebApplication app)
+    {
+        app.MapGet("/zdravlje", async (ApplicationDbContext baza) =>
+        {
+            var mozeKoristiti = await baza.Database.CanConnectAsync();
+            return mozeKoristiti
+                ? Results.Ok(new { status = "ok", db = "connected" })
+                : Results.Json(new { status = "degraded", db = "error" }, statusCode: 503);
+        }).AllowAnonymous();
     }
 
     internal static void MapSveEndpoints(this WebApplication app)
     {
         app.MapTestPodaciEndpoints();
 
+        // Auth stays at root (rate limiting bound to /auth group)
         app.MapAuthEndpoints();
         app.MapAdminEndpoints();
-
         app.MapStatistikeEndpoints();
 
-        app.MapKlubEndpoints();
-        app.MapTakmicarEndpoints();
-        app.MapTurnirEndpoints();
-        app.MapPrijaveEndpoints();
-        app.MapSksEndpoints();
-        app.MapEkipaEndpoints();
+        // Business endpoints — root (backward-compatible) + /api/v1 (versioned)
+        void MapPoslovneEndpoints(IEndpointRouteBuilder ruter)
+        {
+            ruter.MapKlubEndpoints();
+            ruter.MapTakmicarEndpoints();
+            ruter.MapTurnirEndpoints();
+            ruter.MapPrijaveEndpoints();
+            ruter.MapSksEndpoints();
+            ruter.MapEkipaEndpoints();
+            ruter.MapGdprEndpoints();
+        }
+
+        MapPoslovneEndpoints(app);
+
+        var v1 = app.MapGroup("/api/v1");
+        MapPoslovneEndpoints(v1);
     }
 }

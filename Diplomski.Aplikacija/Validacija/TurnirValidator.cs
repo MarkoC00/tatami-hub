@@ -5,8 +5,6 @@ namespace Diplomski.Aplikacija.Validacija
 {
     public class TurnirValidator : AbstractValidator<TurnirDto>
     {
-        private const string RegexVelikoSlovo = @"^[A-ZŠĐČĆŽ]";
-        private const string RegexSamoSlova = @"^[A-Za-zŠĐČĆŽšđčćž\s\-]+$";
         private const string RegexTelefon = @"^[+0][0-9\s\-\/\(\)]{5,}$";
 
         public TurnirValidator()
@@ -15,19 +13,19 @@ namespace Diplomski.Aplikacija.Validacija
                 .NotEmpty().WithMessage("Naziv je obavezan.")
                 .MinimumLength(3).WithMessage("Naziv mora imati najmanje 3 karaktera.")
                 .MaximumLength(100)
-                .Matches(RegexVelikoSlovo).WithMessage("Naziv mora počinjati velikim slovom.");
+                .PocinjeSVelikimslovom("Naziv");
 
             RuleFor(t => t.Grad)
                 .NotEmpty().WithMessage("Grad je obavezan.")
                 .MaximumLength(50)
-                .Matches(RegexVelikoSlovo).WithMessage("Grad mora počinjati velikim slovom.")
-                .Matches(RegexSamoSlova).WithMessage("Grad sme sadržati samo slova.");
+                .PocinjeSVelikimslovom("Grad")
+                .SamoSlova("Grad");
 
             RuleFor(t => t.Drzava)
                 .NotEmpty().WithMessage("Država je obavezna.")
                 .MaximumLength(50)
-                .Matches(RegexVelikoSlovo).WithMessage("Država mora počinjati velikim slovom.")
-                .Matches(RegexSamoSlova).WithMessage("Država sme sadržati samo slova.");
+                .PocinjeSVelikimslovom("Država")
+                .SamoSlova("Država");
 
             RuleFor(t => t.MestoOdrzavanja)
                 .NotEmpty().WithMessage("Mesto održavanja je obavezno.")

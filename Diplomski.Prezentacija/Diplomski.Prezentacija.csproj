@@ -1,14 +1,16 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
   <PropertyGroup>
 	<TargetFramework>net10.0</TargetFramework>
 	<ImplicitUsings>enable</ImplicitUsings>
 	<Nullable>enable</Nullable>
+    <UserSecretsId>72ae45c1-a047-4ba6-9329-be7882c6f687</UserSecretsId>
   </PropertyGroup>
   <ItemGroup>
 	<ProjectReference Include="..\Diplomski.Aplikacija\Diplomski.Aplikacija.csproj" />
 	<ProjectReference Include="..\Diplomski.Infrastruktura\Diplomski.Infrastruktura.csproj" />
   </ItemGroup>
   <ItemGroup>
+	<PackageReference Include="Asp.Versioning.Http" Version="10.0.0" />
 	<PackageReference Include="BCrypt.Net-Next" Version="4.2.0" />
 	<PackageReference Include="FluentValidation" Version="12.1.1" />
 	<PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.1.1" />
@@ -18,7 +20,11 @@
 	  <PrivateAssets>all</PrivateAssets>
 	</PackageReference>
 	<PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.8" />
+	<PackageReference Include="OpenTelemetry.Exporter.Console" Version="1.15.3" />
+	<PackageReference Include="OpenTelemetry.Extensions.Hosting" Version="1.15.3" />
+	<PackageReference Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.15.2" />
 	<PackageReference Include="Serilog.AspNetCore" Version="10.0.0" />
+	<PackageReference Include="Serilog.Sinks.Async" Version="2.1.0" />
 	<PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
   </ItemGroup>
   <ItemGroup>

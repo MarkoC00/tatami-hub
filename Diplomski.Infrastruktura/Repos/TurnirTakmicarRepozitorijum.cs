@@ -22,6 +22,7 @@ namespace Diplomski.Infrastruktura.Repos
         public async Task<IEnumerable<TurnirTakmicar>> DajSveAsync()
         {
             return await _baza.TurnirTakmicari
+                .AsNoTracking()
                 .Include(tt => tt.Takmicar)
                     .ThenInclude(t => t!.Klub)
                 .ToListAsync();

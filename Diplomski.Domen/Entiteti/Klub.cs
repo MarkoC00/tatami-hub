@@ -1,20 +1,22 @@
+using Diplomski.Domen.Interfejsi;
 
 namespace Diplomski.Domen.Entiteti
 {
-    // Entitet Klub - domen
-    public class Klub
+    public class Klub : IRevizija
     {
         public int Id { get; set; }
-        public string Naziv { get; set; } = null!; // maksimalno 100
-        public string Grad { get; set; } = null!; // maksimalno 50
-        public string Drzava { get; set; } = null!; // maksimalno 50
-        public string Adresa { get; set; } = null!; // maksimalno 100
-        public int PostanskiBroj { get; set; } // maksimalno 20
-        public string Email { get; set; } = null!; // maksimalno 150, valid email format, obavezno
-        public string BrojTelefona { get; set; } = null!; // maksimalno 30
-        public string? Trener { get; set; } // opcionalno, maksimalno 50
+        public string Naziv { get; set; } = null!;
+        public string Grad { get; set; } = null!;
+        public string Drzava { get; set; } = null!;
+        public string Adresa { get; set; } = null!;
+        public int PostanskiBroj { get; set; }
+        public string Email { get; set; } = null!;
+        public string BrojTelefona { get; set; } = null!;
+        public string? Trener { get; set; }
 
-        // Navigaciona svojstva
+        public DateTime KreiranoU { get; set; }
+        public DateTime? AzuriranjeU { get; set; }
+
         public ICollection<Takmicar> Takmicari { get; set; } = new List<Takmicar>();
         public ICollection<Turnir>? OrganizovaniTurniri { get; set; }
     }

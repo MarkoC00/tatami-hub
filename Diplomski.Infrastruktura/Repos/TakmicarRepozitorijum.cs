@@ -21,7 +21,7 @@ namespace Diplomski.Infrastruktura.Repos
 
         public async Task<IEnumerable<Takmicar>> DajSveAsync()
         {
-            return await _baza.Takmicari.Include(t => t.Klub).ToListAsync();
+            return await _baza.Takmicari.AsNoTracking().Include(t => t.Klub).ToListAsync();
         }
 
         public async Task<Takmicar?> DajPoIdAsync(int id)

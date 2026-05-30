@@ -1,10 +1,11 @@
 using Diplomski.Aplikacija.DTOs;
+using Diplomski.Aplikacija.Modeli;
 
 namespace Diplomski.Aplikacija.Interfejsi
 {
     public interface IAuthServis
     {
-        Task<TokenOdgovorDto?> RegistrujAsync(RegistracijaDto dto);
-        Task<TokenOdgovorDto?> PrijaviAsync(PrijavaDto dto);
+        Task<Rezultat<TokenOdgovorDto>> RegistrujAsync(RegistracijaDto dto);
+        Task<Rezultat<TokenOdgovorDto>> PrijaviAsync(PrijavaDto dto);
     }
 }

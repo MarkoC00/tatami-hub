@@ -17,6 +17,7 @@ namespace Diplomski.Infrastruktura.Repos
         public async Task<IEnumerable<TezinskaKategorija>> DajPoSezoniAsync(int sezonaId)
         {
             return await _baza.TezinskeKategorije
+                .AsNoTracking()
                 .Where(t => t.SezonaId == sezonaId)
                 .OrderBy(t => t.Redosled)
                 .ToListAsync();

@@ -8,9 +8,10 @@ namespace Diplomski.Prezentacija.Endpoints;
 
 public static class TestPodaciEndpoints
 {
-    public static void MapTestPodaciEndpoints(this WebApplication app)
+    public static void MapTestPodaciEndpoints(this IEndpointRouteBuilder app)
     {
         var grupa = app.MapGroup("/api/test-data")
+            .RequireAuthorization(p => p.RequireRole("Admin"))
             .WithName("Test Podaci");
 
         grupa.MapGet("/klubovi", DajSveKlubove)
@@ -36,41 +37,20 @@ public static class TestPodaciEndpoints
 
     private static async Task<IResult> DajSveKlubove(IKlubRepozitorijum klubRepozitorijum)
     {
-        try
-        {
-            var klubovi = await klubRepozitorijum.DajSveAsync();
-            return Results.Ok(klubovi);
-        }
-        catch (Exception ex)
-        {
-            return Results.BadRequest(new { poruka = ex.Message, detalji = ex.InnerException?.Message });
-        }
+        var klubovi = await klubRepozitorijum.DajSveAsync();
+        return Results.Ok(klubovi);
     }
 
     private static async Task<IResult> DajSveTakmicara(ITakmicarRepozitorijum takmicarRepozitorijum)
     {
-        try
-        {
-            var takmicari = await takmicarRepozitorijum.DajSveAsync();
-            return Results.Ok(takmicari);
-        }
-        catch (Exception ex)
-        {
-            return Results.BadRequest(new { poruka = ex.Message, detalji = ex.InnerException?.Message });
-        }
+        var takmicari = await takmicarRepozitorijum.DajSveAsync();
+        return Results.Ok(takmicari);
     }
 
     private static async Task<IResult> DajSveTurnire(ITurnirRepozitorijum turnirRepozitorijum)
     {
-        try
-        {
-            var turniri = await turnirRepozitorijum.DajSveAsync();
-            return Results.Ok(turniri);
-        }
-        catch (Exception ex)
-        {
-            return Results.BadRequest(new { poruka = ex.Message, detalji = ex.InnerException?.Message });
-        }
+        var turniri = await turnirRepozitorijum.DajSveAsync();
+        return Results.Ok(turniri);
     }
 
     private static async Task<IResult> DajStatusSemenja(
@@ -78,27 +58,18 @@ public static class TestPodaciEndpoints
         ITakmicarRepozitorijum takmicarRepozitorijum,
         ITurnirRepozitorijum turnirRepozitorijum)
     {
-        try
-        {
-            var brojKlubova = (await klubRepozitorijum.DajSveAsync()).Count();
-            var brojTakmicara = (await takmicarRepozitorijum.DajSveAsync()).Count();
-            var brojTurnira = (await turnirRepozitorijum.DajSveAsync()).Count();
+        var brojKlubova = (await klubRepozitorijum.DajSveAsync()).Count();
+        var brojTakmicara = (await takmicarRepozitorijum.DajSveAsync()).Count();
+        var brojTurnira = (await turnirRepozitorijum.DajSveAsync()).Count();
 
-            var odgovor = new OdgovorStatusaSemenja
-            {
-                JeSemeno = brojKlubova > 0 || brojTakmicara > 0 || brojTurnira > 0,
-                BrojKlubova = brojKlubova,
-                BrojTakmicara = brojTakmicara,
-                BrojTurnira = brojTurnira,
-                VremeZapisa = DateTime.UtcNow
-            };
-
-            return Results.Ok(odgovor);
-        }
-        catch (Exception ex)
+        return Results.Ok(new OdgovorStatusaSemenja
         {
-            return Results.BadRequest(new { poruka = ex.Message, detalji = ex.InnerException?.Message });
-        }
+            JeSemeno = brojKlubova > 0 || brojTakmicara > 0 || brojTurnira > 0,
+            BrojKlubova = brojKlubova,
+            BrojTakmicara = brojTakmicara,
+            BrojTurnira = brojTurnira,
+            VremeZapisa = DateTime.UtcNow
+        });
     }
 }
 

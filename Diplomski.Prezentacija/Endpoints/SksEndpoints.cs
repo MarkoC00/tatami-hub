@@ -9,7 +9,7 @@ namespace Diplomski.Prezentacija.Endpoints
     // Admin CRUD za SKS kategorijski sistem: sezone, uzrasne/tezinske/kata kategorije.
     public static class SksEndpoints
     {
-        public static void MapSksEndpoints(this WebApplication app)
+        public static void MapSksEndpoints(this IEndpointRouteBuilder app)
         {
             var grupa = app.MapGroup("/sezone").RequireAuthorization(p => p.RequireRole("Admin"));
 

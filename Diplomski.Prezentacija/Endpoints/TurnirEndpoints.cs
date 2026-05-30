@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using Diplomski.Aplikacija.DTOs;
 using Diplomski.Aplikacija.Interfejsi;
+using Diplomski.Aplikacija.Servisi;
 using Diplomski.Domen.Entiteti;
 using Diplomski.Infrastruktura.Podaci;
 using Diplomski.Prezentacija.Mapiranje;
@@ -10,17 +11,20 @@ namespace Diplomski.Prezentacija.Endpoints
 {
     public static class TurnirEndpoints
     {
-        public static void MapTurnirEndpoints(this WebApplication app)
+        public static void MapTurnirEndpoints(this IEndpointRouteBuilder app)
         {
             // Javno — ne-admini vide samo aktivne turnire
-            app.MapGet("/turniri", async (ClaimsPrincipal korisnik,
+            app.MapGet("/turniri", async (ClaimsPrincipal korisnik, int stranica, int velicinaStranice,
                 ITurnirRepozitorijum repozitorijum, IMapiranje<Turnir, TurnirDto> mapiranje) =>
             {
+                if (stranica < 1) stranica = 1;
+                if (velicinaStranice < 1 || velicinaStranice > 100) velicinaStranice = 20;
                 var svi = await repozitorijum.DajSveAsync();
-                var filtrirani = JeAdmin(korisnik)
+                var filtrirani = (JeAdmin(korisnik)
                     ? svi
-                    : svi.Where(t => t.Status == StatusTurnira.Aktivan || t.Status == StatusTurnira.Zavrsen);
-                return Results.Ok(filtrirani.Select(t => mapiranje.UDto(t)));
+                    : svi.Where(t => t.Status == StatusTurnira.Aktivan || t.Status == StatusTurnira.Zavrsen)).ToList();
+                var stavke = filtrirani.Skip((stranica - 1) * velicinaStranice).Take(velicinaStranice).Select(t => mapiranje.UDto(t));
+                return Results.Ok(new PaginiraniOdgovor<TurnirDto> { Stavke = stavke, Ukupno = filtrirani.Count, Stranica = stranica, VelicinaStranice = velicinaStranice });
             });
 
             app.MapGet("/turniri/{id:int}", async (int id, ClaimsPrincipal korisnik,
@@ -63,7 +67,7 @@ namespace Diplomski.Prezentacija.Endpoints
                 }
 
                 return Results.Created($"/turniri/{entitet.Id}", mapiranje.UDto(entitet));
-            }).RequireAuthorization();
+            }).RequireAuthorization().WithValidation<TurnirDto>();
 
             // Klub može menjati samo svoje zahteve koji nisu odobreni; Admin može sve
             app.MapPut("/turniri/{id:int}", async (int id, TurnirDto dto, ClaimsPrincipal korisnik,
@@ -104,7 +108,7 @@ namespace Diplomski.Prezentacija.Endpoints
                 await repozitorijum.AzurirajAsync(turnir);
                 await repozitorijum.SnimiPromeneAsync();
                 return Results.Ok(mapiranje.UDto(turnir));
-            }).RequireAuthorization();
+            }).RequireAuthorization().WithValidation<TurnirDto>();
 
             // Klub može obrisati samo svoje neodobrene zahteve; Admin može sve
             app.MapDelete("/turniri/{id:int}", async (int id, ClaimsPrincipal korisnik,
@@ -121,7 +125,8 @@ namespace Diplomski.Prezentacija.Endpoints
                         return Results.Forbid();
                 }
 
-                await repozitorijum.ObrisiAsync(id);
+                turnir.Obrisan = true;
+                await repozitorijum.AzurirajAsync(turnir);
                 await repozitorijum.SnimiPromeneAsync();
                 return Results.NoContent();
             }).RequireAuthorization();
@@ -201,18 +206,26 @@ namespace Diplomski.Prezentacija.Endpoints
                 return Results.Ok(rezultat);
             }).RequireAuthorization();
 
-            // Draw endpoints
-            app.MapPost("/turniri/{id:int}/zreb", async (int id, ITurnirServisZrebanja zrebServis) =>
+            // Draw endpoints — async via background queue
+            app.MapPost("/turniri/{id:int}/zreb", async (int id, ZrebKanalServis kanal, IZrebRepozitorijum zrebRepo) =>
             {
-                try
+                if (await zrebRepo.PostojiZaTurnirAsync(id))
+                    return Results.BadRequest("Zrebovanje je vec odradjeno za ovaj turnir");
+
+                var zadatak = await kanal.DodajZahtevAsync(id);
+                return Results.Accepted($"/zreb-zadaci/{zadatak.Id}", new
                 {
-                    var zreb = await zrebServis.NapraviZrebAsync(id);
-                    return Results.Ok(zreb);
-                }
-                catch (InvalidOperationException ex)
-                {
-                    return Results.BadRequest(ex.Message);
-                }
+                    zadatakId = zadatak.Id,
+                    status = zadatak.Status,
+                    turnirId = id,
+                    pratite = $"/zreb-zadaci/{zadatak.Id}"
+                });
+            }).RequireAuthorization(p => p.RequireRole("Admin"));
+
+            app.MapGet("/zreb-zadaci/{zadatakId}", (string zadatakId, ZrebKanalServis kanal) =>
+            {
+                var z = kanal.DajZadatak(zadatakId);
+                return z == null ? Results.NotFound() : Results.Ok(z);
             }).RequireAuthorization(p => p.RequireRole("Admin"));
 
             app.MapGet("/turniri/{id:int}/draw", async (int id, ITurnirServisZrebanja zrebServis) =>

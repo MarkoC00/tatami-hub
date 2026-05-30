@@ -1,6 +1,5 @@
 import { Component, OnInit, input, inject, ChangeDetectionStrategy, ChangeDetectorRef, DestroyRef } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
 import { Turnir, StatusTurnira } from '../../../../../../core/models/turnir.model';
 import { TurnirService } from '../../../../../../core/services/turnir.service';
@@ -11,7 +10,7 @@ import { CountdownComponent } from '../../../../../../shared/components/countdow
   selector: 'app-turnir-info',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CardComponent, CountdownComponent, DatePipe, RouterLink],
+  imports: [CardComponent, CountdownComponent, DatePipe],
   templateUrl: './turnir-info.component.html',
 })
 export class TurnirInfoComponent implements OnInit {

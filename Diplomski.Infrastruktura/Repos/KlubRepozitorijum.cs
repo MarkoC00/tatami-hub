@@ -21,7 +21,7 @@ namespace Diplomski.Infrastruktura.Repos
 
         public async Task<IEnumerable<Klub>> DajSveAsync()
         {
-            return await _baza.Klubovi.ToListAsync();
+            return await _baza.Klubovi.AsNoTracking().ToListAsync();
         }
 
         public async Task<Klub?> DajPoIdAsync(int id)

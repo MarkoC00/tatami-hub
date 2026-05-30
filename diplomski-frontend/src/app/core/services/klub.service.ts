@@ -1,8 +1,9 @@
 import { Injectable, signal } from '@angular/core';
 import { ApiService } from './api.service';
 import { Klub, IKlub } from '../models/klub.model';
+import { PaginiraniOdgovor } from '../models/paginacija.model';
 import { Observable } from 'rxjs';
-import { tap } from 'rxjs/operators';
+import { map, tap } from 'rxjs/operators';
 
 @Injectable({ providedIn: 'root' })
 export class KlubService {
@@ -14,8 +15,8 @@ export class KlubService {
 
   ucitajSveKlubove(): void {
     this.ucitavanje.set(true);
-    this.apiService.get<Klub[]>('/klubovi').subscribe({
-      next: k => { this._klubovi.set(k); this.ucitavanje.set(false); },
+    this.apiService.get<PaginiraniOdgovor<Klub>>('/klubovi?stranica=1&velicinaStranice=1000').subscribe({
+      next: r => { this._klubovi.set(r.stavke); this.ucitavanje.set(false); },
       error: () => this.ucitavanje.set(false)
     });
   }

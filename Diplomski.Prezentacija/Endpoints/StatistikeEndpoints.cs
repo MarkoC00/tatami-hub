@@ -5,7 +5,7 @@ namespace Diplomski.Prezentacija.Endpoints
 {
     public static class StatistikeEndpoints
     {
-        public static void MapStatistikeEndpoints(this WebApplication app)
+        public static void MapStatistikeEndpoints(this IEndpointRouteBuilder app)
         {
             app.MapGet("/statistike", async (
                 ITurnirRepozitorijum turnirRepo,

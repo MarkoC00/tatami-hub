@@ -22,6 +22,7 @@ namespace Diplomski.Infrastruktura.Repos
         public async Task<Diplomski.Domen.Entiteti.Zreb?> DajPoTurniruAsync(int turnirId)
         {
             return await _baza.Zreb
+                .AsNoTracking()
                 .Include(z => z.Kategorije!)
                     .ThenInclude(k => k.Prijave!)
                         .ThenInclude(p => p.Takmicar!)

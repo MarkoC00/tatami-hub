@@ -13,6 +13,7 @@ namespace Diplomski.Infrastruktura.Repos
         public async Task<IEnumerable<Ekipa>> DajZaTurnirAsync(int turnirId)
         {
             return await _db.Ekipe
+                .AsNoTracking()
                 .Where(e => e.TurnirId == turnirId)
                 .Include(e => e.Klub)
                 .Include(e => e.UzrasnaKategorija)
@@ -51,7 +52,7 @@ namespace Diplomski.Infrastruktura.Repos
         public async Task<List<Takmicar>> DajTakmicarePoIdsAsync(IEnumerable<int> ids)
         {
             var lista = ids.ToList();
-            return await _db.Takmicari.Where(t => lista.Contains(t.Id)).ToListAsync();
+            return await _db.Takmicari.AsNoTracking().Where(t => lista.Contains(t.Id)).ToListAsync();
         }
 
         public async Task<bool> PostojiKonfliktAsync(int turnirId, TipPrijave tip, IEnumerable<int> takmicarIds, int? ignoriraniEkipaId)

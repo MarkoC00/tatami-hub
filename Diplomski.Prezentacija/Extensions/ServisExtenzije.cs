@@ -8,11 +8,13 @@ using Diplomski.Infrastruktura.Podaci;
 using Diplomski.Infrastruktura.Repos;
 using Diplomski.Prezentacija.Mapiranje;
 using FluentValidation;
+using Diplomski.Infrastruktura;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using OpenTelemetry.Resources;
+using OpenTelemetry.Trace;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.AspNetCore.ResponseCompression;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.IdentityModel.Tokens;
 
 namespace Diplomski.Prezentacija.Extensions;
@@ -26,13 +28,15 @@ internal static class ServisExtenzije
     {
         var putanjaSqlite = Path.Combine(environment.ContentRootPath, "diplomski.db");
         var konekcioniString = configuration.GetConnectionString("DefaultConnection");
-        if (string.IsNullOrWhiteSpace(konekcioniString))
-            konekcioniString = $"Data Source={putanjaSqlite}";
+        var koristiPostgres = !string.IsNullOrWhiteSpace(konekcioniString)
+            && !konekcioniString.TrimStart().StartsWith("Data Source=", StringComparison.OrdinalIgnoreCase);
 
-        services.AddDbContext<ApplicationDbContext>(opcije => opcije.UseSqlite(konekcioniString)
-            // Seed turnira koristi relativne datume (DateTime.Today), pa se model "menja" svakog dana.
-            // Time se izbegava lazno PendingModelChangesWarning pri Migrate().
-            .ConfigureWarnings(w => w.Ignore(RelationalEventId.PendingModelChangesWarning)));
+        if (koristiPostgres)
+            services.AddDbContext<ApplicationDbContext>(o => o.UseNpgsql(konekcioniString));
+        else
+            services.AddDbContext<ApplicationDbContext>(o => o.UseSqlite(
+                string.IsNullOrWhiteSpace(konekcioniString) ? $"Data Source={putanjaSqlite}" : konekcioniString));
+
         services.AddValidatorsFromAssembly(typeof(Diplomski.Aplikacija.Validacija.KlubValidator).Assembly);
 
         return services;
@@ -54,7 +58,8 @@ internal static class ServisExtenzije
                     ValidateIssuerSigningKey = true,
                     ValidIssuer = configuration["Jwt:Izdavac"],
                     ValidAudience = configuration["Jwt:Primalac"],
-                    IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKljuc))
+                    IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKljuc)),
+                    ClockSkew = TimeSpan.Zero
                 };
             });
         services.AddAuthorization();
@@ -62,15 +67,18 @@ internal static class ServisExtenzije
         return services;
     }
 
-    internal static IServiceCollection DodajKors(this IServiceCollection services)
+    internal static IServiceCollection DodajKors(this IServiceCollection services, IConfiguration configuration)
     {
+        var dozvoljenaPorekla = configuration.GetSection("Cors:DozvoljenoPoreklo").Get<string[]>()
+            ?? ["http://localhost:4200"];
+
         services.AddCors(opcije =>
         {
             opcije.AddDefaultPolicy(polisa =>
             {
-                polisa.WithOrigins("http://localhost:4200")
-                      .AllowAnyHeader()
-                      .AllowAnyMethod();
+                polisa.WithOrigins(dozvoljenaPorekla)
+                      .WithHeaders("Authorization", "Content-Type", "Accept")
+                      .WithMethods("GET", "POST", "PUT", "DELETE", "OPTIONS");
             });
         });
 
@@ -101,6 +109,9 @@ internal static class ServisExtenzije
         services.AddScoped<IAuthServis, AuthServis>();
         services.AddScoped<ITurnirServisZrebanja, TurnirServisZrebanja>();
         services.AddScoped<IEkipaServis, EkipaServis>();
+        services.AddScoped<IUniteDeRada, UniteDeRada>();
+        services.AddSingleton<ZrebKanalServis>();
+        services.AddHostedService<ZrebRadnikServis>();
 
         return services;
     }
@@ -120,8 +131,8 @@ internal static class ServisExtenzije
         {
             opcije.AddFixedWindowLimiter("auth", config =>
             {
-                config.PermitLimit = 10;
-                config.Window = TimeSpan.FromMinutes(1);
+                config.PermitLimit = 5;
+                config.Window = TimeSpan.FromMinutes(15);
                 config.QueueProcessingOrder = QueueProcessingOrder.OldestFirst;
                 config.QueueLimit = 0;
             });
@@ -146,6 +157,29 @@ internal static class ServisExtenzije
     internal static IServiceCollection DodajRukovanjeGreskama(this IServiceCollection services)
     {
         services.AddProblemDetails();
+
+        return services;
+    }
+
+    internal static IServiceCollection DodajVerzionisanje(this IServiceCollection services)
+    {
+        services.AddApiVersioning(opcije =>
+        {
+            opcije.DefaultApiVersion = new Asp.Versioning.ApiVersion(1, 0);
+            opcije.AssumeDefaultVersionWhenUnspecified = true;
+            opcije.ReportApiVersions = true;
+        });
+
+        return services;
+    }
+
+    internal static IServiceCollection DodajTelemetriju(this IServiceCollection services, IConfiguration configuration)
+    {
+        services.AddOpenTelemetry()
+            .ConfigureResource(r => r.AddService("DiplomskiApi", serviceVersion: "1.0.0"))
+            .WithTracing(t => t
+                .AddAspNetCoreInstrumentation()
+                .AddConsoleExporter());
 
         return services;
     }

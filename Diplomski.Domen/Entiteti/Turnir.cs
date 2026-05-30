@@ -1,6 +1,8 @@
+using Diplomski.Domen.Interfejsi;
+
 namespace Diplomski.Domen.Entiteti
 {
-    public class Turnir
+    public class Turnir : IRevizija
     {
         public int Id { get; set; }
         public string Naziv { get; set; } = null!;
@@ -23,11 +25,13 @@ namespace Diplomski.Domen.Entiteti
         public StatusTurnira Status { get; set; } = StatusTurnira.Aktivan;
         public int? PodnosilacKlubId { get; set; }
 
-        // Sezona ciji se kategorijski sistem koristi pri zrebanju.
         public int? SezonaId { get; set; }
         public Sezona? Sezona { get; set; }
-        // Odredjuje koju tabelu kategorija (prvenstvo/kup/pozivni) zreb koristi.
         public TipTakmicenja TipTakmicenja { get; set; } = TipTakmicenja.Prvenstvo;
+
+        public bool Obrisan { get; set; } = false;
+        public DateTime KreiranoU { get; set; }
+        public DateTime? AzuriranjeU { get; set; }
 
         public ICollection<TurnirTakmicar>? PrijavljeniTakmicari { get; set; }
     }

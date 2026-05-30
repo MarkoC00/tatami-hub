@@ -4,6 +4,7 @@ using Diplomski.Infrastruktura.Podaci;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
+using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
@@ -15,33 +16,39 @@ namespace Diplomski.Infrastruktura.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "10.0.8");
+            modelBuilder
+                .HasAnnotation("ProductVersion", "10.0.8")
+                .HasAnnotation("Relational:MaxIdentifierLength", 63);
+
+            NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
             modelBuilder.Entity("Diplomski.Domen.Entiteti.Ekipa", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<int>("KlubId")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.Property<string>("Naziv")
                         .IsRequired()
                         .HasMaxLength(100)
-                        .HasColumnType("TEXT");
+                        .HasColumnType("character varying(100)");
 
                     b.Property<int>("Pol")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.Property<int>("TipPrijave")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.Property<int>("TurnirId")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.Property<int>("UzrasnaKategorijaId")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 
@@ -58,13 +65,15 @@ namespace Diplomski.Infrastruktura.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<int>("EkipaId")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.Property<int>("TakmicarId")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 
@@ -80,30 +89,32 @@ namespace Diplomski.Infrastruktura.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<bool>("Apsolutno")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("boolean");
 
                     b.Property<bool>("Ekipno")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("boolean");
 
                     b.Property<string>("Oznaka")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("TEXT");
+                        .HasColumnType("character varying(50)");
 
                     b.Property<int>("Redosled")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.Property<int>("SezonaId")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.Property<int>("TipTakmicenja")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.Property<int>("UzrasnaKategorijaId")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 
@@ -118,13 +129,15 @@ namespace Diplomski.Infrastruktura.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<int>("KataKategorijaId")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.Property<int>("Klasa")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 
@@ -137,44 +150,52 @@ namespace Diplomski.Infrastruktura.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Adresa")
                         .IsRequired()
                         .HasMaxLength(100)
-                        .HasColumnType("TEXT");
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<DateTime?>("AzuriranjeU")
+                        .HasColumnType("timestamp without time zone");
 
                     b.Property<string>("BrojTelefona")
                         .IsRequired()
                         .HasMaxLength(30)
-                        .HasColumnType("TEXT");
+                        .HasColumnType("character varying(30)");
 
                     b.Property<string>("Drzava")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("TEXT");
+                        .HasColumnType("character varying(50)");
 
                     b.Property<string>("Email")
                         .IsRequired()
                         .HasMaxLength(150)
-                        .HasColumnType("TEXT");
+                        .HasColumnType("character varying(150)");
 
                     b.Property<string>("Grad")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("TEXT");
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<DateTime>("KreiranoU")
+                        .HasColumnType("timestamp without time zone");
 
                     b.Property<string>("Naziv")
                         .IsRequired()
                         .HasMaxLength(100)
-                        .HasColumnType("TEXT");
+                        .HasColumnType("character varying(100)");
 
                     b.Property<int>("PostanskiBroj")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.Property<string>("Trener")
                         .HasMaxLength(50)
-                        .HasColumnType("TEXT");
+                        .HasColumnType("character varying(50)");
 
                     b.HasKey("Id");
 
@@ -189,6 +210,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Drzava = "Srbija",
                             Email = "info@judoklubbeograda.rs",
                             Grad = "Beograd",
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Naziv = "Judo Klub Beograda",
                             PostanskiBroj = 11000,
                             Trener = "Marko Marković"
@@ -201,6 +223,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Drzava = "Srbija",
                             Email = "kontakt@karatevojin.rs",
                             Grad = "Novi Sad",
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Naziv = "Karate Klub Vojin",
                             PostanskiBroj = 21000,
                             Trener = "Ana Anić"
@@ -213,6 +236,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Drzava = "Srbija",
                             Email = "info@taekwondoenergija.rs",
                             Grad = "Niš",
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Naziv = "Taekwondo Klub Energija",
                             PostanskiBroj = 18000,
                             Trener = "Ivan Ivanović"
@@ -225,6 +249,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Drzava = "Srbija",
                             Email = "academy@bjj-beograd.rs",
                             Grad = "Beograd",
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Naziv = "BJJ Academy Beograd",
                             PostanskiBroj = 11000,
                             Trener = "Petar Petrović"
@@ -237,6 +262,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Drzava = "Srbija",
                             Email = "contact@kickboxing-thunder.rs",
                             Grad = "Kragujevac",
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Naziv = "Kickboxing Club Thunder",
                             PostanskiBroj = 34000,
                             Trener = "Stefan Stefanović"
@@ -249,6 +275,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Drzava = "Srbija",
                             Email = "borci@kempo-cacak.rs",
                             Grad = "Čačak",
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Naziv = "Kempo Klub Borci",
                             PostanskiBroj = 32000,
                             Trener = "Miroslav Mirić"
@@ -261,6 +288,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Drzava = "Srbija",
                             Email = "sambo@sambo-bg.rs",
                             Grad = "Beograd",
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Naziv = "Sambo Klub Beograd",
                             PostanskiBroj = 11000,
                             Trener = "Aleksandar Aleksić"
@@ -273,6 +301,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Drzava = "Srbija",
                             Email = "info@usuklub.rs",
                             Grad = "Beograd",
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Naziv = "Ušu Klub Beograd",
                             PostanskiBroj = 11000,
                             Trener = "Dragan Dragić"
@@ -285,6 +314,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Drzava = "Srbija",
                             Email = "warriors@mmaacademy.rs",
                             Grad = "Zemun",
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Naziv = "MMA Academy Warriors",
                             PostanskiBroj = 11080,
                             Trener = "Filip Filipović"
@@ -297,6 +327,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Drzava = "Srbija",
                             Email = "zmaj@wushu-subotica.rs",
                             Grad = "Subotica",
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Naziv = "Wushu Klub Zmaj",
                             PostanskiBroj = 24000,
                             Trener = "Vladimir Vladimirović"
@@ -307,22 +338,30 @@ namespace Diplomski.Infrastruktura.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime?>("AzuriranjeU")
+                        .HasColumnType("timestamp without time zone");
 
                     b.Property<int?>("KlubId")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.Property<string>("KorisnikIme")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("TEXT");
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<DateTime>("KreiranoU")
+                        .HasColumnType("timestamp without time zone");
 
                     b.Property<string>("LozinkaHash")
                         .IsRequired()
-                        .HasColumnType("TEXT");
+                        .HasColumnType("text");
 
                     b.Property<int>("Uloga")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 
@@ -338,40 +377,42 @@ namespace Diplomski.Infrastruktura.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<int>("BrojMecaURundi")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.Property<bool>("JeFinale")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("boolean");
 
                     b.Property<bool>("JeTreceMesto")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("boolean");
 
                     b.Property<int?>("Noga")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.Property<int?>("PobednikId")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.Property<int>("Runda")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.Property<int?>("Takmicar1Id")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.Property<bool>("Takmicar1JeBye")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("boolean");
 
                     b.Property<int?>("Takmicar2Id")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.Property<bool>("Takmicar2JeBye")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("boolean");
 
                     b.Property<int>("ZrebKategorijaId")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 
@@ -390,16 +431,18 @@ namespace Diplomski.Infrastruktura.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<int>("Pozicija")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.Property<int>("TakmicarId")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.Property<int>("ZrebKategorijaId")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 
@@ -414,15 +457,17 @@ namespace Diplomski.Infrastruktura.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<bool>("Aktivna")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("boolean");
 
                     b.Property<string>("Naziv")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("TEXT");
+                        .HasColumnType("character varying(50)");
 
                     b.HasKey("Id");
 
@@ -433,33 +478,46 @@ namespace Diplomski.Infrastruktura.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime?>("AzuriranjeU")
+                        .HasColumnType("timestamp without time zone");
 
                     b.Property<DateTime>("DatumRodjenja")
-                        .HasColumnType("TEXT");
+                        .HasColumnType("timestamp without time zone");
 
                     b.Property<string>("Ime")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("TEXT");
+                        .HasColumnType("character varying(50)");
 
                     b.Property<int>("KlubId")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("KreiranoU")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<bool>("Obrisan")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false);
 
                     b.Property<int>("Pojas")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.Property<int>("Pol")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.Property<string>("Prezime")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("TEXT");
+                        .HasColumnType("character varying(50)");
 
                     b.Property<decimal?>("Tezina")
                         .HasPrecision(10, 2)
-                        .HasColumnType("TEXT");
+                        .HasColumnType("numeric(10,2)");
 
                     b.HasKey("Id");
 
@@ -474,6 +532,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1993, 7, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ivan",
                             KlubId = 1,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 0,
                             Prezime = "Dragić",
@@ -485,6 +545,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1994, 12, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Vesna",
                             KlubId = 1,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 1,
                             Prezime = "Slobodanović",
@@ -496,6 +558,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2000, 11, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milan",
                             KlubId = 1,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 0,
                             Prezime = "Petrović",
@@ -507,6 +571,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1991, 11, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Natasa",
                             KlubId = 1,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Ivanović",
@@ -518,6 +584,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1993, 2, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ana",
                             KlubId = 1,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Bojanić",
@@ -529,6 +597,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1996, 6, 21, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Vesna",
                             KlubId = 1,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Marković",
@@ -540,6 +610,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2005, 9, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Radovan",
                             KlubId = 1,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Zoranović",
@@ -551,6 +623,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2003, 2, 26, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Marko",
                             KlubId = 1,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Slobodanović",
@@ -562,6 +636,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1993, 1, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dragana",
                             KlubId = 1,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Veljković",
@@ -573,6 +649,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2004, 11, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ana",
                             KlubId = 1,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Nikolić",
@@ -584,6 +662,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1991, 6, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milan",
                             KlubId = 1,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Stefanović",
@@ -595,6 +675,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1999, 3, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Marko",
                             KlubId = 1,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Slobodanović",
@@ -606,6 +688,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1990, 1, 24, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Zoran",
                             KlubId = 1,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Marković",
@@ -617,6 +701,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1999, 9, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Saša",
                             KlubId = 1,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Šaš",
@@ -628,6 +714,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1999, 3, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milan",
                             KlubId = 1,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Ivanović",
@@ -639,6 +727,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2002, 4, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandar",
                             KlubId = 1,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Šaš",
@@ -650,6 +740,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2004, 12, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Svetlana",
                             KlubId = 1,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Stefanović",
@@ -661,6 +753,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1993, 2, 13, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandar",
                             KlubId = 1,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Slobodanović",
@@ -672,6 +766,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2006, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ivana",
                             KlubId = 1,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Milošević",
@@ -683,6 +779,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2003, 9, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Radovan",
                             KlubId = 1,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Milošević",
@@ -694,6 +792,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1995, 7, 29, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ana",
                             KlubId = 1,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Petrović",
@@ -705,6 +805,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2010, 11, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Marija",
                             KlubId = 1,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Anić",
@@ -716,6 +818,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2007, 5, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandar",
                             KlubId = 1,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Slobodanović",
@@ -727,6 +831,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2009, 6, 13, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Tatjana",
                             KlubId = 1,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Petrović",
@@ -738,6 +844,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1994, 1, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandra",
                             KlubId = 1,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Veljković",
@@ -749,6 +857,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2010, 9, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Stefan",
                             KlubId = 1,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Milošević",
@@ -760,6 +870,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 10, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Vesna",
                             KlubId = 1,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Stefanović",
@@ -771,6 +883,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2008, 6, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Radovan",
                             KlubId = 1,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Aleksić",
@@ -782,6 +896,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2009, 11, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Marija",
                             KlubId = 1,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Radovanović",
@@ -793,6 +909,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2009, 9, 29, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Marko",
                             KlubId = 1,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Ivanović",
@@ -804,6 +922,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2009, 2, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Marija",
                             KlubId = 1,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Anić",
@@ -815,6 +935,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2002, 12, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milan",
                             KlubId = 1,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 0,
                             Prezime = "Radovanović",
@@ -826,6 +948,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 1, 13, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dragana",
                             KlubId = 1,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Aleksić",
@@ -837,6 +961,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1995, 10, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandra",
                             KlubId = 1,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Ivanović",
@@ -848,6 +974,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2006, 11, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milica",
                             KlubId = 1,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Nikolić",
@@ -859,6 +987,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2008, 9, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Svetlana",
                             KlubId = 1,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Nikolić",
@@ -870,6 +1000,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2000, 7, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Jelena",
                             KlubId = 1,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Veljković",
@@ -881,6 +1013,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2005, 2, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Natasa",
                             KlubId = 1,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 1,
                             Prezime = "Dragić",
@@ -892,6 +1026,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2009, 8, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dubravka",
                             KlubId = 1,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Ivanović",
@@ -903,6 +1039,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1996, 2, 13, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandar",
                             KlubId = 1,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Ivanović",
@@ -914,6 +1052,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2003, 11, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Nikola",
                             KlubId = 2,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Slobodanović",
@@ -925,6 +1065,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2009, 9, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dragana",
                             KlubId = 2,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Ivanović",
@@ -936,6 +1078,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1999, 11, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Miloš",
                             KlubId = 2,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Anić",
@@ -947,6 +1091,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1990, 5, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Tatjana",
                             KlubId = 2,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Šaš",
@@ -958,6 +1104,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2004, 3, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Saša",
                             KlubId = 2,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Nikolić",
@@ -969,6 +1117,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1990, 8, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Miloš",
                             KlubId = 2,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Slobodanović",
@@ -980,6 +1130,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1997, 8, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Bojan",
                             KlubId = 2,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Dragić",
@@ -991,6 +1143,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1996, 10, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandra",
                             KlubId = 2,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Veljković",
@@ -1002,6 +1156,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2010, 7, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Zoran",
                             KlubId = 2,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Stefanović",
@@ -1013,6 +1169,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1993, 11, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Natasa",
                             KlubId = 2,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Ivanović",
@@ -1024,6 +1182,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1994, 3, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Vesna",
                             KlubId = 2,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Veljković",
@@ -1035,6 +1195,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1998, 11, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Natasa",
                             KlubId = 2,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Veljković",
@@ -1046,6 +1208,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2004, 2, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dubravka",
                             KlubId = 2,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Radovanović",
@@ -1057,6 +1221,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1996, 7, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Katarina",
                             KlubId = 2,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Petrović",
@@ -1068,6 +1234,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2005, 10, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dragana",
                             KlubId = 2,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Radovanović",
@@ -1079,6 +1247,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1998, 9, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Zorica",
                             KlubId = 2,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Marković",
@@ -1090,6 +1260,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2010, 1, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Marija",
                             KlubId = 2,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 2,
                             Pol = 1,
                             Prezime = "Marković",
@@ -1101,6 +1273,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1992, 1, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Bojan",
                             KlubId = 2,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 0,
                             Prezime = "Nikolić",
@@ -1112,6 +1286,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2000, 7, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Saša",
                             KlubId = 2,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Milošević",
@@ -1123,6 +1299,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2007, 9, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandra",
                             KlubId = 2,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 2,
                             Pol = 1,
                             Prezime = "Veljković",
@@ -1134,6 +1312,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2003, 2, 19, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ivan",
                             KlubId = 2,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Šaš",
@@ -1145,6 +1325,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1997, 11, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milan",
                             KlubId = 2,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Ivanović",
@@ -1156,6 +1338,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2009, 3, 31, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ana",
                             KlubId = 2,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Petrović",
@@ -1167,6 +1351,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2006, 8, 21, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Radovan",
                             KlubId = 2,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Anić",
@@ -1178,6 +1364,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1991, 12, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Marko",
                             KlubId = 2,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 0,
                             Prezime = "Veljković",
@@ -1189,6 +1377,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2004, 3, 21, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Katarina",
                             KlubId = 2,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 2,
                             Pol = 1,
                             Prezime = "Šaš",
@@ -1200,6 +1390,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2007, 9, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Zoran",
                             KlubId = 2,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 0,
                             Prezime = "Slobodanović",
@@ -1211,6 +1403,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2009, 8, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milica",
                             KlubId = 2,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Slobodanović",
@@ -1222,6 +1416,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2007, 2, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Svetlana",
                             KlubId = 2,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Zoranović",
@@ -1233,6 +1429,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1997, 7, 26, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandar",
                             KlubId = 2,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Zoranović",
@@ -1244,6 +1442,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1997, 4, 19, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ana",
                             KlubId = 2,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 2,
                             Pol = 1,
                             Prezime = "Zoranović",
@@ -1255,6 +1455,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2008, 7, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Miloš",
                             KlubId = 2,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Anić",
@@ -1266,6 +1468,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1996, 9, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Radovan",
                             KlubId = 2,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Veljković",
@@ -1277,6 +1481,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1999, 10, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milica",
                             KlubId = 2,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 1,
                             Prezime = "Ivanović",
@@ -1288,6 +1494,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2000, 2, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dragana",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 1,
                             Prezime = "Milošević",
@@ -1299,6 +1507,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2009, 6, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandar",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Šaš",
@@ -1310,6 +1520,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2007, 6, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Stefan",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Nikolić",
@@ -1321,6 +1533,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2006, 6, 13, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Marija",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Zoranović",
@@ -1332,6 +1546,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2002, 11, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Vesna",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Veljković",
@@ -1343,6 +1559,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1997, 9, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Bojan",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Stefanović",
@@ -1354,6 +1572,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1997, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dragana",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Dragić",
@@ -1365,6 +1585,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1997, 6, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Veljko",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Slobodanović",
@@ -1376,6 +1598,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1998, 8, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandar",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Stefanović",
@@ -1387,6 +1611,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2005, 8, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Saša",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Aleksić",
@@ -1398,6 +1624,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1992, 5, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Marija",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Zoranović",
@@ -1409,6 +1637,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1996, 3, 9, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Svetlana",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 2,
                             Pol = 1,
                             Prezime = "Anić",
@@ -1420,6 +1650,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1993, 3, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ivana",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Milošević",
@@ -1431,6 +1663,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2003, 11, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dragana",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Stefanović",
@@ -1442,6 +1676,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1993, 8, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Marko",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Anić",
@@ -1453,6 +1689,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1990, 9, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Natasa",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Šaš",
@@ -1464,6 +1702,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 12, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ana",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Ivanović",
@@ -1475,6 +1715,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2008, 12, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ana",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Radovanović",
@@ -1486,6 +1728,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1992, 8, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Miloš",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Stefanović",
@@ -1497,6 +1741,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2003, 8, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Stefan",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Ivanović",
@@ -1508,6 +1754,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2008, 7, 31, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dragana",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Bojanić",
@@ -1519,6 +1767,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2009, 11, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dragana",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Marković",
@@ -1530,6 +1780,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1999, 9, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Saša",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Zoranović",
@@ -1541,6 +1793,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1990, 12, 29, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dubravka",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Ivanović",
@@ -1552,6 +1806,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2007, 1, 21, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandra",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Anić",
@@ -1563,6 +1819,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2005, 3, 26, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Jelena",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Nikolić",
@@ -1574,6 +1832,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1994, 5, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Miloš",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Dragić",
@@ -1585,6 +1845,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2004, 11, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Petar",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Bojanić",
@@ -1596,6 +1858,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2009, 5, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Bojan",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Nikolić",
@@ -1607,6 +1871,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2000, 4, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Marko",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Nikolić",
@@ -1618,6 +1884,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2007, 9, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Bojan",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Veljković",
@@ -1629,6 +1897,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2004, 7, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milan",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 0,
                             Prezime = "Nikolić",
@@ -1640,6 +1910,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2007, 2, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Marija",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Ivanović",
@@ -1651,6 +1923,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2005, 5, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Jelena",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Radovanović",
@@ -1662,6 +1936,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1997, 10, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Svetlana",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 1,
                             Prezime = "Ivanović",
@@ -1673,6 +1949,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2000, 10, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandra",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Marković",
@@ -1684,6 +1962,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2002, 12, 29, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Vesna",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Anić",
@@ -1695,6 +1975,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2003, 2, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dubravka",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Aleksić",
@@ -1706,6 +1988,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2002, 5, 29, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Marija",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Marković",
@@ -1717,6 +2001,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1998, 12, 31, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dragana",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Anić",
@@ -1728,6 +2014,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2010, 1, 24, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Zorica",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Šaš",
@@ -1739,6 +2027,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1998, 12, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Jelena",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Nikolić",
@@ -1750,6 +2040,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2010, 1, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Tatjana",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Bojanić",
@@ -1761,6 +2053,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 5, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milica",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Slobodanović",
@@ -1772,6 +2066,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1995, 3, 13, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ivan",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Bojanić",
@@ -1783,6 +2079,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1990, 3, 24, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dragana",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Anić",
@@ -1794,6 +2092,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2004, 11, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Svetlana",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Radovanović",
@@ -1805,6 +2105,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1994, 7, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Nikola",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Aleksić",
@@ -1816,6 +2118,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1990, 9, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Nikola",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Slobodanović",
@@ -1827,6 +2131,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2008, 4, 29, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milan",
                             KlubId = 3,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Stefanović",
@@ -1838,6 +2144,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2006, 3, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milica",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Marković",
@@ -1849,6 +2157,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1994, 11, 29, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Jelena",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 1,
                             Prezime = "Šaš",
@@ -1860,6 +2170,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1997, 9, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandar",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Zoranović",
@@ -1871,6 +2183,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1993, 4, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandar",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Bojanić",
@@ -1882,6 +2196,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2004, 9, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Katarina",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 2,
                             Pol = 1,
                             Prezime = "Anić",
@@ -1893,6 +2209,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2005, 9, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ivana",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Veljković",
@@ -1904,6 +2222,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2000, 8, 21, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Bojan",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 0,
                             Prezime = "Radovanović",
@@ -1915,6 +2235,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 1, 24, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Petar",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Milošević",
@@ -1926,6 +2248,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1994, 2, 9, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Miloš",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Stefanović",
@@ -1937,6 +2261,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1997, 11, 29, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Nikola",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Aleksić",
@@ -1948,6 +2274,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2000, 9, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ana",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 2,
                             Pol = 1,
                             Prezime = "Zoranović",
@@ -1959,6 +2287,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1990, 12, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Natasa",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 2,
                             Pol = 1,
                             Prezime = "Anić",
@@ -1970,6 +2300,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2007, 8, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Bojan",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Ivanović",
@@ -1981,6 +2313,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1999, 5, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milica",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 2,
                             Pol = 1,
                             Prezime = "Petrović",
@@ -1992,6 +2326,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1991, 4, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Veljko",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 0,
                             Prezime = "Ivanović",
@@ -2003,6 +2339,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 2, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Slobodan",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Dragić",
@@ -2014,6 +2352,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2003, 11, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandra",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Zoranović",
@@ -2025,6 +2365,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2009, 5, 26, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Marija",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Slobodanović",
@@ -2036,6 +2378,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2007, 11, 19, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Nikola",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Nikolić",
@@ -2047,6 +2391,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2000, 6, 19, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Vesna",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Slobodanović",
@@ -2058,6 +2404,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1995, 1, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Slobodan",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Šaš",
@@ -2069,6 +2417,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1993, 1, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dubravka",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 2,
                             Pol = 1,
                             Prezime = "Slobodanović",
@@ -2080,6 +2430,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1991, 6, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ana",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Nikolić",
@@ -2091,6 +2443,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 9, 21, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Jelena",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Radovanović",
@@ -2102,6 +2456,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1999, 9, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Radovan",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 0,
                             Prezime = "Anić",
@@ -2113,6 +2469,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1991, 6, 24, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dragana",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Stefanović",
@@ -2124,6 +2482,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1996, 3, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milan",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Slobodanović",
@@ -2135,6 +2495,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1991, 7, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dragana",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Radovanović",
@@ -2146,6 +2508,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2009, 9, 26, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Sonja",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Stefanović",
@@ -2157,6 +2521,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2008, 9, 21, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Radovan",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Ivanović",
@@ -2168,6 +2534,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1990, 7, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milan",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Šaš",
@@ -2179,6 +2547,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2000, 7, 26, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Veljko",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Dragić",
@@ -2190,6 +2560,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2010, 9, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandar",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Anić",
@@ -2201,6 +2573,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1999, 1, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milan",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Nikolić",
@@ -2212,6 +2586,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1993, 3, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandar",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Radovanović",
@@ -2223,6 +2599,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2006, 2, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Natasa",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Dragić",
@@ -2234,6 +2612,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1994, 4, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Sonja",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 1,
                             Prezime = "Aleksić",
@@ -2245,6 +2625,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2007, 1, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Petar",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Milošević",
@@ -2256,6 +2638,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2006, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Stefan",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Zoranović",
@@ -2267,6 +2651,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1990, 1, 19, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Svetlana",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Radovanović",
@@ -2278,6 +2664,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2002, 9, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Tatjana",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 1,
                             Prezime = "Slobodanović",
@@ -2289,6 +2677,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1998, 2, 19, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dragana",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Aleksić",
@@ -2300,6 +2690,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1990, 3, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Jelena",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Stefanović",
@@ -2311,6 +2703,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2009, 11, 21, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandra",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Nikolić",
@@ -2322,6 +2716,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1990, 9, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Marko",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Šaš",
@@ -2333,6 +2729,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2006, 10, 9, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Bojan",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Petrović",
@@ -2344,6 +2742,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1999, 9, 9, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ivana",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Nikolić",
@@ -2355,6 +2755,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2008, 5, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Veljko",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Šaš",
@@ -2366,6 +2768,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2008, 12, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Radovan",
                             KlubId = 4,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Veljković",
@@ -2377,6 +2781,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 1, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Sonja",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Anić",
@@ -2388,6 +2794,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1994, 4, 24, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milica",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Nikolić",
@@ -2399,6 +2807,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1997, 1, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Zoran",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Ivanović",
@@ -2410,6 +2820,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2005, 2, 26, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Slobodan",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 0,
                             Prezime = "Zoranović",
@@ -2421,6 +2833,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2008, 1, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Stefan",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Veljković",
@@ -2432,6 +2846,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2003, 8, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Radovan",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Stefanović",
@@ -2443,6 +2859,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2007, 9, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Svetlana",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 1,
                             Prezime = "Bojanić",
@@ -2454,6 +2872,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1992, 9, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Marija",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 2,
                             Pol = 1,
                             Prezime = "Petrović",
@@ -2465,6 +2885,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2004, 1, 24, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Jelena",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Zoranović",
@@ -2476,6 +2898,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1996, 5, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Petar",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Petrović",
@@ -2487,6 +2911,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1993, 11, 29, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ana",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Nikolić",
@@ -2498,6 +2924,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2007, 7, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Radovan",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 0,
                             Prezime = "Stefanović",
@@ -2509,6 +2937,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1997, 1, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandra",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Šaš",
@@ -2520,6 +2950,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1994, 5, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milica",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 1,
                             Prezime = "Veljković",
@@ -2531,6 +2963,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1994, 4, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Veljko",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Milošević",
@@ -2542,6 +2976,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1993, 7, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandar",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Bojanić",
@@ -2553,6 +2989,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1994, 1, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Radovan",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Dragić",
@@ -2564,6 +3002,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1991, 3, 31, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Petar",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Nikolić",
@@ -2575,6 +3015,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1992, 11, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Miloš",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Ivanović",
@@ -2586,6 +3028,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2010, 5, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Sonja",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 2,
                             Pol = 1,
                             Prezime = "Ivanović",
@@ -2597,6 +3041,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2009, 11, 26, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Stefan",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Petrović",
@@ -2608,6 +3054,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1990, 3, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milan",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Slobodanović",
@@ -2619,6 +3067,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2002, 7, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Natasa",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Aleksić",
@@ -2630,6 +3080,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1990, 2, 26, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milan",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Dragić",
@@ -2641,6 +3093,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1996, 2, 13, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ivana",
                             KlubId = 6,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Nikolić",
@@ -2652,6 +3106,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1992, 10, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Zoran",
                             KlubId = 6,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 0,
                             Prezime = "Ivanović",
@@ -2663,6 +3119,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2009, 6, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Nikola",
                             KlubId = 6,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Milošević",
@@ -2674,6 +3132,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 2, 24, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Bojan",
                             KlubId = 6,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Zoranović",
@@ -2685,6 +3145,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2010, 5, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Bojan",
                             KlubId = 6,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 0,
                             Prezime = "Nikolić",
@@ -2696,6 +3158,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2006, 2, 21, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Stefan",
                             KlubId = 6,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Zoranović",
@@ -2707,6 +3171,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1996, 12, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milica",
                             KlubId = 6,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Bojanić",
@@ -2718,6 +3184,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2005, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Stefan",
                             KlubId = 6,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Šaš",
@@ -2729,6 +3197,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2006, 10, 29, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Nikola",
                             KlubId = 6,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Slobodanović",
@@ -2740,6 +3210,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 10, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Nikola",
                             KlubId = 6,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Anić",
@@ -2751,6 +3223,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1997, 4, 9, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Petar",
                             KlubId = 6,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Aleksić",
@@ -2762,6 +3236,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2010, 10, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Natasa",
                             KlubId = 6,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Bojanić",
@@ -2773,6 +3249,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1994, 11, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Saša",
                             KlubId = 6,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Radovanović",
@@ -2784,6 +3262,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1993, 1, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ivana",
                             KlubId = 6,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Bojanić",
@@ -2795,6 +3275,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1993, 12, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Stefan",
                             KlubId = 6,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Dragić",
@@ -2806,6 +3288,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1997, 1, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Vesna",
                             KlubId = 6,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Anić",
@@ -2817,6 +3301,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2004, 7, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ivan",
                             KlubId = 6,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Ivanović",
@@ -2828,6 +3314,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1992, 8, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ana",
                             KlubId = 6,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Petrović",
@@ -2839,6 +3327,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2010, 5, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Petar",
                             KlubId = 6,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Aleksić",
@@ -2850,6 +3340,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1998, 4, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milica",
                             KlubId = 6,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Petrović",
@@ -2861,6 +3353,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1999, 8, 9, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Zorica",
                             KlubId = 6,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Milošević",
@@ -2872,6 +3366,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2002, 5, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Vesna",
                             KlubId = 6,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Zoranović",
@@ -2883,6 +3379,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1993, 4, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Stefan",
                             KlubId = 6,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Slobodanović",
@@ -2894,6 +3392,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2004, 4, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Svetlana",
                             KlubId = 6,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Milošević",
@@ -2905,6 +3405,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2002, 7, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Tatjana",
                             KlubId = 6,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Radovanović",
@@ -2916,6 +3418,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2010, 12, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Zorica",
                             KlubId = 7,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Stefanović",
@@ -2927,6 +3431,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2002, 1, 13, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Saša",
                             KlubId = 7,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Ivanović",
@@ -2938,6 +3444,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2010, 4, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ivan",
                             KlubId = 7,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 0,
                             Prezime = "Aleksić",
@@ -2949,6 +3457,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2002, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dragana",
                             KlubId = 7,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Aleksić",
@@ -2960,6 +3470,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 9, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Bojan",
                             KlubId = 7,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Bojanić",
@@ -2971,6 +3483,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2006, 12, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ivana",
                             KlubId = 7,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Slobodanović",
@@ -2982,6 +3496,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2002, 1, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Jelena",
                             KlubId = 7,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Zoranović",
@@ -2993,6 +3509,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2003, 6, 26, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Natasa",
                             KlubId = 7,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Slobodanović",
@@ -3004,6 +3522,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2008, 5, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Tatjana",
                             KlubId = 7,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 1,
                             Prezime = "Petrović",
@@ -3015,6 +3535,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1999, 4, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Petar",
                             KlubId = 7,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Dragić",
@@ -3026,6 +3548,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2002, 9, 19, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dubravka",
                             KlubId = 7,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Veljković",
@@ -3037,6 +3561,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1993, 3, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Bojan",
                             KlubId = 7,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Zoranović",
@@ -3048,6 +3574,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1997, 8, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Tatjana",
                             KlubId = 7,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Anić",
@@ -3059,6 +3587,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2002, 1, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milan",
                             KlubId = 7,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Marković",
@@ -3070,6 +3600,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1996, 9, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ivan",
                             KlubId = 7,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Stefanović",
@@ -3081,6 +3613,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 9, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Jelena",
                             KlubId = 7,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Stefanović",
@@ -3092,6 +3626,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1992, 1, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Marko",
                             KlubId = 7,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Slobodanović",
@@ -3103,6 +3639,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1992, 10, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milan",
                             KlubId = 7,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Veljković",
@@ -3114,6 +3652,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2000, 5, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ivan",
                             KlubId = 7,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Petrović",
@@ -3125,6 +3665,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1995, 5, 29, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandar",
                             KlubId = 7,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Radovanović",
@@ -3136,6 +3678,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2006, 7, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Saša",
                             KlubId = 7,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Stefanović",
@@ -3147,6 +3691,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1994, 10, 19, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Natasa",
                             KlubId = 7,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Ivanović",
@@ -3158,6 +3704,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1991, 8, 9, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Marko",
                             KlubId = 7,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Milošević",
@@ -3169,6 +3717,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1990, 1, 9, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Vesna",
                             KlubId = 7,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Anić",
@@ -3180,6 +3730,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2004, 2, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Jelena",
                             KlubId = 7,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 1,
                             Prezime = "Šaš",
@@ -3191,6 +3743,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1994, 7, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ivan",
                             KlubId = 7,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Slobodanović",
@@ -3202,6 +3756,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2002, 2, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ivana",
                             KlubId = 7,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Milošević",
@@ -3213,6 +3769,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1995, 12, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Petar",
                             KlubId = 7,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Marković",
@@ -3224,6 +3782,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2009, 12, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Vesna",
                             KlubId = 7,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Marković",
@@ -3235,6 +3795,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1990, 7, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Nikola",
                             KlubId = 7,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Milošević",
@@ -3246,6 +3808,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2005, 11, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ivan",
                             KlubId = 7,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Marković",
@@ -3257,6 +3821,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2000, 5, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Marko",
                             KlubId = 7,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 0,
                             Prezime = "Stefanović",
@@ -3268,6 +3834,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2000, 4, 19, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Vesna",
                             KlubId = 7,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Zoranović",
@@ -3279,6 +3847,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 10, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Radovan",
                             KlubId = 7,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Milošević",
@@ -3290,6 +3860,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2004, 1, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milan",
                             KlubId = 7,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Radovanović",
@@ -3301,6 +3873,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2006, 10, 29, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Veljko",
                             KlubId = 7,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Radovanović",
@@ -3312,6 +3886,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1992, 10, 24, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dragana",
                             KlubId = 7,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Petrović",
@@ -3323,6 +3899,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1995, 6, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Petar",
                             KlubId = 7,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Bojanić",
@@ -3334,6 +3912,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1994, 6, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Saša",
                             KlubId = 7,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Dragić",
@@ -3345,6 +3925,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2006, 9, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Radovan",
                             KlubId = 7,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Anić",
@@ -3356,6 +3938,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1990, 10, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dragana",
                             KlubId = 7,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 0,
                             Prezime = "Petrović",
@@ -3367,6 +3951,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2003, 3, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Zoran",
                             KlubId = 7,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Slobodanović",
@@ -3378,6 +3964,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2004, 10, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milica",
                             KlubId = 7,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Nikolić",
@@ -3389,6 +3977,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1995, 2, 19, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Petar",
                             KlubId = 7,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Marković",
@@ -3400,6 +3990,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2002, 5, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Zoran",
                             KlubId = 8,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Petrović",
@@ -3411,6 +4003,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2006, 6, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Svetlana",
                             KlubId = 8,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Veljković",
@@ -3422,6 +4016,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1991, 12, 9, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Vesna",
                             KlubId = 8,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Milošević",
@@ -3433,6 +4029,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2003, 12, 21, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ana",
                             KlubId = 8,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Šaš",
@@ -3444,6 +4042,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1996, 6, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ana",
                             KlubId = 8,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 1,
                             Prezime = "Ivanović",
@@ -3455,6 +4055,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1995, 3, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ivan",
                             KlubId = 8,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Aleksić",
@@ -3466,6 +4068,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2000, 4, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Jelena",
                             KlubId = 8,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Šaš",
@@ -3477,6 +4081,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2003, 10, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dragana",
                             KlubId = 8,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Zoranović",
@@ -3488,6 +4094,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2003, 9, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milica",
                             KlubId = 8,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Radovanović",
@@ -3499,6 +4107,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1996, 9, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandra",
                             KlubId = 8,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Anić",
@@ -3510,6 +4120,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1992, 10, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ivana",
                             KlubId = 8,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 1,
                             Prezime = "Zoranović",
@@ -3521,6 +4133,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2010, 9, 24, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Sonja",
                             KlubId = 8,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Nikolić",
@@ -3532,6 +4146,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1995, 12, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milica",
                             KlubId = 8,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 2,
                             Pol = 1,
                             Prezime = "Marković",
@@ -3543,6 +4159,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1998, 12, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Zoran",
                             KlubId = 8,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Dragić",
@@ -3554,6 +4172,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 10, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Marija",
                             KlubId = 8,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Petrović",
@@ -3565,6 +4185,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1991, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandra",
                             KlubId = 8,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 1,
                             Prezime = "Ivanović",
@@ -3576,6 +4198,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1995, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Sonja",
                             KlubId = 8,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Veljković",
@@ -3587,6 +4211,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1996, 4, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Radovan",
                             KlubId = 8,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Šaš",
@@ -3598,6 +4224,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2004, 5, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandra",
                             KlubId = 8,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Zoranović",
@@ -3609,6 +4237,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2005, 11, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dragana",
                             KlubId = 8,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Slobodanović",
@@ -3620,6 +4250,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1996, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ivan",
                             KlubId = 8,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Aleksić",
@@ -3631,6 +4263,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2000, 4, 21, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Veljko",
                             KlubId = 8,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Radovanović",
@@ -3642,6 +4276,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2004, 5, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Sonja",
                             KlubId = 8,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Šaš",
@@ -3653,6 +4289,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 9, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Bojan",
                             KlubId = 8,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 0,
                             Prezime = "Dragić",
@@ -3664,6 +4302,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2009, 7, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Petar",
                             KlubId = 8,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Aleksić",
@@ -3675,6 +4315,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1998, 5, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ana",
                             KlubId = 8,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Radovanović",
@@ -3686,6 +4328,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1998, 4, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ivan",
                             KlubId = 8,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Nikolić",
@@ -3697,6 +4341,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2006, 8, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandar",
                             KlubId = 8,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Anić",
@@ -3708,6 +4354,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 7, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Veljko",
                             KlubId = 8,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Nikolić",
@@ -3719,6 +4367,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2004, 3, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Sonja",
                             KlubId = 8,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Aleksić",
@@ -3730,6 +4380,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2002, 1, 26, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Petar",
                             KlubId = 8,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Zoranović",
@@ -3741,6 +4393,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1990, 11, 29, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Nikola",
                             KlubId = 8,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Zoranović",
@@ -3752,6 +4406,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1993, 4, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Sonja",
                             KlubId = 8,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 1,
                             Prezime = "Dragić",
@@ -3763,6 +4419,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2009, 3, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ivana",
                             KlubId = 8,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Stefanović",
@@ -3774,6 +4432,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1992, 9, 21, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Jelena",
                             KlubId = 8,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Nikolić",
@@ -3785,6 +4445,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1999, 5, 29, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Slobodan",
                             KlubId = 8,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Anić",
@@ -3796,6 +4458,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2002, 7, 31, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dubravka",
                             KlubId = 8,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 1,
                             Prezime = "Radovanović",
@@ -3807,6 +4471,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1999, 7, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dragana",
                             KlubId = 8,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Aleksić",
@@ -3818,6 +4484,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2007, 11, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dubravka",
                             KlubId = 8,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 1,
                             Prezime = "Aleksić",
@@ -3829,6 +4497,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2003, 11, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Jelena",
                             KlubId = 8,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 1,
                             Prezime = "Radovanović",
@@ -3840,6 +4510,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2002, 9, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandar",
                             KlubId = 8,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Bojanić",
@@ -3851,6 +4523,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1998, 10, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Natasa",
                             KlubId = 8,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Dragić",
@@ -3862,6 +4536,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2006, 10, 26, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ana",
                             KlubId = 8,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Ivanović",
@@ -3873,6 +4549,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 10, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milica",
                             KlubId = 8,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Nikolić",
@@ -3884,6 +4562,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2005, 12, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Katarina",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 1,
                             Prezime = "Radovanović",
@@ -3895,6 +4575,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2000, 6, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ivana",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Anić",
@@ -3906,6 +4588,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 2, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Slobodan",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Zoranović",
@@ -3917,6 +4601,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2009, 7, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Tatjana",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 2,
                             Pol = 1,
                             Prezime = "Nikolić",
@@ -3928,6 +4614,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2007, 12, 21, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Svetlana",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Stefanović",
@@ -3939,6 +4627,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2005, 3, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Vesna",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Veljković",
@@ -3950,6 +4640,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2009, 9, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Radovan",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Dragić",
@@ -3961,6 +4653,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1990, 11, 24, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ivana",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 1,
                             Prezime = "Anić",
@@ -3972,6 +4666,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1994, 11, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dubravka",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Marković",
@@ -3983,6 +4679,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1994, 8, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Bojan",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Veljković",
@@ -3994,6 +4692,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1990, 12, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Marko",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Radovanović",
@@ -4005,6 +4705,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2010, 4, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandar",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 0,
                             Prezime = "Zoranović",
@@ -4016,6 +4718,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1991, 9, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandra",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 1,
                             Prezime = "Ivanović",
@@ -4027,6 +4731,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2005, 11, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Zoran",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Slobodanović",
@@ -4038,6 +4744,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1998, 12, 26, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dragana",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Veljković",
@@ -4049,6 +4757,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2000, 6, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ivan",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 0,
                             Prezime = "Bojanić",
@@ -4060,6 +4770,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1994, 7, 31, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Zorica",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Radovanović",
@@ -4071,6 +4783,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1993, 12, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ana",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Aleksić",
@@ -4082,6 +4796,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1992, 4, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milan",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Veljković",
@@ -4093,6 +4809,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1995, 2, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Nikola",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Ivanović",
@@ -4104,6 +4822,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2003, 9, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Bojan",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Marković",
@@ -4115,6 +4835,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1998, 2, 26, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandar",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Šaš",
@@ -4126,6 +4848,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2007, 4, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ana",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Milošević",
@@ -4137,6 +4861,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2004, 8, 26, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Zorica",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Šaš",
@@ -4148,6 +4874,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2004, 4, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milica",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 2,
                             Pol = 1,
                             Prezime = "Ivanović",
@@ -4159,6 +4887,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2009, 2, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ivana",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Slobodanović",
@@ -4170,6 +4900,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1996, 11, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ana",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Stefanović",
@@ -4181,6 +4913,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1997, 3, 31, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Veljko",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Marković",
@@ -4192,6 +4926,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1995, 12, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Nikola",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Aleksić",
@@ -4203,6 +4939,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1991, 8, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dubravka",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Stefanović",
@@ -4214,6 +4952,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2002, 6, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Marija",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Anić",
@@ -4225,6 +4965,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2006, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ana",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Anić",
@@ -4236,6 +4978,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2005, 12, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandra",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Slobodanović",
@@ -4247,6 +4991,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1995, 4, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Jelena",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Milošević",
@@ -4258,6 +5004,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2000, 11, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Natasa",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 2,
                             Pol = 1,
                             Prezime = "Petrović",
@@ -4269,6 +5017,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2003, 8, 29, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Zorica",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Milošević",
@@ -4280,6 +5030,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1995, 4, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Nikola",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Šaš",
@@ -4291,6 +5043,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1997, 1, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dragana",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Dragić",
@@ -4302,6 +5056,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 9, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Marko",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Šaš",
@@ -4313,6 +5069,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1997, 2, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandra",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 2,
                             Pol = 1,
                             Prezime = "Zoranović",
@@ -4324,6 +5082,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2004, 6, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ana",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Šaš",
@@ -4335,6 +5095,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1993, 9, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Saša",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Petrović",
@@ -4346,6 +5108,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2008, 4, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandra",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 2,
                             Pol = 1,
                             Prezime = "Nikolić",
@@ -4357,6 +5121,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2002, 12, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Radovan",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 0,
                             Prezime = "Veljković",
@@ -4368,6 +5134,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1991, 9, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dragana",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Veljković",
@@ -4379,6 +5147,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2000, 1, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Katarina",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Slobodanović",
@@ -4390,6 +5160,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1998, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Petar",
                             KlubId = 9,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 0,
                             Prezime = "Aleksić",
@@ -4401,6 +5173,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2004, 3, 21, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandar",
                             KlubId = 10,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Veljković",
@@ -4412,6 +5186,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1992, 6, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Jelena",
                             KlubId = 10,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Radovanović",
@@ -4423,6 +5199,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1993, 8, 29, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Svetlana",
                             KlubId = 10,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 1,
                             Prezime = "Slobodanović",
@@ -4434,6 +5212,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1999, 6, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Saša",
                             KlubId = 10,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Nikolić",
@@ -4445,6 +5225,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2004, 5, 24, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Miloš",
                             KlubId = 10,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Veljković",
@@ -4456,6 +5238,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1993, 12, 21, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Natasa",
                             KlubId = 10,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Zoranović",
@@ -4467,6 +5251,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2002, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandra",
                             KlubId = 10,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Anić",
@@ -4478,6 +5264,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2004, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Radovan",
                             KlubId = 10,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 0,
                             Prezime = "Bojanić",
@@ -4489,6 +5277,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2010, 3, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Miloš",
                             KlubId = 10,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Slobodanović",
@@ -4500,6 +5290,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1993, 5, 26, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Zoran",
                             KlubId = 10,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Petrović",
@@ -4511,6 +5303,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2003, 9, 21, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milica",
                             KlubId = 10,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Milošević",
@@ -4522,6 +5316,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2009, 3, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Katarina",
                             KlubId = 10,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Petrović",
@@ -4533,6 +5329,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2007, 7, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milan",
                             KlubId = 10,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Bojanić",
@@ -4544,6 +5342,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2006, 2, 24, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Katarina",
                             KlubId = 10,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 2,
                             Pol = 1,
                             Prezime = "Ivanović",
@@ -4555,6 +5355,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2010, 10, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Zoran",
                             KlubId = 10,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Anić",
@@ -4566,6 +5368,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 4, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Katarina",
                             KlubId = 10,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Aleksić",
@@ -4577,6 +5381,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2010, 9, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ivana",
                             KlubId = 10,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 0,
                             Pol = 1,
                             Prezime = "Petrović",
@@ -4588,6 +5394,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2006, 7, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ivana",
                             KlubId = 10,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Veljković",
@@ -4599,6 +5407,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2005, 12, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Petar",
                             KlubId = 10,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Radovanović",
@@ -4610,6 +5420,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2003, 3, 21, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ivan",
                             KlubId = 10,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 3,
                             Pol = 0,
                             Prezime = "Zoranović",
@@ -4621,6 +5433,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1997, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Tatjana",
                             KlubId = 10,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Radovanović",
@@ -4632,6 +5446,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2003, 4, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Zorica",
                             KlubId = 10,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Veljković",
@@ -4643,6 +5459,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1991, 6, 26, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Slobodan",
                             KlubId = 10,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 0,
                             Prezime = "Šaš",
@@ -4654,6 +5472,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1995, 10, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Natasa",
                             KlubId = 10,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Petrović",
@@ -4665,6 +5485,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2005, 11, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Zoran",
                             KlubId = 10,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Stefanović",
@@ -4676,6 +5498,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2005, 11, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Marko",
                             KlubId = 10,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 0,
                             Prezime = "Milošević",
@@ -4687,6 +5511,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1991, 7, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dragana",
                             KlubId = 10,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 5,
                             Pol = 1,
                             Prezime = "Petrović",
@@ -4698,6 +5524,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2006, 5, 31, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dragana",
                             KlubId = 10,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Milošević",
@@ -4709,6 +5537,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1991, 3, 24, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Natasa",
                             KlubId = 10,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 1,
                             Prezime = "Šaš",
@@ -4720,6 +5550,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2002, 1, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Aleksandar",
                             KlubId = 10,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 2,
                             Pol = 0,
                             Prezime = "Marković",
@@ -4731,6 +5563,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2010, 6, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Saša",
                             KlubId = 10,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 1,
                             Pol = 0,
                             Prezime = "Bojanić",
@@ -4742,6 +5576,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1990, 6, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ivana",
                             KlubId = 10,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 6,
                             Pol = 1,
                             Prezime = "Nikolić",
@@ -4753,6 +5589,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(1998, 3, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dubravka",
                             KlubId = 10,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 2,
                             Pol = 1,
                             Prezime = "Ivanović",
@@ -4764,6 +5602,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Jovan",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Marković",
@@ -4775,6 +5615,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Luka",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Anić",
@@ -4786,6 +5628,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Nemanja",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Ivanović",
@@ -4797,6 +5641,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Uroš",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Petrović",
@@ -4808,6 +5654,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Vuk",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Stefanović",
@@ -4819,6 +5667,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Goran",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Aleksić",
@@ -4830,6 +5680,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Darko",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Nikolić",
@@ -4841,6 +5693,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Igor",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Dragić",
@@ -4852,6 +5706,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Mladen",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Radovanović",
@@ -4863,6 +5719,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Branko",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Veljković",
@@ -4874,6 +5732,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dragan",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Bojanić",
@@ -4885,6 +5745,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Vojislav",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Slobodanović",
@@ -4896,6 +5758,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Srdjan",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Zoranović",
@@ -4907,6 +5771,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Mirko",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Šaš",
@@ -4918,6 +5784,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Danilo",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Milošević",
@@ -4929,6 +5797,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Radomir",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Marković",
@@ -4940,6 +5810,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Predrag",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Anić",
@@ -4951,6 +5823,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Nebojša",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Ivanović",
@@ -4962,6 +5836,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Zorislav",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Petrović",
@@ -4973,6 +5849,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Zdravko",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Stefanović",
@@ -4984,6 +5862,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Slavko",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Aleksić",
@@ -4995,6 +5875,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Đorđe",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Nikolić",
@@ -5006,6 +5888,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Bogdan",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Dragić",
@@ -5017,6 +5901,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milovan",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Radovanović",
@@ -5028,6 +5914,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Čedomir",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Veljković",
@@ -5039,6 +5927,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Radoslav",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Bojanić",
@@ -5050,6 +5940,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Velimir",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Slobodanović",
@@ -5061,6 +5953,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Tomislav",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Zoranović",
@@ -5072,6 +5966,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dobrivoje",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Šaš",
@@ -5083,6 +5979,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dragoslav",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 0,
                             Prezime = "Milošević",
@@ -5094,6 +5992,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Maja",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Marković",
@@ -5105,6 +6005,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Tamara",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Anić",
@@ -5116,6 +6018,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Snežana",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Ivanović",
@@ -5127,6 +6031,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Biljana",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Petrović",
@@ -5138,6 +6044,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Gordana",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Stefanović",
@@ -5149,6 +6057,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Radmila",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Aleksić",
@@ -5160,6 +6070,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Slavica",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Nikolić",
@@ -5171,6 +6083,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dijana",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Dragić",
@@ -5182,6 +6096,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Mirjana",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Radovanović",
@@ -5193,6 +6109,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Branka",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Veljković",
@@ -5204,6 +6122,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Violeta",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Bojanić",
@@ -5215,6 +6135,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dragica",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Slobodanović",
@@ -5226,6 +6148,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Jasmina",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Zoranović",
@@ -5237,6 +6161,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Ljiljana",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Šaš",
@@ -5248,6 +6174,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Neda",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Milošević",
@@ -5259,6 +6187,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Rada",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Marković",
@@ -5270,6 +6200,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Bojana",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Anić",
@@ -5281,6 +6213,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Tijana",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Ivanović",
@@ -5292,6 +6226,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Andrijana",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Petrović",
@@ -5303,6 +6239,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Valerija",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Stefanović",
@@ -5314,6 +6252,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Milena",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Aleksić",
@@ -5325,6 +6265,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Zorana",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Nikolić",
@@ -5336,6 +6278,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Olga",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Dragić",
@@ -5347,6 +6291,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Svetlana",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Radovanović",
@@ -5358,6 +6304,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Dubravka",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Veljković",
@@ -5369,6 +6317,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Kristina",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Bojanić",
@@ -5380,6 +6330,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Emilija",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Slobodanović",
@@ -5391,6 +6343,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Vesna",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Zoranović",
@@ -5402,6 +6356,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Sanja",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Šaš",
@@ -5413,6 +6369,8 @@ namespace Diplomski.Infrastruktura.Migrations
                             DatumRodjenja = new DateTime(2001, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Ime = "Nevena",
                             KlubId = 5,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Obrisan = false,
                             Pojas = 4,
                             Pol = 1,
                             Prezime = "Milošević",
@@ -5424,34 +6382,36 @@ namespace Diplomski.Infrastruktura.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<decimal?>("GranicaDo")
                         .HasPrecision(10, 2)
-                        .HasColumnType("TEXT");
+                        .HasColumnType("numeric(10,2)");
 
                     b.Property<int?>("Klasa")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.Property<string>("Oznaka")
                         .IsRequired()
                         .HasMaxLength(20)
-                        .HasColumnType("TEXT");
+                        .HasColumnType("character varying(20)");
 
                     b.Property<int>("Pol")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.Property<int>("Redosled")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.Property<int>("SezonaId")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.Property<int>("TipTakmicenja")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.Property<int>("UzrasnaKategorijaId")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 
@@ -5466,90 +6426,103 @@ namespace Diplomski.Infrastruktura.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Adresa")
                         .HasMaxLength(100)
-                        .HasColumnType("TEXT");
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<DateTime?>("AzuriranjeU")
+                        .HasColumnType("timestamp without time zone");
 
                     b.Property<DateTime>("DatumOdrzavanja")
-                        .HasColumnType("TEXT");
+                        .HasColumnType("timestamp without time zone");
 
                     b.Property<DateTime>("DatumPocetkaPrijave")
-                        .HasColumnType("TEXT");
+                        .HasColumnType("timestamp without time zone");
 
                     b.Property<DateTime>("DatumZavrsetkaPrijave")
-                        .HasColumnType("TEXT");
+                        .HasColumnType("timestamp without time zone");
 
                     b.Property<string>("Drzava")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("TEXT");
+                        .HasColumnType("character varying(50)");
 
                     b.Property<int>("DuzinaTrajanja")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.Property<string>("Email")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("TEXT");
+                        .HasColumnType("character varying(50)");
 
                     b.Property<string>("Grad")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("TEXT");
+                        .HasColumnType("character varying(50)");
 
                     b.Property<int?>("KlubId")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.Property<string>("KontaktTelefon")
                         .IsRequired()
                         .HasMaxLength(30)
-                        .HasColumnType("TEXT");
+                        .HasColumnType("character varying(30)");
 
                     b.Property<int>("KontenzacijaEkipne")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.Property<int>("KontenzacijaPojedinacne")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("KreiranoU")
+                        .HasColumnType("timestamp without time zone");
 
                     b.Property<string>("MestoOdrzavanja")
                         .IsRequired()
                         .HasMaxLength(100)
-                        .HasColumnType("TEXT");
+                        .HasColumnType("character varying(100)");
 
                     b.Property<string>("Naziv")
                         .IsRequired()
                         .HasMaxLength(100)
-                        .HasColumnType("TEXT");
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<bool>("Obrisan")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false);
 
                     b.Property<string>("Opis")
                         .HasMaxLength(200)
-                        .HasColumnType("TEXT");
+                        .HasColumnType("character varying(200)");
 
                     b.Property<string>("Organizator")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("TEXT");
+                        .HasColumnType("character varying(50)");
 
                     b.Property<string>("OrganizatorKlub")
                         .HasMaxLength(100)
-                        .HasColumnType("TEXT");
+                        .HasColumnType("character varying(100)");
 
                     b.Property<int?>("PodnosilacKlubId")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.Property<int?>("SezonaId")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.Property<int>("Status")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.Property<int>("TipTakmicenja")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.Property<int>("Valuta")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 
@@ -5564,9 +6537,9 @@ namespace Diplomski.Infrastruktura.Migrations
                         {
                             Id = 1,
                             Adresa = "Stadion Partizana",
-                            DatumOdrzavanja = new DateTime(2026, 7, 13, 0, 0, 0, 0, DateTimeKind.Local),
-                            DatumPocetkaPrijave = new DateTime(2026, 4, 29, 0, 0, 0, 0, DateTimeKind.Local),
-                            DatumZavrsetkaPrijave = new DateTime(2026, 6, 8, 0, 0, 0, 0, DateTimeKind.Local),
+                            DatumOdrzavanja = new DateTime(2026, 7, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DatumPocetkaPrijave = new DateTime(2026, 5, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DatumZavrsetkaPrijave = new DateTime(2026, 6, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Drzava = "Srbija",
                             DuzinaTrajanja = 3,
                             Email = "svetsko2026@judosrb.rs",
@@ -5574,8 +6547,10 @@ namespace Diplomski.Infrastruktura.Migrations
                             KontaktTelefon = "+381 11 100-0001",
                             KontenzacijaEkipne = 800,
                             KontenzacijaPojedinacne = 500,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             MestoOdrzavanja = "Hala Pionir",
                             Naziv = "Svetsko Prvenstvo Judo 2026",
+                            Obrisan = false,
                             Opis = "Međunarodno svetsko takmičenje iz judoa za sve kategorije",
                             Organizator = "Judo Savez Srbije",
                             OrganizatorKlub = "Judo Klub Beograda",
@@ -5587,9 +6562,9 @@ namespace Diplomski.Infrastruktura.Migrations
                         {
                             Id = 2,
                             Adresa = "Arena Štark",
-                            DatumOdrzavanja = new DateTime(2026, 7, 18, 0, 0, 0, 0, DateTimeKind.Local),
-                            DatumPocetkaPrijave = new DateTime(2026, 5, 9, 0, 0, 0, 0, DateTimeKind.Local),
-                            DatumZavrsetkaPrijave = new DateTime(2026, 6, 13, 0, 0, 0, 0, DateTimeKind.Local),
+                            DatumOdrzavanja = new DateTime(2026, 7, 21, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DatumPocetkaPrijave = new DateTime(2026, 5, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DatumZavrsetkaPrijave = new DateTime(2026, 6, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Drzava = "Srbija",
                             DuzinaTrajanja = 2,
                             Email = "balkan2026@karate.rs",
@@ -5597,8 +6572,10 @@ namespace Diplomski.Infrastruktura.Migrations
                             KontaktTelefon = "+381 21 200-0002",
                             KontenzacijaEkipne = 500,
                             KontenzacijaPojedinacne = 300,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             MestoOdrzavanja = "Dvorana Arena Štark",
                             Naziv = "Balkansko Karate Prvenstvo 2026",
+                            Obrisan = false,
                             Opis = "Takmičenje karate sportista sa Balkana, sve kategorije",
                             Organizator = "Karate Savez Balkana",
                             OrganizatorKlub = "Karate Klub Vojin",
@@ -5610,9 +6587,9 @@ namespace Diplomski.Infrastruktura.Migrations
                         {
                             Id = 3,
                             Adresa = "Trg Slobode 1",
-                            DatumOdrzavanja = new DateTime(2026, 5, 22, 0, 0, 0, 0, DateTimeKind.Local),
-                            DatumPocetkaPrijave = new DateTime(2026, 3, 30, 0, 0, 0, 0, DateTimeKind.Local),
-                            DatumZavrsetkaPrijave = new DateTime(2026, 4, 29, 0, 0, 0, 0, DateTimeKind.Local),
+                            DatumOdrzavanja = new DateTime(2026, 5, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DatumPocetkaPrijave = new DateTime(2026, 4, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DatumZavrsetkaPrijave = new DateTime(2026, 5, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Drzava = "Srbija",
                             DuzinaTrajanja = 1,
                             Email = "malikup2026@karate.rs",
@@ -5620,8 +6597,10 @@ namespace Diplomski.Infrastruktura.Migrations
                             KontaktTelefon = "+381 34 300-0003",
                             KontenzacijaEkipne = 350,
                             KontenzacijaPojedinacne = 200,
+                            KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             MestoOdrzavanja = "Sportska hala Šumadija",
                             Naziv = "Mali Karate Kup 2026",
+                            Obrisan = false,
                             Opis = "Gradski karate kup sa pojedinačnim borbama i katom, seniorske kategorije",
                             Organizator = "Karate Savez Srbije",
                             OrganizatorKlub = "Kickboxing Club Thunder",
@@ -5635,13 +6614,15 @@ namespace Diplomski.Infrastruktura.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<int>("KorisnikId")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.Property<int>("TurnirId")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 
@@ -5657,16 +6638,18 @@ namespace Diplomski.Infrastruktura.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<int>("TakmicarId")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.Property<int>("TipPrijave")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.Property<int>("TurnirId")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 
@@ -8350,30 +9333,32 @@ namespace Diplomski.Infrastruktura.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<int>("Disciplina")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.Property<int?>("GodisteMax")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.Property<int?>("GodisteMin")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.Property<string>("Naziv")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("TEXT");
+                        .HasColumnType("character varying(50)");
 
                     b.Property<int>("Redosled")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.Property<int>("SezonaId")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.Property<int?>("TemplateId")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 
@@ -8388,21 +9373,23 @@ namespace Diplomski.Infrastruktura.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<int>("Disciplina")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.Property<int>("DozvoljeneKlase")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.Property<string>("Naziv")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("TEXT");
+                        .HasColumnType("character varying(50)");
 
                     b.Property<int>("Redosled")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 
@@ -8416,14 +9403,16 @@ namespace Diplomski.Infrastruktura.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<DateTime>("NapravljenoU")
-                        .HasColumnType("TEXT")
+                        .HasColumnType("timestamp without time zone")
                         .HasColumnName("CreatedAt");
 
                     b.Property<int>("TurnirId")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 
@@ -8436,14 +9425,16 @@ namespace Diplomski.Infrastruktura.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Naziv")
                         .IsRequired()
-                        .HasColumnType("TEXT");
+                        .HasColumnType("text");
 
                     b.Property<int>("ZrebId")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 

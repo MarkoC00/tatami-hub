@@ -21,7 +21,7 @@ namespace Diplomski.Infrastruktura.Repos
 
         public async Task<IEnumerable<Turnir>> DajSveAsync()
         {
-            return await _baza.Turniri.Include(t => t.PrijavljeniTakmicari).ToListAsync();
+            return await _baza.Turniri.AsNoTracking().Include(t => t.PrijavljeniTakmicari).ToListAsync();
         }
 
         public async Task<Turnir?> DajPoIdAsync(int id)

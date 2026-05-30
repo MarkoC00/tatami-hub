@@ -16,7 +16,7 @@ namespace Diplomski.Infrastruktura.Repos
 
         public async Task<Korisnik?> DajPoKorisnikImenuAsync(string korisnikIme)
         {
-            return await _baza.Korisnici.Include(k => k.Klub).FirstOrDefaultAsync(k => k.KorisnikIme == korisnikIme);
+            return await _baza.Korisnici.AsNoTracking().Include(k => k.Klub).FirstOrDefaultAsync(k => k.KorisnikIme == korisnikIme);
         }
 
         public async Task<bool> PostojiKorisnikImeAsync(string korisnikIme)
