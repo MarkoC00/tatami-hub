@@ -11,324 +11,499 @@
       <button class="tab-btn" [class.active]="aktivniTab === 'klub'" (click)="postaviTab('klub')">
         Klub Info
       </button>
-      <button class="tab-btn" [class.active]="aktivniTab === 'takmicari'" (click)="postaviTab('takmicari')">
+      <button
+        class="tab-btn"
+        [class.active]="aktivniTab === 'takmicari'"
+        (click)="postaviTab('takmicari')"
+      >
         Takmičari
-        <span class="tab-count" *ngIf="takmicari.length">{{ takmicari.length }}</span>
+        @if (takmicari.length) {
+          <span class="tab-count">{{ takmicari.length }}</span>
+        }
       </button>
-      <button class="tab-btn" [class.active]="aktivniTab === 'turniri'" (click)="postaviTab('turniri')">
+      <button
+        class="tab-btn"
+        [class.active]="aktivniTab === 'turniri'"
+        (click)="postaviTab('turniri')"
+      >
         Moji Turniri
-        <span class="tab-count" *ngIf="turniri.length">{{ turniri.length }}</span>
+        @if (turniri.length) {
+          <span class="tab-count">{{ turniri.length }}</span>
+        }
       </button>
-      <button class="tab-btn" [class.active]="aktivniTab === 'prijavljeni'" (click)="postaviTab('prijavljeni')">
+      <button
+        class="tab-btn"
+        [class.active]="aktivniTab === 'prijavljeni'"
+        (click)="postaviTab('prijavljeni')"
+      >
         Prijavljeni turniri
-        <span class="tab-count" *ngIf="prijavljeniTurniri.length">{{ prijavljeniTurniri.length }}</span>
+        @if (prijavljeniTurniri.length) {
+          <span class="tab-count">{{ prijavljeniTurniri.length }}</span>
+        }
       </button>
-      <button class="tab-btn" [class.active]="aktivniTab === 'organizovani'" (click)="postaviTab('organizovani')">
+      <button
+        class="tab-btn"
+        [class.active]="aktivniTab === 'organizovani'"
+        (click)="postaviTab('organizovani')"
+      >
         Organizovani turniri
       </button>
     </div>
   </div>
 
   <div class="container tab-content">
-
     <!-- ── TAB 1: Klub Info ─────────────────────────────────── -->
-    <div *ngIf="aktivniTab === 'klub'" class="tab-panel">
-      <div *ngIf="ucitavanjeKluba" class="loading-wrap">
-        <app-loading message="Učitavanje podataka kluba..."></app-loading>
+    @if (aktivniTab === 'klub') {
+      <div class="tab-panel">
+        @if (ucitavanjeKluba) {
+          <div class="loading-wrap">
+            <app-loading message="Učitavanje podataka kluba..."></app-loading>
+          </div>
+        }
+        @if (!ucitavanjeKluba && klub) {
+          <div class="klub-panel">
+            <div class="panel-header">
+              <h2>{{ klub.naziv }}</h2>
+              <button class="btn btn-secondary btn-sm" (click)="ukljuciUredivanjeKluba()">
+                {{ rezimUredivanjaKluba ? 'Otkaži' : 'Izmeni podatke' }}
+              </button>
+            </div>
+            @if (greskaKluba) {
+              <app-alert type="error">{{ greskaKluba }}</app-alert>
+            }
+            @if (!rezimUredivanjaKluba) {
+              <div class="info-grid">
+                <div class="info-item">
+                  <span class="info-label">Naziv</span>
+                  <span class="info-value">{{ klub.naziv }}</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Grad</span>
+                  <span class="info-value">{{ klub.grad }}</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Država</span>
+                  <span class="info-value">{{ klub.drzava }}</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Adresa</span>
+                  <span class="info-value">{{ klub.adresa }}</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Poštanski broj</span>
+                  <span class="info-value">{{ klub.postanskiBroj }}</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Email</span>
+                  <span class="info-value">{{ klub.email || '—' }}</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Telefon</span>
+                  <span class="info-value">{{ klub.brojTelefona }}</span>
+                </div>
+                @if (klub.trener) {
+                  <div class="info-item">
+                    <span class="info-label">Predsednik</span>
+                    <span class="info-value">{{ klub.trener }}</span>
+                  </div>
+                }
+              </div>
+            }
+            @if (rezimUredivanjaKluba && klubForm) {
+              <form [formGroup]="klubForm" (ngSubmit)="sacuvajKlub()" class="edit-form">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Naziv *</label>
+                    <input
+                      formControlName="naziv"
+                      type="text"
+                      [class.invalid]="greskaPolja('naziv')"
+                    />
+                    @if (imaGreskaKluba('naziv', 'required')) {
+                      <span class="field-error">Naziv je obavezan.</span>
+                    }
+                    @if (imaGreskaKluba('naziv', 'minlength')) {
+                      <span class="field-error">Naziv mora imati najmanje 3 karaktera.</span>
+                    }
+                    @if (imaGreskaKluba('naziv', 'pocetnoVelikoSlovo')) {
+                      <span class="field-error">Naziv mora počinjati velikim slovom.</span>
+                    }
+                  </div>
+                  <div class="form-group">
+                    <label>Grad *</label>
+                    <input
+                      formControlName="grad"
+                      type="text"
+                      [class.invalid]="greskaPolja('grad')"
+                    />
+                    @if (imaGreskaKluba('grad', 'required')) {
+                      <span class="field-error">Grad je obavezan.</span>
+                    }
+                    @if (imaGreskaKluba('grad', 'pocetnoVelikoSlovo')) {
+                      <span class="field-error">Grad mora počinjati velikim slovom.</span>
+                    }
+                    @if (imaGreskaKluba('grad', 'samoSlova')) {
+                      <span class="field-error">Grad sme sadržati samo slova.</span>
+                    }
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Država *</label>
+                    <input
+                      formControlName="drzava"
+                      type="text"
+                      [class.invalid]="greskaPolja('drzava')"
+                    />
+                    @if (imaGreskaKluba('drzava', 'required')) {
+                      <span class="field-error">Država je obavezna.</span>
+                    }
+                    @if (imaGreskaKluba('drzava', 'pocetnoVelikoSlovo')) {
+                      <span class="field-error">Država mora počinjati velikim slovom.</span>
+                    }
+                    @if (imaGreskaKluba('drzava', 'samoSlova')) {
+                      <span class="field-error">Država sme sadržati samo slova.</span>
+                    }
+                  </div>
+                  <div class="form-group">
+                    <label>Adresa *</label>
+                    <input
+                      formControlName="adresa"
+                      type="text"
+                      [class.invalid]="greskaPolja('adresa')"
+                    />
+                    @if (imaGreskaKluba('adresa', 'required')) {
+                      <span class="field-error">Adresa je obavezna.</span>
+                    }
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Poštanski broj *</label>
+                    <input
+                      formControlName="postanskiBroj"
+                      type="number"
+                      [class.invalid]="greskaPolja('postanskiBroj')"
+                    />
+                    @if (
+                      imaGreskaKluba('postanskiBroj', 'min') ||
+                      imaGreskaKluba('postanskiBroj', 'max')
+                    ) {
+                      <span class="field-error">Poštanski broj mora biti između 1000 i 99999.</span>
+                    }
+                  </div>
+                  <div class="form-group">
+                    <label>Email</label>
+                    <input
+                      formControlName="email"
+                      type="email"
+                      [class.invalid]="greskaPolja('email')"
+                    />
+                    @if (imaGreskaKluba('email', 'email')) {
+                      <span class="field-error">Unesite ispravan email.</span>
+                    }
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Telefon *</label>
+                    <input
+                      formControlName="brojTelefona"
+                      type="text"
+                      [class.invalid]="greskaPolja('brojTelefona')"
+                    />
+                    @if (imaGreskaKluba('brojTelefona', 'required')) {
+                      <span class="field-error">Telefon je obavezan.</span>
+                    }
+                    @if (imaGreskaKluba('brojTelefona', 'telefon')) {
+                      <span class="field-error"
+                        >Unesite ispravan broj (npr. +381 11 123-4567).</span
+                      >
+                    }
+                  </div>
+                  <div class="form-group">
+                    <label>Predsednik</label>
+                    <input
+                      formControlName="trener"
+                      type="text"
+                      [class.invalid]="greskaPolja('trener')"
+                    />
+                    @if (imaGreskaKluba('trener', 'pocetnoVelikoSlovo')) {
+                      <span class="field-error">Ime mora počinjati velikim slovom.</span>
+                    }
+                    @if (imaGreskaKluba('trener', 'samoSlova')) {
+                      <span class="field-error">Ime sme sadržati samo slova.</span>
+                    }
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button
+                    type="button"
+                    class="btn btn-secondary"
+                    (click)="ukljuciUredivanjeKluba()"
+                  >
+                    Otkaži
+                  </button>
+                  <button type="submit" class="btn btn-primary" [disabled]="cuvanjeKluba">
+                    {{ cuvanjeKluba ? 'Čuvanje...' : 'Sačuvaj' }}
+                  </button>
+                </div>
+              </form>
+            }
+          </div>
+        }
       </div>
-
-      <div *ngIf="!ucitavanjeKluba && klub" class="klub-panel">
-        <div class="panel-header">
-          <h2>{{ klub.naziv }}</h2>
-          <button class="btn btn-secondary btn-sm" (click)="ukljuciUredivanjeKluba()">
-            {{ rezimUredivanjaKluba ? 'Otkaži' : 'Izmeni podatke' }}
-          </button>
-        </div>
-
-        <app-alert *ngIf="greskaKluba" type="error">{{ greskaKluba }}</app-alert>
-
-        <div *ngIf="!rezimUredivanjaKluba" class="info-grid">
-          <div class="info-item">
-            <span class="info-label">Naziv</span>
-            <span class="info-value">{{ klub.naziv }}</span>
-          </div>
-          <div class="info-item">
-            <span class="info-label">Grad</span>
-            <span class="info-value">{{ klub.grad }}</span>
-          </div>
-          <div class="info-item">
-            <span class="info-label">Država</span>
-            <span class="info-value">{{ klub.drzava }}</span>
-          </div>
-          <div class="info-item">
-            <span class="info-label">Adresa</span>
-            <span class="info-value">{{ klub.adresa }}</span>
-          </div>
-          <div class="info-item">
-            <span class="info-label">Poštanski broj</span>
-            <span class="info-value">{{ klub.postanskiBroj }}</span>
-          </div>
-          <div class="info-item">
-            <span class="info-label">Email</span>
-            <span class="info-value">{{ klub.email || '—' }}</span>
-          </div>
-          <div class="info-item">
-            <span class="info-label">Telefon</span>
-            <span class="info-value">{{ klub.brojTelefona }}</span>
-          </div>
-          <div class="info-item" *ngIf="klub.trener">
-            <span class="info-label">Predsednik</span>
-            <span class="info-value">{{ klub.trener }}</span>
-          </div>
-        </div>
-
-        <form *ngIf="rezimUredivanjaKluba && klubForm" [formGroup]="klubForm" (ngSubmit)="sacuvajKlub()" class="edit-form">
-          <div class="form-row">
-            <div class="form-group">
-              <label>Naziv *</label>
-              <input formControlName="naziv" type="text" [class.invalid]="greskaPolja('naziv')">
-              <span class="field-error" *ngIf="imaGreskaKluba('naziv', 'required')">Naziv je obavezan.</span>
-              <span class="field-error" *ngIf="imaGreskaKluba('naziv', 'minlength')">Naziv mora imati najmanje 3 karaktera.</span>
-              <span class="field-error" *ngIf="imaGreskaKluba('naziv', 'pocetnoVelikoSlovo')">Naziv mora počinjati velikim slovom.</span>
-            </div>
-            <div class="form-group">
-              <label>Grad *</label>
-              <input formControlName="grad" type="text" [class.invalid]="greskaPolja('grad')">
-              <span class="field-error" *ngIf="imaGreskaKluba('grad', 'required')">Grad je obavezan.</span>
-              <span class="field-error" *ngIf="imaGreskaKluba('grad', 'pocetnoVelikoSlovo')">Grad mora počinjati velikim slovom.</span>
-              <span class="field-error" *ngIf="imaGreskaKluba('grad', 'samoSlova')">Grad sme sadržati samo slova.</span>
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label>Država *</label>
-              <input formControlName="drzava" type="text" [class.invalid]="greskaPolja('drzava')">
-              <span class="field-error" *ngIf="imaGreskaKluba('drzava', 'required')">Država je obavezna.</span>
-              <span class="field-error" *ngIf="imaGreskaKluba('drzava', 'pocetnoVelikoSlovo')">Država mora počinjati velikim slovom.</span>
-              <span class="field-error" *ngIf="imaGreskaKluba('drzava', 'samoSlova')">Država sme sadržati samo slova.</span>
-            </div>
-            <div class="form-group">
-              <label>Adresa *</label>
-              <input formControlName="adresa" type="text" [class.invalid]="greskaPolja('adresa')">
-              <span class="field-error" *ngIf="imaGreskaKluba('adresa', 'required')">Adresa je obavezna.</span>
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label>Poštanski broj *</label>
-              <input formControlName="postanskiBroj" type="number" [class.invalid]="greskaPolja('postanskiBroj')">
-              <span class="field-error" *ngIf="imaGreskaKluba('postanskiBroj', 'min') || imaGreskaKluba('postanskiBroj', 'max')">Poštanski broj mora biti između 1000 i 99999.</span>
-            </div>
-            <div class="form-group">
-              <label>Email</label>
-              <input formControlName="email" type="email" [class.invalid]="greskaPolja('email')">
-              <span class="field-error" *ngIf="imaGreskaKluba('email', 'email')">Unesite ispravan email.</span>
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label>Telefon *</label>
-              <input formControlName="brojTelefona" type="text" [class.invalid]="greskaPolja('brojTelefona')">
-              <span class="field-error" *ngIf="imaGreskaKluba('brojTelefona', 'required')">Telefon je obavezan.</span>
-              <span class="field-error" *ngIf="imaGreskaKluba('brojTelefona', 'telefon')">Unesite ispravan broj (npr. +381 11 123-4567).</span>
-            </div>
-            <div class="form-group">
-              <label>Predsednik</label>
-              <input formControlName="trener" type="text" [class.invalid]="greskaPolja('trener')">
-              <span class="field-error" *ngIf="imaGreskaKluba('trener', 'pocetnoVelikoSlovo')">Ime mora počinjati velikim slovom.</span>
-              <span class="field-error" *ngIf="imaGreskaKluba('trener', 'samoSlova')">Ime sme sadržati samo slova.</span>
-            </div>
-          </div>
-          <div class="form-actions">
-            <button type="button" class="btn btn-secondary" (click)="ukljuciUredivanjeKluba()">Otkaži</button>
-            <button type="submit" class="btn btn-primary" [disabled]="cuvanjeKluba">
-              {{ cuvanjeKluba ? 'Čuvanje...' : 'Sačuvaj' }}
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
+    }
 
     <!-- ── TAB 2: Takmičari ─────────────────────────────────── -->
-    <div *ngIf="aktivniTab === 'takmicari'" class="tab-panel">
-      <div class="panel-header">
-        <h2>Takmičari kluba</h2>
-        <button class="btn btn-primary btn-sm" (click)="dodajTakmicara()">
-          + Dodaj takmičara
-        </button>
-      </div>
-
-      <app-alert *ngIf="greskaTakmicara" type="error">{{ greskaTakmicara }}</app-alert>
-
-      <div *ngIf="ucitavanjeTakmicara" class="loading-wrap">
-        <app-loading message="Učitavanje takmičara..."></app-loading>
-      </div>
-
-      <div *ngIf="!ucitavanjeTakmicara && takmicari.length > 0" class="items-grid">
-        <div *ngFor="let t of takmicari" class="item-card">
-          <div class="item-card-header">
-            <span class="item-name">{{ t.ime }} {{ t.prezime }}</span>
-            <span class="pojas-badge" [class]="'pojas-' + t.pojas">{{ oznakaPojasa(t.pojas) }}</span>
-          </div>
-          <div class="item-card-body">
-            <span class="item-meta">{{ t.datumRodjenja | date:'dd/MM/yyyy' }}</span>
-            <span class="item-meta">{{ t.pol === 'muski' ? 'Muški' : 'Ženski' }}</span>
-            <span class="item-meta">{{ t.tezina != null ? (t.tezina | number:'1.0-2') + ' kg' : '—' }}</span>
-          </div>
-          <div class="item-card-actions">
-            <button class="btn btn-secondary btn-sm" (click)="urediTakmicara(t)">Izmeni</button>
-            <button class="btn btn-danger btn-sm"
-              [disabled]="brisanjeTakmicaraId === t.id"
-              (click)="obrisiTakmicara(t.id)">Obriši</button>
-          </div>
+    @if (aktivniTab === 'takmicari') {
+      <div class="tab-panel">
+        <div class="panel-header">
+          <h2>Takmičari kluba</h2>
+          <button class="btn btn-primary btn-sm" (click)="dodajTakmicara()">
+            + Dodaj takmičara
+          </button>
         </div>
+        @if (greskaTakmicara) {
+          <app-alert type="error">{{ greskaTakmicara }}</app-alert>
+        }
+        @if (ucitavanjeTakmicara) {
+          <div class="loading-wrap">
+            <app-loading message="Učitavanje takmičara..."></app-loading>
+          </div>
+        }
+        @if (!ucitavanjeTakmicara && takmicari.length > 0) {
+          <div class="items-grid">
+            @for (t of takmicari; track t) {
+              <div class="item-card">
+                <div class="item-card-header">
+                  <span class="item-name">{{ t.ime }} {{ t.prezime }}</span>
+                  <span class="pojas-badge" [class]="'pojas-' + t.pojas">{{
+                    oznakaPojasa(t.pojas)
+                  }}</span>
+                </div>
+                <div class="item-card-body">
+                  <span class="item-meta">{{ t.datumRodjenja | date: 'dd/MM/yyyy' }}</span>
+                  <span class="item-meta">{{ t.pol === 'muski' ? 'Muški' : 'Ženski' }}</span>
+                  <span class="item-meta">{{
+                    t.tezina != null ? (t.tezina | number: '1.0-2') + ' kg' : '—'
+                  }}</span>
+                </div>
+                <div class="item-card-actions">
+                  <button class="btn btn-secondary btn-sm" (click)="urediTakmicara(t)">
+                    Izmeni
+                  </button>
+                  <button
+                    class="btn btn-danger btn-sm"
+                    [disabled]="brisanjeTakmicaraId === t.id"
+                    (click)="obrisiTakmicara(t.id)"
+                  >
+                    Obriši
+                  </button>
+                </div>
+              </div>
+            }
+          </div>
+        }
+        @if (!ucitavanjeTakmicara && takmicari.length === 0) {
+          <div class="empty-state">
+            <p>Nemate registrovanih takmičara. Dodajte prvog!</p>
+          </div>
+        }
       </div>
-
-      <div *ngIf="!ucitavanjeTakmicara && takmicari.length === 0" class="empty-state">
-        <p>Nemate registrovanih takmičara. Dodajte prvog!</p>
-      </div>
-    </div>
+    }
 
     <!-- ── TAB 3: Moji Turniri ──────────────────────────────── -->
-    <div *ngIf="aktivniTab === 'turniri'" class="tab-panel">
-      <div class="panel-header">
-        <h2>Moji zahtevi za turnire</h2>
-        <button class="btn btn-primary btn-sm" (click)="dodajTurnir()" *ngIf="!prikaziFormTurnira">
-          + Pošalji zahtev
-        </button>
-      </div>
-
-      <app-alert *ngIf="greskaTurnira" type="error">{{ greskaTurnira }}</app-alert>
-
-      <div *ngIf="prikaziFormTurnira" class="form-card">
-        <h3 class="form-card-title">
-          {{ turnirZaUredjivanje ? 'Izmeni zahtev' : 'Novi zahtev za turnir' }}
-        </h3>
-        <app-turnir-form
-          [turnir]="turnirZaUredjivanje"
-          (sacuvano)="sacuvajTurnir($event)"
-          (otkazano)="prikaziFormTurnira = false; turnirZaUredjivanje = undefined">
-        </app-turnir-form>
-      </div>
-
-      <div *ngIf="ucitavanjeTurnira" class="loading-wrap">
-        <app-loading message="Učitavanje zahteva..."></app-loading>
-      </div>
-
-      <div *ngIf="!ucitavanjeTurnira && turniri.length > 0" class="turniri-list-items">
-        <div *ngFor="let t of turniri" class="turnir-item">
-          <div class="turnir-item-header">
-            <div>
-              <span class="turnir-naziv">{{ t.naziv }}</span>
-              <span class="turnir-meta">{{ t.grad }}, {{ t.drzava }} · {{ t.datumOdrzavanja | date:'dd/MM/yyyy' }}</span>
-            </div>
-            <span class="status-badge" [class]="'status-' + t.status.toLowerCase()">
-              {{ oznakaStatusa(t.status) }}
-            </span>
-          </div>
-          <div class="turnir-item-actions" *ngIf="mozeDaUredi(t)">
-            <button class="btn btn-secondary btn-sm" (click)="urediTurnir(t)">Izmeni</button>
-            <button class="btn btn-danger btn-sm"
-              [disabled]="brisanjeTurniraId === t.id"
-              (click)="obrisiTurnir(t.id)">Obriši</button>
-          </div>
-          <div class="turnir-locked-note" *ngIf="!mozeDaUredi(t)">
-            <span *ngIf="t.status === StatusTurnira.Aktivan">Turnir je odobren i zaključan za izmene.</span>
-            <span *ngIf="t.status === StatusTurnira.Odbijen">Zahtev je odbijen od strane administratora.</span>
-          </div>
+    @if (aktivniTab === 'turniri') {
+      <div class="tab-panel">
+        <div class="panel-header">
+          <h2>Moji zahtevi za turnire</h2>
+          @if (!prikaziFormTurnira) {
+            <button class="btn btn-primary btn-sm" (click)="dodajTurnir()">+ Pošalji zahtev</button>
+          }
         </div>
+        @if (greskaTurnira) {
+          <app-alert type="error">{{ greskaTurnira }}</app-alert>
+        }
+        @if (prikaziFormTurnira) {
+          <div class="form-card">
+            <h3 class="form-card-title">
+              {{ turnirZaUredjivanje ? 'Izmeni zahtev' : 'Novi zahtev za turnir' }}
+            </h3>
+            <app-turnir-form
+              [turnir]="turnirZaUredjivanje"
+              (sacuvano)="sacuvajTurnir($event)"
+              (otkazano)="prikaziFormTurnira = false; turnirZaUredjivanje = undefined"
+            >
+            </app-turnir-form>
+          </div>
+        }
+        @if (ucitavanjeTurnira) {
+          <div class="loading-wrap">
+            <app-loading message="Učitavanje zahteva..."></app-loading>
+          </div>
+        }
+        @if (!ucitavanjeTurnira && turniri.length > 0) {
+          <div class="turniri-list-items">
+            @for (t of turniri; track t) {
+              <div class="turnir-item">
+                <div class="turnir-item-header">
+                  <div>
+                    <span class="turnir-naziv">{{ t.naziv }}</span>
+                    <span class="turnir-meta"
+                      >{{ t.grad }}, {{ t.drzava }} ·
+                      {{ t.datumOdrzavanja | date: 'dd/MM/yyyy' }}</span
+                    >
+                  </div>
+                  <span class="status-badge" [class]="'status-' + t.status.toLowerCase()">
+                    {{ oznakaStatusa(t.status) }}
+                  </span>
+                </div>
+                @if (mozeDaUredi(t)) {
+                  <div class="turnir-item-actions">
+                    <button class="btn btn-secondary btn-sm" (click)="urediTurnir(t)">
+                      Izmeni
+                    </button>
+                    <button
+                      class="btn btn-danger btn-sm"
+                      [disabled]="brisanjeTurniraId === t.id"
+                      (click)="obrisiTurnir(t.id)"
+                    >
+                      Obriši
+                    </button>
+                  </div>
+                }
+                @if (!mozeDaUredi(t)) {
+                  <div class="turnir-locked-note">
+                    @if (t.status === StatusTurnira.Aktivan) {
+                      <span>Turnir je odobren i zaključan za izmene.</span>
+                    }
+                    @if (t.status === StatusTurnira.Odbijen) {
+                      <span>Zahtev je odbijen od strane administratora.</span>
+                    }
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        }
+        @if (!ucitavanjeTurnira && turniri.length === 0 && !prikaziFormTurnira) {
+          <div class="empty-state">
+            <p>Nemate poslatih zahteva za turnire.</p>
+          </div>
+        }
       </div>
-
-      <div *ngIf="!ucitavanjeTurnira && turniri.length === 0 && !prikaziFormTurnira" class="empty-state">
-        <p>Nemate poslatih zahteva za turnire.</p>
-      </div>
-    </div>
+    }
 
     <!-- ── TAB 4: Prijavljeni turniri ──────────────────────────── -->
-    <div *ngIf="aktivniTab === 'prijavljeni'" class="tab-panel">
-      <div class="panel-header">
-        <h2>Turniri sa prijavljenim takmičarima</h2>
-      </div>
-
-      <div *ngIf="ucitavanjePrijavljenih" class="loading-wrap">
-        <app-loading message="Učitavanje turnira..."></app-loading>
-      </div>
-
-      <div *ngIf="!ucitavanjePrijavljenih && prijavljeniTurniri.length > 0" class="prijavljeni-grid">
-        <div *ngFor="let t of prijavljeniTurniri" class="prijavljeni-card">
-          <div class="prijavljeni-card-header">
-            <h3 class="prijavljeni-naziv">{{ t.naziv }}</h3>
-            <span class="prijavljeni-status" [class.zatvorene]="statusTurnira(t) === 'Prijave zatvorene'">
-              {{ statusTurnira(t) }}
-            </span>
-          </div>
-
-          <div class="prijavljeni-info">
-            <div class="prijavljeni-info-group">
-              <span class="prijavljeni-label">Lokacija</span>
-              <span class="prijavljeni-value">{{ t.grad }}, {{ t.drzava }}</span>
-            </div>
-            <div class="prijavljeni-info-group">
-              <span class="prijavljeni-label">Datum turnira</span>
-              <span class="prijavljeni-value">{{ t.datumOdrzavanja | date: 'dd/MM/yyyy' }}</span>
-            </div>
-            <div class="prijavljeni-info-group">
-              <span class="prijavljeni-label">Prijave do</span>
-              <span class="prijavljeni-value">{{ t.datumZavrsetkaPrijave | date: 'dd/MM/yyyy HH:mm' }}</span>
-            </div>
-            <div class="prijavljeni-info-group" *ngIf="t.mestoOdrzavanja">
-              <span class="prijavljeni-label">Mesto</span>
-              <span class="prijavljeni-value">{{ t.mestoOdrzavanja }}</span>
-            </div>
-          </div>
-
-          <div class="prijavljeni-takmicari-section">
-            <span class="prijavljeni-label">Prijavljeni takmičari ({{ t.mojiTakmicari?.length ?? 0 }})</span>
-            <div class="takmicari-lista">
-              <div *ngFor="let tk of vidljiviTakmicari(t)" class="takmicar-red">
-                <span class="takmicar-ime">{{ tk.ime }} {{ tk.prezime }}</span>
-                <span class="takmicar-tip">{{ oznakaTipaPrijave(tk.tipPrijave) }}</span>
-              </div>
-              <div *ngIf="brojDodatnihTakmicara(t) > 0" class="takmicar-vise">
-                +{{ brojDodatnihTakmicara(t) }} više — <a [routerLink]="['/turniri', t.id]">pogledaj sve</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="prijavljeni-card-footer">
-            <a class="btn btn-primary btn-sm" [routerLink]="['/turniri', t.id]">Detaljnije</a>
-          </div>
+    @if (aktivniTab === 'prijavljeni') {
+      <div class="tab-panel">
+        <div class="panel-header">
+          <h2>Turniri sa prijavljenim takmičarima</h2>
         </div>
+        @if (ucitavanjePrijavljenih) {
+          <div class="loading-wrap">
+            <app-loading message="Učitavanje turnira..."></app-loading>
+          </div>
+        }
+        @if (!ucitavanjePrijavljenih && prijavljeniTurniri.length > 0) {
+          <div class="prijavljeni-grid">
+            @for (t of prijavljeniTurniri; track t) {
+              <div class="prijavljeni-card">
+                <div class="prijavljeni-card-header">
+                  <h3 class="prijavljeni-naziv">{{ t.naziv }}</h3>
+                  <span
+                    class="prijavljeni-status"
+                    [class.zatvorene]="statusTurnira(t) === 'Prijave zatvorene'"
+                  >
+                    {{ statusTurnira(t) }}
+                  </span>
+                </div>
+                <div class="prijavljeni-info">
+                  <div class="prijavljeni-info-group">
+                    <span class="prijavljeni-label">Lokacija</span>
+                    <span class="prijavljeni-value">{{ t.grad }}, {{ t.drzava }}</span>
+                  </div>
+                  <div class="prijavljeni-info-group">
+                    <span class="prijavljeni-label">Datum turnira</span>
+                    <span class="prijavljeni-value">{{
+                      t.datumOdrzavanja | date: 'dd/MM/yyyy'
+                    }}</span>
+                  </div>
+                  <div class="prijavljeni-info-group">
+                    <span class="prijavljeni-label">Prijave do</span>
+                    <span class="prijavljeni-value">{{
+                      t.datumZavrsetkaPrijave | date: 'dd/MM/yyyy HH:mm'
+                    }}</span>
+                  </div>
+                  @if (t.mestoOdrzavanja) {
+                    <div class="prijavljeni-info-group">
+                      <span class="prijavljeni-label">Mesto</span>
+                      <span class="prijavljeni-value">{{ t.mestoOdrzavanja }}</span>
+                    </div>
+                  }
+                </div>
+                <div class="prijavljeni-takmicari-section">
+                  <span class="prijavljeni-label"
+                    >Prijavljeni takmičari ({{ t.mojiTakmicari?.length ?? 0 }})</span
+                  >
+                  <div class="takmicari-lista">
+                    @for (tk of vidljiviTakmicari(t); track tk) {
+                      <div class="takmicar-red">
+                        <span class="takmicar-ime">{{ tk.ime }} {{ tk.prezime }}</span>
+                        <span class="takmicar-tip">{{ oznakaTipaPrijave(tk.tipPrijave) }}</span>
+                      </div>
+                    }
+                    @if (brojDodatnihTakmicara(t) > 0) {
+                      <div class="takmicar-vise">
+                        +{{ brojDodatnihTakmicara(t) }} više —
+                        <a [routerLink]="['/turniri', t.id]">pogledaj sve</a>
+                      </div>
+                    }
+                  </div>
+                </div>
+                <div class="prijavljeni-card-footer">
+                  <a class="btn btn-primary btn-sm" [routerLink]="['/turniri', t.id]">Detaljnije</a>
+                </div>
+              </div>
+            }
+          </div>
+        }
+        @if (!ucitavanjePrijavljenih && prijavljeniTurniri.length === 0) {
+          <div class="empty-state">
+            <p>Vaši takmičari nisu prijavljeni ni na jedan turnir.</p>
+          </div>
+        }
       </div>
-
-      <div *ngIf="!ucitavanjePrijavljenih && prijavljeniTurniri.length === 0" class="empty-state">
-        <p>Vaši takmičari nisu prijavljeni ni na jedan turnir.</p>
-      </div>
-    </div>
+    }
 
     <!-- ── TAB 5: Organizovani turniri ──────────────────────── -->
-    <div *ngIf="aktivniTab === 'organizovani'" class="tab-panel">
-      <div class="panel-header">
-        <h2>Organizovani turniri</h2>
+    @if (aktivniTab === 'organizovani') {
+      <div class="tab-panel">
+        <div class="panel-header">
+          <h2>Organizovani turniri</h2>
+        </div>
+        <app-organizovani-turniri [mojKlubId]="auth.klubId()"></app-organizovani-turniri>
       </div>
-      <app-organizovani-turniri [mojKlubId]="auth.klubId()"></app-organizovani-turniri>
-    </div>
-
+    }
   </div>
 
   <!-- ── Modal: Takmičar form ──────────────────── -->
-  <div *ngIf="prikaziFormTakmicara" class="modal-overlay" (click)="zatvoriModalTakmicara()">
-    <div class="modal-box" (click)="$event.stopPropagation()">
-      <div class="modal-header">
-        <h3>{{ takmicarZaUredjivanje ? 'Izmeni takmičara' : 'Novi takmičar' }}</h3>
-        <button class="modal-close" (click)="zatvoriModalTakmicara()">✕</button>
+  @if (prikaziFormTakmicara) {
+    <div class="modal-overlay" (click)="zatvoriModalTakmicara()">
+      <div class="modal-box" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h3>{{ takmicarZaUredjivanje ? 'Izmeni takmičara' : 'Novi takmičar' }}</h3>
+          <button class="modal-close" (click)="zatvoriModalTakmicara()">✕</button>
+        </div>
+        <app-takmicar-form
+          [takmicar]="takmicarZaUredjivanje"
+          [klubId]="auth.klubId()!"
+          (sacuvano)="sacuvajTakmicara($event)"
+          (otkazano)="zatvoriModalTakmicara()"
+        >
+        </app-takmicar-form>
       </div>
-      <app-takmicar-form
-        [takmicar]="takmicarZaUredjivanje"
-        [klubId]="auth.klubId()!"
-        (sacuvano)="sacuvajTakmicara($event)"
-        (otkazano)="zatvoriModalTakmicara()">
-      </app-takmicar-form>
     </div>
-  </div>
+  }
 </div>

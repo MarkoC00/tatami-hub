@@ -13,15 +13,15 @@
   <section class="stats-section container mt-xl">
     <div class="stats-grid">
       <div class="stat-card">
-        <h3 class="stat-number">{{ statistike ? statistike.aktivniTurniri : '...' }}</h3>
+        <h3 class="stat-number">{{ statistike() ? statistike()!.aktivniTurniri : '...' }}</h3>
         <p class="stat-label">Aktivnih turnira</p>
       </div>
       <div class="stat-card">
-        <h3 class="stat-number">{{ statistike ? statistike.ukupnoTakmicara : '...' }}</h3>
+        <h3 class="stat-number">{{ statistike() ? statistike()!.ukupnoTakmicara : '...' }}</h3>
         <p class="stat-label">Takmičara</p>
       </div>
       <div class="stat-card">
-        <h3 class="stat-number">{{ statistike ? statistike.ukupnoKlubova : '...' }}</h3>
+        <h3 class="stat-number">{{ statistike() ? statistike()!.ukupnoKlubova : '...' }}</h3>
         <p class="stat-label">Klubova</p>
       </div>
     </div>
@@ -30,80 +30,101 @@
   <section class="tournaments-section container mt-xl">
     <h2 class="section-title">Nadolazeći Turniri</h2>
 
-    <div *ngIf="ucitavanjeTurnira" class="loading-container">
-      <app-loading message="Učitavanje turnira..."></app-loading>
-    </div>
+    @if (ucitavanjeTurnira()) {
+      <div class="loading-container">
+        <app-loading message="Učitavanje turnira..."></app-loading>
+      </div>
+    }
 
-    <div *ngIf="!ucitavanjeTurnira && turniri.length > 0" class="tournaments-grid">
-      <app-card *ngFor="let turnir of turniri" [title]="turnir.naziv" [footer]="true">
-        <div class="tournament-info">
-          <p class="info-item">
-            <span class="label">Grad:</span>
-            <span class="value">{{ turnir.grad }}, {{ turnir.drzava }}</span>
-          </p>
-          <p class="info-item">
-            <span class="label">Datum:</span>
-            <span class="value">{{ turnir.datumOdrzavanja | date: 'dd/MM/yyyy' }}</span>
-          </p>
-          <p class="info-item">
-            <span class="label">Mesto:</span>
-            <span class="value">{{ turnir.mestoOdrzavanja }}</span>
-          </p>
-          <p class="info-item">
-            <span class="label">Status:</span>
-            <span class="value status-badge" [class.active]="statusTurnira(turnir) === 'Aktivna prijava'">
-              {{ statusTurnira(turnir) }}
-            </span>
-          </p>
-        </div>
-        @if (auth.jePrijavljen()) {
-
-        <div card-footer class="card-actions">
-          <button class="btn btn-primary btn-sm" [routerLink]="['/turniri', turnir.id]">Detaljnije</button>
-        </div>
+    @if (!ucitavanjeTurnira() && turniri().length > 0) {
+      <div class="tournaments-grid">
+        @for (turnir of turniri(); track turnir) {
+          <app-card [title]="turnir.naziv" [footer]="true">
+            <div class="tournament-info">
+              <p class="info-item">
+                <span class="label">Grad:</span>
+                <span class="value">{{ turnir.grad }}, {{ turnir.drzava }}</span>
+              </p>
+              <p class="info-item">
+                <span class="label">Datum:</span>
+                <span class="value">{{ turnir.datumOdrzavanja | date: 'dd/MM/yyyy' }}</span>
+              </p>
+              <p class="info-item">
+                <span class="label">Mesto:</span>
+                <span class="value">{{ turnir.mestoOdrzavanja }}</span>
+              </p>
+              <p class="info-item">
+                <span class="label">Status:</span>
+                <span
+                  class="value status-badge"
+                  [class.active]="statusTurnira(turnir) === 'Aktivna prijava'"
+                >
+                  {{ statusTurnira(turnir) }}
+                </span>
+              </p>
+            </div>
+            @if (auth.jePrijavljen()) {
+              <div card-footer class="card-actions">
+                <button class="btn btn-primary btn-sm" [routerLink]="['/turniri', turnir.id]">
+                  Detaljnije
+                </button>
+              </div>
+            }
+          </app-card>
         }
-      </app-card>
-    </div>
+      </div>
+    }
 
-    <div *ngIf="!ucitavanjeTurnira && turniri.length === 0" class="no-data">
-      <p>Nema dostupnih turnira</p>
-    </div>
+    @if (!ucitavanjeTurnira() && turniri().length === 0) {
+      <div class="no-data">
+        <p>Nema dostupnih turnira</p>
+      </div>
+    }
   </section>
 
   <section class="tournaments-section container mt-xl">
     <h2 class="section-title">Završeni Turniri</h2>
 
-    <div *ngIf="ucitavanjeTurnira" class="loading-container">
-      <app-loading message="Učitavanje turnira..."></app-loading>
-    </div>
+    @if (ucitavanjeTurnira()) {
+      <div class="loading-container">
+        <app-loading message="Učitavanje turnira..."></app-loading>
+      </div>
+    }
 
-    <div *ngIf="!ucitavanjeTurnira && zavrsenirTurniri.length > 0" class="tournaments-grid">
-      <app-card *ngFor="let turnir of zavrsenirTurniri" [title]="turnir.naziv" [footer]="true">
-        <div class="tournament-info">
-          <p class="info-item">
-            <span class="label">Grad:</span>
-            <span class="value">{{ turnir.grad }}, {{ turnir.drzava }}</span>
-          </p>
-          <p class="info-item">
-            <span class="label">Datum:</span>
-            <span class="value">{{ turnir.datumOdrzavanja | date: 'dd/MM/yyyy' }}</span>
-          </p>
-          <p class="info-item">
-            <span class="label">Mesto:</span>
-            <span class="value">{{ turnir.mestoOdrzavanja }}</span>
-          </p>
-        </div>
-        @if (auth.jePrijavljen()) {
-        <div card-footer class="card-actions">
-          <button class="btn btn-primary btn-sm" [routerLink]="['/turniri', turnir.id]">Detaljnije</button>
-        </div>
+    @if (!ucitavanjeTurnira() && zavrsenirTurniri().length > 0) {
+      <div class="tournaments-grid">
+        @for (turnir of zavrsenirTurniri(); track turnir) {
+          <app-card [title]="turnir.naziv" [footer]="true">
+            <div class="tournament-info">
+              <p class="info-item">
+                <span class="label">Grad:</span>
+                <span class="value">{{ turnir.grad }}, {{ turnir.drzava }}</span>
+              </p>
+              <p class="info-item">
+                <span class="label">Datum:</span>
+                <span class="value">{{ turnir.datumOdrzavanja | date: 'dd/MM/yyyy' }}</span>
+              </p>
+              <p class="info-item">
+                <span class="label">Mesto:</span>
+                <span class="value">{{ turnir.mestoOdrzavanja }}</span>
+              </p>
+            </div>
+            @if (auth.jePrijavljen()) {
+              <div card-footer class="card-actions">
+                <button class="btn btn-primary btn-sm" [routerLink]="['/turniri', turnir.id]">
+                  Detaljnije
+                </button>
+              </div>
+            }
+          </app-card>
         }
-      </app-card>
-    </div>
+      </div>
+    }
 
-    <div *ngIf="!ucitavanjeTurnira && zavrsenirTurniri.length === 0" class="no-data">
-      <p>Nema završenih turnira</p>
-    </div>
+    @if (!ucitavanjeTurnira() && zavrsenirTurniri().length === 0) {
+      <div class="no-data">
+        <p>Nema završenih turnira</p>
+      </div>
+    }
   </section>
-
 </div>

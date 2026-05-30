@@ -1,0 +1,101 @@
+<div class="turnir-header">
+  <h1 class="turnir-title">{{ turnir().naziv }}</h1>
+  <p class="turnir-location">{{ turnir().grad }}, {{ turnir().drzava }}</p>
+  <div class="header-badges">
+    <span class="days-badge">{{ daniDoTurnira() }} dana do turnira</span>
+    @if (turnir().datumZavrsetkaPrijave) {
+      <app-countdown [ciljniDatum]="turnir().datumZavrsetkaPrijave"></app-countdown>
+    }
+    @if (turnir().status === StatusTurnira.UToku) {
+      <span class="status-badge utoku-badge">U toku</span>
+    }
+    @if (turnir().status === StatusTurnira.Zavrsen) {
+      <span class="status-badge zavrsen-badge">Završen</span>
+    }
+    @if (ucesnici?.ukupnoTakmicara ?? 0 > 0) {
+      <span class="stat-badge"><strong>{{ ucesnici!.ukupnoTakmicara }}</strong> takmičara</span>
+    }
+    @if (ucesnici?.ukupnoKlubova ?? 0 > 0) {
+      <span class="stat-badge"><strong>{{ ucesnici!.ukupnoKlubova }}</strong> klubova</span>
+    }
+  </div>
+</div>
+<div class="details-grid">
+  <app-card title="Osnovne Informacije">
+    <div class="info-section">
+      <div class="info-item">
+        <label>Datum Održavanja:</label>
+        <p>{{ turnir().datumOdrzavanja | date: 'dd/MM/yyyy' }}</p>
+      </div>
+      <div class="info-item">
+        <label>Mesto Održavanja:</label>
+        <p>{{ turnir().mestoOdrzavanja }}</p>
+      </div>
+      <div class="info-item">
+        <label>Dužina Trajanja:</label>
+        <p>{{ turnir().duzinaTrajanja }} dana</p>
+      </div>
+      <div class="info-item">
+        <label>Prijave od:</label>
+        <p>{{ turnir().datumPocetkaPrijave | date: 'dd/MM/yyyy HH:mm' }}</p>
+      </div>
+      <div class="info-item">
+        <label>Prijave do:</label>
+        <p>{{ turnir().datumZavrsetkaPrijave | date: 'dd/MM/yyyy HH:mm' }}</p>
+      </div>
+    </div>
+  </app-card>
+  <app-card title="Informacije o Organizatoru">
+    <div class="info-section">
+      <div class="info-item">
+        <label>Organizator:</label>
+        <p>{{ turnir().organizator }}</p>
+      </div>
+      @if (turnir().organizatorKlub) {
+        <div class="info-item">
+          <label>Klub Organizatora:</label>
+          <p>{{ turnir().organizatorKlub }}</p>
+        </div>
+      }
+      <div class="info-item">
+        <label>Email:</label>
+        <p><a [href]="'mailto:' + turnir().email">{{ turnir().email }}</a></p>
+      </div>
+      <div class="info-item">
+        <label>Telefon:</label>
+        <p><a [href]="'tel:' + turnir().kontaktTelefon">{{ turnir().kontaktTelefon }}</a></p>
+      </div>
+      @if (turnir().kontenzacijaPojedinacne > 0) {
+        <div class="info-item">
+          <label>Kotizacija pojedinačne:</label>
+          <p>{{ turnir().kontenzacijaPojedinacne }} {{ turnir().valuta }}</p>
+        </div>
+      }
+      @if (turnir().kontenzacijaEkipne > 0) {
+        <div class="info-item">
+          <label>Kotizacija ekipne:</label>
+          <p>{{ turnir().kontenzacijaEkipne }} {{ turnir().valuta }}</p>
+        </div>
+      }
+    </div>
+  </app-card>
+</div>
+@if (turnir().opis) {
+  <app-card title="Opis">
+    <p class="description">{{ turnir().opis }}</p>
+  </app-card>
+}
+@if (ucesnici && ucesnici.ukupnoKlubova > 0) {
+  <div class="ucesnici-section">
+    <h2 class="section-heading">Učesnici</h2>
+    <div class="ucesnici-list">
+      @for (k of ucesnici.klubovi; track k; let i = $index) {
+        <div class="ucesnici-row">
+          <span class="ucesnici-rank">{{ i + 1 }}</span>
+          <span class="ucesnici-naziv">{{ k.naziv }}</span>
+          <span class="ucesnici-count">{{ k.brojTakmicara }}<span class="ucesnici-count-label"> takmičara</span></span>
+        </div>
+      }
+    </div>
+  </div>
+}

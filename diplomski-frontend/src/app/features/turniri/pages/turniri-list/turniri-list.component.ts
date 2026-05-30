@@ -1,73 +1,61 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit, computed, signal, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CardComponent } from '../../../../shared/components/card/card.component';
-import { LoadingComponent } from '../../../../shared/components/loading/loading.component';
+import { SkeletonComponent } from '../../../../shared/components/skeleton/skeleton.component';
+import { PaginacijaComponent } from '../../../../shared/components/paginacija/paginacija.component';
+import { PraznoStanjeComponent } from '../../../../shared/components/prazno-stanje/prazno-stanje.component';
 import { TurnirService } from '../../../../core/services/turnir.service';
-import { ToastService } from '../../../../core/services/toast.service';
 import { Turnir, StatusTurnira } from '../../../../core/models/turnir.model';
-import {AuthService} from "../../../../core/services/auth.service";
+import { AuthService } from '../../../../core/services/auth.service';
+import { DatePipe } from '@angular/common';
+
+const VELICINA_STRANE = 20;
 
 @Component({
   selector: 'app-turniri-list',
   standalone: true,
-  imports: [
-    CommonModule,
-    RouterLink,
-    CardComponent,
-    LoadingComponent
-  ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [RouterLink, CardComponent, DatePipe, SkeletonComponent, PaginacijaComponent, PraznoStanjeComponent],
   templateUrl: './turniri-list.component.html',
   styleUrl: './turniri-list.component.css'
 })
 export class TurniriListComponent implements OnInit {
-  turniri: Turnir[] = [];
-  filtriraniTurniri: Turnir[] = [];
-  ucitava = false;
-  termPretraga = '';
+  private turnirService = inject(TurnirService);
+  public auth = inject(AuthService);
 
-  constructor(private turnirService: TurnirService, private toast: ToastService, public auth: AuthService) { }
+  termPretraga = signal('');
+  trenutnaStranica = signal(1);
+  readonly VELICINA_STRANE = VELICINA_STRANE;
+
+  readonly ucitava = computed(() => this.turnirService.ucitavanje());
+
+  readonly filtriraniTurniri = computed(() => {
+    const q = this.termPretraga().toLowerCase();
+    return this.turnirService.turniri().filter(t =>
+      t.naziv.toLowerCase().includes(q) || t.grad.toLowerCase().includes(q)
+    );
+  });
+
+  readonly stranicaTurniri = computed(() => {
+    const s = this.trenutnaStranica();
+    return this.filtriraniTurniri().slice((s - 1) * VELICINA_STRANE, s * VELICINA_STRANE);
+  });
 
   ngOnInit(): void {
-    this.ucitajTurnire();
-  }
-
-  ucitajTurnire(): void {
-    this.ucitava = true;
     this.turnirService.ucitajSveTurnire();
-    this.turnirService.uzmiSveTurnire().subscribe({
-      next: (turniri) => {
-        this.turniri = turniri;
-        this.primeniFiltre();
-        this.ucitava = false;
-      },
-      error: () => {
-        this.ucitava = false;
-        this.toast.show('Greška pri učitavanju turnira.', 'error');
-      }
-    });
-  }
-
-  primeniFiltre(): void {
-    this.filtriraniTurniri = this.turniri.filter(t =>
-      t.naziv.toLowerCase().includes(this.termPretraga.toLowerCase()) ||
-      t.grad.toLowerCase().includes(this.termPretraga.toLowerCase())
-    );
   }
 
   priPromeniPretragu(termin: string): void {
-    this.termPretraga = termin;
-    this.primeniFiltre();
+    this.termPretraga.set(termin);
+    this.trenutnaStranica.set(1);
   }
 
   statusTurnira(turnir: Turnir): string {
     if (turnir.status === StatusTurnira.Zavrsen) return 'Završen';
     if (turnir.status === StatusTurnira.UToku) return 'U toku';
-
     const now = new Date();
     const krajPrijava = new Date(turnir.datumZavrsetkaPrijave);
     const datumTurnira = new Date(turnir.datumOdrzavanja);
-
     if (now > krajPrijava && now < datumTurnira) return 'Prijave zatvorene';
     if (now > datumTurnira) return 'Završen';
     return 'Aktivna prijava';

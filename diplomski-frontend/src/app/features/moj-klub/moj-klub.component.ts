@@ -1,8 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, DestroyRef, inject, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { SrpskiValidatori } from '../../core/validators/validators';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink, ActivatedRoute } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
 import { KlubService } from '../../core/services/klub.service';
 import { TakmicarService } from '../../core/services/takmicar.service';
@@ -32,10 +33,13 @@ type Tab = 'klub' | 'takmicari' | 'turniri' | 'prijavljeni' | 'organizovani';
     TurnirFormComponent,
     OrganizovaniTurniriComponent
   ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './moj-klub.component.html',
   styleUrl: './moj-klub.component.css'
 })
 export class MojKlubComponent implements OnInit {
+  private destroyRef = inject(DestroyRef);
+  private cdr = inject(ChangeDetectorRef);
   aktivniTab: Tab = 'klub';
   StatusTurnira = StatusTurnira;
 
@@ -71,10 +75,19 @@ export class MojKlubComponent implements OnInit {
     private klubService: KlubService,
     private takmicarService: TakmicarService,
     private turnirService: TurnirService,
-    private toast: ToastService
+    private toast: ToastService,
+    private router: Router,
+    private route: ActivatedRoute
   ) {}
 
   ngOnInit(): void {
+    this.route.queryParamMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(p => {
+      const tab = p.get('tab') as Tab | null;
+      if (tab && ['klub', 'takmicari', 'turniri', 'prijavljeni', 'organizovani'].includes(tab)) {
+        this.aktivniTab = tab;
+        this.cdr.markForCheck();
+      }
+    });
     this.ucitajKlub();
     this.ucitajTakmicara();
     this.ucitajTurnire();
@@ -82,7 +95,7 @@ export class MojKlubComponent implements OnInit {
   }
 
   postaviTab(tab: Tab): void {
-    this.aktivniTab = tab;
+    this.router.navigate([], { queryParams: { tab }, queryParamsHandling: 'merge' });
     this.zatvoriSveForme();
   }
 
@@ -98,11 +111,12 @@ export class MojKlubComponent implements OnInit {
     const id = this.auth.klubId();
     if (!id) return;
     this.ucitavanjeKluba = true;
-    this.klubService.uzmiKlubPoId(id).subscribe({
+    this.klubService.uzmiKlubPoId(id).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: k => {
         this.klub = k;
         this.napraviFormKluba(k);
         this.ucitavanjeKluba = false;
+        this.cdr.markForCheck();
       },
       error: () => {
         this.ucitavanjeKluba = false;
@@ -147,12 +161,13 @@ export class MojKlubComponent implements OnInit {
     this.cuvanjeKluba = true;
     this.greskaKluba = '';
     const podaci: IKlub = { ...this.klubForm.value, id: this.klub.id, postanskiBroj: +this.klubForm.value.postanskiBroj };
-    this.klubService.azurirajKlub(this.klub.id, podaci).subscribe({
+    this.klubService.azurirajKlub(this.klub.id, podaci).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: azurirano => {
         this.klub = azurirano;
         this.rezimUredivanjaKluba = false;
         this.cuvanjeKluba = false;
         this.toast.show('Podaci kluba su uspešno sačuvani.', 'success');
+        this.cdr.markForCheck();
       },
       error: () => {
         this.greskaKluba = 'Greška pri čuvanju. Pokušajte ponovo.';
@@ -175,8 +190,8 @@ export class MojKlubComponent implements OnInit {
     const id = this.auth.klubId();
     if (!id) return;
     this.ucitavanjeTakmicara = true;
-    this.takmicarService.uzmiTakmicareZaKlub(id).subscribe({
-      next: t => { this.takmicari = t; this.ucitavanjeTakmicara = false; },
+    this.takmicarService.uzmiTakmicareZaKlub(id).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+      next: t => { this.takmicari = t; this.ucitavanjeTakmicara = false; this.cdr.markForCheck(); },
       error: () => {
         this.ucitavanjeTakmicara = false;
         this.toast.show('Greška pri učitavanju takmičara.', 'error');
@@ -209,13 +224,14 @@ export class MojKlubComponent implements OnInit {
       ? this.takmicarService.azurirajTakmicara(this.takmicarZaUredjivanje.id, podaci)
       : this.takmicarService.kreirajTakmicara(podaci);
 
-    obs.subscribe({
+    obs.pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: () => {
         this.prikaziFormTakmicara = false;
         this.takmicarZaUredjivanje = undefined;
         this.cuvanjeTakmicara = false;
         this.toast.show(jeUredjivanje ? 'Takmičar je izmenjen.' : 'Takmičar je dodat.', 'success');
         this.ucitajTakmicara();
+        this.cdr.markForCheck();
       },
       error: () => {
         this.greskaTakmicara = 'Greška pri čuvanju.';
@@ -227,11 +243,12 @@ export class MojKlubComponent implements OnInit {
   obrisiTakmicara(id: number): void {
     if (!confirm('Da li ste sigurni da želite da obrišete takmičara?')) return;
     this.brisanjeTakmicaraId = id;
-    this.takmicarService.obrisiTakmicara(id).subscribe({
+    this.takmicarService.obrisiTakmicara(id).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: () => {
         this.brisanjeTakmicaraId = null;
         this.toast.show('Takmičar je obrisan.', 'info');
         this.ucitajTakmicara();
+        this.cdr.markForCheck();
       },
       error: () => { this.brisanjeTakmicaraId = null; this.greskaTakmicara = 'Greška pri brisanju.'; }
     });
@@ -247,8 +264,8 @@ export class MojKlubComponent implements OnInit {
 
   ucitajTurnire(): void {
     this.ucitavanjeTurnira = true;
-    this.turnirService.getMojeTurnire().subscribe({
-      next: t => { this.turniri = t; this.ucitavanjeTurnira = false; },
+    this.turnirService.getMojeTurnire().pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+      next: t => { this.turniri = t; this.ucitavanjeTurnira = false; this.cdr.markForCheck(); },
       error: () => {
         this.ucitavanjeTurnira = false;
         this.toast.show('Greška pri učitavanju turnira.', 'error');
@@ -276,7 +293,7 @@ export class MojKlubComponent implements OnInit {
       ? this.turnirService.azurirajTurnir(this.turnirZaUredjivanje.id, podaci as ITurnir)
       : this.turnirService.kreirajTurnir(podaci as ITurnir);
 
-    obs.subscribe({
+    obs.pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: () => {
         this.prikaziFormTurnira = false;
         this.turnirZaUredjivanje = undefined;
@@ -286,6 +303,7 @@ export class MojKlubComponent implements OnInit {
           'success'
         );
         this.ucitajTurnire();
+        this.cdr.markForCheck();
       },
       error: () => {
         this.greskaTurnira = 'Greška pri slanju zahteva. Pokušajte ponovo.';
@@ -297,11 +315,12 @@ export class MojKlubComponent implements OnInit {
   obrisiTurnir(id: number): void {
     if (!confirm('Da li ste sigurni da želite da obrišete ovaj zahtev?')) return;
     this.brisanjeTurniraId = id;
-    this.turnirService.obrisiTurnir(id).subscribe({
+    this.turnirService.obrisiTurnir(id).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: () => {
         this.brisanjeTurniraId = null;
         this.toast.show('Zahtev je obrisan.', 'info');
         this.ucitajTurnire();
+        this.cdr.markForCheck();
       },
       error: () => { this.brisanjeTurniraId = null; this.greskaTurnira = 'Greška pri brisanju.'; }
     });
@@ -309,8 +328,8 @@ export class MojKlubComponent implements OnInit {
 
   ucitajPrijavljeneTurnire(): void {
     this.ucitavanjePrijavljenih = true;
-    this.turnirService.getPrijavljeniTurniri().subscribe({
-      next: t => { this.prijavljeniTurniri = t; this.ucitavanjePrijavljenih = false; },
+    this.turnirService.getPrijavljeniTurniri().pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+      next: t => { this.prijavljeniTurniri = t; this.ucitavanjePrijavljenih = false; this.cdr.markForCheck(); },
       error: () => {
         this.ucitavanjePrijavljenih = false;
         this.toast.show('Greška pri učitavanju prijavljenih turnira.', 'error');

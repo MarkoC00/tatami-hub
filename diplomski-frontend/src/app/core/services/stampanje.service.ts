@@ -1,6 +1,4 @@
 import { Injectable } from '@angular/core';
-import html2canvas from 'html2canvas';
-import jsPDF from 'jspdf';
 
 export interface StampanjeMeta {
   nazivTurnira: string;
@@ -123,6 +121,9 @@ export class StampanjeService {
     const sanitizovanoIme = naziv.replace(/[/\\:*?"<>|]/g, '-');
     const sirinaPx = Math.ceil(element.getBoundingClientRect().width);
     const visinaPx = Math.ceil(element.getBoundingClientRect().height);
+
+    const { default: html2canvas } = await import('html2canvas');
+    const { default: jsPDF } = await import('jspdf');
 
     const canvas = await html2canvas(element, {
       scale: 2,

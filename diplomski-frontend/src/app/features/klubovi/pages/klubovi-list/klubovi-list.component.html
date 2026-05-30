@@ -9,50 +9,62 @@
       <input
         type="text"
         placeholder="Pretraži klubove..."
-        [value]="termPretraga"
-        (input)="priPromeniPretragu($event.target.value)"
+        [value]="termPretraga()"
+        (input)="priPromeniPretragu($any($event.target).value)"
         class="search-input"
       />
     </div>
   </div>
 
-  <div *ngIf="ucitava" class="loading-container">
-    <app-loading message="Učitavanje klubova..."></app-loading>
-  </div>
+  @if (ucitava()) {
+    <div class="container">
+      <app-skeleton varijanta="lista" [redovi]="[1,2,3,4,5,6]"></app-skeleton>
+    </div>
+  }
 
-  <div *ngIf="!ucitava && filtriraniKlubovi.length > 0" class="container klubovi-grid">
-    <app-card *ngFor="let klub of filtriraniKlubovi" [title]="klub.naziv">
-      <div class="klub-info">
-        <div class="info-group">
-          <h4 class="info-label">Lokacija</h4>
-          <p class="info-value">{{ klub.grad }}, {{ klub.drzava }}</p>
-        </div>
+  @if (!ucitava() && stranicaKlubovi().length > 0) {
+    <div class="container klubovi-grid">
+      @for (klub of stranicaKlubovi(); track klub.id) {
+        <app-card [title]="klub.naziv">
+          <div class="klub-info">
+            <div class="info-group">
+              <h4 class="info-label">Lokacija</h4>
+              <p class="info-value">{{ klub.grad }}, {{ klub.drzava }}</p>
+            </div>
+            <div class="info-group">
+              <h4 class="info-label">Email</h4>
+              <a [href]="'mailto:' + klub.email" class="info-value link">{{ klub.email }}</a>
+            </div>
+            <div class="info-group">
+              <h4 class="info-label">Telefon</h4>
+              <a [href]="'tel:' + klub.brojTelefona" class="info-value link">{{ klub.brojTelefona }}</a>
+            </div>
+            @if (klub.trener) {
+              <div class="info-group">
+                <h4 class="info-label">Predsednik</h4>
+                <p class="info-value">{{ klub.trener }}</p>
+              </div>
+            }
+          </div>
+          <div card-footer class="card-footer-actions">
+            <button class="btn btn-primary btn-sm" [routerLink]="['/klubovi', klub.id]">Detaljnije</button>
+          </div>
+        </app-card>
+      }
+    </div>
+    <app-paginacija
+      [ukupno]="filtriraniKlubovi().length"
+      [velicinaStrane]="VELICINA_STRANE"
+      [trenutnaStranica]="trenutnaStranica()"
+      (promena)="trenutnaStranica.set($event)"
+    ></app-paginacija>
+  }
 
-        <div class="info-group">
-          <h4 class="info-label">Email</h4>
-          <a [href]="'mailto:' + klub.email" class="info-value link">{{ klub.email }}</a>
-        </div>
-
-        <div class="info-group">
-          <h4 class="info-label">Telefon</h4>
-          <a [href]="'tel:' + klub.brojTelefona" class="info-value link">{{ klub.brojTelefona }}</a>
-        </div>
-
-        <div class="info-group" *ngIf="klub.trener">
-          <h4 class="info-label">Predsednik</h4>
-          <p class="info-value">{{ klub.trener }}</p>
-        </div>
-      </div>
-
-      <div card-footer class="card-footer-actions">
-        <button class="btn btn-primary btn-sm" [routerLink]="['/klubovi', klub.id]">
-          Detaljnije
-        </button>
-      </div>
-    </app-card>
-  </div>
-
-  <div *ngIf="!ucitava && filtriraniKlubovi.length === 0" class="empty-state">
-    <p>Nema klubova koji odgovaraju vašoj pretrazi</p>
-  </div>
+  @if (!ucitava() && filtriraniKlubovi().length === 0) {
+    <app-prazno-stanje
+      [naslov]="termPretraga() ? 'Nema rezultata pretrage' : 'Nema registrovanih klubova'"
+      [poruka]="termPretraga() ? 'Pokušajte drugačiji termin.' : 'Registrovani klubovi će se prikazati ovde.'"
+      ikona="🥋"
+    ></app-prazno-stanje>
+  }
 </div>

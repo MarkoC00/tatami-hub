@@ -1,0 +1,44 @@
+@if (auth.isKlub() || auth.jeAdmin()) {
+  <div class="ekipe-section">
+    <h2 class="section-heading">Ekipe</h2>
+    @if (auth.isKlub() && !prikaziEkipaForm) {
+      <div class="ekipe-akcije">
+        <button class="btn btn-secondary" (click)="pokreniEkipaForm('kata')" [disabled]="uzrasneKategorije.length === 0">
+          Registruj kata ekipu
+        </button>
+        <button class="btn btn-secondary" (click)="pokreniEkipaForm('kumite')" [disabled]="uzrasneKategorije.length === 0">
+          Registruj kumite ekipu
+        </button>
+        @if (uzrasneKategorije.length === 0) {
+          <span class="hint">Sezona turnira nema definisane uzrasne kategorije.</span>
+        }
+      </div>
+    }
+    @if (prikaziEkipaForm) {
+      <app-ekipa-form
+        [tip]="prikaziEkipaForm"
+        [takmicari]="mojeTakmicari"
+        [uzrasneKategorije]="uzrasneKategorije"
+        (sacuvano)="snimiEkipu($event)"
+        (otkazano)="otkaziEkipaForm()"
+      ></app-ekipa-form>
+    }
+    @if (mojeEkipe().length > 0) {
+      <div class="ekipe-list">
+        <h3 class="prijave-heading">Prijavljene ekipe ({{ mojeEkipe().length }})</h3>
+        <div class="prijave-grid">
+          @for (e of mojeEkipe(); track e) {
+            <div class="prijava-item">
+              <span class="prijava-id">{{ e.naziv }}</span>
+              <span class="prijava-tip">{{ e.tipPrijave === 'EkipnoKate' ? 'Kata' : 'Kumite' }} • {{ e.uzrasnaKategorijaNaziv }} • {{ e.pol === 'muski' ? 'M' : 'Ž' }}</span>
+              <span class="prijava-tip">{{ e.clanovi.length }} clana</span>
+              @if (auth.isKlub() || auth.jeAdmin()) {
+                <button class="link-danger prijava-del" (click)="obrisiEkipu(e.id)" title="Obrisi ekipu">×</button>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+}

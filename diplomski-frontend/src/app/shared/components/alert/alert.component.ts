@@ -1,12 +1,12 @@
-import { Component, Input } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 
 export type AlertType = 'success' | 'error' | 'warning' | 'info';
 
 @Component({
   selector: 'app-alert',
   standalone: true,
-  imports: [CommonModule],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [],
   template: `
     <div [class]="getAlertClasses()">
       <span class="alert-icon">{{ getIcon() }}</span>
@@ -15,58 +15,60 @@ export type AlertType = 'success' | 'error' | 'warning' | 'info';
       </div>
     </div>
   `,
-  styles: [`
-    .alert {
-      padding: var(--spacing-md) var(--spacing-lg);
-      border-radius: var(--border-radius-md);
-      display: flex;
-      gap: var(--spacing-md);
-      align-items: flex-start;
-      border-left: 4px solid;
-      margin-bottom: var(--spacing-md);
-    }
+  styles: [
+    `
+      .alert {
+        padding: var(--spacing-md) var(--spacing-lg);
+        border-radius: var(--border-radius-md);
+        display: flex;
+        gap: var(--spacing-md);
+        align-items: flex-start;
+        border-left: 4px solid;
+        margin-bottom: var(--spacing-md);
+      }
 
-    .alert-success {
-      background-color: rgba(76, 175, 80, 0.1);
-      border-left-color: var(--success);
-      color: var(--success);
-    }
+      .alert-success {
+        background-color: rgba(76, 175, 80, 0.1);
+        border-left-color: var(--success);
+        color: var(--success);
+      }
 
-    .alert-error {
-      background-color: rgba(244, 67, 54, 0.1);
-      border-left-color: var(--error);
-      color: var(--error);
-    }
+      .alert-error {
+        background-color: rgba(244, 67, 54, 0.1);
+        border-left-color: var(--error);
+        color: var(--error);
+      }
 
-    .alert-warning {
-      background-color: rgba(255, 152, 0, 0.1);
-      border-left-color: var(--warning);
-      color: var(--warning);
-    }
+      .alert-warning {
+        background-color: rgba(255, 152, 0, 0.1);
+        border-left-color: var(--warning);
+        color: var(--warning);
+      }
 
-    .alert-info {
-      background-color: rgba(33, 150, 243, 0.1);
-      border-left-color: var(--info);
-      color: var(--info);
-    }
+      .alert-info {
+        background-color: rgba(33, 150, 243, 0.1);
+        border-left-color: var(--info);
+        color: var(--info);
+      }
 
-    .alert-icon {
-      font-weight: bold;
-      font-size: var(--font-size-lg);
-      flex-shrink: 0;
-    }
+      .alert-icon {
+        font-weight: bold;
+        font-size: var(--font-size-lg);
+        flex-shrink: 0;
+      }
 
-    .alert-content {
-      flex: 1;
-      font-size: var(--font-size-sm);
-    }
-  `]
+      .alert-content {
+        flex: 1;
+        font-size: var(--font-size-sm);
+      }
+    `,
+  ],
 })
 export class AlertComponent {
-  @Input() type: AlertType = 'info';
+  type = input<AlertType>('info');
 
   getAlertClasses(): string {
-    return `alert alert-${this.type}`;
+    return `alert alert-${this.type()}`;
   }
 
   getIcon(): string {
@@ -74,8 +76,8 @@ export class AlertComponent {
       success: '✓',
       error: '✕',
       warning: '⚠',
-      info: 'ⓘ'
+      info: 'ⓘ',
     };
-    return icons[this.type];
+    return icons[this.type()];
   }
 }

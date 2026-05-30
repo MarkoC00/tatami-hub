@@ -1,0 +1,108 @@
+@if (auth.isKlub()) {
+  <div class="enrollment-section">
+    <h2 class="section-heading">Prijava takmičara</h2>
+    @if (greskaPrijave) {
+      <app-alert type="error">{{ greskaPrijave }}</app-alert>
+    }
+    @if (mojeTakmicari.length > 0) {
+      <div class="enroll-form">
+        <div class="enroll-field">
+          <label>Pretraži takmičara (po imenu/prezimenu)</label>
+          <input
+            type="text"
+            [(ngModel)]="pretragaTakmicara"
+            (ngModelChange)="izabranTakmicarId = null"
+            placeholder="Počni da kucaš ime ili prezime..."
+            class="search-input"
+          />
+          @if (pretragaTakmicara && !izabranTakmicarId) {
+            <ul class="search-results">
+              @for (t of filtriraniTakmicari(); track t) {
+                <li
+                  [class.disabled-row]="takmicarPotpunoPrijavljen(t.id)"
+                  (click)="!takmicarPotpunoPrijavljen(t.id) && priPromeniTakmicara(t.id)"
+                >
+                  {{ t.ime }} {{ t.prezime }}{{ t.tezina != null ? ' (' + (t.tezina | number: '1.0-2') + ' kg)' : '' }}
+                  @if (takmicarPotpunoPrijavljen(t.id)) {
+                    <span class="hint">— prijavljen u sve</span>
+                  }
+                </li>
+              }
+              @if (filtriraniTakmicari().length === 0) {
+                <li class="empty-row">Nema rezultata.</li>
+              }
+            </ul>
+          }
+          @if (izabranTakmicarId) {
+            <div class="selected-takmicar">
+              Izabran: <strong>{{ imeIzabranog() }}</strong>
+              <button class="link-danger" (click)="otkaziIzbor()">×</button>
+            </div>
+          }
+        </div>
+        @if (izabranTakmicarId) {
+          <div class="enroll-field">
+            <label>Eligibilne kategorije <span class="hint">(SKS pravila)</span></label>
+            @if (ucitavanjeEligibilnih) {
+              <div class="hint">Učitavanje...</div>
+            }
+            @if (!ucitavanjeEligibilnih && eligibilneKategorije.length === 0) {
+              <div class="empty-row">Takmičar ne zadovoljava uslove ni za jednu kategoriju.</div>
+            }
+            @if (!ucitavanjeEligibilnih && eligibilneKategorije.length > 0) {
+              <div class="kategorije-checkboxes">
+                @for (kat of sveKategorije; track kat) {
+                  <div class="kategorija-checkbox" [class.ineligible]="!jeEligibilna(kat.vrednost)">
+                    <input
+                      type="checkbox"
+                      [id]="'kat-' + kat.vrednost"
+                      [checked]="jeKategorijaPrijavljena(kat.vrednost) || jeKategorijaIzabrana(kat.vrednost)"
+                      [disabled]="jeKategorijaPrijavljena(kat.vrednost) || !jeEligibilna(kat.vrednost)"
+                      (change)="!jeKategorijaPrijavljena(kat.vrednost) && preklopiKategoriju(kat.vrednost)"
+                    />
+                    <label [for]="'kat-' + kat.vrednost" [class.already-enrolled]="jeKategorijaPrijavljena(kat.vrednost)">
+                      {{ kat.oznaka }}
+                      @if (jeKategorijaPrijavljena(kat.vrednost)) {
+                        <span class="enrolled-badge">prijavljen</span>
+                      }
+                      @if (!jeEligibilna(kat.vrednost)) {
+                        <span class="hint">— neeligibilna</span>
+                      }
+                    </label>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        }
+        <button
+          class="btn btn-primary"
+          (click)="prijaviSe()"
+          [disabled]="!izabranTakmicarId || izabraneKategorije.length === 0 || prijavljivanje"
+        >
+          {{ prijavljivanje ? 'Prijavljujem...' : 'Prijavi takmičara' }}
+        </button>
+      </div>
+    } @else {
+      <p class="enroll-hint">
+        Nemate registrovanih takmičara. Dodajte ih u <a routerLink="/moj-klub">Moj klub</a>.
+      </p>
+    }
+    @if (prijave.length > 0) {
+      <div class="prijave-list">
+        <h3 class="prijave-heading">Prijavljeni takmičari ({{ prijave.length }})</h3>
+        <div class="prijave-grid">
+          @for (p of $any(prijave); track p) {
+            <div class="prijava-item">
+              <span class="prijava-id">{{ p.ime }} {{ p.prezime }}</span>
+              <span class="prijava-tip">{{ oznakaTipaPrijave(p.tipPrijave) }}</span>
+              @if (mojaPrijava(p)) {
+                <button class="link-danger prijava-del" (click)="obrisiPrijavu(p.id)" title="Ukloni ovu prijavu (ispravka)">×</button>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+}

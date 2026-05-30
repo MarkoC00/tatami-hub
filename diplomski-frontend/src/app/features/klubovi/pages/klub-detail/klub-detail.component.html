@@ -1,85 +1,111 @@
-<div class="klub-detail" *ngIf="!ucitava">
-  <button class="btn btn-secondary btn-sm" routerLink="/klubovi" class="back-button">
-    ← Nazad na Klubove
-  </button>
-
-  <app-alert *ngIf="greska" type="error">
-    Greška pri učitavanju kluba. Pokušajte ponovo.
-  </app-alert>
-
-  <div *ngIf="klub" class="klub-container">
-    <div class="klub-header">
-      <h1 class="klub-title">{{ klub.naziv }}</h1>
-      <p class="klub-location">{{ klub.grad }}, {{ klub.drzava }}</p>
-    </div>
-
-    <div class="details-grid">
-      <app-card title="Osnovne Informacije">
-        <div class="info-section">
-          <div class="info-item">
-            <label>Naziv:</label>
-            <p>{{ klub.naziv }}</p>
-          </div>
-          <div class="info-item">
-            <label>Grad:</label>
-            <p>{{ klub.grad }}</p>
-          </div>
-          <div class="info-item">
-            <label>Država:</label>
-            <p>{{ klub.drzava }}</p>
-          </div>
-          <div class="info-item">
-            <label>Email:</label>
-            <p><a [href]="'mailto:' + klub.email">{{ klub.email }}</a></p>
-          </div>
-          <div class="info-item">
-            <label>Telefon:</label>
-            <p><a [href]="'tel:' + klub.brojTelefona">{{ klub.brojTelefona }}</a></p>
-          </div>
-          <div class="info-item" *ngIf="klub.trener">
-            <label>Predsednik:</label>
-            <p>{{ klub.trener }}</p>
-          </div>
+@if (!ucitava) {
+  <div class="klub-detail">
+    <button class="btn btn-secondary btn-sm" routerLink="/klubovi" class="back-button">
+      ← Nazad na Klubove
+    </button>
+    @if (greska) {
+      <app-alert type="error"> Greška pri učitavanju kluba. Pokušajte ponovo. </app-alert>
+    }
+    @if (klub) {
+      <div class="klub-container">
+        <div class="klub-header">
+          <h1 class="klub-title">{{ klub.naziv }}</h1>
+          <p class="klub-location">{{ klub.grad }}, {{ klub.drzava }}</p>
         </div>
-      </app-card>
-    </div>
-
-    <div class="takmicari-section">
-      <h2>Takmičari Kluba</h2>
-      <div *ngIf="takmicari.length > 0" class="takmicari-grid">
-        <app-card *ngFor="let takmicar of takmicari" [title]="takmicar.punoIme">
-          <div class="takmicar-info">
-            <div class="info-item">
-              <label>Datum Rodjenja:</label>
-              <p>{{ takmicar.datumRodjenja | date: 'dd.MM.yyyy' }}</p>
+        <div class="details-grid">
+          <app-card title="Osnovne Informacije">
+            <div class="info-section">
+              <div class="info-item">
+                <label>Naziv:</label>
+                <p>{{ klub.naziv }}</p>
+              </div>
+              <div class="info-item">
+                <label>Grad:</label>
+                <p>{{ klub.grad }}</p>
+              </div>
+              <div class="info-item">
+                <label>Država:</label>
+                <p>{{ klub.drzava }}</p>
+              </div>
+              <div class="info-item">
+                <label>Email:</label>
+                <p>
+                  <a [href]="'mailto:' + klub.email">{{ klub.email }}</a>
+                </p>
+              </div>
+              <div class="info-item">
+                <label>Telefon:</label>
+                <p>
+                  <a [href]="'tel:' + klub.brojTelefona">{{ klub.brojTelefona }}</a>
+                </p>
+              </div>
+              @if (klub.trener) {
+                <div class="info-item">
+                  <label>Predsednik:</label>
+                  <p>{{ klub.trener }}</p>
+                </div>
+              }
             </div>
-            <div class="info-item">
-              <label>Pol:</label>
-              <p>{{ takmicar.pol }}</p>
+          </app-card>
+        </div>
+        <div class="takmicari-section">
+          <h2>Takmičari Kluba</h2>
+          @if (takmicari.length > 0) {
+            <div class="takmicari-grid">
+              @for (takmicar of takmicari; track takmicar) {
+                <app-card [title]="takmicar.punoIme">
+                  <div class="takmicar-info">
+                    <div class="info-item">
+                      <label>Datum Rodjenja:</label>
+                      <p>{{ takmicar.datumRodjenja | date: 'dd.MM.yyyy' }}</p>
+                    </div>
+                    <div class="info-item">
+                      <label>Pol:</label>
+                      <p>{{ takmicar.pol }}</p>
+                    </div>
+                    <div class="info-item">
+                      <label>Težina:</label>
+                      <p>
+                        {{
+                          takmicar.tezina != null
+                            ? (takmicar.tezina | number: '1.0-2') + ' kg'
+                            : '—'
+                        }}
+                      </p>
+                    </div>
+                    <div class="info-item">
+                      <label>Pojas:</label>
+                      <p>
+                        <span
+                          class="pojas-badge"
+                          [class]="'pojas-' + takmicar.pojas.toLowerCase()"
+                          >{{ takmicar.pojas }}</span
+                        >
+                      </p>
+                    </div>
+                  </div>
+                </app-card>
+              }
             </div>
-            <div class="info-item">
-              <label>Težina:</label>
-              <p>{{ takmicar.tezina != null ? (takmicar.tezina | number:'1.0-2') + ' kg' : '—' }}</p>
+          }
+          @if (takmicari.length === 0) {
+            <div class="no-data">
+              <p>Klub nema registrovanih takmičara</p>
             </div>
-            <div class="info-item">
-              <label>Pojas:</label>
-              <p><span class="pojas-badge" [class]="'pojas-' + takmicar.pojas.toLowerCase()">{{ takmicar.pojas }}</span></p>
-            </div>
-          </div>
-        </app-card>
+          }
+        </div>
       </div>
-
-      <div *ngIf="takmicari.length === 0" class="no-data">
-        <p>Klub nema registrovanih takmičara</p>
+    }
+    @if (!klub && !greska) {
+      <div class="no-data">
+        <p>Klub nije pronađen</p>
       </div>
-    </div>
+    }
   </div>
+}
 
-  <div *ngIf="!klub && !greska" class="no-data">
-    <p>Klub nije pronađen</p>
+@if (ucitava) {
+  <div class="loading-container">
+    <app-loading message="Učitavanje kluba..."></app-loading>
   </div>
-</div>
-
-<div *ngIf="ucitava" class="loading-container">
-  <app-loading message="Učitavanje kluba..."></app-loading>
-</div>
+}

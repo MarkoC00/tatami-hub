@@ -1,0 +1,112 @@
+@if (ucitavanjeZreba) {
+  <div class="draw-loading">
+    <app-loading message="Učitavanje izvlačenja..."></app-loading>
+  </div>
+}
+@if (prikaziZreb && zreb && !ucitavanjeZreba) {
+  <div class="draw-section">
+    <h2>Izvlačenje po Kategorijama</h2>
+    @if (zreb.kategorije.length === 0) {
+      <div class="empty-draw"><p>Nema kategorija u izvlačenju</p></div>
+    }
+    @if (zreb.kategorije.length > 0) {
+      <div class="tip-selector">
+        @if (dostupniTipovi.length > 1) {
+          <button class="tip-btn" [class.active]="izabraniTip === 'borbe'" (click)="odaberiTip('borbe')">Borbe</button>
+          <button class="tip-btn" [class.active]="izabraniTip === 'kate'" (click)="odaberiTip('kate')">Kate</button>
+        }
+        <div class="tip-spacer"></div>
+        <button class="stampaj-btn" [disabled]="!mozeDaStampa()" (click)="stampajRaspored()" aria-label="Štampaj raspored kao PDF">
+          🖨 Štampaj raspored
+        </button>
+      </div>
+      @if (dostupneUzrasneGrupe.length > 1) {
+        <div class="uzrast-tabs">
+          @for (grupa of dostupneUzrasneGrupe; track grupa) {
+            <button class="uzrast-tab" [class.active]="grupa === izabranaUzrasnaGrupa" (click)="odaberiUzrasnuGrupu(grupa)">{{ grupa }}</button>
+          }
+        </div>
+      }
+      <div class="kategorija-tabs">
+        @for (kat of filtriranjeKategorije; track kat) {
+          <button class="kat-tab" [class.active]="kat.id === izabranaKategorijaId" (click)="odaberiKategoriju(kat.id)">
+            {{ kratakNaziv(kat.naziv) }}
+            <span class="kat-tab-count">{{ kat.prijave.length }}</span>
+          </button>
+        }
+      </div>
+      @if (izabranaKategorija; as kat) {
+        <div class="kategorija-blok" #bracketZona>
+          <div class="kategorija-header">
+            <h3 class="kategorija-naziv">{{ kat.naziv }}</h3>
+            <span class="kategorija-count">{{ kat.prijave.length }} takmičara</span>
+          </div>
+          @if (kat.mecevi && kat.mecevi.length > 0) {
+            @defer (on viewport) {
+              <app-bracket
+                [mecevi]="kat.mecevi!"
+                [isAdmin]="auth.jeAdmin() && turnir().status !== StatusTurnira.Zavrsen"
+                (pobednikIzabran)="onPobednikIzabran($event, kat.id)"
+              ></app-bracket>
+            } @placeholder {
+              <div class="bracket-placeholder">Učitavanje rasporeda...</div>
+            }
+          }
+          @if (!kat.mecevi || kat.mecevi.length === 0) {
+            <ul class="contestants-list">
+              @for (p of kat.prijave; track p) {
+                <li>
+                  <span class="draw-position">{{ p.pozicija }}</span>
+                  <span class="draw-name">{{ p.ime }} {{ p.prezime }}</span>
+                  @if (p.klub) {
+                    <span class="draw-klub">{{ p.klub }}{{ p.grad ? ' · ' + p.grad : '' }}</span>
+                  }
+                </li>
+              }
+            </ul>
+          }
+        </div>
+      }
+    }
+  </div>
+}
+@if (auth.jeAdmin() && turnir().status === StatusTurnira.UToku && prikaziZreb) {
+  <div class="zavrsi-section">
+    <button class="btn btn-zavrsi" [disabled]="!sviFinaliImaoPobednika()" (click)="zavrsiTurnir()">
+      {{ sviFinaliImaoPobednika() ? 'Završi turnir i sačuvaj rezultate' : 'Postavite sve pobednike finalnih mečeva' }}
+    </button>
+  </div>
+}
+@if (turnir().status === StatusTurnira.Zavrsen && rezultatiKategorija.length > 0) {
+  <div class="rezultati-section">
+    <h2 class="section-heading">Rezultati</h2>
+    @for (kat of rezultatiKategorija; track kat) {
+      <div class="rezultati-kategorija">
+        <h3 class="rezultati-kat-naziv">{{ kat.naziv }}</h3>
+        <div class="podijum">
+          @if (kat.prvo) {
+            <div class="mesto mesto-1">
+              <span class="mesto-label">1. mesto</span>
+              <span class="takmicar-ime">{{ kat.prvo.ime }} {{ kat.prvo.prezime }}</span>
+              @if (kat.prvo.klub) { <span class="takmicar-klub">{{ kat.prvo.klub }}</span> }
+            </div>
+          }
+          @if (kat.drugo) {
+            <div class="mesto mesto-2">
+              <span class="mesto-label">2. mesto</span>
+              <span class="takmicar-ime">{{ kat.drugo.ime }} {{ kat.drugo.prezime }}</span>
+              @if (kat.drugo.klub) { <span class="takmicar-klub">{{ kat.drugo.klub }}</span> }
+            </div>
+          }
+          @if (kat.trece) {
+            <div class="mesto mesto-3">
+              <span class="mesto-label">3. mesto</span>
+              <span class="takmicar-ime">{{ kat.trece.ime }} {{ kat.trece.prezime }}</span>
+              @if (kat.trece.klub) { <span class="takmicar-klub">{{ kat.trece.klub }}</span> }
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+}

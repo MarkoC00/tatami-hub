@@ -1,89 +1,102 @@
 <div class="org-turniri">
-
-  <div *ngIf="ucitavanjeTurnira" class="loading-wrap">
-    <app-loading message="Učitavanje organizovanih turnira..."></app-loading>
-  </div>
-
-  <app-alert *ngIf="greskaTurnira" type="error">{{ greskaTurnira }}</app-alert>
-
-  <ng-container *ngIf="!ucitavanjeTurnira">
-    <div *ngIf="turniri.length === 0" class="empty-state">
-      <p>Nemate organizovanih turnira. Turnir koji kreirate postaje vaš organizovani turnir.</p>
+  @if (ucitavanjeTurnira) {
+    <div class="loading-wrap">
+      <app-loading message="Učitavanje organizovanih turnira..."></app-loading>
     </div>
+  }
 
-    <div *ngIf="turniri.length > 0">
-      <div class="section-header">
-        <h2 class="section-title">Organizovani turniri</h2>
-        <span class="count-badge tab-badge-muted">{{ turniri.length }}</span>
+  @if (greskaTurnira) {
+    <app-alert type="error">{{ greskaTurnira }}</app-alert>
+  }
+
+  @if (!ucitavanjeTurnira) {
+    @if (turniri.length === 0) {
+      <div class="empty-state">
+        <p>Nemate organizovanih turnira. Turnir koji kreirate postaje vaš organizovani turnir.</p>
       </div>
-
-      <div class="requests-list">
-        <div *ngFor="let t of turniri"
-             class="request-card"
-             [class.request-card-selected]="izabraniTurnir?.id === t.id"
-             style="cursor:pointer"
-             (click)="izaberiTurnir(t)">
-          <div class="request-info">
-            <div class="request-header">
-              <span class="request-name">{{ t.naziv }}</span>
-              <span class="status-badge status-aktivan">{{ t.grad }}, {{ t.drzava }}</span>
-            </div>
-            <div class="request-meta">
-              <span class="meta-item">
-                <span class="meta-label">Datum:</span> {{ t.datumOdrzavanja | date:'dd/MM/yyyy' }}
-              </span>
-              <span class="meta-item">
-                <span class="meta-label">Prijavljenih:</span> {{ t.brojPrijavljenih }}
-              </span>
-            </div>
-          </div>
-          <div class="request-actions">
-            <span class="btn btn-secondary btn-sm">
-              {{ izabraniTurnir?.id === t.id ? 'Zatvori' : 'Prikaži prijave' }}
-            </span>
-          </div>
+    }
+    @if (turniri.length > 0) {
+      <div>
+        <div class="section-header">
+          <h2 class="section-title">Organizovani turniri</h2>
+          <span class="count-badge tab-badge-muted">{{ turniri.length }}</span>
         </div>
+        <div class="requests-list">
+          @for (t of turniri; track t) {
+            <div
+              class="request-card"
+              [class.request-card-selected]="izabraniTurnir?.id === t.id"
+              style="cursor: pointer"
+              (click)="izaberiTurnir(t)"
+            >
+              <div class="request-info">
+                <div class="request-header">
+                  <span class="request-name">{{ t.naziv }}</span>
+                  <span class="status-badge status-aktivan">{{ t.grad }}, {{ t.drzava }}</span>
+                </div>
+                <div class="request-meta">
+                  <span class="meta-item">
+                    <span class="meta-label">Datum:</span>
+                    {{ t.datumOdrzavanja | date: 'dd/MM/yyyy' }}
+                  </span>
+                  <span class="meta-item">
+                    <span class="meta-label">Prijavljenih:</span> {{ t.brojPrijavljenih }}
+                  </span>
+                </div>
+              </div>
+              <div class="request-actions">
+                <span class="btn btn-secondary btn-sm">
+                  {{ izabraniTurnir?.id === t.id ? 'Zatvori' : 'Prikaži prijave' }}
+                </span>
+              </div>
+            </div>
+          }
+        </div>
+        <!-- Prijave za izabrani turnir -->
+        @if (izabraniTurnir) {
+          <div class="section-header" style="margin-top: 2rem">
+            <h2 class="section-title">Prijave — {{ izabraniTurnir.naziv }}</h2>
+            <span class="count-badge tab-badge-muted">{{ prijave.length }}</span>
+          </div>
+          @if (ucitavanjePrijava) {
+            <div class="loading-wrap">
+              <app-loading message="Učitavanje prijava..."></app-loading>
+            </div>
+          }
+          @if (greskaPrijava) {
+            <app-alert type="error">{{ greskaPrijava }}</app-alert>
+          }
+          @if (!ucitavanjePrijava && !greskaPrijava) {
+            @if (prijave.length === 0) {
+              <div class="empty-state">
+                <p>Nema prijava od drugih klubova za ovaj turnir.</p>
+              </div>
+            }
+            @if (prijave.length > 0) {
+              <div class="prijave-table-wrap">
+                <table class="prijave-table">
+                  <thead>
+                    <tr>
+                      <th>Ime i prezime</th>
+                      <th>Klub</th>
+                      <th>Kategorija</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (p of prijave; track p) {
+                      <tr>
+                        <td>{{ p.ime }} {{ p.prezime }}</td>
+                        <td>{{ p.klubNaziv || '—' }}</td>
+                        <td>{{ oznakaTipaPrijave(p.tipPrijave) }}</td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            }
+          }
+        }
       </div>
-
-      <!-- Prijave za izabrani turnir -->
-      <ng-container *ngIf="izabraniTurnir">
-        <div class="section-header" style="margin-top: 2rem">
-          <h2 class="section-title">Prijave — {{ izabraniTurnir.naziv }}</h2>
-          <span class="count-badge tab-badge-muted">{{ prijave.length }}</span>
-        </div>
-
-        <div *ngIf="ucitavanjePrijava" class="loading-wrap">
-          <app-loading message="Učitavanje prijava..."></app-loading>
-        </div>
-
-        <app-alert *ngIf="greskaPrijava" type="error">{{ greskaPrijava }}</app-alert>
-
-        <ng-container *ngIf="!ucitavanjePrijava && !greskaPrijava">
-          <div *ngIf="prijave.length === 0" class="empty-state">
-            <p>Nema prijava od drugih klubova za ovaj turnir.</p>
-          </div>
-
-          <div *ngIf="prijave.length > 0" class="prijave-table-wrap">
-            <table class="prijave-table">
-              <thead>
-                <tr>
-                  <th>Ime i prezime</th>
-                  <th>Klub</th>
-                  <th>Kategorija</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr *ngFor="let p of prijave">
-                  <td>{{ p.ime }} {{ p.prezime }}</td>
-                  <td>{{ p.klubNaziv || '—' }}</td>
-                  <td>{{ oznakaTipaPrijave(p.tipPrijave) }}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </ng-container>
-      </ng-container>
-    </div>
-  </ng-container>
-
+    }
+  }
 </div>

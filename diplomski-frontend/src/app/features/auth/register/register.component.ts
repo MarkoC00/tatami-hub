@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, DestroyRef, inject, ChangeDetectionStrategy } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
@@ -8,16 +9,22 @@ import { UnosLozinkeComponent } from '../../../shared/components/unos-lozinke/un
 @Component({
   selector: 'app-register',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterLink, UnosLozinkeComponent],
+  imports: [ReactiveFormsModule, RouterLink, UnosLozinkeComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './register.component.html',
-  styleUrl: './register.component.css'
+  styleUrl: './register.component.css',
 })
 export class RegisterComponent {
+  private destroyRef = inject(DestroyRef);
   forma: FormGroup;
   greska: string | null = null;
   ucitava = false;
 
-  constructor(private fb: FormBuilder, private auth: AuthService, private router: Router) {
+  constructor(
+    private fb: FormBuilder,
+    private auth: AuthService,
+    private router: Router,
+  ) {
     this.forma = this.fb.group({
       korisnikIme: ['', [Validators.required, Validators.minLength(3)]],
       lozinka: ['', [Validators.required, Validators.minLength(4)]],
@@ -28,12 +35,14 @@ export class RegisterComponent {
       postanskiBroj: ['', [Validators.required, Validators.pattern(/^\d+$/)]],
       brojTelefona: ['', [Validators.required, Validators.pattern(/^(\+381|0)\d{8,9}$/)]],
       email: ['', [Validators.required, Validators.email]],
-      trener: ['']
+      trener: [''],
     });
   }
 
   prikaziLozinku = false;
-  preklopiLozinku(): void { this.prikaziLozinku = !this.prikaziLozinku; }
+  preklopiLozinku(): void {
+    this.prikaziLozinku = !this.prikaziLozinku;
+  }
 
   registrujSe(): void {
     if (this.forma.invalid) {
@@ -44,18 +53,22 @@ export class RegisterComponent {
     this.greska = null;
 
     const vrednosti = this.forma.value;
-    this.auth.registruj({
-      ...vrednosti,
-      postanskiBroj: parseInt(vrednosti.postanskiBroj, 10)
-    }).subscribe({
-      next: () => this.router.navigate(['/']),
-      error: (err) => {
-        this.greska = err.status === 409
-          ? 'Korisničko ime je već zauzeto.'
-          : 'Registracija nije uspela. Pokušajte ponovo.';
-        this.ucitava = false;
-      }
-    });
+    this.auth
+      .registruj({
+        ...vrednosti,
+        postanskiBroj: parseInt(vrednosti.postanskiBroj, 10),
+      })
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => this.router.navigate(['/']),
+        error: (err) => {
+          this.greska =
+            err.status === 409
+              ? 'Korisničko ime je već zauzeto.'
+              : 'Registracija nije uspela. Pokušajte ponovo.';
+          this.ucitava = false;
+        },
+      });
   }
 
   polje(ime: string) {

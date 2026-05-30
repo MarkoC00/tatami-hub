@@ -1,29 +1,31 @@
-import { Component, Input } from '@angular/core';
-import { ControlContainer, FormControl, ReactiveFormsModule, FormGroupDirective  } from '@angular/forms';
-import { CommonModule } from '@angular/common';
+import { Component, input, ChangeDetectionStrategy } from '@angular/core';
+import {
+  ControlContainer,
+  FormControl,
+  ReactiveFormsModule,
+  FormGroupDirective,
+} from '@angular/forms';
 
 @Component({
   selector: 'app-unos-lozinke',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [ReactiveFormsModule],
   templateUrl: './unos-lozinke.component.html',
   styleUrls: ['./unos-lozinke.component.css'],
-  viewProviders: [
-    { provide: ControlContainer, useExisting: FormGroupDirective }
-  ]
+  viewProviders: [{ provide: ControlContainer, useExisting: FormGroupDirective }],
 })
 export class UnosLozinkeComponent {
-
-  @Input() nazivKontrole!: string;
-  @Input() placeholder = '';
-  @Input() porukaGreske = 'Neispravna lozinka';
+  nazivKontrole = input.required<string>();
+  placeholder = input('');
+  porukaGreske = input('Neispravna lozinka');
 
   prikaziLozinku = false;
 
   constructor(private kontejnerKontrole: ControlContainer) {}
 
   get kontrola(): FormControl {
-    return this.kontejnerKontrole.control?.get(this.nazivKontrole) as FormControl;
+    return this.kontejnerKontrole.control?.get(this.nazivKontrole()) as FormControl;
   }
 
   get neispravno(): boolean {

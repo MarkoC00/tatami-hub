@@ -6,65 +6,83 @@
 
   <div class="filters-section container">
     <div class="search-box">
-      <input type="text" placeholder="Pretraži turnire..." [value]="termPretraga"
-        (input)="priPromeniPretragu($any($event.target).value)" class="search-input" />
+      <input
+        type="text"
+        placeholder="Pretraži turnire..."
+        [value]="termPretraga()"
+        (input)="priPromeniPretragu($any($event.target).value)"
+        class="search-input"
+      />
     </div>
   </div>
 
-  <div *ngIf="ucitava" class="loading-container">
-    <app-loading message="Učitavanje turnira..."></app-loading>
-  </div>
+  @if (ucitava()) {
+    <div class="container">
+      <app-skeleton varijanta="lista" [redovi]="[1,2,3,4,5,6]"></app-skeleton>
+    </div>
+  }
 
-  <div *ngIf="!ucitava && filtriraniTurniri.length > 0" class="container tournaments-grid">
-    <app-card *ngFor="let turnir of filtriraniTurniri" [title]="turnir.naziv">
-      <div class="tournament-card-content">
-        <div class="tournament-header">
-          <span class="status-badge" [class.closed]="statusTurnira(turnir) === 'Prijave zatvorene'"
-            [class.finished]="statusTurnira(turnir) === 'Završen'"
-            [class.in-progress]="statusTurnira(turnir) === 'U toku'">
-            {{ statusTurnira(turnir) }}
-          </span>
-        </div>
-
-        <div class="tournament-info">
-          <div class="info-group">
-            <h4 class="info-label">Lokacija</h4>
-            <p class="info-value">{{ turnir.grad }}, {{ turnir.drzava }}</p>
+  @if (!ucitava() && stranicaTurniri().length > 0) {
+    <div class="container tournaments-grid">
+      @for (turnir of stranicaTurniri(); track turnir.id) {
+        <app-card [title]="turnir.naziv">
+          <div class="tournament-card-content">
+            <div class="tournament-header">
+              <span
+                class="status-badge"
+                [class.closed]="statusTurnira(turnir) === 'Prijave zatvorene'"
+                [class.finished]="statusTurnira(turnir) === 'Završen'"
+                [class.in-progress]="statusTurnira(turnir) === 'U toku'"
+              >
+                {{ statusTurnira(turnir) }}
+              </span>
+            </div>
+            <div class="tournament-info">
+              <div class="info-group">
+                <h4 class="info-label">Lokacija</h4>
+                <p class="info-value">{{ turnir.grad }}, {{ turnir.drzava }}</p>
+              </div>
+              <div class="info-group">
+                <h4 class="info-label">Datum Turnira</h4>
+                <p class="info-value">{{ turnir.datumOdrzavanja | date: 'dd/MM/yyyy' }}</p>
+              </div>
+              <div class="info-group">
+                <h4 class="info-label">Mesto Održavanja</h4>
+                <p class="info-value">{{ turnir.mestoOdrzavanja }}</p>
+              </div>
+              <div class="info-group">
+                <h4 class="info-label">Prijave do</h4>
+                <p class="info-value">{{ turnir.datumZavrsetkaPrijave | date: 'dd/MM/yyyy HH:mm' }}</p>
+              </div>
+              @if (turnir.opis) {
+                <div class="info-group">
+                  <h4 class="info-label">Opis</h4>
+                  <p class="info-value">{{ turnir.opis }}</p>
+                </div>
+              }
+            </div>
+            @if (auth.jePrijavljen()) {
+              <div card-footer class="card-footer-actions">
+                <button class="btn btn-primary btn-sm" [routerLink]="['/turniri', turnir.id]">Detaljnije</button>
+              </div>
+            }
           </div>
+        </app-card>
+      }
+    </div>
+    <app-paginacija
+      [ukupno]="filtriraniTurniri().length"
+      [velicinaStrane]="VELICINA_STRANE"
+      [trenutnaStranica]="trenutnaStranica()"
+      (promena)="trenutnaStranica.set($event)"
+    ></app-paginacija>
+  }
 
-          <div class="info-group">
-            <h4 class="info-label">Datum Turnira</h4>
-            <p class="info-value">{{ turnir.datumOdrzavanja | date: 'dd/MM/yyyy' }}</p>
-          </div>
-
-          <div class="info-group">
-            <h4 class="info-label">Mesto Održavanja</h4>
-            <p class="info-value">{{ turnir.mestoOdrzavanja }}</p>
-          </div>
-
-          <div class="info-group">
-            <h4 class="info-label">Prijave do</h4>
-            <p class="info-value">{{ turnir.datumZavrsetkaPrijave | date: 'dd/MM/yyyy HH:mm' }}</p>
-          </div>
-
-          <div class="info-group" *ngIf="turnir.opis">
-            <h4 class="info-label">Opis</h4>
-            <p class="info-value">{{ turnir.opis }}</p>
-          </div>
-        </div>
-        @if (auth.jePrijavljen()) {
-        <div card-footer class="card-footer-actions">
-          <button class="btn btn-primary btn-sm" [routerLink]="['/turniri', turnir.id]">
-            Detaljnije
-          </button>
-        </div>
-        }
-      </div>
-    </app-card>
-  </div>
-
-  <div *ngIf="!ucitava && filtriraniTurniri.length === 0" class="empty-state">
-    <p *ngIf="termPretraga">Nema turnira koji odgovaraju vašoj pretrazi</p>
-    <p *ngIf="!termPretraga">Nema dostupnih turnira</p>
-  </div>
+  @if (!ucitava() && filtriraniTurniri().length === 0) {
+    <app-prazno-stanje
+      [naslov]="termPretraga() ? 'Nema rezultata pretrage' : 'Nema dostupnih turnira'"
+      [poruka]="termPretraga() ? 'Pokušajte drugačiji termin.' : 'Kada budu kreirani, pojaviće se ovde.'"
+      ikona="🏆"
+    ></app-prazno-stanje>
+  }
 </div>

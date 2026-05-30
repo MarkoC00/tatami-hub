@@ -1,196 +1,324 @@
 <div class="sezone-wrap">
+  @if (ucitavanje) {
+    <div class="loading-wrap">
+      <app-loading message="Učitavanje sezona..."></app-loading>
+    </div>
+  }
 
-  <div *ngIf="ucitavanje" class="loading-wrap">
-    <app-loading message="Učitavanje sezona..."></app-loading>
-  </div>
-
-  <ng-container *ngIf="!ucitavanje">
+  @if (!ucitavanje) {
     <!-- ══ Lista sezona + kreiranje ══ -->
     <section class="block">
       <div class="section-header">
         <h2 class="section-title">Sezone</h2>
       </div>
-
       <div class="sezone-lista">
-        <div *ngFor="let s of sezone"
-             class="sezona-chip"
-             [class.izabrana]="konfig?.sezona?.id === s.id">
-          <button class="chip-naziv" (click)="izaberi(s.id)">
-            {{ s.naziv }}
-            <span *ngIf="s.aktivna" class="aktivna-tag">aktivna</span>
-          </button>
-          <div class="chip-akcije">
-            <button *ngIf="!s.aktivna" class="btn btn-secondary btn-sm" (click)="aktiviraj(s)">Aktiviraj</button>
-            <button class="btn btn-danger btn-sm" (click)="zapocniBrisanjeSezone(s)">Obriši</button>
+        @for (s of sezone; track s) {
+          <div class="sezona-chip" [class.izabrana]="konfig?.sezona?.id === s.id">
+            <button class="chip-naziv" (click)="izaberi(s.id)">
+              {{ s.naziv }}
+              @if (s.aktivna) {
+                <span class="aktivna-tag">aktivna</span>
+              }
+            </button>
+            <div class="chip-akcije">
+              @if (!s.aktivna) {
+                <button class="btn btn-secondary btn-sm" (click)="aktiviraj(s)">Aktiviraj</button>
+              }
+              <button class="btn btn-danger btn-sm" (click)="zapocniBrisanjeSezone(s)">
+                Obriši
+              </button>
+            </div>
           </div>
-        </div>
-        <p *ngIf="sezone.length === 0" class="empty-state">Nema sezona.</p>
+        }
+        @if (sezone.length === 0) {
+          <p class="empty-state">Nema sezona.</p>
+        }
       </div>
-
       <div class="inline-form">
-        <input type="text" [(ngModel)]="novaSezonaNaziv" placeholder="Nova sezona (npr. 2026/2027)" />
-        <button class="btn btn-primary btn-sm" (click)="kreirajSezonu()" [disabled]="!novaSezonaNaziv.trim()">Dodaj sezonu</button>
+        <input
+          type="text"
+          [(ngModel)]="novaSezonaNaziv"
+          placeholder="Nova sezona (npr. 2026/2027)"
+        />
+        <button
+          class="btn btn-primary btn-sm"
+          (click)="kreirajSezonu()"
+          [disabled]="!novaSezonaNaziv.trim()"
+        >
+          Dodaj sezonu
+        </button>
       </div>
     </section>
-
     <!-- ══ Konfiguracija izabrane sezone ══ -->
-    <div *ngIf="ucitavanjeKonfig" class="loading-wrap">
-      <app-loading message="Učitavanje konfiguracije..."></app-loading>
-    </div>
-
-    <section class="block" *ngIf="konfig && !ucitavanjeKonfig">
-      <div class="section-header">
-        <h2 class="section-title">Kategorije — {{ konfig.sezona.naziv }}</h2>
+    @if (ucitavanjeKonfig) {
+      <div class="loading-wrap">
+        <app-loading message="Učitavanje konfiguracije..."></app-loading>
       </div>
-
-      <div class="pod-tabovi">
-        <button class="tab-btn" [class.active]="podTab === 'uzrasne'" (click)="podTab = 'uzrasne'">
-          Uzrasne <span class="tab-badge-muted">{{ konfig.uzrasneKategorije.length }}</span>
-        </button>
-        <button class="tab-btn" [class.active]="podTab === 'tezinske'" (click)="podTab = 'tezinske'">
-          Težinske <span class="tab-badge-muted">{{ konfig.tezinskeKategorije.length }}</span>
-        </button>
-        <button class="tab-btn" [class.active]="podTab === 'kata'" (click)="podTab = 'kata'">
-          Kata <span class="tab-badge-muted">{{ konfig.kataKategorije.length }}</span>
-        </button>
-      </div>
-
-      <!-- ── UZRASNE ── -->
-      <div *ngIf="podTab === 'uzrasne'" class="pod-sadrzaj">
-        <div class="template-action">
-          <button class="btn btn-secondary btn-sm" (click)="popuniIzSablona()" title="Auto-dodaje sve trajne uzrasne kategorije iz šablona; admin samo popunjava godišta">
-            Učitaj iz šablona
+    }
+    @if (konfig && !ucitavanjeKonfig) {
+      <section class="block">
+        <div class="section-header">
+          <h2 class="section-title">Kategorije — {{ konfig.sezona.naziv }}</h2>
+        </div>
+        <div class="pod-tabovi">
+          <button
+            class="tab-btn"
+            [class.active]="podTab === 'uzrasne'"
+            (click)="podTab = 'uzrasne'"
+          >
+            Uzrasne <span class="tab-badge-muted">{{ konfig.uzrasneKategorije.length }}</span>
           </button>
-          <span class="hint">— APS pravila i nazivi dolaze iz trajnih šablona; popuni godišta inline</span>
+          <button
+            class="tab-btn"
+            [class.active]="podTab === 'tezinske'"
+            (click)="podTab = 'tezinske'"
+          >
+            Težinske <span class="tab-badge-muted">{{ konfig.tezinskeKategorije.length }}</span>
+          </button>
+          <button class="tab-btn" [class.active]="podTab === 'kata'" (click)="podTab = 'kata'">
+            Kata <span class="tab-badge-muted">{{ konfig.kataKategorije.length }}</span>
+          </button>
         </div>
-        <div class="inline-form wrap">
-          <input type="text" [(ngModel)]="novaUzrasna.naziv" placeholder="Naziv (npr. Kadeti)" />
-          <select [(ngModel)]="novaUzrasna.disciplina">
-            <option *ngFor="let d of disciplineList" [ngValue]="d">{{ d }}</option>
-          </select>
-          <input type="number" [(ngModel)]="novaUzrasna.godisteMin" placeholder="Godište min" />
-          <input type="number" [(ngModel)]="novaUzrasna.godisteMax" placeholder="Godište max" />
-          <button class="btn btn-primary btn-sm" (click)="dodajUzrasnu()">Dodaj</button>
-        </div>
-
-        <div class="dve-kolone">
-          <div>
-            <h3 class="kolona-naslov">Borbe</h3>
+        <!-- ── UZRASNE ── -->
+        @if (podTab === 'uzrasne') {
+          <div class="pod-sadrzaj">
+            <div class="template-action">
+              <button
+                class="btn btn-secondary btn-sm"
+                (click)="popuniIzSablona()"
+                title="Auto-dodaje sve trajne uzrasne kategorije iz šablona; admin samo popunjava godišta"
+              >
+                Učitaj iz šablona
+              </button>
+              <span class="hint"
+                >— APS pravila i nazivi dolaze iz trajnih šablona; popuni godišta inline</span
+              >
+            </div>
+            <div class="inline-form wrap">
+              <input
+                type="text"
+                [(ngModel)]="novaUzrasna.naziv"
+                placeholder="Naziv (npr. Kadeti)"
+              />
+              <select [(ngModel)]="novaUzrasna.disciplina">
+                @for (d of disciplineList; track d) {
+                  <option [ngValue]="d">{{ d }}</option>
+                }
+              </select>
+              <input type="number" [(ngModel)]="novaUzrasna.godisteMin" placeholder="Godište min" />
+              <input type="number" [(ngModel)]="novaUzrasna.godisteMax" placeholder="Godište max" />
+              <button class="btn btn-primary btn-sm" (click)="dodajUzrasnu()">Dodaj</button>
+            </div>
+            <div class="dve-kolone">
+              <div>
+                <h3 class="kolona-naslov">Borbe</h3>
+                <table class="kat-tabela">
+                  <thead>
+                    <tr>
+                      <th>Naziv</th>
+                      <th>Godišta</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (u of uzrasneBorbe; track u) {
+                      <tr>
+                        <td>{{ u.naziv }}</td>
+                        <td>{{ u.godisteMin ?? '…' }}–{{ u.godisteMax ?? '…' }}</td>
+                        <td>
+                          <button class="link-danger" (click)="obrisiUzrasnu(u.id)">×</button>
+                        </td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+              <div>
+                <h3 class="kolona-naslov">Kate</h3>
+                <table class="kat-tabela">
+                  <thead>
+                    <tr>
+                      <th>Naziv</th>
+                      <th>Godišta</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (u of uzrasneKate; track u) {
+                      <tr>
+                        <td>{{ u.naziv }}</td>
+                        <td>{{ u.godisteMin ?? '…' }}–{{ u.godisteMax ?? '…' }}</td>
+                        <td>
+                          <button class="link-danger" (click)="obrisiUzrasnu(u.id)">×</button>
+                        </td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        }
+        <!-- ── TEZINSKE ── -->
+        @if (podTab === 'tezinske') {
+          <div class="pod-sadrzaj">
+            <div class="inline-form wrap">
+              <select [(ngModel)]="novaTezinska.uzrasnaKategorijaId">
+                <option [ngValue]="0" disabled>— Uzrast (borbe) —</option>
+                @for (u of uzrasneBorbe; track u) {
+                  <option [ngValue]="u.id">{{ u.naziv }}</option>
+                }
+              </select>
+              <select [(ngModel)]="novaTezinska.pol">
+                @for (p of poloviList; track p) {
+                  <option [ngValue]="p">{{ p }}</option>
+                }
+              </select>
+              <select [(ngModel)]="novaTezinska.tipTakmicenja">
+                @for (t of tipoviList; track t) {
+                  <option [ngValue]="t">{{ t }}</option>
+                }
+              </select>
+              <select [(ngModel)]="novaTezinska.klasa">
+                <option [ngValue]="null">— bez klase —</option>
+                @for (k of tezinskeKlaseList; track k) {
+                  <option [ngValue]="k">{{ k }}</option>
+                }
+              </select>
+              <input
+                type="text"
+                [(ngModel)]="novaTezinska.oznaka"
+                placeholder="Oznaka (-52)"
+                class="uzak"
+              />
+              <input
+                type="number"
+                [(ngModel)]="novaTezinska.granicaDo"
+                placeholder="≤ kg"
+                class="uzak"
+              />
+              <button class="btn btn-primary btn-sm" (click)="dodajTezinsku()">Dodaj</button>
+            </div>
             <table class="kat-tabela">
-              <thead><tr><th>Naziv</th><th>Godišta</th><th></th></tr></thead>
-              <tbody>
-                <tr *ngFor="let u of uzrasneBorbe">
-                  <td>{{ u.naziv }}</td>
-                  <td>{{ u.godisteMin ?? '…' }}–{{ u.godisteMax ?? '…' }}</td>
-                  <td><button class="link-danger" (click)="obrisiUzrasnu(u.id)">×</button></td>
+              <thead>
+                <tr>
+                  <th>Uzrast</th>
+                  <th>Pol</th>
+                  <th>Tip</th>
+                  <th>Klasa</th>
+                  <th>Oznaka</th>
+                  <th>≤ kg</th>
+                  <th></th>
                 </tr>
+              </thead>
+              <tbody>
+                @for (t of tezinske; track t) {
+                  <tr>
+                    <td>{{ uzrastNaziv(t.uzrasnaKategorijaId) }}</td>
+                    <td>{{ t.pol }}</td>
+                    <td>{{ t.tipTakmicenja }}</td>
+                    <td>{{ t.klasa ?? '—' }}</td>
+                    <td>{{ t.oznaka }}</td>
+                    <td>{{ t.granicaDo ?? '+' }}</td>
+                    <td><button class="link-danger" (click)="obrisiTezinsku(t.id)">×</button></td>
+                  </tr>
+                }
+                @if (tezinske.length === 0) {
+                  <tr>
+                    <td colspan="7" class="empty-cell">Nema težinskih kategorija.</td>
+                  </tr>
+                }
               </tbody>
             </table>
           </div>
-          <div>
-            <h3 class="kolona-naslov">Kate</h3>
+        }
+        <!-- ── KATA ── -->
+        @if (podTab === 'kata') {
+          <div class="pod-sadrzaj">
+            <div class="inline-form wrap">
+              <select [(ngModel)]="novaKata.uzrasnaKategorijaId">
+                <option [ngValue]="0" disabled>— Uzrast (kate) —</option>
+                @for (u of uzrasneKate; track u) {
+                  <option [ngValue]="u.id">{{ u.naziv }}</option>
+                }
+              </select>
+              <select [(ngModel)]="novaKata.tipTakmicenja">
+                @for (t of tipoviList; track t) {
+                  <option [ngValue]="t">{{ t }}</option>
+                }
+              </select>
+              <label class="check"
+                ><input type="checkbox" [(ngModel)]="novaKata.apsolutno" /> APS</label
+              >
+              <label class="check"
+                ><input type="checkbox" [(ngModel)]="novaKata.ekipno" /> Ekipno</label
+              >
+              <span class="klase-izbor">
+                @for (k of klaseList; track k) {
+                  <label class="check">
+                    <input
+                      type="checkbox"
+                      [checked]="jeKlasaIzabrana(k)"
+                      (change)="preklopiKlasu(k)"
+                    />
+                    {{ k }}
+                  </label>
+                }
+              </span>
+              <button class="btn btn-primary btn-sm" (click)="dodajKata()">Dodaj</button>
+            </div>
             <table class="kat-tabela">
-              <thead><tr><th>Naziv</th><th>Godišta</th><th></th></tr></thead>
-              <tbody>
-                <tr *ngFor="let u of uzrasneKate">
-                  <td>{{ u.naziv }}</td>
-                  <td>{{ u.godisteMin ?? '…' }}–{{ u.godisteMax ?? '…' }}</td>
-                  <td><button class="link-danger" (click)="obrisiUzrasnu(u.id)">×</button></td>
+              <thead>
+                <tr>
+                  <th>Uzrast</th>
+                  <th>Tip</th>
+                  <th>Oznaka</th>
+                  <th>Klase</th>
+                  <th>APS</th>
+                  <th>Ekipno</th>
+                  <th></th>
                 </tr>
+              </thead>
+              <tbody>
+                @for (k of kata; track k) {
+                  <tr>
+                    <td>{{ uzrastNaziv(k.uzrasnaKategorijaId) }}</td>
+                    <td>{{ k.tipTakmicenja }}</td>
+                    <td>{{ k.oznaka }}</td>
+                    <td>{{ k.klase.join(', ') }}</td>
+                    <td>{{ k.apsolutno ? '✓' : '' }}</td>
+                    <td>{{ k.ekipno ? '✓' : '' }}</td>
+                    <td><button class="link-danger" (click)="obrisiKata(k.id)">×</button></td>
+                  </tr>
+                }
+                @if (kata.length === 0) {
+                  <tr>
+                    <td colspan="7" class="empty-cell">Nema kata kategorija.</td>
+                  </tr>
+                }
               </tbody>
             </table>
           </div>
-        </div>
-      </div>
-
-      <!-- ── TEZINSKE ── -->
-      <div *ngIf="podTab === 'tezinske'" class="pod-sadrzaj">
-        <div class="inline-form wrap">
-          <select [(ngModel)]="novaTezinska.uzrasnaKategorijaId">
-            <option [ngValue]="0" disabled>— Uzrast (borbe) —</option>
-            <option *ngFor="let u of uzrasneBorbe" [ngValue]="u.id">{{ u.naziv }}</option>
-          </select>
-          <select [(ngModel)]="novaTezinska.pol">
-            <option *ngFor="let p of poloviList" [ngValue]="p">{{ p }}</option>
-          </select>
-          <select [(ngModel)]="novaTezinska.tipTakmicenja">
-            <option *ngFor="let t of tipoviList" [ngValue]="t">{{ t }}</option>
-          </select>
-          <select [(ngModel)]="novaTezinska.klasa">
-            <option [ngValue]="null">— bez klase —</option>
-            <option *ngFor="let k of tezinskeKlaseList" [ngValue]="k">{{ k }}</option>
-          </select>
-          <input type="text" [(ngModel)]="novaTezinska.oznaka" placeholder="Oznaka (-52)" class="uzak" />
-          <input type="number" [(ngModel)]="novaTezinska.granicaDo" placeholder="≤ kg" class="uzak" />
-          <button class="btn btn-primary btn-sm" (click)="dodajTezinsku()">Dodaj</button>
-        </div>
-
-        <table class="kat-tabela">
-          <thead><tr><th>Uzrast</th><th>Pol</th><th>Tip</th><th>Klasa</th><th>Oznaka</th><th>≤ kg</th><th></th></tr></thead>
-          <tbody>
-            <tr *ngFor="let t of tezinske">
-              <td>{{ uzrastNaziv(t.uzrasnaKategorijaId) }}</td>
-              <td>{{ t.pol }}</td>
-              <td>{{ t.tipTakmicenja }}</td>
-              <td>{{ t.klasa ?? '—' }}</td>
-              <td>{{ t.oznaka }}</td>
-              <td>{{ t.granicaDo ?? '+' }}</td>
-              <td><button class="link-danger" (click)="obrisiTezinsku(t.id)">×</button></td>
-            </tr>
-            <tr *ngIf="tezinske.length === 0"><td colspan="7" class="empty-cell">Nema težinskih kategorija.</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <!-- ── KATA ── -->
-      <div *ngIf="podTab === 'kata'" class="pod-sadrzaj">
-        <div class="inline-form wrap">
-          <select [(ngModel)]="novaKata.uzrasnaKategorijaId">
-            <option [ngValue]="0" disabled>— Uzrast (kate) —</option>
-            <option *ngFor="let u of uzrasneKate" [ngValue]="u.id">{{ u.naziv }}</option>
-          </select>
-          <select [(ngModel)]="novaKata.tipTakmicenja">
-            <option *ngFor="let t of tipoviList" [ngValue]="t">{{ t }}</option>
-          </select>
-          <label class="check"><input type="checkbox" [(ngModel)]="novaKata.apsolutno" /> APS</label>
-          <label class="check"><input type="checkbox" [(ngModel)]="novaKata.ekipno" /> Ekipno</label>
-          <span class="klase-izbor">
-            <label *ngFor="let k of klaseList" class="check">
-              <input type="checkbox" [checked]="jeKlasaIzabrana(k)" (change)="preklopiKlasu(k)" /> {{ k }}
-            </label>
-          </span>
-          <button class="btn btn-primary btn-sm" (click)="dodajKata()">Dodaj</button>
-        </div>
-
-        <table class="kat-tabela">
-          <thead><tr><th>Uzrast</th><th>Tip</th><th>Oznaka</th><th>Klase</th><th>APS</th><th>Ekipno</th><th></th></tr></thead>
-          <tbody>
-            <tr *ngFor="let k of kata">
-              <td>{{ uzrastNaziv(k.uzrasnaKategorijaId) }}</td>
-              <td>{{ k.tipTakmicenja }}</td>
-              <td>{{ k.oznaka }}</td>
-              <td>{{ k.klase.join(', ') }}</td>
-              <td>{{ k.apsolutno ? '✓' : '' }}</td>
-              <td>{{ k.ekipno ? '✓' : '' }}</td>
-              <td><button class="link-danger" (click)="obrisiKata(k.id)">×</button></td>
-            </tr>
-            <tr *ngIf="kata.length === 0"><td colspan="7" class="empty-cell">Nema kata kategorija.</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-  </ng-container>
+        }
+      </section>
+    }
+  }
 
   <!-- Potvrda brisanja sezone -->
-  <div *ngIf="potvrdaBrisanjaSezone" class="confirm-overlay">
-    <div class="confirm-dialog">
-      <p class="confirm-title">{{ potvrdaBrisanjaSezone.naziv }}</p>
-      <p class="confirm-text">Obrisati sezonu i sve njene kategorije? Ova akcija je nepovratna.</p>
-      <div class="confirm-actions">
-        <button class="btn btn-secondary btn-sm" (click)="otkaziBrisanjeSezone()">Odustani</button>
-        <button class="btn btn-danger btn-sm" (click)="potvrdiBrisanjeSezone()">Obriši</button>
+  @if (potvrdaBrisanjaSezone) {
+    <div class="confirm-overlay">
+      <div class="confirm-dialog">
+        <p class="confirm-title">{{ potvrdaBrisanjaSezone.naziv }}</p>
+        <p class="confirm-text">
+          Obrisati sezonu i sve njene kategorije? Ova akcija je nepovratna.
+        </p>
+        <div class="confirm-actions">
+          <button class="btn btn-secondary btn-sm" (click)="otkaziBrisanjeSezone()">
+            Odustani
+          </button>
+          <button class="btn btn-danger btn-sm" (click)="potvrdiBrisanjeSezone()">Obriši</button>
+        </div>
       </div>
     </div>
-  </div>
-
+  }
 </div>

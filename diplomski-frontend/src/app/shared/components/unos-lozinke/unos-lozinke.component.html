@@ -2,8 +2,8 @@
 
   <input
     [type]="prikaziLozinku ? 'text' : 'password'"
-    [formControlName]="nazivKontrole"
-    [placeholder]="placeholder"
+    [formControlName]="nazivKontrole()"
+    [placeholder]="placeholder()"
     [class.invalid]="neispravno"
   />
 
@@ -22,6 +22,6 @@
 
 @if (neispravno) {
   <span class="field-error">
-    {{ porukaGreske }}
+    {{ porukaGreske() }}
   </span>
 }

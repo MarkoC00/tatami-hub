@@ -4,39 +4,79 @@
   <div class="form-row">
     <div class="form-group span-2">
       <label>Naziv turnira *</label>
-      <input formControlName="naziv" type="text" placeholder="npr. Otvoreno Prvenstvo Beograda" [class.invalid]="jeNeispravno('naziv')">
-      <span class="field-error" *ngIf="imaGresku('naziv', 'required')">Naziv je obavezan.</span>
-      <span class="field-error" *ngIf="imaGresku('naziv', 'minlength')">Naziv mora imati najmanje 3 karaktera.</span>
-      <span class="field-error" *ngIf="imaGresku('naziv', 'pocetnoVelikoSlovo')">Naziv mora počinjati velikim slovom.</span>
+      <input
+        formControlName="naziv"
+        type="text"
+        placeholder="npr. Otvoreno Prvenstvo Beograda"
+        [class.invalid]="jeNeispravno('naziv')"
+      />
+      @if (imaGresku('naziv', 'required')) {
+        <span class="field-error">Naziv je obavezan.</span>
+      }
+      @if (imaGresku('naziv', 'minlength')) {
+        <span class="field-error">Naziv mora imati najmanje 3 karaktera.</span>
+      }
+      @if (imaGresku('naziv', 'pocetnoVelikoSlovo')) {
+        <span class="field-error">Naziv mora počinjati velikim slovom.</span>
+      }
     </div>
   </div>
 
   <div class="form-row">
     <div class="form-group">
       <label>Grad *</label>
-      <input formControlName="grad" type="text" placeholder="Grad" [class.invalid]="jeNeispravno('grad')">
-      <span class="field-error" *ngIf="imaGresku('grad', 'required')">Grad je obavezan.</span>
-      <span class="field-error" *ngIf="imaGresku('grad', 'pocetnoVelikoSlovo')">Grad mora počinjati velikim slovom.</span>
-      <span class="field-error" *ngIf="imaGresku('grad', 'samoSlova')">Grad sme sadržati samo slova.</span>
+      <input
+        formControlName="grad"
+        type="text"
+        placeholder="Grad"
+        [class.invalid]="jeNeispravno('grad')"
+      />
+      @if (imaGresku('grad', 'required')) {
+        <span class="field-error">Grad je obavezan.</span>
+      }
+      @if (imaGresku('grad', 'pocetnoVelikoSlovo')) {
+        <span class="field-error">Grad mora počinjati velikim slovom.</span>
+      }
+      @if (imaGresku('grad', 'samoSlova')) {
+        <span class="field-error">Grad sme sadržati samo slova.</span>
+      }
     </div>
     <div class="form-group">
       <label>Država *</label>
-      <input formControlName="drzava" type="text" placeholder="npr. Srbija" [class.invalid]="jeNeispravno('drzava')">
-      <span class="field-error" *ngIf="imaGresku('drzava', 'required')">Država je obavezna.</span>
-      <span class="field-error" *ngIf="imaGresku('drzava', 'pocetnoVelikoSlovo')">Država mora počinjati velikim slovom.</span>
-      <span class="field-error" *ngIf="imaGresku('drzava', 'samoSlova')">Država sme sadržati samo slova.</span>
+      <input
+        formControlName="drzava"
+        type="text"
+        placeholder="npr. Srbija"
+        [class.invalid]="jeNeispravno('drzava')"
+      />
+      @if (imaGresku('drzava', 'required')) {
+        <span class="field-error">Država je obavezna.</span>
+      }
+      @if (imaGresku('drzava', 'pocetnoVelikoSlovo')) {
+        <span class="field-error">Država mora počinjati velikim slovom.</span>
+      }
+      @if (imaGresku('drzava', 'samoSlova')) {
+        <span class="field-error">Država sme sadržati samo slova.</span>
+      }
     </div>
   </div>
 
   <div class="form-row">
     <div class="form-group">
       <label>Mesto održavanja *</label>
-      <input formControlName="mestoOdrzavanja" type="text" placeholder="npr. Sportski centar Olimp" [class.invalid]="jeNeispravno('mestoOdrzavanja')">
-      <span class="field-error" *ngIf="imaGresku('mestoOdrzavanja', 'required')">Mesto održavanja je obavezno.</span>
+      <input
+        formControlName="mestoOdrzavanja"
+        type="text"
+        placeholder="npr. Sportski centar Olimp"
+        [class.invalid]="jeNeispravno('mestoOdrzavanja')"
+      />
+      @if (imaGresku('mestoOdrzavanja', 'required')) {
+        <span class="field-error">Mesto održavanja je obavezno.</span>
+      }
     </div>
     <div class="form-group">
       <label>Adresa</label>
-      <input formControlName="adresa" type="text" placeholder="Ulica i broj (opciono)">
+      <input formControlName="adresa" type="text" placeholder="Ulica i broj (opciono)" />
     </div>
   </div>
 
@@ -45,30 +85,66 @@
   <div class="form-row">
     <div class="form-group">
       <label>Datum održavanja *</label>
-      <input formControlName="datumOdrzavanja" type="date" dir="ltr" [class.invalid]="jeNeispravno('datumOdrzavanja')">
-      <span class="field-error" *ngIf="imaGresku('datumOdrzavanja', 'required')">Datum je obavezan.</span>
-      <span class="field-error" *ngIf="imaGresku('datumOdrzavanja', 'datumUBuducnosti')">Datum održavanja mora biti u budućnosti.</span>
+      <input
+        formControlName="datumOdrzavanja"
+        type="date"
+        dir="ltr"
+        [class.invalid]="jeNeispravno('datumOdrzavanja')"
+      />
+      @if (imaGresku('datumOdrzavanja', 'required')) {
+        <span class="field-error">Datum je obavezan.</span>
+      }
+      @if (imaGresku('datumOdrzavanja', 'datumUBuducnosti')) {
+        <span class="field-error">Datum održavanja mora biti u budućnosti.</span>
+      }
     </div>
     <div class="form-group">
       <label>Dužina trajanja (dani) *</label>
-      <input formControlName="duzinaTrajanja" type="number" min="1" [class.invalid]="jeNeispravno('duzinaTrajanja')">
-      <span class="field-error" *ngIf="imaGresku('duzinaTrajanja', 'min')">Trajanje mora biti najmanje 1 dan.</span>
+      <input
+        formControlName="duzinaTrajanja"
+        type="number"
+        min="1"
+        [class.invalid]="jeNeispravno('duzinaTrajanja')"
+      />
+      @if (imaGresku('duzinaTrajanja', 'min')) {
+        <span class="field-error">Trajanje mora biti najmanje 1 dan.</span>
+      }
     </div>
   </div>
 
   <div class="form-row">
     <div class="form-group">
       <label>Početak prijava *</label>
-      <input formControlName="datumPocetkaPrijave" type="datetime-local" dir="ltr" [class.invalid]="jeNeispravno('datumPocetkaPrijave')">
-      <span class="field-error" *ngIf="imaGresku('datumPocetkaPrijave', 'required')">Obavezno.</span>
-      <span class="field-error" *ngIf="imaGresku('datumPocetkaPrijave', 'pocetakPreKraja')">Početak prijava mora biti pre kraja prijava.</span>
-      <span class="field-error" *ngIf="imaGresku('datumPocetkaPrijave', 'pocetakPreTurnira')">Početak prijava mora biti pre datuma održavanja.</span>
+      <input
+        formControlName="datumPocetkaPrijave"
+        type="datetime-local"
+        dir="ltr"
+        [class.invalid]="jeNeispravno('datumPocetkaPrijave')"
+      />
+      @if (imaGresku('datumPocetkaPrijave', 'required')) {
+        <span class="field-error">Obavezno.</span>
+      }
+      @if (imaGresku('datumPocetkaPrijave', 'pocetakPreKraja')) {
+        <span class="field-error">Početak prijava mora biti pre kraja prijava.</span>
+      }
+      @if (imaGresku('datumPocetkaPrijave', 'pocetakPreTurnira')) {
+        <span class="field-error">Početak prijava mora biti pre datuma održavanja.</span>
+      }
     </div>
     <div class="form-group">
       <label>Kraj prijava *</label>
-      <input formControlName="datumZavrsetkaPrijave" type="datetime-local" dir="ltr" [class.invalid]="jeNeispravno('datumZavrsetkaPrijave')">
-      <span class="field-error" *ngIf="imaGresku('datumZavrsetkaPrijave', 'required')">Obavezno.</span>
-      <span class="field-error" *ngIf="imaGresku('datumZavrsetkaPrijave', 'krajPrijavePreTurnira')">Kraj prijava mora biti pre datuma održavanja.</span>
+      <input
+        formControlName="datumZavrsetkaPrijave"
+        type="datetime-local"
+        dir="ltr"
+        [class.invalid]="jeNeispravno('datumZavrsetkaPrijave')"
+      />
+      @if (imaGresku('datumZavrsetkaPrijave', 'required')) {
+        <span class="field-error">Obavezno.</span>
+      }
+      @if (imaGresku('datumZavrsetkaPrijave', 'krajPrijavePreTurnira')) {
+        <span class="field-error">Kraj prijava mora biti pre datuma održavanja.</span>
+      }
     </div>
   </div>
 
@@ -77,23 +153,48 @@
   <div class="form-row">
     <div class="form-group span-2">
       <label>Organizator *</label>
-      <input formControlName="organizator" type="text" placeholder="Ime organizatora" [class.invalid]="jeNeispravno('organizator')">
-      <span class="field-error" *ngIf="imaGresku('organizator', 'required')">Organizator je obavezan.</span>
+      <input
+        formControlName="organizator"
+        type="text"
+        placeholder="Ime organizatora"
+        [class.invalid]="jeNeispravno('organizator')"
+      />
+      @if (imaGresku('organizator', 'required')) {
+        <span class="field-error">Organizator je obavezan.</span>
+      }
     </div>
   </div>
 
   <div class="form-row">
     <div class="form-group">
       <label>Email *</label>
-      <input formControlName="email" type="email" placeholder="kontakt@email.com" [class.invalid]="jeNeispravno('email')">
-      <span class="field-error" *ngIf="imaGresku('email', 'required')">Email je obavezan.</span>
-      <span class="field-error" *ngIf="imaGresku('email', 'email')">Unesite ispravan email.</span>
+      <input
+        formControlName="email"
+        type="email"
+        placeholder="kontakt@email.com"
+        [class.invalid]="jeNeispravno('email')"
+      />
+      @if (imaGresku('email', 'required')) {
+        <span class="field-error">Email je obavezan.</span>
+      }
+      @if (imaGresku('email', 'email')) {
+        <span class="field-error">Unesite ispravan email.</span>
+      }
     </div>
     <div class="form-group">
       <label>Telefon *</label>
-      <input formControlName="kontaktTelefon" type="text" placeholder="+381 ..." [class.invalid]="jeNeispravno('kontaktTelefon')">
-      <span class="field-error" *ngIf="imaGresku('kontaktTelefon', 'required')">Telefon je obavezan.</span>
-      <span class="field-error" *ngIf="imaGresku('kontaktTelefon', 'telefon')">Unesite ispravan broj (npr. +381 11 123-4567).</span>
+      <input
+        formControlName="kontaktTelefon"
+        type="text"
+        placeholder="+381 ..."
+        [class.invalid]="jeNeispravno('kontaktTelefon')"
+      />
+      @if (imaGresku('kontaktTelefon', 'required')) {
+        <span class="field-error">Telefon je obavezan.</span>
+      }
+      @if (imaGresku('kontaktTelefon', 'telefon')) {
+        <span class="field-error">Unesite ispravan broj (npr. +381 11 123-4567).</span>
+      }
     </div>
   </div>
 
@@ -103,9 +204,13 @@
     <div class="form-group span-2">
       <label>Tip takmičenja *</label>
       <select formControlName="tipTakmicenja">
-        <option *ngFor="let t of tipoviTakmicenja" [value]="t.vrednost">{{ t.oznaka }}</option>
+        @for (t of tipoviTakmicenja; track t) {
+          <option [value]="t.vrednost">{{ t.oznaka }}</option>
+        }
       </select>
-      <span class="field-hint">Određuje koju tabelu kategorija (prvenstvo/kup/pozivni) koristi izvlačenje.</span>
+      <span class="field-hint"
+        >Određuje koju tabelu kategorija (prvenstvo/kup/pozivni) koristi izvlačenje.</span
+      >
     </div>
   </div>
 
@@ -115,7 +220,9 @@
     <div class="form-group span-2">
       <label>Valuta *</label>
       <select formControlName="valuta">
-        <option *ngFor="let v of valute" [value]="v.vrednost">{{ v.oznaka }}</option>
+        @for (v of valute; track v) {
+          <option [value]="v.vrednost">{{ v.oznaka }}</option>
+        }
       </select>
     </div>
   </div>
@@ -123,28 +230,52 @@
   <div class="form-row">
     <div class="form-group">
       <label>Pojedinačne Kate / Borbe *</label>
-      <input formControlName="kontenzacijaPojedinacne" type="number" min="0" placeholder="0" [class.invalid]="jeNeispravno('kontenzacijaPojedinacne')">
-      <span class="field-error" *ngIf="imaGresku('kontenzacijaPojedinacne', 'required')">Obavezno.</span>
-      <span class="field-error" *ngIf="imaGresku('kontenzacijaPojedinacne', 'min')">Ne može biti negativno.</span>
+      <input
+        formControlName="kontenzacijaPojedinacne"
+        type="number"
+        min="0"
+        placeholder="0"
+        [class.invalid]="jeNeispravno('kontenzacijaPojedinacne')"
+      />
+      @if (imaGresku('kontenzacijaPojedinacne', 'required')) {
+        <span class="field-error">Obavezno.</span>
+      }
+      @if (imaGresku('kontenzacijaPojedinacne', 'min')) {
+        <span class="field-error">Ne može biti negativno.</span>
+      }
     </div>
     <div class="form-group">
       <label>Ekipne Kate / Borbe *</label>
-      <input formControlName="kontenzacijaEkipne" type="number" min="0" placeholder="0" [class.invalid]="jeNeispravno('kontenzacijaEkipne')">
-      <span class="field-error" *ngIf="imaGresku('kontenzacijaEkipne', 'required')">Obavezno.</span>
-      <span class="field-error" *ngIf="imaGresku('kontenzacijaEkipne', 'min')">Ne može biti negativno.</span>
+      <input
+        formControlName="kontenzacijaEkipne"
+        type="number"
+        min="0"
+        placeholder="0"
+        [class.invalid]="jeNeispravno('kontenzacijaEkipne')"
+      />
+      @if (imaGresku('kontenzacijaEkipne', 'required')) {
+        <span class="field-error">Obavezno.</span>
+      }
+      @if (imaGresku('kontenzacijaEkipne', 'min')) {
+        <span class="field-error">Ne može biti negativno.</span>
+      }
     </div>
   </div>
 
   <div class="form-row">
     <div class="form-group">
       <label>Klub organizatora</label>
-      <input formControlName="organizatorKlub" type="text" placeholder="Opciono">
+      <input formControlName="organizatorKlub" type="text" placeholder="Opciono" />
     </div>
   </div>
 
   <div class="form-group">
     <label>Opis</label>
-    <textarea formControlName="opis" rows="3" placeholder="Kratki opis turnira (opciono)"></textarea>
+    <textarea
+      formControlName="opis"
+      rows="3"
+      placeholder="Kratki opis turnira (opciono)"
+    ></textarea>
   </div>
 
   <div class="form-actions">

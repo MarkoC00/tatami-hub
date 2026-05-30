@@ -1,0 +1,38 @@
+@media print {
+  /* Hide navigation and non-essential UI */
+  app-navbar,
+  app-footer,
+  .back-button,
+  .tab-nav,
+  .btn,
+  .stampaj-btn,
+  .tip-selector,
+  .uzrast-tabs,
+  .kategorija-tabs,
+  .zavrsi-section,
+  .enrollment-section,
+  .ekipe-section {
+    display: none !important;
+  }
+
+  /* Reset background colors for readability */
+  body, html, .turnir-detail, .draw-section {
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  /* Force bracket cards to show borders */
+  .match-card {
+    border: 1px solid #999 !important;
+    background: #fff !important;
+  }
+
+  .bracket-wrapper {
+    overflow: visible !important;
+  }
+
+  /* Page break handling */
+  .rezultati-kategorija {
+    page-break-inside: avoid;
+  }
+}

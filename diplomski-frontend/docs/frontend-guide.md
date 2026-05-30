@@ -27,16 +27,24 @@ diplomski-frontend/src/app/
 │   │                       # stampanje.service.ts
 │   └── validators/         # srpski-validatori.ts (custom form validators)
 ├── shared/
-│   └── components/         # card/, loading/, alert/, navbar/, footer/, toast/
+│   ├── components/         # card/, loading/, alert/, navbar/, footer/, toast/
+│   │                       # skeleton/, paginacija/, prazno-stanje/, potvrda-dialog/
+│   └── directives/         # blur-validacija.directive.ts
 ├── features/
 │   ├── auth/
 │   │   ├── login/login.component.ts
 │   │   └── register/register.component.ts
 │   ├── home/home.component.ts
+├── core/
+│   ├── constants/          # auth-konstante.ts
+│   └── services/           # ... + greska.service.ts
 │   ├── turniri/
-│   │   ├── pages/turniri-list/turniri-list.component.ts
-│   │   ├── pages/turnir-detail/turnir-detail.component.ts
-│   │   └── components/bracket/bracket.component.ts
+│   │   ├── pages/turniri-list/
+│   │   ├── pages/turnir-detail/                      # orchestrator only
+│   │   │   └── components/                           # turnir-info/, prijava-forma/,
+│   │   │                                             # ekipe-prikaz/, zreb-prikaz/
+│   │   ├── components/bracket/
+│   │   └── utils/zreb-utils.ts                       # pure bracket functions
 │   ├── klubovi/
 │   │   ├── pages/klubovi-list/klubovi-list.component.ts
 │   │   └── pages/klub-detail/klub-detail.component.ts
@@ -119,16 +127,19 @@ Token and user info persisted in `localStorage` under keys:
 
 ## State Management
 
-| Service | Pattern | When to use |
-|---------|---------|-------------|
+| Service | Pattern | Notes |
+|---------|---------|-------|
 | `AuthService` | Angular Signals | Read auth state anywhere |
 | `ToastService` | Angular Signals | Trigger toast notifications |
-| `KlubService` | RxJS BehaviorSubject | Club list / selected club |
-| `TakmicarService` | RxJS BehaviorSubject | Competitor list / selected competitor |
-| `TurnirService` | RxJS BehaviorSubject | Tournament list / selected tournament |
-| `StampanjeService` | — | PDF export of bracket zones (html2canvas + jsPDF) |
+| `KlubService` | Angular Signals (`klubovi`, `ucitavanje`) | `ucitajSveKlubove()` to refresh |
+| `TakmicarService` | Stateless HTTP | Direct Observable methods only |
+| `TurnirService` | Angular Signals (`turniri`, `ucitavanje`) | `ucitajSveTurnire()` to refresh |
+| `GreskaService` | — | `izvuciPoruku(err)` — centralised HTTP error extraction |
+| `StampanjeService` | — | PDF export; html2canvas + jsPDF loaded dynamically |
 
-**Rule:** Use Signals for new services. Do not mix Signals and BehaviorSubject within one service.
+**Rule:** All custom services use Angular Signals. `KlubService` and `TurnirService` expose `readonly` signals; components read them directly without subscribing.
+
+**localStorage keys:** Constants live in `core/constants/auth-konstante.ts` — never hardcode the key strings.
 
 ---
 
@@ -172,18 +183,40 @@ Location: `core/validators/srpski-validatori.ts`
 - Both Borbe and Kate use bracket view when `mecevi` array is non-empty
 - Flat draw list is fallback only for "Neraspoređeni" (unassigned) categories with no matches
 
-## TurnirDetailComponent — Key Methods
+## TurnirDetailComponent — Architecture
 
-`TurnirDetailComponent` (`features/turniri/pages/turnir-detail/`):
+`TurnirDetailComponent` (`features/turniri/pages/turnir-detail/`) is now a **thin orchestrator** (~60 LOC). It fetches `turnir` and renders four sub-components:
 
-| Method / Getter | Purpose |
-|----------------|---------|
-| `ucitajZreb()` | Fetch draw; auto-called on load when status is UToku or Zavrsen |
-| `onPobednikIzabran(event, kategorijaId)` | Admin selects a match winner; cascades via service |
-| `sviFinaliImaoPobednika()` | Returns true when every category final has a winner |
-| `zavrsiTurnir()` | Sets status to Zavrsen via PUT /turniri/{id}/status |
-| `get rezultatiKategorija` | Extracts 1st/2nd/3rd place per category from loaded draw |
-| `stampajRaspored()` | PDF export of selected bracket zone |
+| Sub-component | Path | Responsibility |
+|--------------|------|----------------|
+| `TurnirInfoComponent` | `.../components/turnir-info/` | Header, info cards, ucesnici list |
+| `PrijavaFormaComponent` | `.../components/prijava-forma/` | Enrollment form + eligibility check |
+| `EkipePrikazComponent` | `.../components/ekipe-prikaz/` | Team registration + team list |
+| `ZrebPrikazComponent` | `.../components/zreb-prikaz/` | Bracket display, winner controls, PDF print, results |
+
+Each sub-component fetches its own data; parent only passes `[turnir]="turnir"` as signal input.
+
+## ZrebUtils
+
+Pure bracket utility functions live in `features/turniri/utils/zreb-utils.ts`:
+`imaDveNoge`, `meceviNoge`, `rundeZaNoge`, `meceviRunde`, `paroviMeceva`, `nadjiFinale`, `nadjiTreceMestoGrand`, `nadjiTreceMestoJednaNoga`.
+
+These are unit-tested in `zreb-utils.spec.ts`.
+
+## Shared Components
+
+| Component | Selector | Purpose |
+|-----------|----------|---------|
+| `SkeletonComponent` | `app-skeleton` | Animated skeleton loading placeholder |
+| `PaginacijaComponent` | `app-paginacija` | Client-side pagination (page size 20 default) |
+| `PraznoStanjeComponent` | `app-prazno-stanje` | Empty-state with optional CTA link |
+| `PotvrdaDialogComponent` | — | CDK Dialog confirm modal (focus-trapped, Esc-aware) |
+
+## Shared Directives
+
+| Directive | Selector | Purpose |
+|-----------|----------|---------|
+| `BlurValidacijaDirective` | `form[blurValidacija]` | Marks touched on focusout, enabling per-field blur validation |
 
 ---
 
@@ -201,9 +234,36 @@ Always use CSS custom properties instead of hardcoded values. Angular Material i
 
 ## API Base URL
 
-Hardcoded to `http://localhost:5000` in:
+Configured via Angular environment files:
 
-- `core/services/api.service.ts`
-- `core/services/auth.service.ts`
+- `src/environments/environment.ts` — dev (`http://localhost:5000`)
+- `src/environments/environment.prod.ts` — prod (`https://api.example.com` — replace before deploy)
 
-There are no Angular `environment.ts` files; update both constants if the backend URL changes.
+`angular.json` `configurations.production.fileReplacements` swaps `environment.ts` → `environment.prod.ts` on `ng build --configuration production`.
+
+## Change Detection
+
+All 25 components use `ChangeDetectionStrategy.OnPush`. Entity services expose Angular Signals; components using one-off HTTP observables call `this.cdr.markForCheck()` in `next:` callbacks.
+
+## Tab Deep-Linking
+
+`MojKlubComponent` (tabs: `klub | takmicari | turniri | prijavljeni | organizovani`) and `AdminComponent` (tabs: `zahtevi | turniri | klubovi | sezone`) persist the active tab to `?tab=` query param. Use `router.navigate([], { queryParams: { tab }, queryParamsHandling: 'merge' })` to change tabs.
+
+## Print / PDF
+
+- **Native print:** `src/assets/styles/print.css` with `@media print` rules — hides nav and non-bracket UI.
+- **PDF via jsPDF:** `StampanjeService.stampaj()` uses dynamically imported `html2canvas` + `jsPDF` (zero impact on initial bundle).
+
+## Tests
+
+7 spec files, 59 tests — all passing via `ng test`:
+
+| File | Coverage area |
+|------|---------------|
+| `validators.spec.ts` | All custom form validators |
+| `auth.guard.spec.ts` | `authGuard` |
+| `admin.guard.spec.ts` | `adminGuard` |
+| `klub.guard.spec.ts` | `klubGuard` |
+| `zreb-utils.spec.ts` | All bracket utility functions |
+| `stampanje.service.spec.ts` | PDF service DOM lifecycle |
+| `app.spec.ts` | App bootstraps |

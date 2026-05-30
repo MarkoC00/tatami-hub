@@ -1,5 +1,4 @@
 <div class="admin-panel">
-
   <div class="page-header">
     <div class="container">
       <h1>Admin Panel</h1>
@@ -9,293 +8,324 @@
 
   <div class="tab-nav">
     <div class="container">
-      <button class="tab-btn" [class.active]="aktivniTab === 'zahtevi'" (click)="postaviTab('zahtevi')">
+      <button
+        class="tab-btn"
+        [class.active]="aktivniTab === 'zahtevi'"
+        (click)="postaviTab('zahtevi')"
+      >
         Zahtevi
-        <span class="tab-badge" *ngIf="nacekanju.length > 0">{{ nacekanju.length }}</span>
+        @if (nacekanju.length > 0) {
+          <span class="tab-badge">{{ nacekanju.length }}</span>
+        }
       </button>
-      <button class="tab-btn" [class.active]="aktivniTab === 'turniri'" (click)="postaviTab('turniri')">
+      <button
+        class="tab-btn"
+        [class.active]="aktivniTab === 'turniri'"
+        (click)="postaviTab('turniri')"
+      >
         Turniri
-        <span class="tab-badge tab-badge-muted">{{ aktivniTurniri.length }}</span>
+        <span class="tab-badge tab-badge-muted">{{ aktivniTurniri().length }}</span>
       </button>
-      <button class="tab-btn" [class.active]="aktivniTab === 'klubovi'" (click)="postaviTab('klubovi')">
+      <button
+        class="tab-btn"
+        [class.active]="aktivniTab === 'klubovi'"
+        (click)="postaviTab('klubovi')"
+      >
         Klubovi
-        <span class="tab-badge tab-badge-muted">{{ klubovi.length }}</span>
+        <span class="tab-badge tab-badge-muted">{{ klubovi().length }}</span>
       </button>
-      <button class="tab-btn" [class.active]="aktivniTab === 'sezone'" (click)="postaviTab('sezone')">
+      <button
+        class="tab-btn"
+        [class.active]="aktivniTab === 'sezone'"
+        (click)="postaviTab('sezone')"
+      >
         Sezone i kategorije
       </button>
     </div>
   </div>
 
   <div class="container tab-content">
-
     <!-- ══ ZAHTEVI TAB ══════════════════════════════════════════════ -->
-    <ng-container *ngIf="aktivniTab === 'zahtevi'">
-
-      <div *ngIf="ucitavanjeZahteva" class="loading-wrap">
-        <app-loading message="Učitavanje zahteva..."></app-loading>
-      </div>
-
-      <ng-container *ngIf="!ucitavanjeZahteva">
-        <app-alert *ngIf="greskaZahteva" type="error">{{ greskaZahteva }}</app-alert>
-
+    @if (aktivniTab === 'zahtevi') {
+      @if (ucitavanjeZahteva) {
+        <div class="loading-wrap">
+          <app-loading message="Učitavanje zahteva..."></app-loading>
+        </div>
+      }
+      @if (!ucitavanjeZahteva) {
+        @if (greskaZahteva) {
+          <app-alert type="error">{{ greskaZahteva }}</app-alert>
+        }
         <section class="requests-section">
           <div class="section-header">
             <h2 class="section-title">Na čekanju</h2>
             <span class="count-badge">{{ nacekanju.length }}</span>
           </div>
-
-          <div *ngIf="nacekanju.length === 0" class="empty-state">
-            <p>Nema zahteva na čekanju.</p>
-          </div>
-
-          <div *ngIf="nacekanju.length > 0" class="requests-list">
-            <div *ngFor="let t of nacekanju" class="request-card">
-              <div class="request-info">
-                <div class="request-header">
-                  <span class="request-name">{{ t.naziv }}</span>
-                  <span class="status-badge status-nacekanju">Na čekanju</span>
-                </div>
-                <div class="request-meta">
-                  <span class="meta-item"><span class="meta-label">Datum:</span> {{ t.datumOdrzavanja | date:'dd/MM/yyyy' }}</span>
-                  <span class="meta-item"><span class="meta-label">Mesto:</span> {{ t.mestoOdrzavanja }}</span>
-                  <span class="meta-item"><span class="meta-label">Organizator:</span> {{ t.organizator }}</span>
-                </div>
-                <p *ngIf="t.opis" class="request-opis">{{ t.opis }}</p>
-              </div>
-              <div class="request-actions">
-                <button class="btn btn-success btn-sm" (click)="zapocniPotvrdu(t.id, 'odobri')">Odobri</button>
-                <button class="btn btn-danger btn-sm" (click)="zapocniPotvrdu(t.id, 'odbij')">Odbij</button>
-              </div>
+          @if (nacekanju.length === 0) {
+            <div class="empty-state">
+              <p>Nema zahteva na čekanju.</p>
             </div>
-          </div>
+          }
+          @if (nacekanju.length > 0) {
+            <div class="requests-list">
+              @for (t of nacekanju; track t) {
+                <div class="request-card">
+                  <div class="request-info">
+                    <div class="request-header">
+                      <span class="request-name">{{ t.naziv }}</span>
+                      <span class="status-badge status-nacekanju">Na čekanju</span>
+                    </div>
+                    <div class="request-meta">
+                      <span class="meta-item"
+                        ><span class="meta-label">Datum:</span>
+                        {{ t.datumOdrzavanja | date: 'dd/MM/yyyy' }}</span
+                      >
+                      <span class="meta-item"
+                        ><span class="meta-label">Mesto:</span> {{ t.mestoOdrzavanja }}</span
+                      >
+                      <span class="meta-item"
+                        ><span class="meta-label">Organizator:</span> {{ t.organizator }}</span
+                      >
+                    </div>
+                    @if (t.opis) {
+                      <p class="request-opis">{{ t.opis }}</p>
+                    }
+                  </div>
+                  <div class="request-actions">
+                    <button class="btn btn-success btn-sm" (click)="zapocniPotvrdu(t.id, 'odobri')">
+                      Odobri
+                    </button>
+                    <button class="btn btn-danger btn-sm" (click)="zapocniPotvrdu(t.id, 'odbij')">
+                      Odbij
+                    </button>
+                  </div>
+                </div>
+              }
+            </div>
+          }
         </section>
-
         <section class="requests-section">
           <div class="section-header">
             <h2 class="section-title">Odbijeni</h2>
             <span class="count-badge count-badge-muted">{{ odbijeni.length }}</span>
           </div>
-
-          <div *ngIf="odbijeni.length === 0" class="empty-state">
-            <p>Nema odbijenih zahteva.</p>
-          </div>
-
-          <div *ngIf="odbijeni.length > 0" class="requests-list">
-            <div *ngFor="let t of odbijeni" class="request-card request-card-muted">
-              <div class="request-info">
-                <div class="request-header">
-                  <span class="request-name">{{ t.naziv }}</span>
-                  <span class="status-badge status-odbijen">Odbijen</span>
-                </div>
-                <div class="request-meta">
-                  <span class="meta-item"><span class="meta-label">Datum:</span> {{ t.datumOdrzavanja | date:'dd/MM/yyyy' }}</span>
-                  <span class="meta-item"><span class="meta-label">Mesto:</span> {{ t.mestoOdrzavanja }}</span>
-                </div>
-              </div>
-              <div class="request-actions">
-                <button class="btn btn-success btn-sm" (click)="zapocniPotvrdu(t.id, 'odobri')">Odobri</button>
-              </div>
+          @if (odbijeni.length === 0) {
+            <div class="empty-state">
+              <p>Nema odbijenih zahteva.</p>
             </div>
-          </div>
+          }
+          @if (odbijeni.length > 0) {
+            <div class="requests-list">
+              @for (t of odbijeni; track t) {
+                <div class="request-card request-card-muted">
+                  <div class="request-info">
+                    <div class="request-header">
+                      <span class="request-name">{{ t.naziv }}</span>
+                      <span class="status-badge status-odbijen">Odbijen</span>
+                    </div>
+                    <div class="request-meta">
+                      <span class="meta-item"
+                        ><span class="meta-label">Datum:</span>
+                        {{ t.datumOdrzavanja | date: 'dd/MM/yyyy' }}</span
+                      >
+                      <span class="meta-item"
+                        ><span class="meta-label">Mesto:</span> {{ t.mestoOdrzavanja }}</span
+                      >
+                    </div>
+                  </div>
+                  <div class="request-actions">
+                    <button class="btn btn-success btn-sm" (click)="zapocniPotvrdu(t.id, 'odobri')">
+                      Odobri
+                    </button>
+                  </div>
+                </div>
+              }
+            </div>
+          }
         </section>
-      </ng-container>
-    </ng-container>
+      }
+    }
 
     <!-- ══ TURNIRI TAB ═══════════════════════════════════════════════ -->
-    <ng-container *ngIf="aktivniTab === 'turniri'">
-
-      <div *ngIf="ucitavanjeTurnira" class="loading-wrap">
-        <app-loading message="Učitavanje turnira..."></app-loading>
-      </div>
-
-      <ng-container *ngIf="!ucitavanjeTurnira">
-        <app-alert *ngIf="greskaTurnira" type="error">{{ greskaTurnira }}</app-alert>
-
+    @if (aktivniTab === 'turniri') {
+      @if (ucitavanjeTurnira()) {
+        <div class="loading-wrap">
+          <app-loading message="Učitavanje turnira..."></app-loading>
+        </div>
+      }
+      @if (!ucitavanjeTurnira()) {
+        @if (greskaTurnira) {
+          <app-alert type="error">{{ greskaTurnira }}</app-alert>
+        }
         <section class="requests-section">
           <div class="section-header">
             <h2 class="section-title">Turniri</h2>
-            <span class="count-badge tab-badge-muted">{{ aktivniTurniri.length }}</span>
+            <span class="count-badge tab-badge-muted">{{ aktivniTurniri().length }}</span>
           </div>
-
-          <div *ngIf="aktivniTurniri.length === 0" class="empty-state">
-            <p>Nema aktivnih turnira.</p>
-          </div>
-
-          <div *ngIf="aktivniTurniri.length > 0" class="requests-list">
-            <div *ngFor="let t of aktivniTurniri" class="request-card"
-                 [class.request-card-utoku]="t.status === StatusTurnira.UToku">
-              <div class="request-info">
-                <div class="request-header">
-                  <span class="request-name">{{ t.naziv }}</span>
-                  <span *ngIf="t.status === StatusTurnira.Aktivan" class="status-badge status-aktivan">Aktivan</span>
-                  <span *ngIf="t.status === StatusTurnira.UToku" class="status-badge status-utoku">U toku</span>
-                </div>
-                <div class="request-meta">
-                  <span class="meta-item"><span class="meta-label">Datum turnira:</span> {{ t.datumOdrzavanja | date:'dd/MM/yyyy' }}</span>
-                  <span class="meta-item"><span class="meta-label">Prijave do:</span> {{ t.datumZavrsetkaPrijave | date:'dd/MM/yyyy' }}</span>
-                  <span class="meta-item"><span class="meta-label">Mesto:</span> {{ t.mestoOdrzavanja }}</span>
-                  <span class="meta-item"><span class="meta-label">Prijavljenih:</span> {{ t.brojPrijavljenih }}</span>
-                </div>
-
-                <div class="draw-status-row">
-                  <span *ngIf="ucitavanjeStatusaZreba" class="draw-status-badge draw-loading">
-                    Proverava status izvlačenja...
-                  </span>
-                  <span *ngIf="!ucitavanjeStatusaZreba && imaZreb(t.id)" class="draw-status-badge draw-done">
-                    Izvlačenje generisano: {{ datumZreba(t.id) | date:'dd/MM/yyyy' }}
-                  </span>
-                  <span *ngIf="!ucitavanjeStatusaZreba && !imaZreb(t.id) && prijaveSuZavrsene(t)" class="draw-status-badge draw-ready">
-                    Nema izvlačenja — može se generisati
-                  </span>
-                  <span *ngIf="!ucitavanjeStatusaZreba && !imaZreb(t.id) && !prijaveSuZavrsene(t)" class="draw-status-badge draw-locked">
-                    Prijave još traju — izvlačenje nedostupno
-                  </span>
-                </div>
-              </div>
-
-              <div class="request-actions draw-actions">
-                <button class="btn btn-success btn-sm"
-                  *ngIf="mozePokrenutiTurnir(t)"
-                  [disabled]="pokreniAkcijaUToku"
-                  (click)="zapocniPokreni(t)">
-                  Pokreni turnir
-                </button>
-                <button class="btn btn-primary btn-sm"
-                  [disabled]="!mozeGenerisati(t) || zrebAkcijaUToku"
-                  (click)="zapocniZrebAkciju(t, 'generisi')">
-                  Generiši izvlačenje
-                </button>
-                <button class="btn btn-danger btn-sm"
-                  [disabled]="ucitavanjeStatusaZreba || !imaZreb(t.id) || zrebAkcijaUToku || t.status === StatusTurnira.UToku"
-                  (click)="zapocniZrebAkciju(t, 'obrisi')">
-                  Obriši izvlačenje
-                </button>
-              </div>
+          @if (aktivniTurniri().length === 0) {
+            <div class="empty-state">
+              <p>Nema aktivnih turnira.</p>
             </div>
-          </div>
+          }
+          @if (aktivniTurniri().length > 0) {
+            <div class="requests-list">
+              @for (t of aktivniTurniri(); track t) {
+                <div
+                  class="request-card"
+                  [class.request-card-utoku]="t.status === StatusTurnira.UToku"
+                >
+                  <div class="request-info">
+                    <div class="request-header">
+                      <span class="request-name">{{ t.naziv }}</span>
+                      @if (t.status === StatusTurnira.Aktivan) {
+                        <span class="status-badge status-aktivan">Aktivan</span>
+                      }
+                      @if (t.status === StatusTurnira.UToku) {
+                        <span class="status-badge status-utoku">U toku</span>
+                      }
+                    </div>
+                    <div class="request-meta">
+                      <span class="meta-item"
+                        ><span class="meta-label">Datum turnira:</span>
+                        {{ t.datumOdrzavanja | date: 'dd/MM/yyyy' }}</span
+                      >
+                      <span class="meta-item"
+                        ><span class="meta-label">Prijave do:</span>
+                        {{ t.datumZavrsetkaPrijave | date: 'dd/MM/yyyy' }}</span
+                      >
+                      <span class="meta-item"
+                        ><span class="meta-label">Mesto:</span> {{ t.mestoOdrzavanja }}</span
+                      >
+                      <span class="meta-item"
+                        ><span class="meta-label">Prijavljenih:</span>
+                        {{ t.brojPrijavljenih }}</span
+                      >
+                    </div>
+                    <div class="draw-status-row">
+                      @if (ucitavanjeStatusaZreba) {
+                        <span class="draw-status-badge draw-loading">
+                          Proverava status izvlačenja...
+                        </span>
+                      }
+                      @if (!ucitavanjeStatusaZreba && imaZreb(t.id)) {
+                        <span class="draw-status-badge draw-done">
+                          Izvlačenje generisano: {{ datumZreba(t.id) | date: 'dd/MM/yyyy' }}
+                        </span>
+                      }
+                      @if (!ucitavanjeStatusaZreba && !imaZreb(t.id) && prijaveSuZavrsene(t)) {
+                        <span class="draw-status-badge draw-ready">
+                          Nema izvlačenja — može se generisati
+                        </span>
+                      }
+                      @if (!ucitavanjeStatusaZreba && !imaZreb(t.id) && !prijaveSuZavrsene(t)) {
+                        <span class="draw-status-badge draw-locked">
+                          Prijave još traju — izvlačenje nedostupno
+                        </span>
+                      }
+                    </div>
+                  </div>
+                  <div class="request-actions draw-actions">
+                    @if (mozePokrenutiTurnir(t)) {
+                      <button
+                        class="btn btn-success btn-sm"
+                        [disabled]="pokreniAkcijaUToku"
+                        (click)="zapocniPokreni(t)"
+                      >
+                        Pokreni turnir
+                      </button>
+                    }
+                    <button
+                      class="btn btn-primary btn-sm"
+                      [disabled]="!mozeGenerisati(t) || zrebAkcijaUToku"
+                      (click)="zapocniZrebAkciju(t, 'generisi')"
+                    >
+                      Generiši izvlačenje
+                    </button>
+                    <button
+                      class="btn btn-danger btn-sm"
+                      [disabled]="
+                        ucitavanjeStatusaZreba ||
+                        !imaZreb(t.id) ||
+                        zrebAkcijaUToku ||
+                        t.status === StatusTurnira.UToku
+                      "
+                      (click)="zapocniZrebAkciju(t, 'obrisi')"
+                    >
+                      Obriši izvlačenje
+                    </button>
+                  </div>
+                </div>
+              }
+            </div>
+          }
         </section>
-      </ng-container>
-    </ng-container>
+      }
+    }
 
     <!-- ══ KLUBOVI TAB ═══════════════════════════════════════════════ -->
-    <ng-container *ngIf="aktivniTab === 'klubovi'">
-
-      <div *ngIf="ucitavanjeKlubova" class="loading-wrap">
-        <app-loading message="Učitavanje klubova..."></app-loading>
-      </div>
-
-      <ng-container *ngIf="!ucitavanjeKlubova">
-        <app-alert *ngIf="greskaKlubova" type="error">{{ greskaKlubova }}</app-alert>
-
+    @if (aktivniTab === 'klubovi') {
+      @if (ucitavanjeKlubova()) {
+        <div class="loading-wrap">
+          <app-loading message="Učitavanje klubova..."></app-loading>
+        </div>
+      }
+      @if (!ucitavanjeKlubova()) {
+        @if (greskaKlubova) {
+          <app-alert type="error">{{ greskaKlubova }}</app-alert>
+        }
         <section class="requests-section">
           <div class="section-header">
             <h2 class="section-title">Svi klubovi</h2>
-            <span class="count-badge tab-badge-muted">{{ klubovi.length }}</span>
+            <span class="count-badge tab-badge-muted">{{ klubovi().length }}</span>
           </div>
-
-          <div *ngIf="klubovi.length === 0" class="empty-state">
-            <p>Nema registrovanih klubova.</p>
-          </div>
-
-          <div *ngIf="klubovi.length > 0" class="requests-list">
-            <div *ngFor="let k of klubovi" class="request-card">
-              <div class="request-info">
-                <div class="request-header">
-                  <span class="request-name">{{ k.naziv }}</span>
-                </div>
-                <div class="request-meta">
-                  <span class="meta-item"><span class="meta-label">Grad:</span> {{ k.grad }}, {{ k.drzava }}</span>
-                  <span class="meta-item"><span class="meta-label">Email:</span> {{ k.email ?? '—' }}</span>
-                  <span class="meta-item"><span class="meta-label">Telefon:</span> {{ k.brojTelefona }}</span>
-                  <span class="meta-item" *ngIf="k.trener"><span class="meta-label">Trener:</span> {{ k.trener }}</span>
-                </div>
-              </div>
-              <div class="request-actions">
-                <button class="btn btn-danger btn-sm" (click)="zapocniBrisanjeKluba(k)">
-                  Obriši klub
-                </button>
-              </div>
+          @if (klubovi().length === 0) {
+            <div class="empty-state">
+              <p>Nema registrovanih klubova.</p>
             </div>
-          </div>
+          }
+          @if (klubovi().length > 0) {
+            <div class="requests-list">
+              @for (k of klubovi(); track k) {
+                <div class="request-card">
+                  <div class="request-info">
+                    <div class="request-header">
+                      <span class="request-name">{{ k.naziv }}</span>
+                    </div>
+                    <div class="request-meta">
+                      <span class="meta-item"
+                        ><span class="meta-label">Grad:</span> {{ k.grad }}, {{ k.drzava }}</span
+                      >
+                      <span class="meta-item"
+                        ><span class="meta-label">Email:</span> {{ k.email ?? '—' }}</span
+                      >
+                      <span class="meta-item"
+                        ><span class="meta-label">Telefon:</span> {{ k.brojTelefona }}</span
+                      >
+                      @if (k.trener) {
+                        <span class="meta-item"
+                          ><span class="meta-label">Trener:</span> {{ k.trener }}</span
+                        >
+                      }
+                    </div>
+                  </div>
+                  <div class="request-actions">
+                    <button class="btn btn-danger btn-sm" (click)="zapocniBrisanjeKluba(k)">
+                      Obriši klub
+                    </button>
+                  </div>
+                </div>
+              }
+            </div>
+          }
         </section>
-      </ng-container>
-    </ng-container>
+      }
+    }
 
     <!-- ══ SEZONE TAB ════════════════════════════════════════════════ -->
-    <ng-container *ngIf="aktivniTab === 'sezone'">
+    @if (aktivniTab === 'sezone') {
       <app-sezone-admin></app-sezone-admin>
-    </ng-container>
-
-  </div><!-- /tab-content -->
-
-  <!-- ══ CONFIRM DIALOGS ══════════════════════════════════════════════ -->
-
-  <div *ngIf="potvrdaAkcije" class="confirm-overlay">
-    <div class="confirm-dialog">
-      <p class="confirm-text">
-        {{ potvrdaAkcije.akcija === 'odobri' ? 'Odobriti ovaj turnir?' : 'Odbiti ovaj turnir?' }}
-      </p>
-      <div class="confirm-actions">
-        <button class="btn btn-secondary btn-sm" (click)="otkaziPotvrdu()" [disabled]="akcijaUToku">Odustani</button>
-        <button
-          class="btn btn-sm"
-          [class.btn-success]="potvrdaAkcije.akcija === 'odobri'"
-          [class.btn-danger]="potvrdaAkcije.akcija === 'odbij'"
-          (click)="izvrsiAkciju()"
-          [disabled]="akcijaUToku">
-          {{ akcijaUToku ? 'Čekaj...' : (potvrdaAkcije.akcija === 'odobri' ? 'Odobri' : 'Odbij') }}
-        </button>
-      </div>
-    </div>
+    }
   </div>
-
-  <div *ngIf="potvrdaZreba" class="confirm-overlay">
-    <div class="confirm-dialog">
-      <p class="confirm-title">{{ potvrdaZreba.naziv }}</p>
-      <p class="confirm-text">
-        {{ potvrdaZreba.akcija === 'generisi'
-          ? 'Generisati izvlačenje za ovaj turnir? Postojeće izvlačenje biće zamenjeno.'
-          : 'Obrisati izvlačenje za ovaj turnir? Ova akcija je nepovratna.' }}
-      </p>
-      <div class="confirm-actions">
-        <button class="btn btn-secondary btn-sm" (click)="otkaziZrebAkciju()" [disabled]="zrebAkcijaUToku">Odustani</button>
-        <button
-          class="btn btn-sm"
-          [class.btn-primary]="potvrdaZreba.akcija === 'generisi'"
-          [class.btn-danger]="potvrdaZreba.akcija === 'obrisi'"
-          (click)="izvrsiZrebAkciju()"
-          [disabled]="zrebAkcijaUToku">
-          {{ zrebAkcijaUToku ? 'Čekaj...' : (potvrdaZreba.akcija === 'generisi' ? 'Generiši' : 'Obriši') }}
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <div *ngIf="potvrdaPokreni" class="confirm-overlay">
-    <div class="confirm-dialog">
-      <p class="confirm-title">{{ potvrdaPokreni.naziv }}</p>
-      <p class="confirm-text">Pokrenuti turnir? Status će biti promenjen u "U toku" i izvlačenje više neće moći biti obrisano.</p>
-      <div class="confirm-actions">
-        <button class="btn btn-secondary btn-sm" (click)="otkaziPokreni()" [disabled]="pokreniAkcijaUToku">Odustani</button>
-        <button class="btn btn-success btn-sm" (click)="izvrsiPokreni()" [disabled]="pokreniAkcijaUToku">
-          {{ pokreniAkcijaUToku ? 'Čekaj...' : 'Pokreni' }}
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <div *ngIf="potvrdaBrisanjaKluba" class="confirm-overlay">
-    <div class="confirm-dialog">
-      <p class="confirm-title">{{ potvrdaBrisanjaKluba.naziv }}</p>
-      <p class="confirm-text">Obrisati ovaj klub? Ova akcija je nepovratna i briše sve takmičare kluba.</p>
-      <div class="confirm-actions">
-        <button class="btn btn-secondary btn-sm" (click)="otkaziBrisanjeKluba()" [disabled]="brisanjeKlubaUToku">Odustani</button>
-        <button class="btn btn-danger btn-sm" (click)="izvrsiObrisiKluba()" [disabled]="brisanjeKlubaUToku">
-          {{ brisanjeKlubaUToku ? 'Brišem...' : 'Obriši' }}
-        </button>
-      </div>
-    </div>
-  </div>
+  <!-- /tab-content -->
 
 </div>

@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, DestroyRef, inject, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CardComponent } from '../../../../shared/components/card/card.component';
@@ -20,10 +21,13 @@ import { Takmicar } from '../../../../core/models/takmicar.model';
     LoadingComponent,
     AlertComponent
   ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './klub-detail.component.html',
   styleUrl: './klub-detail.component.css'
 })
 export class KlubDetailComponent implements OnInit {
+  private destroyRef = inject(DestroyRef);
+  private cdr = inject(ChangeDetectorRef);
   klub: Klub | null = null;
   takmicari: Takmicar[] = [];
   ucitava = false;
@@ -37,7 +41,7 @@ export class KlubDetailComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.route.params.subscribe(params => {
+    this.route.params.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(params => {
       if (params['id']) {
         this.ucitajKlub(parseInt(params['id']));
       }
@@ -46,10 +50,11 @@ export class KlubDetailComponent implements OnInit {
 
   ucitajKlub(id: number): void {
     this.ucitava = true;
-    this.klubService.uzmiKlubPoId(id).subscribe({
+    this.klubService.uzmiKlubPoId(id).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: (klub) => {
         this.klub = klub;
         this.ucitajTakmicara(id);
+        this.cdr.markForCheck();
       },
       error: () => {
         this.greska = true;
@@ -59,10 +64,11 @@ export class KlubDetailComponent implements OnInit {
   }
 
   ucitajTakmicara(klubId: number): void {
-    this.takmicarService.uzmiTakmicareZaKlub(klubId).subscribe({
+    this.takmicarService.uzmiTakmicareZaKlub(klubId).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: (takmicari) => {
         this.takmicari = takmicari;
         this.ucitava = false;
+        this.cdr.markForCheck();
       },
       error: () => {
         this.ucitava = false;

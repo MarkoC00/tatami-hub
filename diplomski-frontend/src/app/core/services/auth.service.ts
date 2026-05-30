@@ -4,20 +4,18 @@ import { Router } from '@angular/router';
 import { tap } from 'rxjs/operators';
 import { Observable } from 'rxjs';
 import { ILoginRequest, IRegisterRequest, ITokenOdgovor, Uloga } from '../models/auth.model';
+import { environment } from '../../../environments/environment';
+import { KLJUC_TOKENA, KLJUC_IMENA, KLJUC_ULOGE, KLJUC_KLUB_ID } from '../constants/auth-konstante';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
-  private readonly KLJUC_TOKENA   = 'diplomski_token';
-  private readonly KLJUC_IMENA    = 'diplomski_korisnik_ime';
-  private readonly KLJUC_ULOGE    = 'diplomski_uloga';
-  private readonly KLJUC_KLUB_ID  = 'diplomski_klub_id';
-  private readonly urlApi         = 'http://localhost:5000';
+  private readonly urlApi         = environment.apiUrl;
 
-  private _token    = signal<string | null>(localStorage.getItem(this.KLJUC_TOKENA));
-  private _ime      = signal<string | null>(localStorage.getItem(this.KLJUC_IMENA));
-  private _uloga    = signal<string | null>(localStorage.getItem(this.KLJUC_ULOGE));
+  private _token    = signal<string | null>(localStorage.getItem(KLJUC_TOKENA));
+  private _ime      = signal<string | null>(localStorage.getItem(KLJUC_IMENA));
+  private _uloga    = signal<string | null>(localStorage.getItem(KLJUC_ULOGE));
   private _klubId   = signal<number | null>(this.ucitajKlubId());
 
   readonly jePrijavljen = computed(() => !!this._token());
@@ -55,10 +53,10 @@ export class AuthService {
   }
 
   odjavi(): void {
-    localStorage.removeItem(this.KLJUC_TOKENA);
-    localStorage.removeItem(this.KLJUC_IMENA);
-    localStorage.removeItem(this.KLJUC_ULOGE);
-    localStorage.removeItem(this.KLJUC_KLUB_ID);
+    localStorage.removeItem(KLJUC_TOKENA);
+    localStorage.removeItem(KLJUC_IMENA);
+    localStorage.removeItem(KLJUC_ULOGE);
+    localStorage.removeItem(KLJUC_KLUB_ID);
     this._token.set(null);
     this._ime.set(null);
     this._uloga.set(null);
@@ -71,13 +69,13 @@ export class AuthService {
   }
 
   private sacuvajSesiju(odgovor: ITokenOdgovor): void {
-    localStorage.setItem(this.KLJUC_TOKENA, odgovor.token);
-    localStorage.setItem(this.KLJUC_IMENA, odgovor.korisnikIme);
-    localStorage.setItem(this.KLJUC_ULOGE, odgovor.uloga.toString());
+    localStorage.setItem(KLJUC_TOKENA, odgovor.token);
+    localStorage.setItem(KLJUC_IMENA, odgovor.korisnikIme);
+    localStorage.setItem(KLJUC_ULOGE, odgovor.uloga.toString());
     if (odgovor.klubId != null) {
-      localStorage.setItem(this.KLJUC_KLUB_ID, odgovor.klubId.toString());
+      localStorage.setItem(KLJUC_KLUB_ID, odgovor.klubId.toString());
     } else {
-      localStorage.removeItem(this.KLJUC_KLUB_ID);
+      localStorage.removeItem(KLJUC_KLUB_ID);
     }
     this._token.set(odgovor.token);
     this._ime.set(odgovor.korisnikIme);
@@ -86,7 +84,7 @@ export class AuthService {
   }
 
   private ucitajKlubId(): number | null {
-    const v = localStorage.getItem(this.KLJUC_KLUB_ID);
+    const v = localStorage.getItem(KLJUC_KLUB_ID);
     return v ? parseInt(v, 10) : null;
   }
 }

@@ -1,6 +1,16 @@
-import { Component, Input, Output, EventEmitter, computed, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, input, output, ChangeDetectionStrategy } from '@angular/core';
+
 import { MecZrebanja, MecTakmicar } from '../../../../core/models/mec-zrebanja.model';
+import {
+  imaDveNoge,
+  meceviNoge,
+  rundeZaNoge,
+  meceviRunde,
+  paroviMeceva,
+  nadjiFinale,
+  nadjiTreceMestoGrand,
+  nadjiTreceMestoJednaNoga
+} from '../../utils/zreb-utils';
 
 interface BracketMec {
   mec: MecZrebanja;
@@ -10,62 +20,52 @@ interface BracketMec {
 @Component({
   selector: 'app-bracket',
   standalone: true,
-  imports: [CommonModule],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [],
   templateUrl: './bracket.component.html',
-  styleUrl: './bracket.component.css'
+  styleUrl: './bracket.component.css',
 })
 export class BracketComponent {
-  @Input() mecevi: MecZrebanja[] = [];
-  @Input() isAdmin = false;
-  @Output() pobednikIzabran = new EventEmitter<{ mecId: number; pobednikId: number }>();
+  mecevi = input<MecZrebanja[]>([]);
+  isAdmin = input(false);
+  pobednikIzabran = output<{ mecId: number; pobednikId: number }>();
 
-  // ── View helpers ──────────────────────────────────────────
+  // ── View helpers (delegate to zreb-utils for pure logic) ──
 
   get dveNoge(): boolean {
-    return this.mecevi.some(m => m.noga === 2);
+    return imaDveNoge(this.mecevi());
   }
 
   noga(n: number): MecZrebanja[] {
-    return this.mecevi
-      .filter(m => m.noga === n && !m.jeFinale && !m.jeTreceMesto)
-      .sort((a, b) => a.runda - b.runda || a.brojMecaURundi - b.brojMecaURundi);
+    return meceviNoge(this.mecevi(), n);
   }
 
   get runde1(): number[] {
-    const maks = Math.max(...this.noga(1).map(m => m.runda), 0);
-    return Array.from({ length: maks }, (_, i) => i + 1);
+    return rundeZaNoge(this.mecevi(), 1);
   }
 
   get runde2(): number[] {
-    const maks = Math.max(...this.noga(2).map(m => m.runda), 0);
-    return Array.from({ length: maks }, (_, i) => i + 1);
+    return rundeZaNoge(this.mecevi(), 2);
   }
 
   meceviRunde(noga: number, runda: number): MecZrebanja[] {
-    return this.mecevi
-      .filter(m => m.noga === noga && m.runda === runda && !m.jeFinale && !m.jeTreceMesto)
-      .sort((a, b) => a.brojMecaURundi - b.brojMecaURundi);
+    return meceviRunde(this.mecevi(), noga, runda);
   }
 
   paroviMeceva(noga: number, runda: number): [MecZrebanja, MecZrebanja | null][] {
-    const mecevi = this.meceviRunde(noga, runda);
-    const parovi: [MecZrebanja, MecZrebanja | null][] = [];
-    for (let i = 0; i < mecevi.length; i += 2) {
-      parovi.push([mecevi[i], mecevi[i + 1] ?? null]);
-    }
-    return parovi;
+    return paroviMeceva(this.mecevi(), noga, runda);
   }
 
   get grandFinale(): MecZrebanja | null {
-    return this.mecevi.find(m => m.jeFinale) ?? null;
+    return nadjiFinale(this.mecevi());
   }
 
   get treceMestoGrand(): MecZrebanja | null {
-    return this.mecevi.find(m => m.jeTreceMesto && m.noga === null) ?? null;
+    return nadjiTreceMestoGrand(this.mecevi());
   }
 
   get treceMestoJednaNoga(): MecZrebanja | null {
-    return this.mecevi.find(m => m.jeTreceMesto && m.noga !== null) ?? null;
+    return nadjiTreceMestoJednaNoga(this.mecevi());
   }
 
   rundsLabel(runda: number, ukupnoRundi: number): string {
@@ -77,8 +77,12 @@ export class BracketComponent {
   }
 
   jeAktivan(mec: MecZrebanja): boolean {
-    return !mec.pobednik && !mec.jeFinale &&
-      ((mec.takmicar1 !== null && !mec.takmicar1JeBye) || (mec.takmicar2 !== null && !mec.takmicar2JeBye));
+    return (
+      !mec.pobednik &&
+      !mec.jeFinale &&
+      ((mec.takmicar1 !== null && !mec.takmicar1JeBye) ||
+        (mec.takmicar2 !== null && !mec.takmicar2JeBye))
+    );
   }
 
   jePobednik(mec: MecZrebanja, t: MecTakmicar | null): boolean {
@@ -90,7 +94,7 @@ export class BracketComponent {
   }
 
   mozeBitiPobednik(mec: MecZrebanja, t: MecTakmicar | null): boolean {
-    return this.isAdmin && !mec.pobednik && !!t && !mec.takmicar1JeBye && !mec.takmicar2JeBye;
+    return this.isAdmin() && !mec.pobednik && !!t && !mec.takmicar1JeBye && !mec.takmicar2JeBye;
   }
 
   odaberiPobednika(mec: MecZrebanja, t: MecTakmicar): void {
