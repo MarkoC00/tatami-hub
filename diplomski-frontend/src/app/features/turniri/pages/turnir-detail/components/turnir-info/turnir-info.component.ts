@@ -12,6 +12,7 @@ import { CountdownComponent } from '../../../../../../shared/components/countdow
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CardComponent, CountdownComponent, DatePipe],
   templateUrl: './turnir-info.component.html',
+  styleUrl: './turnir-info.component.css',
 })
 export class TurnirInfoComponent implements OnInit {
   private destroyRef = inject(DestroyRef);

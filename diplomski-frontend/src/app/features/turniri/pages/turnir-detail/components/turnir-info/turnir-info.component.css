@@ -1,0 +1,240 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+}
+
+/* ── Tournament header ──────────────────────── */
+.turnir-header {
+  position: relative;
+  background: radial-gradient(ellipse at 70% 40%, rgba(196, 30, 58, 0.2) 0%, transparent 70%),
+              linear-gradient(135deg, #131313 0%, #1a1a1a 100%);
+  border: 1px solid rgba(196, 30, 58, 0.2);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-xxl) var(--spacing-xl);
+  text-align: center;
+  overflow: hidden;
+}
+
+.turnir-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary-red-dark), var(--primary-red-light));
+}
+
+.turnir-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 800;
+  margin: 0 0 var(--spacing-sm) 0;
+  color: var(--text-primary);
+}
+
+.turnir-location {
+  font-size: var(--font-size-base);
+  color: var(--text-secondary);
+  margin: 0 0 var(--spacing-lg) 0;
+}
+
+.header-badges {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.days-badge {
+  display: inline-block;
+  padding: 4px 16px;
+  background: rgba(212, 175, 55, 0.12);
+  color: var(--accent-gold);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 99px;
+  font-weight: 600;
+  font-size: var(--font-size-sm);
+}
+
+.stat-badge {
+  display: inline-block;
+  padding: 4px 14px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 99px;
+  font-size: var(--font-size-sm);
+}
+
+.stat-badge strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.utoku-badge {
+  display: inline-block;
+  padding: 4px 14px;
+  background: rgba(76, 175, 80, 0.12);
+  color: var(--success);
+  border: 1px solid rgba(76, 175, 80, 0.3);
+  border-radius: 99px;
+  font-weight: 700;
+  font-size: var(--font-size-sm);
+}
+
+.zavrsen-badge {
+  display: inline-block;
+  padding: 4px 14px;
+  background: rgba(158, 158, 158, 0.12);
+  color: #bdbdbd;
+  border: 1px solid rgba(158, 158, 158, 0.3);
+  border-radius: 99px;
+  font-weight: 700;
+  font-size: var(--font-size-sm);
+}
+
+/* ── Info grid ──────────────────────────────── */
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.info-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.info-item label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-disabled);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.info-item p {
+  color: var(--text-secondary);
+  margin: 0;
+  font-size: var(--font-size-sm);
+}
+
+.info-item a {
+  color: var(--primary-red-light);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+  font-size: var(--font-size-sm);
+}
+
+.info-item a:hover {
+  color: var(--text-primary);
+}
+
+.description {
+  color: var(--text-secondary);
+  line-height: 1.7;
+  font-size: var(--font-size-sm);
+  margin: 0;
+}
+
+/* ── Section heading ────────────────────────── */
+.section-heading {
+  font-family: 'Poppins', sans-serif;
+  font-size: var(--font-size-xl);
+  color: var(--text-primary);
+  margin: 0;
+  padding-bottom: var(--spacing-md);
+  border-bottom: 1px solid rgba(196, 30, 58, 0.2);
+}
+
+/* ── Participants section ───────────────────── */
+.ucesnici-section {
+  background: var(--bg-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.ucesnici-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ucesnici-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: 10px var(--spacing-md);
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: var(--border-radius-md);
+  transition: background 0.15s;
+}
+
+.ucesnici-row:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.ucesnici-rank {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  background: rgba(196, 30, 58, 0.12);
+  border: 1px solid rgba(196, 30, 58, 0.25);
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--primary-red-light);
+  flex-shrink: 0;
+}
+
+.ucesnici-naziv {
+  flex: 1;
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.ucesnici-count {
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.ucesnici-count-label {
+  font-weight: 400;
+  color: var(--text-disabled);
+  font-size: 0.75rem;
+  margin-left: 3px;
+}
+
+/* ── Responsive ─────────────────────────────── */
+@media (max-width: 767.98px) {
+  .turnir-header {
+    padding: var(--spacing-xl) var(--spacing-md);
+  }
+
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .info-section {
+    grid-template-columns: 1fr;
+  }
+}

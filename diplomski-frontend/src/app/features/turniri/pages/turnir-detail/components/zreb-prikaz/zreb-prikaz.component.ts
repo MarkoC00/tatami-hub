@@ -18,6 +18,7 @@ import { LoadingComponent } from '../../../../../../shared/components/loading/lo
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [BracketComponent, LoadingComponent],
   templateUrl: './zreb-prikaz.component.html',
+  styleUrl: './zreb-prikaz.component.css',
 })
 export class ZrebPrikazComponent implements OnInit {
   private destroyRef = inject(DestroyRef);

@@ -20,6 +20,7 @@ import { EkipaFormComponent } from '../../../../components/ekipa-form/ekipa-form
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [EkipaFormComponent],
   templateUrl: './ekipe-prikaz.component.html',
+  styleUrl: './ekipe-prikaz.component.css',
 })
 export class EkipePrikazComponent implements OnInit {
   private destroyRef = inject(DestroyRef);

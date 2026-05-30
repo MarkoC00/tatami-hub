@@ -20,6 +20,7 @@ import { AlertComponent } from '../../../../../../shared/components/alert/alert.
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FormsModule, RouterLink, DecimalPipe, AlertComponent],
   templateUrl: './prijava-forma.component.html',
+  styleUrl: './prijava-forma.component.css',
 })
 export class PrijavaFormaComponent implements OnInit {
   private destroyRef = inject(DestroyRef);
