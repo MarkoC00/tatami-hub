@@ -40,10 +40,6 @@ export class SezonaService {
     return this.api.get<IUzrasnaKategorijaTemplate[]>('/uzrasne-templates');
   }
 
-  popuniUzrasneIzSablona(sezonaId: number): Observable<{ dodato: number }> {
-    return this.api.post<{ dodato: number }>(`/sezone/${sezonaId}/uzrasne-iz-sablona`, {});
-  }
-
   // ===== Uzrasne kategorije =====
   dodajUzrasnu(sezonaId: number, k: Partial<IUzrasnaKategorija>): Observable<IUzrasnaKategorija> {
     return this.api.post<IUzrasnaKategorija>(`/sezone/${sezonaId}/uzrasne`, k);

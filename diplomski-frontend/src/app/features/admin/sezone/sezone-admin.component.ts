@@ -197,21 +197,6 @@ export class SezoneAdminComponent implements OnInit {
       });
   }
 
-  popuniIzSablona(): void {
-    if (!this.konfig) return;
-    this.servis
-      .popuniUzrasneIzSablona(this.konfig.sezona.id)
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe({
-        next: (r) => {
-          this.toast.show(`Dodato ${r.dodato} kategorija iz šablona.`, 'success');
-          this.osveziKonfig();
-          this.cdr.markForCheck();
-        },
-        error: () => this.toast.show('Greška pri popunjavanju iz šablona.', 'error'),
-      });
-  }
-
   obrisiUzrasnu(id: number): void {
     this.servis
       .obrisiUzrasnu(id)

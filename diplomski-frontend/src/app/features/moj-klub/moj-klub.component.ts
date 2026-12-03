@@ -226,16 +226,19 @@ export class MojKlubComponent implements OnInit {
 
     obs.pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: () => {
-        this.prikaziFormTakmicara = false;
-        this.takmicarZaUredjivanje = undefined;
         this.cuvanjeTakmicara = false;
         this.toast.show(jeUredjivanje ? 'Takmičar je izmenjen.' : 'Takmičar je dodat.', 'success');
         this.ucitajTakmicara();
+        // Uspešno sačuvano → zatvori popup
+        this.zatvoriModalTakmicara();
         this.cdr.markForCheck();
       },
       error: () => {
+        // Greška → popup ostaje otvoren, prikazuje se notifikacija
         this.greskaTakmicara = 'Greška pri čuvanju.';
         this.cuvanjeTakmicara = false;
+        this.toast.show('Greška pri čuvanju takmičara.', 'error');
+        this.cdr.markForCheck();
       }
     });
   }

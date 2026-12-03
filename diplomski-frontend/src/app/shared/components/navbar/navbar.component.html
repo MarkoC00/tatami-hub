@@ -11,7 +11,9 @@
     <!-- Desktop nav links -->
     <ul class="nav-links nav-desktop">
       <li><a routerLink="/turniri" routerLinkActive="active">Turniri</a></li>
-      <li><a routerLink="/klubovi" routerLinkActive="active">Klubovi</a></li>
+      @if (!auth.isKlub()) {
+        <li><a routerLink="/klubovi" routerLinkActive="active">Klubovi</a></li>
+      }
     </ul>
 
     <!-- Desktop auth section -->
@@ -51,7 +53,9 @@
   <div class="nav-mobile-menu" [class.active]="menuOtvoren">
     <ul class="nav-links-mobile">
       <li><a routerLink="/turniri" routerLinkActive="active" (click)="zatvoriMeni()">Turniri</a></li>
-      <li><a routerLink="/klubovi" routerLinkActive="active" (click)="zatvoriMeni()">Klubovi</a></li>
+      @if (!auth.isKlub()) {
+        <li><a routerLink="/klubovi" routerLinkActive="active" (click)="zatvoriMeni()">Klubovi</a></li>
+      }
     </ul>
 
     <div class="nav-mobile-auth">
