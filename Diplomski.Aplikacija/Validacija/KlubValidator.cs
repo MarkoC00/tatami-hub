@@ -5,8 +5,6 @@ namespace Diplomski.Aplikacija.Validacija
 {
     public class KlubValidator : AbstractValidator<KlubDto>
     {
-        private const string RegexTelefon = @"^(\+381|0)\d{8,9}$";
-
         public KlubValidator()
         {
             RuleFor(k => k.Naziv)
@@ -37,7 +35,7 @@ namespace Diplomski.Aplikacija.Validacija
             RuleFor(k => k.BrojTelefona)
                 .NotEmpty().WithMessage("Broj telefona je obavezan.")
                 .MaximumLength(30)
-                .Matches(RegexTelefon).WithMessage("Format: +381XXXXXXXX ili 0XXXXXXXX (8–9 cifara posle prefiksa).");
+                .BalkanskiTelefonBroj();
 
             RuleFor(k => k.Email)
                 .NotEmpty().WithMessage("Email je obavezan.")

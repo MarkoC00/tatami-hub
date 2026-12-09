@@ -16,7 +16,7 @@
   }
 
   /* Reset background colors for readability */
-  body, html, .turnir-detail, .draw-section {
+  body, html, .turnir-detail, adraw-section {
     background: #fff !important;
     color: #111 !important;
   }

@@ -22,7 +22,7 @@ namespace Diplomski.Aplikacija.Validacija
                 .SamoSlova("Prezime");
 
             RuleFor(t => t.DatumRodjenja)
-                .LessThanOrEqualTo(DateTime.Today.AddYears(-5)).WithMessage("Takmičar mora imati najmanje 5 godina.")
+                .LessThanOrEqualTo(DateTime.Today.AddYears(-3)).WithMessage("Takmičar mora imati najmanje 3 godine.")
                 .GreaterThanOrEqualTo(DateTime.Today.AddYears(-80)).WithMessage("Unesite ispravan datum rođenja.");
 
             When(t => t.Tezina.HasValue, () =>

@@ -1,9 +1,20 @@
-import { Component, input, output, OnInit, DestroyRef, inject, ChangeDetectionStrategy } from '@angular/core';
+import {
+  Component,
+  input,
+  output,
+  OnInit,
+  DestroyRef,
+  inject,
+  effect,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { Turnir, ITurnir, Valuta, TipTakmicenja } from '../../../../core/models/turnir.model';
+import { Turnir, ITurnir, TipTakmicenja } from '../../../../core/models/turnir.model';
+import { IKlub } from '../../../../core/models/klub.model';
 import { SrpskiValidatori } from '../../../../core/validators/validators';
+import { balkanskiTelefon, porukaTelefona } from '../../../../core/validators/telefon.validator';
 
 @Component({
   selector: 'app-turnir-form',
@@ -16,15 +27,29 @@ import { SrpskiValidatori } from '../../../../core/validators/validators';
 export class TurnirFormComponent implements OnInit {
   private destroyRef = inject(DestroyRef);
   turnir = input<Turnir>();
+  /** Ulogovani klub — za novi zahtev popunjava podatke o organizatoru. */
+  klub = input<IKlub | null>(null);
   sacuvano = output<Partial<ITurnir>>();
   otkazano = output<void>();
 
   forma!: FormGroup;
 
-  valute = [
-    { vrednost: Valuta.EUR, oznaka: 'EUR (€)' },
-    { vrednost: Valuta.RSD, oznaka: 'RSD (din)' },
-    { vrednost: Valuta.USD, oznaka: 'USD ($)' },
+  /** Kotizacija: jedan red po valuti, u svakom pojedinačne i ekipne. */
+  redoviKotizacije = [
+    {
+      valuta: 'RSD',
+      polja: [
+        { kontrola: 'kotizacijaPojedinacneRsd', oznaka: 'Pojedinačne Kate / Borbe (RSD) *' },
+        { kontrola: 'kotizacijaEkipneRsd', oznaka: 'Ekipne Kate / Borbe (RSD) *' },
+      ],
+    },
+    {
+      valuta: 'EUR',
+      polja: [
+        { kontrola: 'kotizacijaPojedinacneEur', oznaka: 'Pojedinačne Kate / Borbe (EUR) *' },
+        { kontrola: 'kotizacijaEkipneEur', oznaka: 'Ekipne Kate / Borbe (EUR) *' },
+      ],
+    },
   ];
 
   tipoviTakmicenja = [
@@ -37,7 +62,29 @@ export class TurnirFormComponent implements OnInit {
     return !!this.turnir();
   }
 
-  constructor(private fb: FormBuilder) {}
+  constructor(private fb: FormBuilder) {
+    // Klub može stići i posle otvaranja forme — tada popuni ono što je još prazno.
+    effect(() => this.popuniIzKluba(this.klub()));
+  }
+
+  /**
+   * Novi zahtev: organizator = trener kluba (ako postoji), email i telefon kluba,
+   * klub organizatora = naziv kluba. Menja samo prazna polja koja korisnik nije dirao;
+   * pri izmeni postojećeg turnira se ne primenjuje.
+   */
+  private popuniIzKluba(k: IKlub | null): void {
+    if (!this.forma || !k || this.rezimUredjivanja) return;
+    const vrednosti: Record<string, string | undefined> = {
+      organizator: k.trener,
+      email: k.email,
+      kontaktTelefon: k.brojTelefona,
+      organizatorKlub: k.naziv,
+    };
+    for (const [polje, vrednost] of Object.entries(vrednosti)) {
+      const c = this.forma.get(polje);
+      if (c && vrednost?.trim() && !c.value && !c.dirty) c.setValue(vrednost.trim());
+    }
+  }
 
   ngOnInit(): void {
     const t = this.turnir();
@@ -76,16 +123,21 @@ export class TurnirFormComponent implements OnInit {
       organizator: [t?.organizator ?? '', Validators.required],
       organizatorKlub: [t?.organizatorKlub ?? ''],
       email: [t?.email ?? '', [Validators.required, Validators.email]],
-      kontaktTelefon: [t?.kontaktTelefon ?? '', [Validators.required, SrpskiValidatori.telefon()]],
+      kontaktTelefon: [t?.kontaktTelefon ?? '', [Validators.required, balkanskiTelefon()]],
       opis: [t?.opis ?? ''],
-      valuta: [t?.valuta ?? Valuta.EUR, Validators.required],
       tipTakmicenja: [t?.tipTakmicenja ?? TipTakmicenja.Prvenstvo, Validators.required],
-      kontenzacijaPojedinacne: [
-        t?.kontenzacijaPojedinacne ?? 0,
+      kotizacijaPojedinacneRsd: [
+        t?.kotizacijaPojedinacneRsd ?? 0,
         [Validators.required, Validators.min(0)],
       ],
-      kontenzacijaEkipne: [t?.kontenzacijaEkipne ?? 0, [Validators.required, Validators.min(0)]],
+      kotizacijaEkipneRsd: [t?.kotizacijaEkipneRsd ?? 0, [Validators.required, Validators.min(0)]],
+      kotizacijaPojedinacneEur: [
+        t?.kotizacijaPojedinacneEur ?? 0,
+        [Validators.required, Validators.min(0)],
+      ],
+      kotizacijaEkipneEur: [t?.kotizacijaEkipneEur ?? 0, [Validators.required, Validators.min(0)]],
     });
+    this.popuniIzKluba(this.klub());
 
     const pocetak = this.forma.get('datumPocetkaPrijave')!;
     const kraj = this.forma.get('datumZavrsetkaPrijave')!;
@@ -122,10 +174,11 @@ export class TurnirFormComponent implements OnInit {
       email: v.email,
       kontaktTelefon: v.kontaktTelefon,
       opis: v.opis || undefined,
-      valuta: v.valuta,
       tipTakmicenja: v.tipTakmicenja,
-      kontenzacijaPojedinacne: +v.kontenzacijaPojedinacne,
-      kontenzacijaEkipne: +v.kontenzacijaEkipne,
+      kotizacijaPojedinacneRsd: +v.kotizacijaPojedinacneRsd,
+      kotizacijaEkipneRsd: +v.kotizacijaEkipneRsd,
+      kotizacijaPojedinacneEur: +v.kotizacijaPojedinacneEur,
+      kotizacijaEkipneEur: +v.kotizacijaEkipneEur,
     });
   }
 
@@ -149,5 +202,10 @@ export class TurnirFormComponent implements OnInit {
   imaGresku(polje: string, tip: string): boolean {
     const c = this.forma.get(polje);
     return !!(c?.touched && c?.hasError(tip));
+  }
+
+  /** Poruka o grešci za telefon; prikazuje se već dok korisnik kuca. */
+  porukaTelefona(): string | null {
+    return porukaTelefona(this.forma.get('kontaktTelefon'));
   }
 }

@@ -1,4 +1,4 @@
-import { Component, OnInit, DestroyRef, inject, computed, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, DestroyRef, inject, computed, signal, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Dialog } from '@angular/cdk/dialog';
@@ -7,20 +7,30 @@ import { KlubService } from '../../core/services/klub.service';
 import { ToastService } from '../../core/services/toast.service';
 import { LoadingComponent } from '../../shared/components/loading/loading.component';
 import { AlertComponent } from '../../shared/components/alert/alert.component';
-import { Turnir, StatusTurnira } from '../../core/models/turnir.model';
+import { Turnir, StatusTurnira, TipTakmicenja } from '../../core/models/turnir.model';
+import { prikazKotizacije } from '../../core/utils/kotizacija';
 import { Klub } from '../../core/models/klub.model';
 import { SezoneAdminComponent } from './sezone/sezone-admin.component';
 import { GreskaService } from '../../core/services/greska.service';
-import { DatePipe } from '@angular/common';
+import { DatePipe, NgTemplateOutlet } from '@angular/common';
+import { prikazStatusaTurnira } from '../../core/utils/status-turnira';
+import { filtrirajKlubove } from '../../core/utils/pretraga-klubova';
 import { PotvrdaDialogComponent, PotvrdaDialogPodaci } from '../../shared/components/potvrda-dialog/potvrda-dialog.component';
 
 type Tab = 'zahtevi' | 'turniri' | 'klubovi' | 'sezone';
+
+/** Vraća novi skup sa dodatim ili uklonjenim id-jem (nova referenca zbog OnPush). */
+function prebaciUSkupu(skup: Set<number>, id: number): Set<number> {
+  const novi = new Set(skup);
+  if (!novi.delete(id)) novi.add(id);
+  return novi;
+}
 
 @Component({
   selector: 'app-admin',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [LoadingComponent, AlertComponent, SezoneAdminComponent, DatePipe],
+  imports: [LoadingComponent, AlertComponent, SezoneAdminComponent, DatePipe, NgTemplateOutlet],
   templateUrl: './admin.component.html',
   styleUrl: './admin.component.css'
 })
@@ -37,16 +47,67 @@ export class AdminComponent implements OnInit {
 
   aktivniTab: Tab = 'zahtevi';
   StatusTurnira = StatusTurnira;
+  /** Status za badge (Turnir završen / U toku / Prijave od … / Prijave aktivne / Prijave zatvorene). */
+  readonly prikazStatusa = prikazStatusaTurnira;
+  readonly prikazKotizacije = prikazKotizacije;
+
+  /** Zahtevi (id) čija je kartica proširena dugmetom Informacije. */
+  prosireniZahtevi = new Set<number>();
+  /** Klubovi (id) čija je kartica proširena dugmetom Informacije. */
+  prosireniKlubovi = new Set<number>();
+
+  prebaciInformacije(id: number): void {
+    this.prosireniZahtevi = prebaciUSkupu(this.prosireniZahtevi, id);
+  }
+
+  jeProsiren(id: number): boolean {
+    return this.prosireniZahtevi.has(id);
+  }
+
+  prebaciInformacijeKluba(id: number): void {
+    this.prosireniKlubovi = prebaciUSkupu(this.prosireniKlubovi, id);
+  }
+
+  jeKlubProsiren(id: number): boolean {
+    return this.prosireniKlubovi.has(id);
+  }
+
+  /** Svi turniri koje je klub prijavio (odobreni + zahtevi), najnoviji datum prvi. */
+  turniriKluba(klubId: number): Turnir[] {
+    const poId = new Map<number, Turnir>();
+    for (const t of [...this.turnirService.turniri(), ...this.zahtevi]) {
+      if (t.podnosilacKlubId === klubId) poId.set(t.id, t);
+    }
+    return [...poId.values()].sort(
+      (a, b) => new Date(b.datumOdrzavanja).getTime() - new Date(a.datumOdrzavanja).getTime()
+    );
+  }
+
+  oznakaTipaTakmicenja(tip: TipTakmicenja | null | undefined): string {
+    switch (tip) {
+      case TipTakmicenja.Prvenstvo: return 'Prvenstvo';
+      case TipTakmicenja.Kup: return 'Kup';
+      case TipTakmicenja.Pozivni: return 'Pozivni turnir';
+      default: return '—';
+    }
+  }
+
+  oznakaTrajanja(dani: number | null | undefined): string {
+    const n = dani ?? 1;
+    const m10 = n % 10, m100 = n % 100;
+    return `${n} ${m10 === 1 && m100 !== 11 ? 'dan' : 'dana'}`;
+  }
 
   zahtevi: Turnir[] = [];
   ucitavanjeZahteva = false;
   greskaZahteva = '';
   akcijaUToku = false;
 
+  /** Aktivni i turniri u toku, sortirani po datumu održavanja: najdalji u budućnosti prvi. */
   readonly aktivniTurniri = computed(() =>
-    this.turnirService.turniri().filter(t =>
-      t.status === StatusTurnira.Aktivan || t.status === StatusTurnira.UToku
-    )
+    this.turnirService.turniri()
+      .filter(t => t.status === StatusTurnira.Aktivan || t.status === StatusTurnira.UToku)
+      .sort((a, b) => new Date(b.datumOdrzavanja).getTime() - new Date(a.datumOdrzavanja).getTime())
   );
   readonly ucitavanjeTurnira = computed(() => this.turnirService.ucitavanje());
   greskaTurnira = '';
@@ -58,6 +119,8 @@ export class AdminComponent implements OnInit {
   pokreniAkcijaUToku = false;
 
   readonly klubovi = computed(() => this.klubService.klubovi());
+  readonly pretragaKlubova = signal('');
+  readonly filtriraniKlubovi = computed(() => filtrirajKlubove(this.klubovi(), this.pretragaKlubova()));
   readonly ucitavanjeKlubova = computed(() => this.klubService.ucitavanje());
   greskaKlubova = '';
   brisanjeKlubaUToku = false;

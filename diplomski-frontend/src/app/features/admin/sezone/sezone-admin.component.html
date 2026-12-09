@@ -14,7 +14,7 @@
       <div class="sezone-lista">
         @for (s of sezone; track s) {
           <div class="sezona-chip" [class.izabrana]="konfig?.sezona?.id === s.id">
-            <button class="chip-naziv" (click)="izaberi(s.id)">
+            <button class="chip-naziv" (click)="promeniSezonu(s.id)">
               {{ s.naziv }}
               @if (s.aktivna) {
                 <span class="aktivna-tag">aktivna</span>
@@ -98,52 +98,64 @@
               <button class="btn btn-primary btn-sm" (click)="dodajUzrasnu()">Dodaj</button>
             </div>
             <div class="dve-kolone">
-              <div>
-                <h3 class="kolona-naslov">Borbe</h3>
-                <table class="kat-tabela">
-                  <thead>
-                    <tr>
-                      <th>Naziv</th>
-                      <th>Godišta</th>
-                      <th></th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    @for (u of uzrasneBorbe; track u) {
+              @for (kol of [{ naslov: 'Borbe', lista: uzrasneBorbe }, { naslov: 'Kate', lista: uzrasneKate }]; track kol.naslov) {
+                <div>
+                  <h3 class="kolona-naslov">{{ kol.naslov }}</h3>
+                  <table class="kat-tabela">
+                    <thead>
                       <tr>
-                        <td>{{ u.naziv }}</td>
-                        <td>{{ u.godisteMin ?? '…' }}–{{ u.godisteMax ?? '…' }}</td>
-                        <td>
-                          <button class="link-danger" (click)="obrisiUzrasnu(u.id)">×</button>
-                        </td>
+                        <th>Naziv</th>
+                        <th>Godišta</th>
+                        <th></th>
                       </tr>
-                    }
-                  </tbody>
-                </table>
-              </div>
-              <div>
-                <h3 class="kolona-naslov">Kate</h3>
-                <table class="kat-tabela">
-                  <thead>
-                    <tr>
-                      <th>Naziv</th>
-                      <th>Godišta</th>
-                      <th></th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    @for (u of uzrasneKate; track u) {
-                      <tr>
-                        <td>{{ u.naziv }}</td>
-                        <td>{{ u.godisteMin ?? '…' }}–{{ u.godisteMax ?? '…' }}</td>
-                        <td>
-                          <button class="link-danger" (click)="obrisiUzrasnu(u.id)">×</button>
-                        </td>
-                      </tr>
-                    }
-                  </tbody>
-                </table>
-              </div>
+                    </thead>
+                    <tbody>
+                      @for (u of kol.lista; track u.id) {
+                        @let n = izmeneUzrasne.get(u.id);
+                        <tr>
+                          <td
+                            class="celija"
+                            [class.izmenjeno]="razlikujeSe('uzrasne', u, 'naziv')"
+                            [class.neispravno]="greskaPolja('uzrasne', n, 'naziv')"
+                            [title]="greskaPolja('uzrasne', n, 'naziv') ?? 'Klikni za izmenu'"
+                            (click)="zapocniIzmenu('uzrasne', u, 'naziv')"
+                            (focusout)="naIzlazIzCelije($event)"
+                            (keydown)="naTasterUCeliji($event, 'uzrasne', u, 'naziv')"
+                          >
+                            @if (n && prikaziInput('uzrasne', u, 'naziv')) {
+                              <input type="text" class="celija-input" [(ngModel)]="n.naziv" appAutoFokus />
+                            } @else {
+                              <span class="celija-tekst">{{ u.naziv }}</span>
+                            }
+                          </td>
+                          <td
+                            class="celija"
+                            [class.izmenjeno]="razlikujeSe('uzrasne', u, 'godista')"
+                            [class.neispravno]="greskaPolja('uzrasne', n, 'godista')"
+                            [title]="greskaPolja('uzrasne', n, 'godista') ?? 'Klikni za izmenu'"
+                            (click)="zapocniIzmenu('uzrasne', u, 'godista')"
+                            (focusout)="naIzlazIzCelije($event)"
+                            (keydown)="naTasterUCeliji($event, 'uzrasne', u, 'godista')"
+                          >
+                            @if (n && prikaziInput('uzrasne', u, 'godista')) {
+                              <span class="celija-par">
+                                <input type="number" class="celija-input godiste" [(ngModel)]="n.godisteMin" placeholder="od" appAutoFokus />
+                                –
+                                <input type="number" class="celija-input godiste" [(ngModel)]="n.godisteMax" placeholder="do" />
+                              </span>
+                            } @else {
+                              <span class="celija-tekst">{{ u.godisteMin ?? '…' }}–{{ u.godisteMax ?? '…' }}</span>
+                            }
+                          </td>
+                          <td>
+                            <button class="link-danger" (click)="obrisiUzrasnu(u.id)">×</button>
+                          </td>
+                        </tr>
+                      }
+                    </tbody>
+                  </table>
+                </div>
+              }
             </div>
           </div>
         }
@@ -200,14 +212,113 @@
                 </tr>
               </thead>
               <tbody>
-                @for (t of tezinske; track t) {
+                @for (t of tezinske; track t.id) {
+                  @let n = izmeneTezinske.get(t.id);
                   <tr>
-                    <td>{{ uzrastNaziv(t.uzrasnaKategorijaId) }}</td>
-                    <td>{{ t.pol }}</td>
-                    <td>{{ t.tipTakmicenja }}</td>
-                    <td>{{ t.klasa ?? '—' }}</td>
-                    <td>{{ t.oznaka }}</td>
-                    <td>{{ t.granicaDo ?? '+' }}</td>
+                    <td
+                      class="celija"
+                      [class.izmenjeno]="razlikujeSe('tezinske', t, 'uzrast')"
+                      [class.neispravno]="greskaPolja('tezinske', n, 'uzrast')"
+                      [title]="greskaPolja('tezinske', n, 'uzrast') ?? 'Klikni za izmenu'"
+                      (click)="zapocniIzmenu('tezinske', t, 'uzrast')"
+                      (focusout)="naIzlazIzCelije($event)"
+                      (keydown)="naTasterUCeliji($event, 'tezinske', t, 'uzrast')"
+                    >
+                      @if (n && prikaziInput('tezinske', t, 'uzrast')) {
+                        <select class="celija-input" [(ngModel)]="n.uzrasnaKategorijaId" appAutoFokus>
+                          @for (u of uzrasneBorbe; track u.id) {
+                            <option [ngValue]="u.id">{{ u.naziv }}</option>
+                          }
+                        </select>
+                      } @else {
+                        <span class="celija-tekst">{{ uzrastNaziv(t.uzrasnaKategorijaId) }}</span>
+                      }
+                    </td>
+                    <td
+                      class="celija"
+                      [class.izmenjeno]="razlikujeSe('tezinske', t, 'pol')"
+                      title="Klikni za izmenu"
+                      (click)="zapocniIzmenu('tezinske', t, 'pol')"
+                      (focusout)="naIzlazIzCelije($event)"
+                      (keydown)="naTasterUCeliji($event, 'tezinske', t, 'pol')"
+                    >
+                      @if (n && prikaziInput('tezinske', t, 'pol')) {
+                        <select class="celija-input" [(ngModel)]="n.pol" appAutoFokus>
+                          @for (p of poloviList; track p) {
+                            <option [ngValue]="p">{{ p }}</option>
+                          }
+                        </select>
+                      } @else {
+                        <span class="celija-tekst">{{ t.pol }}</span>
+                      }
+                    </td>
+                    <td
+                      class="celija"
+                      [class.izmenjeno]="razlikujeSe('tezinske', t, 'tip')"
+                      title="Klikni za izmenu"
+                      (click)="zapocniIzmenu('tezinske', t, 'tip')"
+                      (focusout)="naIzlazIzCelije($event)"
+                      (keydown)="naTasterUCeliji($event, 'tezinske', t, 'tip')"
+                    >
+                      @if (n && prikaziInput('tezinske', t, 'tip')) {
+                        <select class="celija-input" [(ngModel)]="n.tipTakmicenja" appAutoFokus>
+                          @for (tp of tipoviList; track tp) {
+                            <option [ngValue]="tp">{{ tp }}</option>
+                          }
+                        </select>
+                      } @else {
+                        <span class="celija-tekst">{{ t.tipTakmicenja }}</span>
+                      }
+                    </td>
+                    <td
+                      class="celija"
+                      [class.izmenjeno]="razlikujeSe('tezinske', t, 'klasa')"
+                      title="Klikni za izmenu"
+                      (click)="zapocniIzmenu('tezinske', t, 'klasa')"
+                      (focusout)="naIzlazIzCelije($event)"
+                      (keydown)="naTasterUCeliji($event, 'tezinske', t, 'klasa')"
+                    >
+                      @if (n && prikaziInput('tezinske', t, 'klasa')) {
+                        <select class="celija-input" [(ngModel)]="n.klasa" appAutoFokus>
+                          <option [ngValue]="null">—</option>
+                          @for (k of tezinskeKlaseList; track k) {
+                            <option [ngValue]="k">{{ k }}</option>
+                          }
+                        </select>
+                      } @else {
+                        <span class="celija-tekst">{{ t.klasa ?? '—' }}</span>
+                      }
+                    </td>
+                    <td
+                      class="celija"
+                      [class.izmenjeno]="razlikujeSe('tezinske', t, 'oznaka')"
+                      [class.neispravno]="greskaPolja('tezinske', n, 'oznaka')"
+                      [title]="greskaPolja('tezinske', n, 'oznaka') ?? 'Klikni za izmenu'"
+                      (click)="zapocniIzmenu('tezinske', t, 'oznaka')"
+                      (focusout)="naIzlazIzCelije($event)"
+                      (keydown)="naTasterUCeliji($event, 'tezinske', t, 'oznaka')"
+                    >
+                      @if (n && prikaziInput('tezinske', t, 'oznaka')) {
+                        <input type="text" class="celija-input uzak" [(ngModel)]="n.oznaka" appAutoFokus />
+                      } @else {
+                        <span class="celija-tekst">{{ t.oznaka }}</span>
+                      }
+                    </td>
+                    <td
+                      class="celija"
+                      [class.izmenjeno]="razlikujeSe('tezinske', t, 'granica')"
+                      [class.neispravno]="greskaPolja('tezinske', n, 'granica')"
+                      [title]="greskaPolja('tezinske', n, 'granica') ?? 'Klikni za izmenu (prazno = +)'"
+                      (click)="zapocniIzmenu('tezinske', t, 'granica')"
+                      (focusout)="naIzlazIzCelije($event)"
+                      (keydown)="naTasterUCeliji($event, 'tezinske', t, 'granica')"
+                    >
+                      @if (n && prikaziInput('tezinske', t, 'granica')) {
+                        <input type="number" class="celija-input uzak" [(ngModel)]="n.granicaDo" placeholder="+" appAutoFokus />
+                      } @else {
+                        <span class="celija-tekst">{{ t.granicaDo ?? '+' }}</span>
+                      }
+                    </td>
                     <td><button class="link-danger" (click)="obrisiTezinsku(t.id)">×</button></td>
                   </tr>
                 }
@@ -268,14 +379,102 @@
                 </tr>
               </thead>
               <tbody>
-                @for (k of kata; track k) {
+                @for (k of kata; track k.id) {
+                  @let n = izmeneKata.get(k.id);
                   <tr>
-                    <td>{{ uzrastNaziv(k.uzrasnaKategorijaId) }}</td>
-                    <td>{{ k.tipTakmicenja }}</td>
-                    <td>{{ k.oznaka }}</td>
-                    <td>{{ k.klase.join(', ') }}</td>
-                    <td>{{ k.apsolutno ? '✓' : '' }}</td>
-                    <td>{{ k.ekipno ? '✓' : '' }}</td>
+                    <td
+                      class="celija"
+                      [class.izmenjeno]="razlikujeSe('kata', k, 'uzrast')"
+                      [class.neispravno]="greskaPolja('kata', n, 'uzrast')"
+                      [title]="greskaPolja('kata', n, 'uzrast') ?? 'Klikni za izmenu'"
+                      (click)="zapocniIzmenu('kata', k, 'uzrast')"
+                      (focusout)="naIzlazIzCelije($event)"
+                      (keydown)="naTasterUCeliji($event, 'kata', k, 'uzrast')"
+                    >
+                      @if (n && prikaziInput('kata', k, 'uzrast')) {
+                        <select class="celija-input" [(ngModel)]="n.uzrasnaKategorijaId" appAutoFokus>
+                          @for (u of uzrasneKate; track u.id) {
+                            <option [ngValue]="u.id">{{ u.naziv }}</option>
+                          }
+                        </select>
+                      } @else {
+                        <span class="celija-tekst">{{ uzrastNaziv(k.uzrasnaKategorijaId) }}</span>
+                      }
+                    </td>
+                    <td
+                      class="celija"
+                      [class.izmenjeno]="razlikujeSe('kata', k, 'tip')"
+                      title="Klikni za izmenu"
+                      (click)="zapocniIzmenu('kata', k, 'tip')"
+                      (focusout)="naIzlazIzCelije($event)"
+                      (keydown)="naTasterUCeliji($event, 'kata', k, 'tip')"
+                    >
+                      @if (n && prikaziInput('kata', k, 'tip')) {
+                        <select class="celija-input" [(ngModel)]="n.tipTakmicenja" appAutoFokus>
+                          @for (tp of tipoviList; track tp) {
+                            <option [ngValue]="tp">{{ tp }}</option>
+                          }
+                        </select>
+                      } @else {
+                        <span class="celija-tekst">{{ k.tipTakmicenja }}</span>
+                      }
+                    </td>
+                    <td title="Oznaka se računa iz APS i klasa">{{ k.oznaka }}</td>
+                    <td
+                      class="celija"
+                      [class.izmenjeno]="razlikujeSe('kata', k, 'klase')"
+                      [class.neispravno]="greskaPolja('kata', n, 'klase')"
+                      [title]="greskaPolja('kata', n, 'klase') ?? 'Klikni za izmenu'"
+                      (click)="zapocniIzmenu('kata', k, 'klase')"
+                      (focusout)="naIzlazIzCelije($event)"
+                      (keydown)="naTasterUCeliji($event, 'kata', k, 'klase')"
+                    >
+                      @if (n && prikaziInput('kata', k, 'klase')) {
+                        <span class="celija-par">
+                          @for (kl of klaseList; track kl; let prva = $first) {
+                            <label class="check">
+                              @if (prva) {
+                                <input type="checkbox" [checked]="n.klase.includes(kl)" (change)="preklopiKlasuNacrta(n, kl)" appAutoFokus />
+                              } @else {
+                                <input type="checkbox" [checked]="n.klase.includes(kl)" (change)="preklopiKlasuNacrta(n, kl)" />
+                              }
+                              {{ kl }}
+                            </label>
+                          }
+                        </span>
+                      } @else {
+                        <span class="celija-tekst">{{ k.klase.join(', ') || '—' }}</span>
+                      }
+                    </td>
+                    <td
+                      class="celija"
+                      [class.izmenjeno]="razlikujeSe('kata', k, 'aps')"
+                      [class.neispravno]="greskaPolja('kata', n, 'aps')"
+                      [title]="greskaPolja('kata', n, 'aps') ?? 'Klikni za izmenu'"
+                      (click)="zapocniIzmenu('kata', k, 'aps')"
+                      (focusout)="naIzlazIzCelije($event)"
+                      (keydown)="naTasterUCeliji($event, 'kata', k, 'aps')"
+                    >
+                      @if (n && prikaziInput('kata', k, 'aps')) {
+                        <input type="checkbox" [(ngModel)]="n.apsolutno" appAutoFokus />
+                      } @else {
+                        <span class="celija-tekst">{{ k.apsolutno ? '✓' : '·' }}</span>
+                      }
+                    </td>
+                    <td
+                      class="celija"
+                      [class.izmenjeno]="razlikujeSe('kata', k, 'ekipno')"
+                      title="Klikni za izmenu"
+                      (click)="zapocniIzmenu('kata', k, 'ekipno')"
+                      (focusout)="naIzlazIzCelije($event)"
+                      (keydown)="naTasterUCeliji($event, 'kata', k, 'ekipno')"
+                    >
+                      @if (n && prikaziInput('kata', k, 'ekipno')) {
+                        <input type="checkbox" [(ngModel)]="n.ekipno" appAutoFokus />
+                      } @else {
+                        <span class="celija-tekst">{{ k.ekipno ? '✓' : '·' }}</span>
+                      }
+                    </td>
                     <td><button class="link-danger" (click)="obrisiKata(k.id)">×</button></td>
                   </tr>
                 }
@@ -286,6 +485,29 @@
                 }
               </tbody>
             </table>
+          </div>
+        }
+        <!-- ── Nesačuvane izmene ── -->
+        @if (brojIzmena > 0) {
+          <div class="izmene-traka">
+            <div class="izmene-info">
+              <span>{{ tekstBrojaIzmena }}</span>
+              @if (prvaGreskaIzmena; as g) {
+                <span class="izmene-greska">{{ g }}</span>
+              }
+            </div>
+            <div class="izmene-akcije">
+              <button class="btn btn-secondary btn-sm" (click)="ponistiIzmene()" [disabled]="cuvanjeIzmena">
+                Poništi izmene
+              </button>
+              <button
+                class="btn btn-primary btn-sm"
+                (click)="sacuvajIzmene()"
+                [disabled]="cuvanjeIzmena || !!prvaGreskaIzmena"
+              >
+                {{ cuvanjeIzmena ? 'Čuvanje...' : 'Sačuvaj izmene' }}
+              </button>
+            </div>
           </div>
         }
       </section>

@@ -24,17 +24,6 @@ describe('SrpskiValidatori', () => {
     it('greška za "Grad@"', () => expect(v(new FormControl('Grad@'))).toEqual({ samoSlova: true }));
   });
 
-  describe('telefon', () => {
-    const v = SrpskiValidatori.telefon();
-
-    it('prolazi za prazno', () => expect(v(new FormControl(''))).toBeNull());
-    it('prolazi za "+381641234567"', () => expect(v(new FormControl('+381641234567'))).toBeNull());
-    it('prolazi za "0641234567"', () => expect(v(new FormControl('0641234567'))).toBeNull());
-    it('greška za "123456"', () => expect(v(new FormControl('123456'))).toEqual({ telefon: true }));
-    it('greška za "+38264"', () => expect(v(new FormControl('+38264'))).toEqual({ telefon: true }));
-    it('greška za "abc"', () => expect(v(new FormControl('abc'))).toEqual({ telefon: true }));
-  });
-
   describe('maxDveDecimale', () => {
     const v = SrpskiValidatori.maxDveDecimale();
 
@@ -73,15 +62,35 @@ describe('SrpskiValidatori', () => {
   });
 
   describe('opsegGodina', () => {
-    const v = SrpskiValidatori.opsegGodina(5, 80);
+    const v = SrpskiValidatori.opsegGodina(3, 80);
+    /** Lokalni datum pomeren za zadati broj godina i dana, u formatu yyyy-mm-dd. */
+    const datumPre = (godina: number, dana = 0) => {
+      const d = new Date();
+      d.setFullYear(d.getFullYear() - godina);
+      d.setDate(d.getDate() + dana);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    };
 
     it('prolazi za prazno', () => expect(v(new FormControl(''))).toBeNull());
 
-    it('greška za previše mladu osobu', () => {
-      const datumRodjenja = new Date();
-      datumRodjenja.setFullYear(datumRodjenja.getFullYear() - 3);
-      const result = v(new FormControl(datumRodjenja.toISOString().split('T')[0]));
-      expect(result).toEqual({ premlad: { min: 5 } });
+    it('prolazi za tačno 3 godine', () => expect(v(new FormControl(datumPre(3)))).toBeNull());
+
+    it('greška za dan pre 3. rođendana', () => {
+      expect(v(new FormControl(datumPre(3, 1)))).toEqual({ premlad: { min: 3 } });
+    });
+
+    it('datum u budućnosti nije validan', () => {
+      expect(v(new FormControl(datumPre(0, 1)))).toEqual({ datumNevalidan: true });
+      expect(v(new FormControl(datumPre(-5)))).toEqual({ datumNevalidan: true });
+    });
+
+    it('godina sa više od 4 cifre nije validna', () => {
+      expect(v(new FormControl('20155-05-01'))).toEqual({ datumNevalidan: true });
+      expect(v(new FormControl('275760-01-01'))).toEqual({ datumNevalidan: true });
+    });
+
+    it('nepostojeći datum nije validan', () => {
+      expect(v(new FormControl('2015-02-30'))).toEqual({ datumNevalidan: true });
     });
 
     it('prolazi za osobu u opsegu', () => {

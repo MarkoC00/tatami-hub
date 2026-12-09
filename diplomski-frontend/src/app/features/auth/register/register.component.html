@@ -78,12 +78,10 @@
       <div class="form-row">
         <div class="form-group">
           <label>Broj telefona</label>
-          <input type="text" formControlName="brojTelefona" placeholder="+381611234567 ili 0611234567"
-            [class.invalid]="jeNeispravno('brojTelefona')" />
-          @if (imaGresku('brojTelefona', 'required')) {
-          <span class="field-error">Broj telefona je obavezan.</span>
-          } @else if (imaGresku('brojTelefona', 'pattern')) {
-          <span class="field-error">Format: +381XXXXXXXX ili 0XXXXXXXX (8–9 cifara posle prefiksa).</span>
+          <input type="text" formControlName="brojTelefona" placeholder="+381 64 1234567 ili 064 1234567"
+            [class.invalid]="porukaTelefona()" />
+          @if (porukaTelefona(); as poruka) {
+          <span class="field-error">{{ poruka }}</span>
           }
         </div>
 

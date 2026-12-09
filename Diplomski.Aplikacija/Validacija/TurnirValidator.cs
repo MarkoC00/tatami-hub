@@ -55,11 +55,17 @@ namespace Diplomski.Aplikacija.Validacija
                 .MaximumLength(30)
                 .Matches(RegexTelefon).WithMessage("Unesite ispravan broj telefona (npr. +381 11 123-4567).");
 
-            RuleFor(t => t.KontenzacijaPojedinacne)
-                .GreaterThanOrEqualTo(0).WithMessage("Kotizacija za pojedinačne kategorije ne može biti negativna.");
+            RuleFor(t => t.KotizacijaPojedinacneRsd)
+                .GreaterThanOrEqualTo(0).WithMessage("Kotizacija za pojedinačne kategorije (RSD) ne može biti negativna.");
 
-            RuleFor(t => t.KontenzacijaEkipne)
-                .GreaterThanOrEqualTo(0).WithMessage("Kotizacija za ekipne kategorije ne može biti negativna.");
+            RuleFor(t => t.KotizacijaEkipneRsd)
+                .GreaterThanOrEqualTo(0).WithMessage("Kotizacija za ekipne kategorije (RSD) ne može biti negativna.");
+
+            RuleFor(t => t.KotizacijaPojedinacneEur)
+                .GreaterThanOrEqualTo(0).WithMessage("Kotizacija za pojedinačne kategorije (EUR) ne može biti negativna.");
+
+            RuleFor(t => t.KotizacijaEkipneEur)
+                .GreaterThanOrEqualTo(0).WithMessage("Kotizacija za ekipne kategorije (EUR) ne može biti negativna.");
         }
     }
 }

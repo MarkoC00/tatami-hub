@@ -28,14 +28,8 @@
         <app-card [title]="turnir.naziv">
           <div class="tournament-card-content">
             <div class="tournament-header">
-              <span
-                class="status-badge"
-                [class.closed]="statusTurnira(turnir) === 'Prijave zatvorene'"
-                [class.finished]="statusTurnira(turnir) === 'Završen'"
-                [class.in-progress]="statusTurnira(turnir) === 'U toku'"
-              >
-                {{ statusTurnira(turnir) }}
-              </span>
+              @let st = prikazStatusa(turnir);
+              <span [class]="st.klasa">{{ st.oznaka }}</span>
             </div>
             <div class="tournament-info">
               <div class="info-group">

@@ -98,9 +98,10 @@ namespace Diplomski.Prezentacija.Endpoints
                 turnir.OrganizatorKlub = dto.OrganizatorKlub;
                 turnir.Email = dto.Email;
                 turnir.KontaktTelefon = dto.KontaktTelefon;
-                turnir.KontenzacijaPojedinacne = dto.KontenzacijaPojedinacne;
-                turnir.KontenzacijaEkipne = dto.KontenzacijaEkipne;
-                turnir.Valuta = dto.Valuta;
+                turnir.KotizacijaPojedinacneRsd = dto.KotizacijaPojedinacneRsd;
+                turnir.KotizacijaEkipneRsd = dto.KotizacijaEkipneRsd;
+                turnir.KotizacijaPojedinacneEur = dto.KotizacijaPojedinacneEur;
+                turnir.KotizacijaEkipneEur = dto.KotizacijaEkipneEur;
                 turnir.TipTakmicenja = dto.TipTakmicenja;
                 if (JeAdmin(korisnik))
                     turnir.SezonaId = dto.SezonaId;

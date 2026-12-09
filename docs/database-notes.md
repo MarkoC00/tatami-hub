@@ -39,7 +39,7 @@ The `.db` file is excluded from git via `.gitignore`. It is created automaticall
 
 Location: `Diplomski.Infrastruktura/Migrations/`
 
-Latest migration: `ZavrsenStatusISeedTurnir3` (adds Zavrsen enum value + tournament 3 seed data)
+Latest migration: `KotizacijaRsdEur` — replaces `Valuta` + `KontenzacijaPojedinacne/Ekipne` with four fee columns (`KotizacijaPojedinacneRsd`, `KotizacijaEkipneRsd`, `KotizacijaPojedinacneEur`, `KotizacijaEkipneEur`). Existing amounts move to the RSD columns when `Valuta` was RSD, otherwise (EUR/USD) to the EUR columns.
 
 **Add migration:**
 

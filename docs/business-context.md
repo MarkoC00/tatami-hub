@@ -32,7 +32,14 @@ Entity and property names are Serbian.
 | `StatusTurnira` | Tournament state |
 | `Uloga`         | User role: Admin / Klub |
 | `TezinskaKlasa` | Weight tier: A / B |
-| `Valuta`        | Currency: EUR / RSD / USD |
+
+## Takmičar (Competitor) Age
+
+A competitor must be at least **3** and at most **80** years old on the day of entry; a birth date in the future is invalid. Enforced in the frontend (`opsegGodina(3, 80)`) and the backend (`TakmicarValidator`).
+
+## Kotizacija (Entry Fees)
+
+A tournament always stores four fee amounts — no currency selector: individual and team fees, each in RSD and in EUR (`KotizacijaPojedinacneRsd`, `KotizacijaEkipneRsd`, `KotizacijaPojedinacneEur`, `KotizacijaEkipneEur`). All are required and `>= 0`; a value of 0 is hidden on the tournament detail page (shown as e.g. `1500 RSD / 13 EUR`).
 
 ## Enrollment Design
 
@@ -75,6 +82,10 @@ When `StatusTurnira.Zavrsen` is set:
 - bracket view remains visible (read-only; winner changes blocked)
 - tournament and results visible to unauthenticated users
 - transition only possible from UToku, set by admin after all finals have winners
+
+### Status shown to users
+
+The badge on lists and the detail page is computed on the frontend (`core/utils/status-turnira.ts`) from the stored status and dates, in this order: **Turnir završen** (status `Zavrsen` or all tournament days passed) → **U toku** (status `UToku`) → **Prijave od <datum>** (registration not open yet) → **Prijave aktivne** (registration deadline in the future) → **Prijave zatvorene**. The stored `Aktivan` status only means the tournament was approved by the admin.
 
 ## SKS Category System
 

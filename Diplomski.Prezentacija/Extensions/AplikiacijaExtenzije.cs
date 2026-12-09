@@ -47,9 +47,9 @@ internal static class AplikiacijaExtenzije
                 log.LogInformation("Admin korisnik '{AdminIme}' već postoji", adminIme);
             }
 
-            var judoIme = app.Configuration["JudoKlubBeograda:KorisnikIme"]!;
-            var judoLozinka = app.Configuration["JudoKlubBeograda:Lozinka"]!;
-            if (!await korisnikRepo.PostojiKorisnikImeAsync(judoIme))
+            var judoIme = app.Configuration["JudoKlubBeograda:KorisnikIme"];
+            var judoLozinka = app.Configuration["JudoKlubBeograda:Lozinka"];
+            if (!string.IsNullOrWhiteSpace(judoIme) && !await korisnikRepo.PostojiKorisnikImeAsync(judoIme))
             {
                 await korisnikRepo.DodajAsync(new Korisnik
                 {

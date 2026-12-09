@@ -13,6 +13,7 @@ import { AuthService } from '../../../../../../core/services/auth.service';
 import { ToastService } from '../../../../../../core/services/toast.service';
 import { GreskaService } from '../../../../../../core/services/greska.service';
 import { AlertComponent } from '../../../../../../shared/components/alert/alert.component';
+import { filtrirajTakmicare } from '../../../../../../core/utils/pretraga-takmicara';
 
 @Component({
   selector: 'app-prijava-forma',
@@ -90,11 +91,8 @@ export class PrijavaFormaComponent implements OnInit {
   }
 
   filtriraniTakmicari(): Takmicar[] {
-    const q = this.pretragaTakmicara.trim().toLowerCase();
-    if (!q) return this.mojeTakmicari.slice(0, 10);
-    return this.mojeTakmicari.filter(t =>
-      (t.ime + ' ' + t.prezime).toLowerCase().includes(q) || t.prezime.toLowerCase().includes(q)
-    ).slice(0, 20);
+    if (!this.pretragaTakmicara.trim()) return this.mojeTakmicari.slice(0, 10);
+    return filtrirajTakmicare(this.mojeTakmicari, this.pretragaTakmicara).slice(0, 20);
   }
 
   imeIzabranog(): string {

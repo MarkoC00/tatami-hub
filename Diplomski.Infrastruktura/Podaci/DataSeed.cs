@@ -246,9 +246,10 @@ namespace Diplomski.Infrastruktura.Podaci
                     OrganizatorKlub = "Judo Klub Beograda",
                     Email = "svetsko2026@judosrb.rs",
                     KontaktTelefon = "+381 11 100-0001",
-                    KontenzacijaPojedinacne = 500,
-                    KontenzacijaEkipne = 800,
-                    Valuta = Valuta.EUR
+                    KotizacijaPojedinacneRsd = 58500,
+                    KotizacijaEkipneRsd = 93600,
+                    KotizacijaPojedinacneEur = 500,
+                    KotizacijaEkipneEur = 800
                 },
                 new Turnir
                 {
@@ -267,9 +268,10 @@ namespace Diplomski.Infrastruktura.Podaci
                     OrganizatorKlub = "Karate Klub Vojin",
                     Email = "balkan2026@karate.rs",
                     KontaktTelefon = "+381 21 200-0002",
-                    KontenzacijaPojedinacne = 300,
-                    KontenzacijaEkipne = 500,
-                    Valuta = Valuta.EUR
+                    KotizacijaPojedinacneRsd = 35000,
+                    KotizacijaEkipneRsd = 58500,
+                    KotizacijaPojedinacneEur = 300,
+                    KotizacijaEkipneEur = 500
                 },
                 new Turnir
                 {
@@ -288,9 +290,10 @@ namespace Diplomski.Infrastruktura.Podaci
                     OrganizatorKlub = "Kickboxing Club Thunder",
                     Email = "malikup2026@karate.rs",
                     KontaktTelefon = "+381 34 300-0003",
-                    KontenzacijaPojedinacne = 200,
-                    KontenzacijaEkipne = 350,
-                    Valuta = Valuta.EUR,
+                    KotizacijaPojedinacneRsd = 23500,
+                    KotizacijaEkipneRsd = 41000,
+                    KotizacijaPojedinacneEur = 200,
+                    KotizacijaEkipneEur = 350,
                     Status = StatusTurnira.UToku,
                     TipTakmicenja = TipTakmicenja.Kup
                 }

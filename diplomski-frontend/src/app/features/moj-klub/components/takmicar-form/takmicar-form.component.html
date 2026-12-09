@@ -1,4 +1,9 @@
-<form [formGroup]="forma" (ngSubmit)="potvrdi()" class="takmicar-form">
+<form
+  [formGroup]="forma"
+  (ngSubmit)="potvrdi()"
+  (keydown.enter)="naEnter($event)"
+  class="takmicar-form"
+>
   <div class="form-row">
     <div class="form-group">
       <label>Ime *</label>
@@ -6,6 +11,7 @@
         formControlName="ime"
         type="text"
         placeholder="Ime"
+        appAutoFokus
         [class.invalid]="jeNeispravno('ime')"
       />
       @if (imaGresku('ime', 'required')) {
@@ -51,16 +57,12 @@
         formControlName="datumRodjenja"
         type="date"
         dir="ltr"
-        [class.invalid]="jeNeispravno('datumRodjenja')"
+        [min]="najranijiDatum"
+        [max]="danas"
+        [class.invalid]="porukaDatuma()"
       />
-      @if (imaGresku('datumRodjenja', 'required')) {
-        <span class="field-error">Datum je obavezan.</span>
-      }
-      @if (imaGresku('datumRodjenja', 'premlad')) {
-        <span class="field-error">Takmičar mora imati najmanje 5 godina.</span>
-      }
-      @if (imaGresku('datumRodjenja', 'prestaro')) {
-        <span class="field-error">Unesite ispravan datum rođenja (maks. 80 godina).</span>
+      @if (porukaDatuma(); as poruka) {
+        <span class="field-error">{{ poruka }}</span>
       }
     </div>
     <div class="form-group">

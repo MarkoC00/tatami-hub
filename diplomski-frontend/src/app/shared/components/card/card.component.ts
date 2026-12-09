@@ -58,6 +58,14 @@ import { Component, input, ChangeDetectionStrategy } from '@angular/core';
         font-weight: 600;
       }
 
+      /* <app-card class="naslov-bez-sirenja">: naslov se prelama u više redova i ne širi
+         karticu (širinu određuje sadržaj kartice). */
+      :host(.naslov-bez-sirenja) .card-title {
+        width: 0;
+        min-width: 100%;
+        overflow-wrap: anywhere;
+      }
+
       .card-body {
         padding: var(--spacing-lg);
         flex: 1;

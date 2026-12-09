@@ -1,7 +1,7 @@
 <div class="home">
   <section class="hero">
     <div class="hero-content">
-      <h1 class="hero-title">DIPLOMSKI KARATE</h1>
+      <h1 class="hero-title">TATAMI HUB</h1>
       <p class="hero-subtitle">Profesionalna platforma za upravljanje turnirima i takmičarima</p>
       <div class="hero-buttons">
         <button class="btn btn-primary btn-lg" routerLink="/turniri">Pregledi Turnire</button>
@@ -38,8 +38,8 @@
 
     @if (!ucitavanjeTurnira() && turniri().length > 0) {
       <div class="tournaments-grid">
-        @for (turnir of turniri(); track turnir) {
-          <app-card [title]="turnir.naziv" [footer]="true">
+        @for (turnir of turniri(); track turnir.id) {
+          <app-card class="naslov-bez-sirenja" [title]="turnir.naziv" [footer]="true">
             <div class="tournament-info">
               <p class="info-item">
                 <span class="label">Grad:</span>
@@ -55,12 +55,8 @@
               </p>
               <p class="info-item">
                 <span class="label">Status:</span>
-                <span
-                  class="value status-badge"
-                  [class.active]="statusTurnira(turnir) === 'Aktivna prijava'"
-                >
-                  {{ statusTurnira(turnir) }}
-                </span>
+                @let st = prikazStatusa(turnir);
+                <span class="value" [class]="st.klasa">{{ st.oznaka }}</span>
               </p>
             </div>
             @if (auth.jePrijavljen()) {
@@ -77,7 +73,7 @@
 
     @if (!ucitavanjeTurnira() && turniri().length === 0) {
       <div class="no-data">
-        <p>Nema dostupnih turnira</p>
+        <p>Nema nadolazećih turnira</p>
       </div>
     }
   </section>
@@ -93,8 +89,8 @@
 
     @if (!ucitavanjeTurnira() && zavrsenirTurniri().length > 0) {
       <div class="tournaments-grid">
-        @for (turnir of zavrsenirTurniri(); track turnir) {
-          <app-card [title]="turnir.naziv" [footer]="true">
+        @for (turnir of zavrsenirTurniri(); track turnir.id) {
+          <app-card class="naslov-bez-sirenja" [title]="turnir.naziv" [footer]="true">
             <div class="tournament-info">
               <p class="info-item">
                 <span class="label">Grad:</span>
@@ -107,6 +103,11 @@
               <p class="info-item">
                 <span class="label">Mesto:</span>
                 <span class="value">{{ turnir.mestoOdrzavanja }}</span>
+              </p>
+              <p class="info-item">
+                <span class="label">Status:</span>
+                @let st = prikazStatusa(turnir);
+                <span class="value" [class]="st.klasa">{{ st.oznaka }}</span>
               </p>
             </div>
             @if (auth.jePrijavljen()) {

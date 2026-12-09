@@ -3,12 +3,13 @@ import { Component, input, output, OnInit, ChangeDetectionStrategy } from '@angu
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Takmicar, ITakmicar, Pol, Pojas } from '../../../../core/models/takmicar.model';
 import { SrpskiValidatori } from '../../../../core/validators/validators';
+import { AutoFokusDirective } from '../../../../shared/directives/auto-fokus.directive';
 
 @Component({
   selector: 'app-takmicar-form',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, AutoFokusDirective],
   templateUrl: './takmicar-form.component.html',
   styleUrl: './takmicar-form.component.css',
 })
@@ -24,6 +25,15 @@ export class TakmicarFormComponent implements OnInit {
     { value: Pol.zenski, label: 'Ženski' },
   ];
   vrednostiPojasa = Object.values(Pojas).map((v) => ({ value: v, label: this.oznakaPojasa(v) }));
+
+  /** Najmanji i najveći broj godina takmičara (isto kao TakmicarValidator na backendu). */
+  readonly minGodina = 3;
+  readonly maxGodina = 80;
+  /** Granice za input type="date" (yyyy-mm-dd): bez budućih datuma; godina ostaje 4-cifrena. */
+  readonly danas = TakmicarFormComponent.uFormat(new Date());
+  readonly najranijiDatum = TakmicarFormComponent.uFormat(
+    new Date(new Date().getFullYear() - this.maxGodina - 1, 0, 1),
+  );
 
   get rezimUredjivanja() {
     return !!this.takmicar();
@@ -54,7 +64,7 @@ export class TakmicarFormComponent implements OnInit {
       ],
       datumRodjenja: [
         t ? this.formatDatum(t.datumRodjenja) : '',
-        [Validators.required, SrpskiValidatori.opsegGodina(5, 80)],
+        [Validators.required, SrpskiValidatori.opsegGodina(this.minGodina, this.maxGodina)],
       ],
       pol: [t?.pol ?? Pol.muski, Validators.required],
       tezina: [
@@ -63,6 +73,18 @@ export class TakmicarFormComponent implements OnInit {
       ],
       pojas: [t?.pojas ?? Pojas.beli, Validators.required],
     });
+  }
+
+  /**
+   * Enter bilo gde u formi = klik na "Sačuvaj izmene" / "Dodaj takmičara".
+   * Na dugmadima (Otkaži) Enter zadržava svoju ulogu. preventDefault sprečava
+   * da browser pored ovoga pošalje formu još jednom.
+   */
+  naEnter(e: Event): void {
+    const ke = e as KeyboardEvent;
+    if (ke.isComposing || ke.target instanceof HTMLButtonElement) return;
+    ke.preventDefault();
+    this.potvrdi();
   }
 
   potvrdi(): void {
@@ -81,6 +103,38 @@ export class TakmicarFormComponent implements OnInit {
       tezina: v.tezina === '' || v.tezina === null ? null : +v.tezina,
       pojas: v.pojas,
     });
+  }
+
+  /** Poruka o grešci za datum rođenja; prikazuje se čim se unos promeni. */
+  porukaDatuma(): string | null {
+    const c = this.forma.get('datumRodjenja');
+    if (!c || c.valid || !(c.dirty || c.touched)) return null;
+    if (c.hasError('required')) return 'Datum je obavezan.';
+    if (c.hasError('datumNevalidan')) return 'Datum nije validan.';
+    if (c.hasError('premlad')) {
+      const min = c.getError('premlad').min as number;
+      return `Takmičar mora imati najmanje ${min} ${TakmicarFormComponent.godinaTekst(min)}.`;
+    }
+    if (c.hasError('prestaro')) {
+      return `Unesite ispravan datum rođenja (maks. ${c.getError('prestaro').max} godina).`;
+    }
+    return null;
+  }
+
+  /** 1 godinu → "godinu", 2–4 → "godine", ostalo → "godina". */
+  private static godinaTekst(n: number): string {
+    const d = n % 10;
+    const dd = n % 100;
+    if (d === 1 && dd !== 11) return 'godinu';
+    if (d >= 2 && d <= 4 && (dd < 12 || dd > 14)) return 'godine';
+    return 'godina';
+  }
+
+  /** Lokalni datum u formatu yyyy-mm-dd (za min/max atribute). */
+  private static uFormat(d: Date): string {
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    return `${d.getFullYear()}-${mm}-${dd}`;
   }
 
   private formatDatum(d: string | Date): string {

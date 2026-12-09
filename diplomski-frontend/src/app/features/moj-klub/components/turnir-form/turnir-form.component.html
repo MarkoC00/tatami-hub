@@ -186,14 +186,11 @@
       <input
         formControlName="kontaktTelefon"
         type="text"
-        placeholder="+381 ..."
-        [class.invalid]="jeNeispravno('kontaktTelefon')"
+        placeholder="+381 64 1234567 ili 064 1234567"
+        [class.invalid]="porukaTelefona()"
       />
-      @if (imaGresku('kontaktTelefon', 'required')) {
-        <span class="field-error">Telefon je obavezan.</span>
-      }
-      @if (imaGresku('kontaktTelefon', 'telefon')) {
-        <span class="field-error">Unesite ispravan broj (npr. +381 11 123-4567).</span>
+      @if (porukaTelefona(); as poruka) {
+        <span class="field-error">{{ poruka }}</span>
       }
     </div>
   </div>
@@ -216,56 +213,33 @@
 
   <div class="section-label">Kotizacija</div>
 
-  <div class="form-row">
-    <div class="form-group span-2">
-      <label>Valuta *</label>
-      <select formControlName="valuta">
-        @for (v of valute; track v) {
-          <option [value]="v.vrednost">{{ v.oznaka }}</option>
-        }
-      </select>
-    </div>
-  </div>
-
-  <div class="form-row">
-    <div class="form-group">
-      <label>Pojedinačne Kate / Borbe *</label>
-      <input
-        formControlName="kontenzacijaPojedinacne"
-        type="number"
-        min="0"
-        placeholder="0"
-        [class.invalid]="jeNeispravno('kontenzacijaPojedinacne')"
-      />
-      @if (imaGresku('kontenzacijaPojedinacne', 'required')) {
-        <span class="field-error">Obavezno.</span>
-      }
-      @if (imaGresku('kontenzacijaPojedinacne', 'min')) {
-        <span class="field-error">Ne može biti negativno.</span>
+  @for (red of redoviKotizacije; track red.valuta) {
+    <div class="form-row">
+      @for (p of red.polja; track p.kontrola) {
+        <div class="form-group">
+          <label>{{ p.oznaka }}</label>
+          <input
+            [formControlName]="p.kontrola"
+            type="number"
+            min="0"
+            placeholder="0"
+            [class.invalid]="jeNeispravno(p.kontrola)"
+          />
+          @if (imaGresku(p.kontrola, 'required')) {
+            <span class="field-error">Obavezno.</span>
+          }
+          @if (imaGresku(p.kontrola, 'min')) {
+            <span class="field-error">Ne može biti negativno.</span>
+          }
+        </div>
       }
     </div>
-    <div class="form-group">
-      <label>Ekipne Kate / Borbe *</label>
-      <input
-        formControlName="kontenzacijaEkipne"
-        type="number"
-        min="0"
-        placeholder="0"
-        [class.invalid]="jeNeispravno('kontenzacijaEkipne')"
-      />
-      @if (imaGresku('kontenzacijaEkipne', 'required')) {
-        <span class="field-error">Obavezno.</span>
-      }
-      @if (imaGresku('kontenzacijaEkipne', 'min')) {
-        <span class="field-error">Ne može biti negativno.</span>
-      }
-    </div>
-  </div>
+  }
 
   <div class="form-row">
     <div class="form-group">
       <label>Klub organizatora</label>
-      <input formControlName="organizatorKlub" type="text" placeholder="Opciono" />
+      <input formControlName="organizatorKlub" type="text" placeholder="Ime Organizatora" />
     </div>
   </div>
 

@@ -142,7 +142,6 @@ MecZrebanja.Noga
 | `Klasa` | A, B, C, D, E (kata belt classes) |
 | `TezinskaKlasa` | A, B (cadet weight classes only) |
 | `Uloga` | Admin, Klub |
-| `Valuta` | EUR, RSD, USD |
 
 ## Category Detection
 

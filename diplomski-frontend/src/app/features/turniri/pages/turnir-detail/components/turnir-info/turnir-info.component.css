@@ -74,28 +74,6 @@
   font-weight: 700;
 }
 
-.utoku-badge {
-  display: inline-block;
-  padding: 4px 14px;
-  background: rgba(76, 175, 80, 0.12);
-  color: var(--success);
-  border: 1px solid rgba(76, 175, 80, 0.3);
-  border-radius: 99px;
-  font-weight: 700;
-  font-size: var(--font-size-sm);
-}
-
-.zavrsen-badge {
-  display: inline-block;
-  padding: 4px 14px;
-  background: rgba(158, 158, 158, 0.12);
-  color: #bdbdbd;
-  border: 1px solid rgba(158, 158, 158, 0.3);
-  border-radius: 99px;
-  font-weight: 700;
-  font-size: var(--font-size-sm);
-}
-
 /* ── Info grid ──────────────────────────────── */
 .details-grid {
   display: grid;

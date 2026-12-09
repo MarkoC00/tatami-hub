@@ -6472,10 +6472,16 @@ namespace Diplomski.Infrastruktura.Migrations
                         .HasMaxLength(30)
                         .HasColumnType("character varying(30)");
 
-                    b.Property<int>("KontenzacijaEkipne")
+                    b.Property<int>("KotizacijaEkipneEur")
                         .HasColumnType("integer");
 
-                    b.Property<int>("KontenzacijaPojedinacne")
+                    b.Property<int>("KotizacijaEkipneRsd")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("KotizacijaPojedinacneEur")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("KotizacijaPojedinacneRsd")
                         .HasColumnType("integer");
 
                     b.Property<DateTime>("KreiranoU")
@@ -6521,9 +6527,6 @@ namespace Diplomski.Infrastruktura.Migrations
                     b.Property<int>("TipTakmicenja")
                         .HasColumnType("integer");
 
-                    b.Property<int>("Valuta")
-                        .HasColumnType("integer");
-
                     b.HasKey("Id");
 
                     b.HasIndex("KlubId");
@@ -6545,8 +6548,10 @@ namespace Diplomski.Infrastruktura.Migrations
                             Email = "svetsko2026@judosrb.rs",
                             Grad = "Beograd",
                             KontaktTelefon = "+381 11 100-0001",
-                            KontenzacijaEkipne = 800,
-                            KontenzacijaPojedinacne = 500,
+                            KotizacijaEkipneEur = 800,
+                            KotizacijaEkipneRsd = 93600,
+                            KotizacijaPojedinacneEur = 500,
+                            KotizacijaPojedinacneRsd = 58500,
                             KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             MestoOdrzavanja = "Hala Pionir",
                             Naziv = "Svetsko Prvenstvo Judo 2026",
@@ -6555,8 +6560,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Organizator = "Judo Savez Srbije",
                             OrganizatorKlub = "Judo Klub Beograda",
                             Status = 1,
-                            TipTakmicenja = 0,
-                            Valuta = 0
+                            TipTakmicenja = 0
                         },
                         new
                         {
@@ -6570,8 +6574,10 @@ namespace Diplomski.Infrastruktura.Migrations
                             Email = "balkan2026@karate.rs",
                             Grad = "Novi Sad",
                             KontaktTelefon = "+381 21 200-0002",
-                            KontenzacijaEkipne = 500,
-                            KontenzacijaPojedinacne = 300,
+                            KotizacijaEkipneEur = 500,
+                            KotizacijaEkipneRsd = 58500,
+                            KotizacijaPojedinacneEur = 300,
+                            KotizacijaPojedinacneRsd = 35000,
                             KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             MestoOdrzavanja = "Dvorana Arena Štark",
                             Naziv = "Balkansko Karate Prvenstvo 2026",
@@ -6580,8 +6586,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Organizator = "Karate Savez Balkana",
                             OrganizatorKlub = "Karate Klub Vojin",
                             Status = 1,
-                            TipTakmicenja = 0,
-                            Valuta = 0
+                            TipTakmicenja = 0
                         },
                         new
                         {
@@ -6595,8 +6600,10 @@ namespace Diplomski.Infrastruktura.Migrations
                             Email = "malikup2026@karate.rs",
                             Grad = "Kragujevac",
                             KontaktTelefon = "+381 34 300-0003",
-                            KontenzacijaEkipne = 350,
-                            KontenzacijaPojedinacne = 200,
+                            KotizacijaEkipneEur = 350,
+                            KotizacijaEkipneRsd = 41000,
+                            KotizacijaPojedinacneEur = 200,
+                            KotizacijaPojedinacneRsd = 23500,
                             KreiranoU = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             MestoOdrzavanja = "Sportska hala Šumadija",
                             Naziv = "Mali Karate Kup 2026",
@@ -6605,8 +6612,7 @@ namespace Diplomski.Infrastruktura.Migrations
                             Organizator = "Karate Savez Srbije",
                             OrganizatorKlub = "Kickboxing Club Thunder",
                             Status = 3,
-                            TipTakmicenja = 1,
-                            Valuta = 0
+                            TipTakmicenja = 1
                         });
                 });
 

@@ -199,6 +199,98 @@
   cursor: pointer;
 }
 
+/* ── Izmena ćelija u tabeli ── */
+.celija {
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.celija:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.celija-tekst {
+  border-bottom: 1px dashed transparent;
+}
+
+.celija:hover .celija-tekst {
+  border-bottom-color: var(--text-disabled);
+}
+
+.celija-input {
+  width: 100%;
+  min-width: 0;
+  background: var(--bg-primary, #0d0d0d);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 6px;
+  color: var(--text-primary);
+  padding: 4px 6px;
+  font-size: 0.82rem;
+}
+
+.celija-input:focus {
+  outline: none;
+  border-color: var(--primary-red-light);
+}
+
+.celija-input.uzak { width: 80px; }
+.celija-input.godiste { width: 72px; }
+
+.celija-par {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  color: var(--text-secondary);
+}
+
+/* izmenjena (nesačuvana) vrednost */
+.celija.izmenjeno .celija-input {
+  border-color: var(--accent-gold);
+}
+.celija.izmenjeno {
+  box-shadow: inset 2px 0 0 var(--accent-gold);
+}
+
+/* neispravna vrednost */
+.celija.neispravno .celija-input {
+  border-color: var(--primary-red-light);
+  background: rgba(196, 30, 58, 0.1);
+}
+.celija.neispravno {
+  box-shadow: inset 2px 0 0 var(--primary-red-light);
+}
+
+/* ── Traka sa nesačuvanim izmenama ── */
+.izmene-traka {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+  margin-top: var(--spacing-md);
+  padding-top: var(--spacing-md);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.izmene-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.izmene-greska {
+  color: var(--primary-red-light);
+  font-size: 0.8rem;
+}
+
+.izmene-akcije {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
 .loading-wrap {
   padding: var(--spacing-lg);
 }

@@ -4,6 +4,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
+import { balkanskiTelefon, porukaTelefona } from '../../../core/validators/telefon.validator';
 import { UnosLozinkeComponent } from '../../../shared/components/unos-lozinke/unos-lozinke.component';
 
 @Component({
@@ -33,10 +34,15 @@ export class RegisterComponent {
       drzava: ['', [Validators.required]],
       adresa: ['', [Validators.required]],
       postanskiBroj: ['', [Validators.required, Validators.pattern(/^\d+$/)]],
-      brojTelefona: ['', [Validators.required, Validators.pattern(/^(\+381|0)\d{8,9}$/)]],
+      brojTelefona: ['', [Validators.required, balkanskiTelefon()]],
       email: ['', [Validators.required, Validators.email]],
       trener: [''],
     });
+  }
+
+  /** Poruka o grešci za broj telefona; prikazuje se već dok korisnik kuca. */
+  porukaTelefona(): string | null {
+    return porukaTelefona(this.forma.get('brojTelefona'), 'Broj telefona je obavezan.');
   }
 
   prikaziLozinku = false;

@@ -3,7 +3,6 @@ import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
 export class SrpskiValidatori {
   private static readonly VELIKO_SLOVO = /^[A-ZŠĐČĆŽ]/;
   private static readonly SAMO_SLOVA = /^[A-Za-zŠĐČĆŽšđčćž\s\-]+$/;
-  private static readonly TELEFON = /^(\+381|0)\d{8,9}$/;
 
   static pocetnoVelikoSlovo(): ValidatorFn {
     return (control: AbstractControl): ValidationErrors | null => {
@@ -21,20 +20,20 @@ export class SrpskiValidatori {
     };
   }
 
-  static telefon(): ValidatorFn {
-    return (control: AbstractControl): ValidationErrors | null => {
-      const v = control.value;
-      if (!v) return null;
-      return SrpskiValidatori.TELEFON.test(v) ? null : { telefon: true };
-    };
-  }
-
+  /**
+   * Datum rođenja sa starosnim opsegom [min, max] godina.
+   * Greške: `datumNevalidan` (nije datum, godina sa više od 4 cifre, datum u budućnosti),
+   * `premlad: { min }`, `prestaro: { max }`.
+   */
   static opsegGodina(min: number, max: number): ValidatorFn {
     return (control: AbstractControl): ValidationErrors | null => {
       const v = control.value;
       if (!v) return null;
-      const datum = new Date(v);
+      const datum = SrpskiValidatori.parsirajDatum(v);
+      if (!datum) return { datumNevalidan: true };
       const danas = new Date();
+      danas.setHours(0, 0, 0, 0);
+      if (datum > danas) return { datumNevalidan: true };
       const mesecRanije = danas.getMonth() < datum.getMonth() ||
         (danas.getMonth() === datum.getMonth() && danas.getDate() < datum.getDate());
       const godine = danas.getFullYear() - datum.getFullYear() - (mesecRanije ? 1 : 0);
@@ -42,6 +41,21 @@ export class SrpskiValidatori {
       if (godine > max) return { prestaro: { max } };
       return null;
     };
+  }
+
+  /** "yyyy-mm-dd" (tačno 4 cifre za godinu) ili Date → lokalni datum u ponoć; inače null. */
+  private static parsirajDatum(v: unknown): Date | null {
+    if (v instanceof Date) {
+      if (isNaN(v.getTime())) return null;
+      return new Date(v.getFullYear(), v.getMonth(), v.getDate());
+    }
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(v));
+    if (!m) return null;
+    const [g, mes, dan] = [+m[1], +m[2], +m[3]];
+    const datum = new Date(g, mes - 1, dan);
+    const ispravan =
+      datum.getFullYear() === g && datum.getMonth() === mes - 1 && datum.getDate() === dan;
+    return ispravan ? datum : null;
   }
 
   static datumUBuducnosti(): ValidatorFn {

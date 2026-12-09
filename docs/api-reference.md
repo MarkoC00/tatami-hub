@@ -220,7 +220,7 @@ Team (Ekipa) = 3 competitors registered as a unit for `EkipnoKate` or `EkipnoBor
 | `RegistracijaDto` | KorisnikIme, Lozinka, KlubNaziv, Grad, Drzava, Adresa, PostanskiBroj, BrojTelefona, Email?, Trener? |
 | `PrijavaDto` | KorisnikIme, Lozinka |
 | `TokenOdgovorDto` | Token, KorisnikIme, Uloga, KlubId? |
-| `TurnirDto` | Id, Naziv, Opis?, Grad, Drzava, Adresa?, MestoOdrzavanja, DatumPocetkaPrijave, DatumZavrsetkaPrijave, DatumOdrzavanja, DuzinaTrajanja, Organizator, OrganizatorKlub?, Email, KontaktTelefon, KontenzacijaPojedinacne, KontenzacijaEkipne, Valuta, BrojPrijavljenih, Status, PodnosilacKlubId?, SezonaId?, TipTakmicenja |
+| `TurnirDto` | Id, Naziv, Opis?, Grad, Drzava, Adresa?, MestoOdrzavanja, DatumPocetkaPrijave, DatumZavrsetkaPrijave, DatumOdrzavanja, DuzinaTrajanja, Organizator, OrganizatorKlub?, Email, KontaktTelefon, KotizacijaPojedinacneRsd, KotizacijaEkipneRsd, KotizacijaPojedinacneEur, KotizacijaEkipneEur, BrojPrijavljenih, Status, PodnosilacKlubId?, SezonaId?, TipTakmicenja |
 | `TurnirPrijavaDto` | TakmicarId, TipoviPrijave (List\<TipPrijave\>) |
 | `KlubDto` | Id, Naziv, Grad, Drzava, Adresa, PostanskiBroj, Email?, BrojTelefona, Trener? |
 | `TakmicarDto` | Id, KlubId, Ime, Prezime, DatumRodjenja, Pol, Tezina, Pojas, KlubNaziv? |
@@ -238,3 +238,5 @@ Team (Ekipa) = 3 competitors registered as a unit for `EkipnoKate` or `EkipnoBor
 | `EkipaClanDto` | TakmicarId, Ime, Prezime, Pol |
 | `EkipaKreiranjeDto` | Naziv, UzrasnaKategorijaId, Pol? (kumite only), TakmicarIds[3] |
 | `EkipniZrebDto` | TurnirId, Generisano, Kategorije[] (each: Naziv, TipPrijave, Pol, UzrasnaKategorijaId, Ekipe[], Mecevi[]) |
+
+**Phone validation:** `KlubDto.BrojTelefona` is checked with `BalkanskiTelefon.Proveri()` (`Diplomski.Aplikacija/Validacija/BalkanskiTelefon.cs`, used via the `BalkanskiTelefonBroj()` rule extension). It accepts Balkan numbers with a country code (+381/382/383/385/386/387/389/355/359/40, or `00` prefix) or a domestic number (`0` + 8–9 digits); spaces and `- / ( )` are allowed. These are the same rules as the frontend `telefon.validator.ts`.

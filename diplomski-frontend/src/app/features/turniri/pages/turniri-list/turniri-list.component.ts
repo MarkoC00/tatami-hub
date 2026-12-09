@@ -5,9 +5,9 @@ import { SkeletonComponent } from '../../../../shared/components/skeleton/skelet
 import { PaginacijaComponent } from '../../../../shared/components/paginacija/paginacija.component';
 import { PraznoStanjeComponent } from '../../../../shared/components/prazno-stanje/prazno-stanje.component';
 import { TurnirService } from '../../../../core/services/turnir.service';
-import { Turnir, StatusTurnira } from '../../../../core/models/turnir.model';
 import { AuthService } from '../../../../core/services/auth.service';
 import { DatePipe } from '@angular/common';
+import { prikazStatusaTurnira } from '../../../../core/utils/status-turnira';
 
 const VELICINA_STRANE = 20;
 
@@ -50,14 +50,6 @@ export class TurniriListComponent implements OnInit {
     this.trenutnaStranica.set(1);
   }
 
-  statusTurnira(turnir: Turnir): string {
-    if (turnir.status === StatusTurnira.Zavrsen) return 'Završen';
-    if (turnir.status === StatusTurnira.UToku) return 'U toku';
-    const now = new Date();
-    const krajPrijava = new Date(turnir.datumZavrsetkaPrijave);
-    const datumTurnira = new Date(turnir.datumOdrzavanja);
-    if (now > krajPrijava && now < datumTurnira) return 'Prijave zatvorene';
-    if (now > datumTurnira) return 'Završen';
-    return 'Aktivna prijava';
-  }
+  /** Status za badge (Turnir završen / U toku / Prijave od … / Prijave aktivne / Prijave zatvorene). */
+  readonly prikazStatusa = prikazStatusaTurnira;
 }

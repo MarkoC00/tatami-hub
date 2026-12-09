@@ -210,15 +210,11 @@
                     <input
                       formControlName="brojTelefona"
                       type="text"
-                      [class.invalid]="greskaPolja('brojTelefona')"
+                      placeholder="+381 64 1234567 ili 064 1234567"
+                      [class.invalid]="porukaTelefona()"
                     />
-                    @if (imaGreskaKluba('brojTelefona', 'required')) {
-                      <span class="field-error">Telefon je obavezan.</span>
-                    }
-                    @if (imaGreskaKluba('brojTelefona', 'telefon')) {
-                      <span class="field-error"
-                        >Unesite ispravan broj (npr. +381 11 123-4567).</span
-                      >
+                    @if (porukaTelefona(); as poruka) {
+                      <span class="field-error">{{ poruka }}</span>
                     }
                   </div>
                   <div class="form-group">
@@ -273,8 +269,27 @@
           </div>
         }
         @if (!ucitavanjeTakmicara && takmicari.length > 0) {
+          <div class="pretraga-polje">
+            <input
+              type="search"
+              class="pretraga-input"
+              placeholder="Pretraži po imenu ili prezimenu…"
+              aria-label="Pretraga takmičara"
+              [value]="pretragaTakmicara"
+              (input)="pretragaTakmicara = $any($event.target).value"
+              (keydown.escape)="pretragaTakmicara = ''"
+            />
+            @if (pretragaTakmicara) {
+              <button type="button" class="pretraga-ocisti" aria-label="Obriši pretragu" (click)="pretragaTakmicara = ''">✕</button>
+            }
+          </div>
+          @if (filtriraniTakmicari.length === 0) {
+            <div class="empty-state">
+              <p>Nema takmičara za „{{ pretragaTakmicara.trim() }}“.</p>
+            </div>
+          }
           <div class="items-grid">
-            @for (t of takmicari; track t) {
+            @for (t of filtriraniTakmicari; track t.id) {
               <div class="item-card">
                 <div class="item-card-header">
                   <span class="item-name">{{ t.ime }} {{ t.prezime }}</span>
@@ -332,6 +347,7 @@
             </h3>
             <app-turnir-form
               [turnir]="turnirZaUredjivanje"
+              [klub]="klub"
               (sacuvano)="sacuvajTurnir($event)"
               (otkazano)="prikaziFormTurnira = false; turnirZaUredjivanje = undefined"
             >
@@ -412,12 +428,8 @@
               <div class="prijavljeni-card">
                 <div class="prijavljeni-card-header">
                   <h3 class="prijavljeni-naziv">{{ t.naziv }}</h3>
-                  <span
-                    class="prijavljeni-status"
-                    [class.zatvorene]="statusTurnira(t) === 'Prijave zatvorene'"
-                  >
-                    {{ statusTurnira(t) }}
-                  </span>
+                  @let st = prikazStatusa(t);
+                  <span [class]="st.klasa">{{ st.oznaka }}</span>
                 </div>
                 <div class="prijavljeni-info">
                   <div class="prijavljeni-info-group">
@@ -494,7 +506,7 @@
       <div class="modal-box" (click)="$event.stopPropagation()">
         <div class="modal-header">
           <h3>{{ takmicarZaUredjivanje ? 'Izmeni takmičara' : 'Novi takmičar' }}</h3>
-          <button class="modal-close" (click)="zatvoriModalTakmicara()">✕</button>
+          <button type="button" class="modal-close" aria-label="Zatvori" (click)="zatvoriModalTakmicara()">✕</button>
         </div>
         <app-takmicar-form
           [takmicar]="takmicarZaUredjivanje"

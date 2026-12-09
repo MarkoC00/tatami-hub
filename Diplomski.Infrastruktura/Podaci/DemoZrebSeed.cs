@@ -35,9 +35,10 @@ namespace Diplomski.Infrastruktura.Podaci
                 OrganizatorKlub = "Karate Klub Vojin",
                 Email = "demo@karate.rs",
                 KontaktTelefon = "+381 11 000-0000",
-                KontenzacijaPojedinacne = 1500,
-                KontenzacijaEkipne = 3000,
-                Valuta = Valuta.RSD,
+                KotizacijaPojedinacneRsd = 1500,
+                KotizacijaEkipneRsd = 3000,
+                KotizacijaPojedinacneEur = 13,
+                KotizacijaEkipneEur = 26,
                 Status = StatusTurnira.Aktivan,
                 TipTakmicenja = TipTakmicenja.Kup
             };

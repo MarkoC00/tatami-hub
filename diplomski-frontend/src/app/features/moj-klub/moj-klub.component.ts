@@ -3,6 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { SrpskiValidatori } from '../../core/validators/validators';
+import { balkanskiTelefon, porukaTelefona } from '../../core/validators/telefon.validator';
 import { Router, RouterLink, ActivatedRoute } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
 import { KlubService } from '../../core/services/klub.service';
@@ -17,6 +18,8 @@ import { AlertComponent } from '../../shared/components/alert/alert.component';
 import { TakmicarFormComponent } from './components/takmicar-form/takmicar-form.component';
 import { TurnirFormComponent } from './components/turnir-form/turnir-form.component';
 import { OrganizovaniTurniriComponent } from './components/organizovani-turniri/organizovani-turniri.component';
+import { prikazStatusaTurnira } from '../../core/utils/status-turnira';
+import { filtrirajTakmicare } from '../../core/utils/pretraga-takmicara';
 
 type Tab = 'klub' | 'takmicari' | 'turniri' | 'prijavljeni' | 'organizovani';
 
@@ -51,6 +54,11 @@ export class MojKlubComponent implements OnInit {
   greskaKluba = '';
 
   takmicari: Takmicar[] = [];
+  pretragaTakmicara = '';
+
+  get filtriraniTakmicari(): Takmicar[] {
+    return filtrirajTakmicare(this.takmicari, this.pretragaTakmicara);
+  }
   ucitavanjeTakmicara = false;
   prikaziFormTakmicara = false;
   takmicarZaUredjivanje?: Takmicar;
@@ -145,7 +153,7 @@ export class MojKlubComponent implements OnInit {
       adresa: [k.adresa, Validators.required],
       postanskiBroj: [k.postanskiBroj, [Validators.required, Validators.min(1000), Validators.max(99999)]],
       email: [k.email ?? '', [Validators.required, Validators.email]],
-      brojTelefona: [k.brojTelefona, [Validators.required, SrpskiValidatori.telefon()]],
+      brojTelefona: [k.brojTelefona, [Validators.required, balkanskiTelefon()]],
       trener: [k.trener ?? '', [SrpskiValidatori.pocetnoVelikoSlovo(), SrpskiValidatori.samoSlova()]]
     });
   }
@@ -174,6 +182,11 @@ export class MojKlubComponent implements OnInit {
         this.cuvanjeKluba = false;
       }
     });
+  }
+
+  /** Poruka o grešci za telefon kluba; prikazuje se već dok korisnik kuca. */
+  porukaTelefona(): string | null {
+    return porukaTelefona(this.klubForm?.get('brojTelefona') ?? null);
   }
 
   greskaPolja(polje: string): boolean {
@@ -340,11 +353,8 @@ export class MojKlubComponent implements OnInit {
     });
   }
 
-  statusTurnira(turnir: { datumZavrsetkaPrijave: string | Date }): string {
-    const now = new Date();
-    const kraj = new Date(turnir.datumZavrsetkaPrijave as string);
-    return kraj > now ? 'Prijave otvorene' : 'Prijave zatvorene';
-  }
+  /** Status za badge (Turnir završen / U toku / Prijave od … / Prijave aktivne / Prijave zatvorene). */
+  readonly prikazStatusa = prikazStatusaTurnira;
 
   vidljiviTakmicari(t: any): any[] {
     return t.mojiTakmicari?.slice(0, 5) ?? [];

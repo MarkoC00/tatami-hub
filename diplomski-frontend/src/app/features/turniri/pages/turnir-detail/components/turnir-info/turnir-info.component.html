@@ -6,12 +6,8 @@
     @if (turnir().datumZavrsetkaPrijave) {
       <app-countdown [ciljniDatum]="turnir().datumZavrsetkaPrijave"></app-countdown>
     }
-    @if (turnir().status === StatusTurnira.UToku) {
-      <span class="status-badge utoku-badge">U toku</span>
-    }
-    @if (turnir().status === StatusTurnira.Zavrsen) {
-      <span class="status-badge zavrsen-badge">Završen</span>
-    }
+    @let st = prikazStatusa(turnir());
+    <span [class]="st.klasa">{{ st.oznaka }}</span>
     @if (ucesnici?.ukupnoTakmicara ?? 0 > 0) {
       <span class="stat-badge"><strong>{{ ucesnici!.ukupnoTakmicara }}</strong> takmičara</span>
     }
@@ -65,16 +61,16 @@
         <label>Telefon:</label>
         <p><a [href]="'tel:' + turnir().kontaktTelefon">{{ turnir().kontaktTelefon }}</a></p>
       </div>
-      @if (turnir().kontenzacijaPojedinacne > 0) {
+      @if (turnir().kotizacijaPojedinacneRsd > 0 || turnir().kotizacijaPojedinacneEur > 0) {
         <div class="info-item">
           <label>Kotizacija pojedinačne:</label>
-          <p>{{ turnir().kontenzacijaPojedinacne }} {{ turnir().valuta }}</p>
+          <p>{{ prikazKotizacije(turnir().kotizacijaPojedinacneRsd, turnir().kotizacijaPojedinacneEur) }}</p>
         </div>
       }
-      @if (turnir().kontenzacijaEkipne > 0) {
+      @if (turnir().kotizacijaEkipneRsd > 0 || turnir().kotizacijaEkipneEur > 0) {
         <div class="info-item">
           <label>Kotizacija ekipne:</label>
-          <p>{{ turnir().kontenzacijaEkipne }} {{ turnir().valuta }}</p>
+          <p>{{ prikazKotizacije(turnir().kotizacijaEkipneRsd, turnir().kotizacijaEkipneEur) }}</p>
         </div>
       }
     </div>

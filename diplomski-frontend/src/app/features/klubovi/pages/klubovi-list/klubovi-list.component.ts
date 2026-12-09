@@ -5,6 +5,7 @@ import { SkeletonComponent } from '../../../../shared/components/skeleton/skelet
 import { PaginacijaComponent } from '../../../../shared/components/paginacija/paginacija.component';
 import { PraznoStanjeComponent } from '../../../../shared/components/prazno-stanje/prazno-stanje.component';
 import { KlubService } from '../../../../core/services/klub.service';
+import { filtrirajKlubove } from '../../../../core/utils/pretraga-klubova';
 
 const VELICINA_STRANE = 20;
 
@@ -25,12 +26,9 @@ export class KlubowiListComponent implements OnInit {
 
   readonly ucitava = computed(() => this.klubService.ucitavanje());
 
-  readonly filtriraniKlubovi = computed(() => {
-    const q = this.termPretraga().toLowerCase();
-    return this.klubService.klubovi().filter(k =>
-      k.naziv.toLowerCase().includes(q) || k.grad.toLowerCase().includes(q)
-    );
-  });
+  readonly filtriraniKlubovi = computed(() =>
+    filtrirajKlubove(this.klubService.klubovi(), this.termPretraga())
+  );
 
   readonly stranicaKlubovi = computed(() => {
     const s = this.trenutnaStranica();

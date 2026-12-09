@@ -87,7 +87,7 @@
                         ><span class="meta-label">Organizator:</span> {{ t.organizator }}</span
                       >
                     </div>
-                    @if (t.opis) {
+                    @if (t.opis && !jeProsiren(t.id)) {
                       <p class="request-opis">{{ t.opis }}</p>
                     }
                   </div>
@@ -98,7 +98,17 @@
                     <button class="btn btn-danger btn-sm" (click)="zapocniPotvrdu(t.id, 'odbij')">
                       Odbij
                     </button>
+                    <button
+                      class="btn btn-info btn-sm"
+                      [attr.aria-expanded]="jeProsiren(t.id)"
+                      (click)="prebaciInformacije(t.id)"
+                    >
+                      {{ jeProsiren(t.id) ? 'Sakrij informacije' : 'Informacije' }}
+                    </button>
                   </div>
+                  @if (jeProsiren(t.id)) {
+                    <ng-container *ngTemplateOutlet="detaljiZahteva; context: { $implicit: t }" />
+                  }
                 </div>
               }
             </div>
@@ -137,7 +147,17 @@
                     <button class="btn btn-success btn-sm" (click)="zapocniPotvrdu(t.id, 'odobri')">
                       Odobri
                     </button>
+                    <button
+                      class="btn btn-info btn-sm"
+                      [attr.aria-expanded]="jeProsiren(t.id)"
+                      (click)="prebaciInformacije(t.id)"
+                    >
+                      {{ jeProsiren(t.id) ? 'Sakrij informacije' : 'Informacije' }}
+                    </button>
                   </div>
+                  @if (jeProsiren(t.id)) {
+                    <ng-container *ngTemplateOutlet="detaljiZahteva; context: { $implicit: t }" />
+                  }
                 </div>
               }
             </div>
@@ -145,6 +165,73 @@
         </section>
       }
     }
+
+    <!-- Proširene informacije o zahtevu (na čekanju i odbijeni) -->
+    <ng-template #detaljiZahteva let-t>
+      <div class="zahtev-detalji">
+        <div class="detalji-grupa">
+          <h4 class="detalji-naslov">Osnovno</h4>
+          <dl>
+            <dt>Naziv</dt><dd>{{ t.naziv }}</dd>
+            <dt>Tip takmičenja</dt><dd>{{ oznakaTipaTakmicenja(t.tipTakmicenja) }}</dd>
+            <dt>Status</dt>
+            <dd>
+              @if (t.status === 'Odbijen') {
+                <span class="status-badge status-odbijen">Odbijen</span>
+              } @else {
+                <span class="status-badge status-nacekanju">Na čekanju</span>
+              }
+            </dd>
+          </dl>
+        </div>
+        <div class="detalji-grupa">
+          <h4 class="detalji-naslov">Termin</h4>
+          <dl>
+            <dt>Datum održavanja</dt><dd>{{ t.datumOdrzavanja | date: 'dd.MM.yyyy.' }}</dd>
+            <dt>Trajanje</dt><dd>{{ oznakaTrajanja(t.duzinaTrajanja) }}</dd>
+            <dt>Početak prijava</dt><dd>{{ t.datumPocetkaPrijave | date: 'dd.MM.yyyy. HH:mm' }}</dd>
+            <dt>Kraj prijava</dt><dd>{{ t.datumZavrsetkaPrijave | date: 'dd.MM.yyyy. HH:mm' }}</dd>
+          </dl>
+        </div>
+        <div class="detalji-grupa">
+          <h4 class="detalji-naslov">Lokacija</h4>
+          <dl>
+            <dt>Mesto održavanja</dt><dd>{{ t.mestoOdrzavanja }}</dd>
+            @if (t.adresa) {
+              <dt>Adresa</dt><dd>{{ t.adresa }}</dd>
+            }
+            <dt>Grad</dt><dd>{{ t.grad }}</dd>
+            <dt>Država</dt><dd>{{ t.drzava }}</dd>
+          </dl>
+        </div>
+        <div class="detalji-grupa">
+          <h4 class="detalji-naslov">Organizator</h4>
+          <dl>
+            <dt>Organizator</dt><dd>{{ t.organizator }}</dd>
+            @if (t.organizatorKlub) {
+              <dt>Klub organizatora</dt><dd>{{ t.organizatorKlub }}</dd>
+            }
+            <dt>Email</dt><dd><a [href]="'mailto:' + t.email">{{ t.email }}</a></dd>
+            <dt>Telefon</dt><dd><a [href]="'tel:' + t.kontaktTelefon">{{ t.kontaktTelefon }}</a></dd>
+          </dl>
+        </div>
+        <div class="detalji-grupa">
+          <h4 class="detalji-naslov">Kotizacija</h4>
+          <dl>
+            <dt>Pojedinačne</dt>
+            <dd>{{ prikazKotizacije(t.kotizacijaPojedinacneRsd, t.kotizacijaPojedinacneEur) || '—' }}</dd>
+            <dt>Ekipne</dt>
+            <dd>{{ prikazKotizacije(t.kotizacijaEkipneRsd, t.kotizacijaEkipneEur) || '—' }}</dd>
+          </dl>
+        </div>
+        @if (t.opis) {
+          <div class="detalji-grupa detalji-opis">
+            <h4 class="detalji-naslov">Opis</h4>
+            <p>{{ t.opis }}</p>
+          </div>
+        }
+      </div>
+    </ng-template>
 
     <!-- ══ TURNIRI TAB ═══════════════════════════════════════════════ -->
     @if (aktivniTab === 'turniri') {
@@ -177,12 +264,8 @@
                   <div class="request-info">
                     <div class="request-header">
                       <span class="request-name">{{ t.naziv }}</span>
-                      @if (t.status === StatusTurnira.Aktivan) {
-                        <span class="status-badge status-aktivan">Aktivan</span>
-                      }
-                      @if (t.status === StatusTurnira.UToku) {
-                        <span class="status-badge status-utoku">U toku</span>
-                      }
+                      @let st = prikazStatusa(t);
+                      <span [class]="st.klasa">{{ st.oznaka }}</span>
                     </div>
                     <div class="request-meta">
                       <span class="meta-item"
@@ -276,16 +359,42 @@
         <section class="requests-section">
           <div class="section-header">
             <h2 class="section-title">Svi klubovi</h2>
-            <span class="count-badge tab-badge-muted">{{ klubovi().length }}</span>
+            <span class="count-badge tab-badge-muted">
+              @if (pretragaKlubova().trim()) {
+                {{ filtriraniKlubovi().length }} / {{ klubovi().length }}
+              } @else {
+                {{ klubovi().length }}
+              }
+            </span>
           </div>
+          @if (klubovi().length > 0) {
+            <div class="pretraga-polje">
+              <input
+                type="search"
+                class="pretraga-input"
+                placeholder="Pretraži po nazivu, gradu, državi, emailu, telefonu ili treneru…"
+                aria-label="Pretraga klubova"
+                [value]="pretragaKlubova()"
+                (input)="pretragaKlubova.set($any($event.target).value)"
+                (keydown.escape)="pretragaKlubova.set('')"
+              />
+              @if (pretragaKlubova()) {
+                <button type="button" class="pretraga-ocisti" aria-label="Obriši pretragu" (click)="pretragaKlubova.set('')">✕</button>
+              }
+            </div>
+          }
           @if (klubovi().length === 0) {
             <div class="empty-state">
               <p>Nema registrovanih klubova.</p>
             </div>
+          } @else if (filtriraniKlubovi().length === 0) {
+            <div class="empty-state">
+              <p>Nema klubova za „{{ pretragaKlubova().trim() }}“.</p>
+            </div>
           }
-          @if (klubovi().length > 0) {
+          @if (filtriraniKlubovi().length > 0) {
             <div class="requests-list">
-              @for (k of klubovi(); track k) {
+              @for (k of filtriraniKlubovi(); track k.id) {
                 <div class="request-card">
                   <div class="request-info">
                     <div class="request-header">
@@ -312,7 +421,72 @@
                     <button class="btn btn-danger btn-sm" (click)="zapocniBrisanjeKluba(k)">
                       Obriši klub
                     </button>
+                    <button
+                      class="btn btn-info btn-sm"
+                      [attr.aria-expanded]="jeKlubProsiren(k.id)"
+                      (click)="prebaciInformacijeKluba(k.id)"
+                    >
+                      {{ jeKlubProsiren(k.id) ? 'Sakrij informacije' : 'Informacije' }}
+                    </button>
                   </div>
+                  @if (jeKlubProsiren(k.id)) {
+                    @let turniriK = turniriKluba(k.id);
+                    <div class="zahtev-detalji">
+                      <div class="detalji-grupa">
+                        <h4 class="detalji-naslov">Osnovno</h4>
+                        <dl>
+                          <dt>Naziv</dt><dd>{{ k.naziv }}</dd>
+                          <dt>Trener</dt><dd>{{ k.trener || '—' }}</dd>
+                        </dl>
+                      </div>
+                      <div class="detalji-grupa">
+                        <h4 class="detalji-naslov">Lokacija</h4>
+                        <dl>
+                          <dt>Adresa</dt><dd>{{ k.adresa || '—' }}</dd>
+                          <dt>Poštanski broj</dt><dd>{{ k.postanskiBroj || '—' }}</dd>
+                          <dt>Grad</dt><dd>{{ k.grad }}</dd>
+                          <dt>Država</dt><dd>{{ k.drzava }}</dd>
+                        </dl>
+                      </div>
+                      <div class="detalji-grupa">
+                        <h4 class="detalji-naslov">Kontakt</h4>
+                        <dl>
+                          <dt>Email</dt>
+                          <dd>
+                            @if (k.email) {
+                              <a [href]="'mailto:' + k.email">{{ k.email }}</a>
+                            } @else {
+                              —
+                            }
+                          </dd>
+                          <dt>Telefon</dt><dd><a [href]="'tel:' + k.brojTelefona">{{ k.brojTelefona }}</a></dd>
+                        </dl>
+                      </div>
+                      <div class="detalji-grupa detalji-opis">
+                        <h4 class="detalji-naslov">Prijavljeni turniri ({{ turniriK.length }})</h4>
+                        @if (turniriK.length === 0) {
+                          <p>Klub nije prijavio nijedan turnir.</p>
+                        } @else {
+                          <ul class="detalji-turniri">
+                            @for (t of turniriK; track t.id) {
+                              <li>
+                                <span class="detalji-turnir-naziv">{{ t.naziv }}</span>
+                                <span class="detalji-turnir-datum">{{ t.datumOdrzavanja | date: 'dd.MM.yyyy.' }}</span>
+                                @if (t.status === 'NaCekanju') {
+                                  <span class="status-badge status-nacekanju">Na čekanju</span>
+                                } @else if (t.status === 'Odbijen') {
+                                  <span class="status-badge status-odbijen">Odbijen</span>
+                                } @else {
+                                  @let st = prikazStatusa(t);
+                                  <span [class]="st.klasa">{{ st.oznaka }}</span>
+                                }
+                              </li>
+                            }
+                          </ul>
+                        }
+                      </div>
+                    </div>
+                  }
                 </div>
               }
             </div>
