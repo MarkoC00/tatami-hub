@@ -15,7 +15,7 @@
             placeholder="Počni da kucaš ime ili prezime..."
             class="search-input"
           />
-          @if (pretragaTakmicara && !izabranTakmicarId) {
+          @if (!izabranTakmicarId) {
             <ul class="search-results">
               @for (t of filtriraniTakmicari(); track t) {
                 <li
@@ -30,6 +30,11 @@
               }
               @if (filtriraniTakmicari().length === 0) {
                 <li class="empty-row">Nema rezultata.</li>
+              }
+              @if (ukupnoPronadjenih() > maxPrikazanih) {
+                <li class="empty-row">
+                  Prikazano {{ maxPrikazanih }} od {{ ukupnoPronadjenih() }} — pretražite po imenu ili prezimenu za ostale.
+                </li>
               }
             </ul>
           }
@@ -50,25 +55,106 @@
               <div class="empty-row">Takmičar ne zadovoljava uslove ni za jednu kategoriju.</div>
             }
             @if (!ucitavanjeEligibilnih && eligibilneKategorije.length > 0) {
+              @if (greskaDostupnih) {
+                <div class="hint">Klase i kategorije nisu mogle da se učitaju — kategoriju će odrediti žreb.</div>
+              }
               <div class="kategorije-checkboxes">
                 @for (kat of sveKategorije; track kat) {
-                  <div class="kategorija-checkbox" [class.ineligible]="!jeEligibilna(kat.vrednost)">
-                    <input
-                      type="checkbox"
-                      [id]="'kat-' + kat.vrednost"
-                      [checked]="jeKategorijaPrijavljena(kat.vrednost) || jeKategorijaIzabrana(kat.vrednost)"
-                      [disabled]="jeKategorijaPrijavljena(kat.vrednost) || !jeEligibilna(kat.vrednost)"
-                      (change)="!jeKategorijaPrijavljena(kat.vrednost) && preklopiKategoriju(kat.vrednost)"
-                    />
-                    <label [for]="'kat-' + kat.vrednost" [class.already-enrolled]="jeKategorijaPrijavljena(kat.vrednost)">
-                      {{ kat.oznaka }}
-                      @if (jeKategorijaPrijavljena(kat.vrednost)) {
-                        <span class="enrolled-badge">prijavljen</span>
+                  <div class="kategorija-red">
+                    <div class="kategorija-checkbox" [class.ineligible]="!jeEligibilna(kat.vrednost)">
+                      <input
+                        type="checkbox"
+                        [id]="'kat-' + kat.vrednost"
+                        [checked]="jeKategorijaPrijavljena(kat.vrednost) || jeKategorijaIzabrana(kat.vrednost)"
+                        [disabled]="jeKategorijaPrijavljena(kat.vrednost) || !jeEligibilna(kat.vrednost)"
+                        (change)="!jeKategorijaPrijavljena(kat.vrednost) && preklopiKategoriju(kat.vrednost)"
+                      />
+                      <label [for]="'kat-' + kat.vrednost" [class.already-enrolled]="jeKategorijaPrijavljena(kat.vrednost)">
+                        {{ kat.oznaka }}
+                        @if (jeKategorijaPrijavljena(kat.vrednost)) {
+                          <span class="enrolled-badge">prijavljen</span>
+                        }
+                        @if (!jeEligibilna(kat.vrednost)) {
+                          <span class="hint">— neeligibilna</span>
+                        }
+                      </label>
+                    </div>
+
+                    @if (jeKategorijaIzabrana(kat.vrednost)) {
+                      @switch (kat.vrednost) {
+                        @case ('PojedinacneKate') {
+                          @if (dostupne?.kate?.length) {
+                            <fieldset class="podkategorije" aria-label="Kata kategorije">
+                              <legend class="podkategorije-naslov">Klasa <span class="hint">(može više)</span></legend>
+                              @for (k of dostupne!.kate; track k.id) {
+                                <label class="pod-opcija" [title]="k.naziv" [class.already-enrolled]="jeKataPrijavljena(k.id)">
+                                  <input
+                                    type="checkbox"
+                                    name="kata-klasa"
+                                    [checked]="jeKataIzabrana(k.id) || jeKataPrijavljena(k.id)"
+                                    [disabled]="jeKataPrijavljena(k.id)"
+                                    (change)="preklopiKatu(k.id)"
+                                  />
+                                  {{ k.oznaka }}
+                                  @if (jeKataPrijavljena(k.id)) {
+                                    <span class="enrolled-badge">prijavljen</span>
+                                  }
+                                </label>
+                              }
+                            </fieldset>
+                          }
+                        }
+                        @case ('PojedinacneBorbe') {
+                          @if (dostupne?.borbe?.length) {
+                            <fieldset class="podkategorije" aria-label="Težinska kategorija">
+                              <legend class="podkategorije-naslov">Težinska kategorija <span class="hint">(jedna)</span></legend>
+                              @for (b of dostupne!.borbe; track b.id) {
+                                <label class="pod-opcija" [title]="b.naziv">
+                                  <input
+                                    type="radio"
+                                    name="tezinska-kategorija"
+                                    [checked]="izabranaTezinska === b.id"
+                                    (change)="izaberiTezinsku(b.id)"
+                                  />
+                                  {{ b.oznaka }}
+                                </label>
+                              }
+                            </fieldset>
+                          }
+                        }
+                        @case ('EkipnoKate') {
+                          @if (dostupne?.ekipnoKate?.length) {
+                            <fieldset class="podkategorije" aria-label="Ekipna kata kategorija">
+                              <legend class="podkategorije-naslov">Kategorija</legend>
+                              @for (k of dostupne!.ekipnoKate; track k.id) {
+                                <label class="pod-opcija" [title]="k.naziv">
+                                  <input
+                                    type="radio"
+                                    name="ekipna-kata"
+                                    [checked]="izabranaEkipnaKata === k.id"
+                                    (change)="izaberiEkipnuKatu(k.id)"
+                                  />
+                                  {{ k.naziv }}
+                                </label>
+                              }
+                            </fieldset>
+                          }
+                        }
+                        @case ('EkipnoBorbe') {
+                          @if (dostupne?.ekipnoBorbe?.length) {
+                            <fieldset class="podkategorije" aria-label="Ekipne borbe kategorija">
+                              <legend class="podkategorije-naslov">Kategorija <span class="hint">(po uzrastu i polu)</span></legend>
+                              @for (b of dostupne!.ekipnoBorbe; track b.naziv) {
+                                <label class="pod-opcija" [title]="b.naziv">
+                                  <input type="checkbox" checked disabled />
+                                  {{ b.naziv }}
+                                </label>
+                              }
+                            </fieldset>
+                          }
+                        }
                       }
-                      @if (!jeEligibilna(kat.vrednost)) {
-                        <span class="hint">— neeligibilna</span>
-                      }
-                    </label>
+                    }
                   </div>
                 }
               </div>
@@ -78,7 +164,7 @@
         <button
           class="btn btn-primary"
           (click)="prijaviSe()"
-          [disabled]="!izabranTakmicarId || izabraneKategorije.length === 0 || prijavljivanje"
+          [disabled]="!mozePrijaviti()"
         >
           {{ prijavljivanje ? 'Prijavljujem...' : 'Prijavi takmičara' }}
         </button>
@@ -89,16 +175,28 @@
       </p>
     }
     @if (prijave.length > 0) {
+      @let grupe = grupisanePrijave();
       <div class="prijave-list">
-        <h3 class="prijave-heading">Prijavljeni takmičari ({{ prijave.length }})</h3>
+        <h3 class="prijave-heading">Prijavljeni takmičari ({{ grupe.length }})</h3>
         <div class="prijave-grid">
-          @for (p of $any(prijave); track p) {
+          @for (g of grupe; track g.takmicarId) {
             <div class="prijava-item">
-              <span class="prijava-id">{{ p.ime }} {{ p.prezime }}</span>
-              <span class="prijava-tip">{{ oznakaTipaPrijave(p.tipPrijave) }}</span>
-              @if (mojaPrijava(p)) {
-                <button class="link-danger prijava-del" (click)="obrisiPrijavu(p.id)" title="Ukloni ovu prijavu (ispravka)">×</button>
-              }
+              <span class="prijava-id">{{ g.ime }} {{ g.prezime }}</span>
+              <span class="prijava-tipovi">
+                @for (p of g.prijave; track p.id) {
+                  <span class="prijava-tip">
+                    {{ oznakaPrijave(p) }}
+                    @if (mojaPrijava(p)) {
+                      <button
+                        class="link-danger prijava-del"
+                        (click)="obrisiPrijavu(p.id)"
+                        [title]="'Ukloni prijavu: ' + oznakaPrijave(p)"
+                        [attr.aria-label]="'Ukloni prijavu ' + oznakaPrijave(p) + ' za ' + g.ime + ' ' + g.prezime"
+                      >×</button>
+                    }
+                  </span>
+                }
+              </span>
             </div>
           }
         </div>

@@ -28,5 +28,11 @@ namespace Diplomski.Aplikacija.DTOs
         public int? PodnosilacKlubId { get; set; }
         public int? SezonaId { get; set; }
         public TipTakmicenja TipTakmicenja { get; set; }
+
+        /// <summary>
+        /// Da li za turnir postoji izvlačenje. Samo za čitanje: popunjava ga GET /turniri/{id};
+        /// ostali odgovori vraćaju false, a pri čuvanju se ignoriše.
+        /// </summary>
+        public bool ImaZreb { get; set; }
     }
 }

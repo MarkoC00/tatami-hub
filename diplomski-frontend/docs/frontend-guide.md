@@ -210,8 +210,9 @@ Used by every phone input: tournament form (`kontaktTelefon`), club registration
 |--------------|------|----------------|
 | `TurnirInfoComponent` | `.../components/turnir-info/` | Header, info cards, ucesnici list |
 | `PrijavaFormaComponent` | `.../components/prijava-forma/` | Enrollment form + eligibility check |
-| `EkipePrikazComponent` | `.../components/ekipe-prikaz/` | Team registration + team list |
-| `ZrebPrikazComponent` | `.../components/zreb-prikaz/` | Bracket display, winner controls, PDF print, results |
+| `EkipaFormComponent` | `features/turniri/components/ekipa-form/` | Step-by-step team registration (age group → gender for kumite → 3 members → name). Dark-theme styled, global `.btn-primary` / `.btn-secondary`; step pill shows the ordinal step (`redniKorak` / `koraciPrikaz` — kata skips the gender step, so 3 steps) |
+| `EkipePrikazComponent` | `.../components/ekipe-prikaz/` | Team registration + team list. Age groups come from `SezonaService.uzmiUzrasneZaTurnir()` → `/turniri/{id}/uzrasne-kategorije` (works for clubs; buttons stay disabled until they load) |
+| `ZrebPrikazComponent` | `.../components/zreb-prikaz/` | Bracket display, winner controls, PDF print, results. Rendered by `TurnirDetailComponent` **only when `turnir.imaZreb`** — no section, request or logic for tournaments without a draw; a `null` draw response still clears the loader |
 
 Each sub-component fetches its own data; parent only passes `[turnir]="turnir"` as signal input.
 
@@ -250,6 +251,10 @@ The single place that decides which status badge a tournament shows. Used by Hom
 | 4 | `aktivne` | Prijave aktivne | `datumZavrsetkaPrijave` (date + time) in the future | `.status-turnira-aktivne` (green) |
 | 5 | `zatvorene` | Prijave zatvorene | otherwise | `.status-turnira-zatvorene` (grey) |
 
+**Tournament list** (`/turniri`, `TurniriListComponent`) is sorted with `sortirajTurnireZaListu` (same file): 1) *Prijave zatvorene* and *U toku* (registration closed, tournament not finished — can be started), 2) *Prijave aktivne*, 3) *Prijave od …*, 4) *Turnir završen*; groups 1–3 nearest tournament date first, finished ones most recent first. Search is applied first, then sorting, then the existing client-side pagination (20 per page).
+
+`TurnirService.ucitajSveTurnire()` loads **all** tournaments: page 1 with `velicinaStranice=100` (the API maximum), then the remaining pages in parallel (`forkJoin`). Previously it asked for 1000 at once, which the API silently reduced to 20.
+
 **Home sections** use the same rules (max 4 cards each, centered): *Nadolazeći turniri* = approved tournaments whose status is `aktivne` or `zatvorene`, topped up with the nearest `uskoro` (Prijave od …) ones when there are fewer than 4, shown nearest tournament date first; *Završeni turniri* = status `zavrsen`, most recent first.
 
 ## Club Search (`core/utils/pretraga-klubova.ts`)
@@ -264,7 +269,7 @@ The single place that decides which status badge a tournament shows. Used by Hom
 
 Admin UI: the input sits under the "Svi klubovi" heading, has an ✕ clear button (Esc also clears), shows `filtrirani / ukupno` in the count badge while searching, and shows "Nema klubova za „…“." when nothing matches.
 
-Admin **Turniri** tab (`AdminComponent.aktivniTurniri`): approved and in-progress tournaments sorted by `datumOdrzavanja` descending (furthest in the future first).
+Admin **Turniri** tab (`AdminComponent.aktivniTurniri`): approved and in-progress tournaments sorted by `datumOdrzavanja` descending (furthest in the future first). The tab is a read-only overview: draw generation/deletion, draw status badges and the *Pokreni turnir* button were removed from it (the draw workflow is being redesigned and will live elsewhere). `TurnirService.generisiZreb` / `obrisiZreb` remain in the service for that.
 
 ## Admin Requests — "Informacije" (expandable card)
 
@@ -285,7 +290,8 @@ Admin **Klubovi** tab uses the same pattern: a blue `Informacije` button under `
 `filtrirajTakmicare(takmicari, termin)` searches by `ime` and `prezime`: first name only, last name only or both in any order, partial words allowed, every word must match, same diacritic rules as club search. Used by:
 
 - `MojKlubComponent` — tab Takmičari (`pretragaTakmicara` + getter `filtriraniTakmicari`), input between the panel header and the cards, shown only when the club has competitors; "Nema takmičara za „…“." when nothing matches.
-- `PrijavaFormaComponent.filtriraniTakmicari()` — competitor picker in the tournament registration form (still capped at 10 without a term / 20 with one).
+- `PrijavaFormaComponent.filtriraniTakmicari()` — competitor picker in the tournament registration form. The list is always shown under the search input while no competitor is selected: empty term = all club competitors, otherwise the search results; at most 20 (`maxPrikazanih`), with a "Prikazano 20 od N" hint when more match. The list and the picker inputs are styled in `prijava-forma.component.css`. Below, *Prijavljeni takmičari (n)* shows **one card per competitor** (`grupisanePrijave()`, n = distinct competitors) with all their categories as chips in the middle (order: Ind. Kate, Ind. Borbe, Ekip. Kate, Ekip. Borbe); each chip has its own × that removes only that enrollment. Chips show the chosen category, e.g. *Ind. Kate · C*, *Ind. Borbe · -34* (`oznakaPrijave()`).
+- Concrete category choice (`dostupne-kategorije.model.ts`, `TurnirService.uzmiDostupneKategorije`): selecting a competitor loads `eligibilne-kategorije` and `dostupne-kategorije` together (`forkJoin`; a failed `dostupne` call falls back to automatic categories). Checking a type shows its options **beside it** in the same row (`.kategorija-red` → `fieldset.podkategorije`, wraps below on narrow screens): *Pojedinačne Kate* → class checkboxes (multi-select, `izabraneKate`; already-enrolled ones are disabled with "prijavljen", a single free option is auto-selected; the type checkbox stays enabled while a class is still free); *Pojedinačne Borbe* → weight radios (one, `izabranaTezinska`, the `podrazumevana` one preselected); *Ekipno Kate* → team kata radio (`izabranaEkipnaKata`, first preselected); *Ekipno Borbe* → the group (age group · gender) as a checked, disabled checkbox. If `dostupne-kategorije` fails, a hint says so (`greskaDostupnih`) and enrollment proceeds without a choice. *Prijavi takmičara* is enabled only when the required choices are made (`mozePrijaviti()`); the choice is sent as `kataKategorijeIds` / `tezinskaKategorijaId`.
 
 Shared search-input styles live in `assets/styles/theme.css`: `.pretraga-polje` (wrapper), `.pretraga-input`, `.pretraga-ocisti` (✕ button). Used by the admin Klubovi tab and Moj klub Takmičari tab.
 
@@ -355,6 +361,16 @@ All 25 components use `ChangeDetectionStrategy.OnPush`. Entity services expose A
 | `pretraga-takmicara.spec.ts` | Competitor search by first/last name |
 | `turnir-form.component.spec.ts` | Organizer prefill from the logged-in club |
 | `takmicar-form.component.spec.ts` | Enter = Sačuvaj, Otkaži unaffected, invalid form, autofocus |
+| `login.component.spec.ts` | Login error and button state render immediately after a failed response (OnPush + signals); password error shown once |
+| `prijava-forma-auto.spec.ts` | Registration picker end-to-end: click competitor → eligible categories render and can be checked |
+| `prijava-forma-grupe.spec.ts` | Enrolled competitors grouped into one card with all categories |
+| `prijava-forma-podkategorije.spec.ts` | Options beside the checked type: kata class checkboxes, weight radios, team kata/borbe, enrolled class disabled, load-error hint, chip label with category |
+| `ekipa-form.spec.ts` | Team form step counter (kata 3 steps, kumite 4) and site button styles |
+| `ekipe-prikaz.spec.ts` | Team section loads age groups via the tournament endpoint (not admin `/sezone`) and enables the register buttons |
+| `prijava-forma-lista.spec.ts` | Registration picker: all competitors without a term, max 20, search unchanged |
+| `turnir-detail.component.spec.ts` | Draw section only when `imaZreb`; empty draw response clears the loader |
+| `turnir.service.spec.ts` | `ucitajSveTurnire` loads all API pages (100 each) |
+| `admin-osvezavanje.spec.ts` | Admin requests list / error render immediately after the HTTP response (OnPush + `markForCheck`) |
 | `kotizacija.spec.ts` | Fee display text (RSD / EUR) |
 | `admin-informacije.spec.ts` | Admin request/club card expand/collapse, club tournaments, type and duration labels |
 | `normalizacija-teksta.spec.ts` | Shared text normalization for searches |

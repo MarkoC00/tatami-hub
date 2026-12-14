@@ -23,6 +23,11 @@ export class SezonaService {
     return this.api.get<ISezonaKonfiguracija>(`/sezone/${sezonaId}`);
   }
 
+  /** Uzrasne kategorije sezone turnira (dostupno klubu; /sezone/{id} je samo za admina). */
+  uzmiUzrasneZaTurnir(turnirId: number): Observable<IUzrasnaKategorija[]> {
+    return this.api.get<IUzrasnaKategorija[]>(`/turniri/${turnirId}/uzrasne-kategorije`);
+  }
+
   kreirajSezonu(sezona: Partial<ISezona>): Observable<ISezona> {
     return this.api.post<ISezona>('/sezone', sezona);
   }

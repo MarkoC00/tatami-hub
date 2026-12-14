@@ -331,56 +331,6 @@
   line-height: 1.5;
 }
 
-.draw-actions {
-  flex-direction: row;
-  align-items: flex-start;
-}
-
-/* ── Draw status badges ─────────────────────── */
-.draw-status-row {
-  margin-top: var(--spacing-sm);
-}
-
-.draw-status-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: 99px;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.3px;
-}
-
-.draw-loading {
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--text-disabled);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.draw-done {
-  background: rgba(76, 175, 80, 0.12);
-  color: #6fcf73;
-  border: 1px solid rgba(76, 175, 80, 0.25);
-}
-
-.draw-done::before {
-  content: '✓';
-  font-weight: 700;
-}
-
-.draw-ready {
-  background: rgba(33, 150, 243, 0.1);
-  color: #64b5f6;
-  border: 1px solid rgba(33, 150, 243, 0.25);
-}
-
-.draw-locked {
-  background: rgba(255, 152, 0, 0.1);
-  color: #ffb74d;
-  border: 1px solid rgba(255, 152, 0, 0.2);
-}
-
 .confirm-actions {
   display: flex;
   justify-content: center;

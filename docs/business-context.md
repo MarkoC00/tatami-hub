@@ -55,6 +55,20 @@ row.
 
 `TipPrijave` belongs to enrollment, not to tournament.
 
+### Choosing the concrete category on enrollment
+
+When a club checks an individual type it also picks the concrete category (`/dostupne-kategorije`, computed in `TurnirServisZrebanja.IzracunajDostupne`):
+
+- **Pojedinačne Kate** — every individual (non-team) kata category of the competitor's age group whose classes include the belt class, **including APS**. The club may pick several (e.g. C class and APS); each becomes its own `TurnirTakmicar` row.
+- **Pojedinačne Borbe** — exactly one weight category of the competitor's age group, gender and class. Allowed: every "-" category whose limit is ≥ the competitor's weight (29 kg → -30, -34, -38…). The "+" category is allowed only when no "-" category fits. Without a recorded weight all categories are offered. The one the automatic draw would pick is preselected (`Podrazumevana`).
+- **Ekipno Kate** — the team kata category of the age group (SKS config has one per age group; no belt check). Exactly one; stored in `KataKategorijaId` of the team row.
+- **Ekipno Borbe** — no categories to choose; the group (age group + gender) is only shown.
+- The draw uses the chosen category; enrollments without a choice (older data) or whose category was deleted from the season config fall back to the automatic choice.
+
+## Tournament Season
+
+Every tournament belongs to an admin-created season (SKS category config). On creation it gets the **active** season (Admin may choose another); without an active season the tournament cannot be created. Tournaments created before this rule get the active season on app start (see `docs/database-notes.md`).
+
 ## Tournament Status Flow
 
 ```text
@@ -66,6 +80,10 @@ Odbijen   → rejected by admin
 ```
 
 Typical lifecycle: `NaCekanju → Aktivan → UToku → Zavrsen`
+
+Public visibility (non-admin): `Aktivan`, `UToku` and `Zavrsen` tournaments are listed and can be opened; `NaCekanju` and `Odbijen` only by the admin (and the submitting club via `/moj-klub/turniri`).
+
+> Frontend note (2026-12): the admin *Turniri* tab no longer offers draw generation/deletion or the `Aktivan → UToku` start button; the draw workflow is being redesigned. Backend endpoints and rules are unchanged.
 
 ### UToku Rules
 

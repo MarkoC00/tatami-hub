@@ -102,12 +102,12 @@
         <input type="text" formControlName="trener" placeholder="Ime i prezime trenera" />
       </div>
 
-      @if (greska) {
-      <div class="auth-error">{{ greska }}</div>
+      @if (greska()) {
+      <div class="auth-error">{{ greska() }}</div>
       }
 
-      <button type="submit" class="btn-primary" [disabled]="ucitava">
-        @if (ucitava) { Registrovanje... } @else { Registruj klub }
+      <button type="submit" class="btn-primary" [disabled]="ucitava()">
+        @if (ucitava()) { Registrovanje... } @else { Registruj klub }
       </button>
     </form>
 

@@ -119,6 +119,7 @@ export class SezoneAdminComponent implements OnInit {
         error: () => {
           this.ucitavanje = false;
           this.toast.show('Greška pri učitavanju sezona.', 'error');
+          this.cdr.markForCheck();
         },
       });
   }
@@ -145,6 +146,7 @@ export class SezoneAdminComponent implements OnInit {
         error: () => {
           this.ucitavanjeKonfig = false;
           this.toast.show('Greška pri učitavanju konfiguracije.', 'error');
+          this.cdr.markForCheck();
         },
       });
   }
@@ -208,6 +210,7 @@ export class SezoneAdminComponent implements OnInit {
         error: () => {
           this.potvrdaBrisanjaSezone = null;
           this.toast.show('Greška pri brisanju sezone.', 'error');
+          this.cdr.markForCheck();
         },
       });
   }

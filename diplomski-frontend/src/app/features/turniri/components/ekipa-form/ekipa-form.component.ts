@@ -24,6 +24,16 @@ export class EkipaFormComponent implements OnInit {
   otkazano = output<void>();
 
   korak = 1; // 1=uzrast, 2=(kumite:pol), 3=clanovi, 4=naziv
+
+  /** Koraci koje ovaj tip ekipe prolazi (kata preskače izbor pola). */
+  get koraciPrikaz(): number[] {
+    return this.tip() === 'kumite' ? [1, 2, 3, 4] : [1, 3, 4];
+  }
+
+  /** Redni broj trenutnog koraka za prikaz ("Korak 2/3"). */
+  get redniKorak(): number {
+    return this.koraciPrikaz.indexOf(this.korak) + 1;
+  }
   uzrasnaKategorijaId: number | null = null;
   polKumite: Pol | null = null;
   izabraniIds: number[] = [];

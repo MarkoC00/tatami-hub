@@ -6648,7 +6648,13 @@ namespace Diplomski.Infrastruktura.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<int?>("KataKategorijaId")
+                        .HasColumnType("integer");
+
                     b.Property<int>("TakmicarId")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("TezinskaKategorijaId")
                         .HasColumnType("integer");
 
                     b.Property<int>("TipPrijave")
@@ -6659,7 +6665,11 @@ namespace Diplomski.Infrastruktura.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("KataKategorijaId");
+
                     b.HasIndex("TakmicarId");
+
+                    b.HasIndex("TezinskaKategorijaId");
 
                     b.HasIndex("TurnirId");
 
@@ -9651,11 +9661,21 @@ namespace Diplomski.Infrastruktura.Migrations
 
             modelBuilder.Entity("Diplomski.Domen.Entiteti.TurnirTakmicar", b =>
                 {
+                    b.HasOne("Diplomski.Domen.Entiteti.KataKategorija", "KataKategorija")
+                        .WithMany()
+                        .HasForeignKey("KataKategorijaId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.HasOne("Diplomski.Domen.Entiteti.Takmicar", "Takmicar")
                         .WithMany()
                         .HasForeignKey("TakmicarId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.HasOne("Diplomski.Domen.Entiteti.TezinskaKategorija", "TezinskaKategorija")
+                        .WithMany()
+                        .HasForeignKey("TezinskaKategorijaId")
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.HasOne("Diplomski.Domen.Entiteti.Turnir", "Turnir")
                         .WithMany("PrijavljeniTakmicari")
@@ -9663,7 +9683,11 @@ namespace Diplomski.Infrastruktura.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.Navigation("KataKategorija");
+
                     b.Navigation("Takmicar");
+
+                    b.Navigation("TezinskaKategorija");
 
                     b.Navigation("Turnir");
                 });

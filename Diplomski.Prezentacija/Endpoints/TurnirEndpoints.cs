@@ -13,7 +13,7 @@ namespace Diplomski.Prezentacija.Endpoints
     {
         public static void MapTurnirEndpoints(this IEndpointRouteBuilder app)
         {
-            // Javno — ne-admini vide samo aktivne turnire
+            // Javno — ne-admini vide odobrene turnire: aktivne, u toku i završene
             app.MapGet("/turniri", async (ClaimsPrincipal korisnik, int stranica, int velicinaStranice,
                 ITurnirRepozitorijum repozitorijum, IMapiranje<Turnir, TurnirDto> mapiranje) =>
             {
@@ -22,27 +22,42 @@ namespace Diplomski.Prezentacija.Endpoints
                 var svi = await repozitorijum.DajSveAsync();
                 var filtrirani = (JeAdmin(korisnik)
                     ? svi
-                    : svi.Where(t => t.Status == StatusTurnira.Aktivan || t.Status == StatusTurnira.Zavrsen)).ToList();
+                    : svi.Where(t => JeJavnoVidljiv(t.Status))).ToList();
                 var stavke = filtrirani.Skip((stranica - 1) * velicinaStranice).Take(velicinaStranice).Select(t => mapiranje.UDto(t));
                 return Results.Ok(new PaginiraniOdgovor<TurnirDto> { Stavke = stavke, Ukupno = filtrirani.Count, Stranica = stranica, VelicinaStranice = velicinaStranice });
             });
 
             app.MapGet("/turniri/{id:int}", async (int id, ClaimsPrincipal korisnik,
-                ITurnirRepozitorijum repozitorijum, IMapiranje<Turnir, TurnirDto> mapiranje) =>
+                ITurnirRepozitorijum repozitorijum, IMapiranje<Turnir, TurnirDto> mapiranje,
+                ApplicationDbContext db) =>
             {
                 var turnir = await repozitorijum.DajPoIdAsync(id);
                 if (turnir == null) return Results.NotFound();
-                if (!JeAdmin(korisnik) && turnir.Status != StatusTurnira.Aktivan && turnir.Status != StatusTurnira.Zavrsen)
+                if (!JeAdmin(korisnik) && !JeJavnoVidljiv(turnir.Status))
                     return Results.NotFound();
-                return Results.Ok(mapiranje.UDto(turnir));
+                var dto = mapiranje.UDto(turnir);
+                // Samo provera postojanja (bez učitavanja mečeva) — frontend ne prikazuje izvlačenje ako ga nema
+                dto.ImaZreb = await db.Zreb.AnyAsync(z => z.TurnirId == id);
+                return Results.Ok(dto);
             });
 
             // Klub šalje zahtev (NaCekanju), Admin kreira direktno (Aktivan)
             app.MapPost("/turniri", async (TurnirDto dto, ClaimsPrincipal korisnik,
                 ITurnirRepozitorijum repozitorijum, IMapiranje<Turnir, TurnirDto> mapiranje,
+                ISezonaRepozitorijum sezonaRepozitorijum,
                 ApplicationDbContext db) =>
             {
                 var entitet = mapiranje.UEntitet(dto);
+
+                // Svaki turnir pripada sezoni koju je admin napravio: admin moze izabrati sezonu,
+                // inace (i uvek za klub) turnir dobija aktivnu sezonu.
+                if (!JeAdmin(korisnik) || entitet.SezonaId == null)
+                {
+                    var aktivna = await sezonaRepozitorijum.DajAktivnuAsync();
+                    if (aktivna == null)
+                        return Results.BadRequest("Nema aktivne sezone. Admin mora da napravi i aktivira sezonu pre kreiranja turnira.");
+                    entitet.SezonaId = aktivna.Id;
+                }
 
                 if (JeAdmin(korisnik))
                 {
@@ -103,7 +118,8 @@ namespace Diplomski.Prezentacija.Endpoints
                 turnir.KotizacijaPojedinacneEur = dto.KotizacijaPojedinacneEur;
                 turnir.KotizacijaEkipneEur = dto.KotizacijaEkipneEur;
                 turnir.TipTakmicenja = dto.TipTakmicenja;
-                if (JeAdmin(korisnik))
+                // Forma za izmenu ne salje sezonu — null ne sme da obrise postojecu.
+                if (JeAdmin(korisnik) && dto.SezonaId != null)
                     turnir.SezonaId = dto.SezonaId;
 
                 await repozitorijum.AzurirajAsync(turnir);
@@ -274,6 +290,10 @@ namespace Diplomski.Prezentacija.Endpoints
 
         private static bool JeAdmin(ClaimsPrincipal korisnik) =>
             korisnik.IsInRole("Admin");
+
+        /// <summary>Turniri koje vide i posetioci koji nisu admin (odobreni: aktivni, u toku, završeni).</summary>
+        private static bool JeJavnoVidljiv(StatusTurnira status) =>
+            status is StatusTurnira.Aktivan or StatusTurnira.UToku or StatusTurnira.Zavrsen;
 
         private static int? DajKlubId(ClaimsPrincipal korisnik)
         {

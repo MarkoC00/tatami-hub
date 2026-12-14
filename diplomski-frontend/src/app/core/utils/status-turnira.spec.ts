@@ -1,5 +1,5 @@
 import { StatusTurnira } from '../models/turnir.model';
-import { prikazStatusaTurnira, vrstaStatusaTurnira } from './status-turnira';
+import { prikazStatusaTurnira, sortirajTurnireZaListu, vrstaStatusaTurnira } from './status-turnira';
 
 describe('status-turnira', () => {
   const sada = new Date(2026, 11, 8, 12, 0, 0); // 08.12.2026. 12:00
@@ -56,5 +56,28 @@ describe('status-turnira', () => {
 
   it('CSS klasa prati vrstu statusa', () => {
     expect(prikazStatusaTurnira(turnir(), sada).klasa).toBe('status-turnira status-turnira-aktivne');
+  });
+
+  describe('sortirajTurnireZaListu', () => {
+    const t = (id: number, izmene: Record<string, unknown>) => ({ id, ...turnir(izmene) });
+    const zatvorenDalji = t(1, { datumZavrsetkaPrijave: dana(-1), datumOdrzavanja: dana(10) });
+    const zatvorenBlizi = t(2, { datumZavrsetkaPrijave: dana(-2), datumOdrzavanja: dana(3) });
+    const uToku = t(3, { status: StatusTurnira.UToku, datumZavrsetkaPrijave: dana(-5), datumOdrzavanja: dana(0) });
+    const aktivneDalji = t(4, { datumOdrzavanja: dana(40) });
+    const aktivneBlizi = t(5, { datumOdrzavanja: dana(15) });
+    const uskoro = t(6, { datumPocetkaPrijave: dana(3), datumZavrsetkaPrijave: dana(9), datumOdrzavanja: dana(30) });
+    const zavrsenStariji = t(7, { datumZavrsetkaPrijave: dana(-60), datumOdrzavanja: dana(-50) });
+    const zavrsenSkoriji = t(8, { status: StatusTurnira.Zavrsen, datumZavrsetkaPrijave: dana(-20), datumOdrzavanja: dana(-10) });
+
+    it('redosled grupa: mogu da se pokrenu → aktivne → uskoro → završeni', () => {
+      const ulaz = [zavrsenStariji, uskoro, aktivneDalji, zatvorenDalji, zavrsenSkoriji, uToku, aktivneBlizi, zatvorenBlizi];
+      expect(sortirajTurnireZaListu(ulaz, sada).map((x) => x.id)).toEqual([3, 2, 1, 5, 4, 6, 8, 7]);
+    });
+
+    it('ne menja ulazni niz', () => {
+      const ulaz = [zavrsenStariji, aktivneBlizi];
+      sortirajTurnireZaListu(ulaz, sada);
+      expect(ulaz.map((x) => x.id)).toEqual([7, 5]);
+    });
   });
 });

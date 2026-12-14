@@ -11,7 +11,6 @@ import { Turnir, StatusTurnira, TipTakmicenja } from '../../core/models/turnir.m
 import { prikazKotizacije } from '../../core/utils/kotizacija';
 import { Klub } from '../../core/models/klub.model';
 import { SezoneAdminComponent } from './sezone/sezone-admin.component';
-import { GreskaService } from '../../core/services/greska.service';
 import { DatePipe, NgTemplateOutlet } from '@angular/common';
 import { prikazStatusaTurnira } from '../../core/utils/status-turnira';
 import { filtrirajKlubove } from '../../core/utils/pretraga-klubova';
@@ -40,7 +39,6 @@ export class AdminComponent implements OnInit {
   private turnirService = inject(TurnirService);
   private klubService = inject(KlubService);
   private toast = inject(ToastService);
-  private greska = inject(GreskaService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
   private dialog = inject(Dialog);
@@ -111,12 +109,6 @@ export class AdminComponent implements OnInit {
   );
   readonly ucitavanjeTurnira = computed(() => this.turnirService.ucitavanje());
   greskaTurnira = '';
-  zrebAkcijaUToku = false;
-
-  mapaZrebova: Record<number, string | null> = {};
-  ucitavanjeStatusaZreba = false;
-
-  pokreniAkcijaUToku = false;
 
   readonly klubovi = computed(() => this.klubService.klubovi());
   readonly pretragaKlubova = signal('');
@@ -130,6 +122,7 @@ export class AdminComponent implements OnInit {
       const tab = p.get('tab') as Tab | null;
       if (tab && ['zahtevi', 'turniri', 'klubovi', 'sezone'].includes(tab)) {
         this.aktivniTab = tab;
+        this.cdr.markForCheck();
       }
     });
     this.ucitajZahteve();
@@ -145,8 +138,8 @@ export class AdminComponent implements OnInit {
     this.ucitavanjeZahteva = true;
     this.greskaZahteva = '';
     this.turnirService.getZahtevi().pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
-      next: zahtevi => { this.zahtevi = zahtevi; this.ucitavanjeZahteva = false; },
-      error: () => { this.greskaZahteva = 'Greška pri učitavanju zahteva.'; this.ucitavanjeZahteva = false; }
+      next: zahtevi => { this.zahtevi = zahtevi; this.ucitavanjeZahteva = false; this.cdr.markForCheck(); },
+      error: () => { this.greskaZahteva = 'Greška pri učitavanju zahteva.'; this.ucitavanjeZahteva = false; this.cdr.markForCheck(); }
     });
   }
 
@@ -179,115 +172,10 @@ export class AdminComponent implements OnInit {
         this.akcijaUToku = false;
         this.toast.show(akcija === 'odobri' ? 'Turnir je odobren.' : 'Turnir je odbijen.', 'success');
         this.ucitajZahteve();
-        this.mapaZrebova = {};
         this.turnirService.ucitajSveTurnire();
-      },
-      error: () => { this.akcijaUToku = false; this.toast.show('Greška pri izvršavanju akcije.', 'error'); }
-    });
-  }
-
-  ucitajStatuseZrebova(): void {
-    const neprovereni = this.aktivniTurniri().filter(t => !(t.id in this.mapaZrebova));
-    if (neprovereni.length === 0) return;
-    this.ucitavanjeStatusaZreba = true;
-    let ceka = neprovereni.length;
-    const gotovo = () => { if (--ceka === 0) this.ucitavanjeStatusaZreba = false; };
-
-    neprovereni.forEach(t => {
-      this.turnirService.uzmiZreb(t.id).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
-        next: podaci => { this.mapaZrebova[t.id] = podaci?.napravljeno ?? null; gotovo(); },
-        error: () => { this.mapaZrebova[t.id] = null; gotovo(); }
-      });
-    });
-  }
-
-  imaZreb(id: number): boolean {
-    return this.mapaZrebova[id] != null;
-  }
-
-  datumZreba(id: number): string | null {
-    return this.mapaZrebova[id] ?? null;
-  }
-
-  prijaveSuZavrsene(t: Turnir): boolean {
-    return new Date(t.datumZavrsetkaPrijave as string) < new Date();
-  }
-
-  mozeGenerisati(t: Turnir): boolean {
-    return !this.ucitavanjeStatusaZreba && !this.imaZreb(t.id) && this.prijaveSuZavrsene(t);
-  }
-
-  zapocniZrebAkciju(turnir: Turnir, akcija: 'generisi' | 'obrisi'): void {
-    const ref = this.dialog.open<boolean>(PotvrdaDialogComponent, {
-      data: {
-        naslov: turnir.naziv,
-        poruka: akcija === 'generisi'
-          ? 'Generisati izvlačenje za ovaj turnir? Postojeće biće zamenjeno.'
-          : 'Obrisati izvlačenje za ovaj turnir? Ova akcija je nepovratna.',
-        potvrdiTekst: akcija === 'generisi' ? 'Generiši' : 'Obriši',
-        opasnost: true,
-      } satisfies PotvrdaDialogPodaci,
-    });
-    ref.closed.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(r => {
-      if (r) this.izvrsiZrebAkcijuZa(turnir.id, akcija);
-    });
-  }
-
-  private izvrsiZrebAkcijuZa(id: number, akcija: 'generisi' | 'obrisi'): void {
-    this.zrebAkcijaUToku = true;
-    const poziv = akcija === 'generisi' ? this.turnirService.generisiZreb(id) : this.turnirService.obrisiZreb(id);
-    poziv.pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
-      next: (podaci) => {
-        this.zrebAkcijaUToku = false;
-        if (akcija === 'generisi') {
-          const p = podaci as { napravljeno?: string } | null;
-          this.mapaZrebova[id] = p?.napravljeno ?? new Date().toISOString();
-          this.toast.show('Izvlačenje je uspešno generisano.', 'success');
-        } else {
-          this.mapaZrebova[id] = null;
-          this.toast.show('Izvlačenje je obrisano.', 'success');
-        }
         this.cdr.markForCheck();
       },
-      error: (err) => {
-        this.zrebAkcijaUToku = false;
-        this.toast.show(this.greska.izvuciPoruku(err, akcija === 'generisi' ? 'Greška pri generisanju izvlačenja.' : 'Greška pri brisanju izvlačenja.'), 'error');
-      }
-    });
-  }
-
-  mozePokrenutiTurnir(t: Turnir): boolean {
-    return t.status === StatusTurnira.Aktivan &&
-      this.imaZreb(t.id) &&
-      this.prijaveSuZavrsene(t) &&
-      !this.ucitavanjeStatusaZreba;
-  }
-
-  zapocniPokreni(t: Turnir): void {
-    const ref = this.dialog.open<boolean>(PotvrdaDialogComponent, {
-      data: {
-        naslov: t.naziv,
-        poruka: 'Pokrenuti turnir? Status će biti promenjen u "U toku".',
-        potvrdiTekst: 'Pokreni',
-        opasnost: false,
-      } satisfies PotvrdaDialogPodaci,
-    });
-    ref.closed.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(r => {
-      if (r) this.izvrsiPokreniZa(t.id);
-    });
-  }
-
-  private izvrsiPokreniZa(id: number): void {
-    this.pokreniAkcijaUToku = true;
-    this.turnirService.postaviStatusTurnira(id, StatusTurnira.UToku).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
-      next: () => {
-        this.pokreniAkcijaUToku = false;
-        this.toast.show('Turnir je pokrenut.', 'success');
-        this.mapaZrebova = {};
-        this.turnirService.ucitajSveTurnire();
-        this.ucitajStatuseZrebova();
-      },
-      error: () => { this.pokreniAkcijaUToku = false; this.toast.show('Greška pri pokretanju turnira.', 'error'); }
+      error: () => { this.akcijaUToku = false; this.toast.show('Greška pri izvršavanju akcije.', 'error'); this.cdr.markForCheck(); }
     });
   }
 
@@ -312,8 +200,9 @@ export class AdminComponent implements OnInit {
         this.brisanjeKlubaUToku = false;
         this.toast.show('Klub je obrisan.', 'info');
         this.klubService.ucitajSveKlubove();
+        this.cdr.markForCheck();
       },
-      error: () => { this.brisanjeKlubaUToku = false; this.toast.show('Greška pri brisanju kluba.', 'error'); }
+      error: () => { this.brisanjeKlubaUToku = false; this.toast.show('Greška pri brisanju kluba.', 'error'); this.cdr.markForCheck(); }
     });
   }
 }

@@ -102,6 +102,11 @@ namespace Diplomski.Aplikacija.Servisi
             {
                 var takmicar = u.Takmicar;
                 var tipPrijave = u.Prijava.TipPrijave;
+
+                // Kategorija koju je klub izabrao pri prijavi ima prednost (kata: C klasa / APS …,
+                // borbe: izabrana tezinska). Ako je obrisana iz konfiguracije sezone — automatski izbor.
+                var izabrani = NazivIzabraneKategorije(u.Prijava, takmicar, uzrasne, kataKategorije, tezinske);
+                if (izabrani != null) { Dodaj(izabrani, takmicar); continue; }
                 var disciplina = (tipPrijave == TipPrijave.PojedinacneKate || tipPrijave == TipPrijave.EkipnoKate)
                     ? Disciplina.Kate : Disciplina.Borbe;
 
@@ -494,8 +499,42 @@ namespace Diplomski.Aplikacija.Servisi
         // Koristi se iz UI da admin/klub vidi za koje kategorije moze cekirati prijavu.
         public async Task<List<TipPrijave>> EligibilneKategorijeAsync(int turnirId, int takmicarId)
         {
+            var (turnir, sezona, takmicar) = await UcitajZaProveruAsync(turnirId, takmicarId);
+            if (turnir == null || sezona == null || takmicar == null) return new List<TipPrijave>();
+
+            var tip = turnir.TipTakmicenja;
+            var dostupne = IzracunajDostupne(tip, sezona, takmicar);
+            var uzrasne = sezona.UzrasneKategorije?.ToList() ?? new List<UzrasnaKategorija>();
+            var kataKategorije = (sezona.KataKategorije?.Where(k => k.TipTakmicenja == tip) ?? Enumerable.Empty<KataKategorija>()).ToList();
+            var godiste = takmicar.DatumRodjenja.Year;
+            var uzrastBorbe = NadjiUzrast(uzrasne, Disciplina.Borbe, godiste);
+            var uzrastKate = NadjiUzrast(uzrasne, Disciplina.Kate, godiste);
+
+            var rezultat = new List<TipPrijave>();
+            if (dostupne.Kate.Count > 0)
+                rezultat.Add(TipPrijave.PojedinacneKate);
+            if (dostupne.Borbe.Count > 0)
+                rezultat.Add(TipPrijave.PojedinacneBorbe);
+            if (uzrastKate != null && NazivKataEkipno(kataKategorije, uzrastKate) != null)
+                rezultat.Add(TipPrijave.EkipnoKate);
+            if (uzrastBorbe != null)
+                rezultat.Add(TipPrijave.EkipnoBorbe);
+
+            return rezultat;
+        }
+
+        // Konkretne kategorije za pojedinacne kate i borbe u koje takmicar sme na ovom turniru.
+        public async Task<DostupneKategorijeDto> DostupneKategorijeAsync(int turnirId, int takmicarId)
+        {
+            var (turnir, sezona, takmicar) = await UcitajZaProveruAsync(turnirId, takmicarId);
+            if (turnir == null || sezona == null || takmicar == null) return new DostupneKategorijeDto();
+            return IzracunajDostupne(turnir.TipTakmicenja, sezona, takmicar);
+        }
+
+        private async Task<(Turnir? turnir, Sezona? sezona, Takmicar? takmicar)> UcitajZaProveruAsync(int turnirId, int takmicarId)
+        {
             var turnir = await _turnirRepozitorijum.DajPoIdAsync(turnirId);
-            if (turnir == null) return new List<TipPrijave>();
+            if (turnir == null) return (null, null, null);
 
             Sezona? sezona;
             if (turnir.SezonaId != null)
@@ -505,31 +544,156 @@ namespace Diplomski.Aplikacija.Servisi
                 var aktivna = await _sezonaRepozitorijum.DajAktivnuAsync();
                 sezona = aktivna == null ? null : await _sezonaRepozitorijum.DajSaKonfiguracijomAsync(aktivna.Id);
             }
-            if (sezona == null) return new List<TipPrijave>();
+            if (sezona == null) return (turnir, null, null);
 
             var takmicar = await _takmicarRepozitorijum.DajPoIdAsync(takmicarId);
-            if (takmicar == null) return new List<TipPrijave>();
+            return (turnir, sezona, takmicar);
+        }
 
-            var tip = turnir.TipTakmicenja;
+        // Pravila:
+        //   Kate  — uzrast po godistu (disciplina Kate), APS pravilo pojasa za uzrast, sve pojedinacne
+        //           kata kategorije (ne ekipne) cije klase obuhvataju klasu pojasa takmicara — i APS.
+        //   Borbe — uzrast po godistu (disciplina Borbe), APS pravilo, isti pol i klasa (ili bez klase);
+        //           "-" kategorije cija je granica >= tezine; "+" samo ako nijedna "-" ne odgovara.
+        //           Bez unete tezine — sve kategorije (ne moze se proveriti).
+        internal static DostupneKategorijeDto IzracunajDostupne(TipTakmicenja tip, Sezona sezona, Takmicar takmicar)
+        {
             var uzrasne = sezona.UzrasneKategorije?.ToList() ?? new List<UzrasnaKategorija>();
             var tezinske = (sezona.TezinskeKategorije?.Where(t => t.TipTakmicenja == tip) ?? Enumerable.Empty<TezinskaKategorija>()).ToList();
             var kataKategorije = (sezona.KataKategorije?.Where(k => k.TipTakmicenja == tip) ?? Enumerable.Empty<KataKategorija>()).ToList();
             var godiste = takmicar.DatumRodjenja.Year;
+            var rezultat = new DostupneKategorijeDto();
 
-            var rezultat = new List<TipPrijave>();
-            var uzrastBorbe = NadjiUzrast(uzrasne, Disciplina.Borbe, godiste);
             var uzrastKate = NadjiUzrast(uzrasne, Disciplina.Kate, godiste);
+            if (uzrastKate != null && PojasDozvoljen(uzrastKate, takmicar))
+            {
+                var klasa = KlasaPojasaHelper.KataKlasa(takmicar.Pojas);
+                rezultat.Kate = kataKategorije
+                    .Where(k => k.UzrasnaKategorijaId == uzrastKate.Id && !k.Ekipno
+                        && k.Klase != null && k.Klase.Any(kl => kl.Klasa == klasa))
+                    .OrderBy(k => k.Redosled)
+                    .Select(k => new KataOpcijaDto
+                    {
+                        Id = k.Id,
+                        Oznaka = k.Oznaka,
+                        Naziv = NazivKate(uzrastKate, k),
+                        Apsolutno = k.Apsolutno
+                    })
+                    .ToList();
+            }
 
-            if (uzrastKate != null && NazivKataPojedinacno(kataKategorije, uzrastKate, takmicar) != null)
-                rezultat.Add(TipPrijave.PojedinacneKate);
-            if (uzrastBorbe != null && NazivBorbePojedinacno(tezinske, uzrastBorbe, takmicar) != null)
-                rezultat.Add(TipPrijave.PojedinacneBorbe);
-            if (uzrastKate != null && NazivKataEkipno(kataKategorije, uzrastKate) != null)
-                rezultat.Add(TipPrijave.EkipnoKate);
-            if (uzrastBorbe != null)
-                rezultat.Add(TipPrijave.EkipnoBorbe);
+            // Ekipne kate: isto kao do sada u EligibilneKategorijeAsync — bez provere pojasa.
+            if (uzrastKate != null)
+            {
+                rezultat.EkipnoKate = kataKategorije
+                    .Where(k => k.UzrasnaKategorijaId == uzrastKate.Id && k.Ekipno)
+                    .OrderBy(k => k.Redosled)
+                    .Select(k => new KataOpcijaDto
+                    {
+                        Id = k.Id,
+                        Oznaka = k.Oznaka,
+                        Naziv = NazivEkipneKate(kataKategorije, uzrastKate, k),
+                        Apsolutno = k.Apsolutno
+                    })
+                    .ToList();
+            }
+
+            var uzrastBorbe = NadjiUzrast(uzrasne, Disciplina.Borbe, godiste);
+            if (uzrastBorbe != null && PojasDozvoljen(uzrastBorbe, takmicar))
+            {
+                var kandidati = KandidatiBorbe(tezinske, uzrastBorbe, takmicar);
+                List<TezinskaKategorija> dozvoljene;
+                if (takmicar.Tezina == null)
+                    dozvoljene = kandidati;
+                else
+                {
+                    dozvoljene = kandidati.Where(t => t.GranicaDo != null && t.GranicaDo >= takmicar.Tezina).ToList();
+                    if (dozvoljene.Count == 0)
+                        dozvoljene = kandidati.Where(t => t.GranicaDo == null).ToList();
+                }
+                var podrazumevana = IzaberiBorbeKategoriju(kandidati, takmicar);
+                rezultat.EkipnoBorbe.Add(new EkipneBorbeOpcijaDto
+                {
+                    Oznaka = $"{uzrastBorbe.Naziv} • {PolOznaka(takmicar.Pol)}",
+                    Naziv = NazivBorbeEkipno(uzrastBorbe, takmicar.Pol)
+                });
+                rezultat.Borbe = dozvoljene
+                    .Select(t => new BorbeOpcijaDto
+                    {
+                        Id = t.Id,
+                        Oznaka = t.Oznaka,
+                        Naziv = NazivBorbe(uzrastBorbe, takmicar.Pol, t),
+                        Podrazumevana = podrazumevana != null && t.Id == podrazumevana.Id
+                    })
+                    .ToList();
+            }
 
             return rezultat;
+        }
+
+        // Naziv kategorije za zreb iz izbora pri prijavi; null ako izbora nema ili kategorija
+        // vise ne postoji u konfiguraciji sezone (tada se koristi automatski izbor).
+        private static string? NazivIzabraneKategorije(TurnirTakmicar prijava, Takmicar takmicar,
+            List<UzrasnaKategorija> uzrasne, List<KataKategorija> kataKategorije, List<TezinskaKategorija> tezinske)
+        {
+            if (prijava.TipPrijave == TipPrijave.PojedinacneKate && prijava.KataKategorijaId != null)
+            {
+                var kat = kataKategorije.FirstOrDefault(k => k.Id == prijava.KataKategorijaId);
+                var uzrast = kat == null ? null : uzrasne.FirstOrDefault(u => u.Id == kat.UzrasnaKategorijaId);
+                return kat == null || uzrast == null ? null : NazivKate(uzrast, kat);
+            }
+            if (prijava.TipPrijave == TipPrijave.EkipnoKate && prijava.KataKategorijaId != null)
+            {
+                var kat = kataKategorije.FirstOrDefault(k => k.Id == prijava.KataKategorijaId && k.Ekipno);
+                var uzrast = kat == null ? null : uzrasne.FirstOrDefault(u => u.Id == kat.UzrasnaKategorijaId);
+                return kat == null || uzrast == null ? null : NazivEkipneKate(kataKategorije, uzrast, kat);
+            }
+            if (prijava.TipPrijave == TipPrijave.PojedinacneBorbe && prijava.TezinskaKategorijaId != null)
+            {
+                var kat = tezinske.FirstOrDefault(t => t.Id == prijava.TezinskaKategorijaId);
+                var uzrast = kat == null ? null : uzrasne.FirstOrDefault(u => u.Id == kat.UzrasnaKategorijaId);
+                return kat == null || uzrast == null ? null : NazivBorbe(uzrast, takmicar.Pol, kat);
+            }
+            return null;
+        }
+
+        // "Ekipno kate • Kadeti" — oznaka se dodaje samo ako uzrast ima vise ekipnih kata kategorija.
+        private static string NazivEkipneKate(List<KataKategorija> kataKategorije, UzrasnaKategorija uzrast, KataKategorija kat)
+        {
+            var vise = kataKategorije.Count(k => k.UzrasnaKategorijaId == uzrast.Id && k.Ekipno) > 1;
+            return vise ? $"Ekipno kate • {uzrast.Naziv} • {kat.Oznaka}" : $"Ekipno kate • {uzrast.Naziv}";
+        }
+
+        private static bool PojasDozvoljen(UzrasnaKategorija uzrast, Takmicar takmicar) =>
+            KlasaPojasaHelper.PojasDozvoljenZaUzrast(takmicar.Pojas, uzrast.Template?.DozvoljeneKlase ?? DozvoljeneKlase.Sve);
+
+        private static string NazivKate(UzrasnaKategorija uzrast, KataKategorija kat) =>
+            $"Kate • {uzrast.Naziv} • {kat.Oznaka}";
+
+        private static string NazivBorbe(UzrasnaKategorija uzrast, Pol pol, TezinskaKategorija kat)
+        {
+            var klasaDeo = kat.Klasa != null ? $"{kat.Klasa} klasa • " : string.Empty;
+            return $"Borbe • {uzrast.Naziv} • {PolOznaka(pol)} • {klasaDeo}{kat.Oznaka}";
+        }
+
+        // Tezinske kategorije za uzrast, pol i klasu pojasa takmicara, od najlakse ka najtezoj.
+        private static List<TezinskaKategorija> KandidatiBorbe(List<TezinskaKategorija> tezinske, UzrasnaKategorija uzrast, Takmicar takmicar)
+        {
+            var klasaPojasa = KlasaPojasaHelper.TezinskaKlasaPojasa(takmicar.Pojas);
+            return tezinske
+                .Where(t => t.UzrasnaKategorijaId == uzrast.Id && t.Pol == takmicar.Pol
+                    && (t.Klasa == null || t.Klasa == klasaPojasa))
+                .OrderBy(t => t.Redosled)
+                .ToList();
+        }
+
+        // Kategorija po tezini takmicara (automatski izbor, isto kao do sada).
+        private static TezinskaKategorija? IzaberiBorbeKategoriju(List<TezinskaKategorija> kandidati, Takmicar takmicar)
+        {
+            if (kandidati.Count == 0) return null;
+            return kandidati.FirstOrDefault(t => t.GranicaDo != null && takmicar.Tezina <= t.GranicaDo)
+                   ?? kandidati.FirstOrDefault(t => t.GranicaDo == null)
+                   ?? kandidati[kandidati.Count - 1];
         }
 
         // ── SKS category name helpers (unchanged) ────────────────────────────────
@@ -559,7 +723,7 @@ namespace Diplomski.Aplikacija.Servisi
                     && k.Klase != null && k.Klase.Any(kl => kl.Klasa == klasa))
                 .OrderBy(k => k.Redosled)
                 .FirstOrDefault();
-            return kat == null ? null : $"Kate • {uzrast.Naziv} • {kat.Oznaka}";
+            return kat == null ? null : NazivKate(uzrast, kat);
         }
 
         private static string? NazivKataEkipno(List<KataKategorija> kataKategorije, UzrasnaKategorija uzrast)
@@ -601,20 +765,8 @@ namespace Diplomski.Aplikacija.Servisi
             if (!KlasaPojasaHelper.PojasDozvoljenZaUzrast(takmicar.Pojas, dozvoljene))
                 return null;
 
-            var klasaPojasa = KlasaPojasaHelper.TezinskaKlasaPojasa(takmicar.Pojas);
-            var kandidati = tezinske
-                .Where(t => t.UzrasnaKategorijaId == uzrast.Id && t.Pol == takmicar.Pol
-                    && (t.Klasa == null || t.Klasa == klasaPojasa))
-                .OrderBy(t => t.Redosled)
-                .ToList();
-            if (kandidati.Count == 0) return null;
-
-            var kat = kandidati.FirstOrDefault(t => t.GranicaDo != null && takmicar.Tezina <= t.GranicaDo)
-                      ?? kandidati.FirstOrDefault(t => t.GranicaDo == null)
-                      ?? kandidati[kandidati.Count - 1];
-
-            var klasaDeo = kat.Klasa != null ? $"{kat.Klasa} klasa • " : string.Empty;
-            return $"Borbe • {uzrast.Naziv} • {PolOznaka(takmicar.Pol)} • {klasaDeo}{kat.Oznaka}";
+            var kat = IzaberiBorbeKategoriju(KandidatiBorbe(tezinske, uzrast, takmicar), takmicar);
+            return kat == null ? null : NazivBorbe(uzrast, takmicar.Pol, kat);
         }
 
         private static string NazivBorbeEkipno(UzrasnaKategorija uzrast, Pol pol)

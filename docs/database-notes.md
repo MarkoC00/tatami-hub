@@ -39,7 +39,9 @@ The `.db` file is excluded from git via `.gitignore`. It is created automaticall
 
 Location: `Diplomski.Infrastruktura/Migrations/`
 
-Latest migration: `KotizacijaRsdEur` — replaces `Valuta` + `KontenzacijaPojedinacne/Ekipne` with four fee columns (`KotizacijaPojedinacneRsd`, `KotizacijaEkipneRsd`, `KotizacijaPojedinacneEur`, `KotizacijaEkipneEur`). Existing amounts move to the RSD columns when `Valuta` was RSD, otherwise (EUR/USD) to the EUR columns.
+Latest migration: `PrijavaIzborKategorije` — adds nullable `KataKategorijaId` and `TezinskaKategorijaId` to `TurnirTakmicari` (FKs to `KataKategorije` / `TezinskeKategorije`, `ON DELETE SET NULL`). Existing enrollments keep null = automatic category in the draw. The generated `UpdateData` calls only set the two new columns to null on seeded rows.
+
+Previous migration: `KotizacijaRsdEur` — replaces `Valuta` + `KontenzacijaPojedinacne/Ekipne` with four fee columns (`KotizacijaPojedinacneRsd`, `KotizacijaEkipneRsd`, `KotizacijaPojedinacneEur`, `KotizacijaEkipneEur`). Existing amounts move to the RSD columns when `Valuta` was RSD, otherwise (EUR/USD) to the EUR columns.
 
 **Add migration:**
 
@@ -68,6 +70,10 @@ Run once inside a migration's `Up()` method. Seeds:
 - 10 clubs with 20–50 competitors each (fixed random seed `42` for reproducibility)
 - 60 fixed competitors (IDs 1001–1060) assigned to club 5, all born 2001, controlled age/weight for demo brackets
 - 3 tournaments with enrollments: 2 upcoming + 1 seeded `UToku` ("Mali Karate Kup 2026")
+
+### Tournament season backfill (runtime)
+
+On every app start (after `SksSeed` and `DemoZrebSeed`), tournaments with `SezonaId = NULL` get the active season (`ExecuteUpdate`, logged with the count). Relational databases only.
 
 ### SksSeed (runtime, idempotent)
 

@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- .NET 10 SDK
+- .NET 10 SDK or newer — `global.json` pins `10.0.300` with `rollForward: latestMajor`, so a newer SDK (e.g. 11.x, installed by Visual Studio updates) also builds the project. The app still targets `net10.0` and needs the .NET 10 runtime.
 - Node.js (npm 10+)
 - Angular CLI (`npm install -g @angular/cli`)
 - dotnet-ef tool: `dotnet tool restore` (installs from `.config/dotnet-tools.json`)
@@ -47,6 +47,8 @@ ng serve
 Always specify both `--project` and `--startup-project`:
 
 **Add a migration:**
+
+Stop a running backend (and Visual Studio's build host) first — they lock `Diplomski.Prezentacija/bin/*.dll` and `migrations add` fails to build.
 
 ```bash
 dotnet ef migrations add <NazivMigracije> \

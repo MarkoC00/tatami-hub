@@ -50,6 +50,7 @@ Use Moq to mock repositories.
 |------|----------|
 | `TurnirServiceTests.cs` | Enrollment date validation (MozeLiTakmicarDaSePrijavi) |
 | `TurnirDrawServiceTests.cs` | Bracket generation logic |
+| `DostupneKategorijeTests.cs` | Kata/weight category choice on enrollment (APS, "-" vs "+" rule, team kata/borbe options) and the draw using the chosen category |
 
 ### Integration Tests (`Integration/`)
 
@@ -69,6 +70,8 @@ This test has a pre-existing conflict that causes it to fail intermittently. It 
 Do not mark this test as fixed unless the underlying integration setup conflict is resolved.
 
 ---
+
+- Frontend: if every suite fails with `Vitest failed to find the runner` (at `angular:test-bed-init`), the persistent Angular build cache is stale. Run `CI=true npx ng test --watch=false` (CI disables the persistent cache) or delete `diplomski-frontend/.angular/cache`.
 
 ## Tips
 

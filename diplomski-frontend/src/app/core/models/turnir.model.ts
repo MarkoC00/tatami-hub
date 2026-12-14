@@ -44,6 +44,8 @@ export interface ITurnir {
   podnosilacKlubId?: number;
   sezonaId?: number | null;
   tipTakmicenja: TipTakmicenja;
+  /** Postoji li izvlačenje — popunjava samo GET /turniri/{id} (ostali odgovori: false). */
+  imaZreb?: boolean;
 }
 
 export class Turnir implements ITurnir {
@@ -71,6 +73,7 @@ export class Turnir implements ITurnir {
   podnosilacKlubId?: number;
   sezonaId?: number | null;
   tipTakmicenja: TipTakmicenja = TipTakmicenja.Prvenstvo;
+  imaZreb?: boolean = false;
 
   constructor(data?: Partial<Turnir>) {
     Object.assign(this, data);

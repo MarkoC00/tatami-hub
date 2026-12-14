@@ -55,7 +55,11 @@ export class ZrebPrikazComponent implements OnInit {
       .subscribe({
         next: podaci => {
           this.ucitavanjeZreba = false;
-          if (!podaci) return;
+          if (!podaci) {
+            // Nema izvlačenja: ništa se ne prikazuje (osveži prikaz da se ugasi učitavanje)
+            this.cdr.markForCheck();
+            return;
+          }
           this.zreb = podaci;
           this.prikaziZreb = true;
           const prva = podaci.kategorije[0];

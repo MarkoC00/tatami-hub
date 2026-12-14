@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, DestroyRef, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
@@ -18,8 +18,9 @@ import { UnosLozinkeComponent } from '../../../shared/components/unos-lozinke/un
 export class RegisterComponent {
   private destroyRef = inject(DestroyRef);
   forma: FormGroup;
-  greska: string | null = null;
-  ucitava = false;
+  /** Signali: menjaju se posle odgovora servera, pa sami osvežavaju OnPush prikaz. */
+  readonly greska = signal<string | null>(null);
+  readonly ucitava = signal(false);
 
   constructor(
     private fb: FormBuilder,
@@ -55,8 +56,8 @@ export class RegisterComponent {
       this.forma.markAllAsTouched();
       return;
     }
-    this.ucitava = true;
-    this.greska = null;
+    this.ucitava.set(true);
+    this.greska.set(null);
 
     const vrednosti = this.forma.value;
     this.auth
@@ -68,11 +69,12 @@ export class RegisterComponent {
       .subscribe({
         next: () => this.router.navigate(['/']),
         error: (err) => {
-          this.greska =
+          this.greska.set(
             err.status === 409
               ? 'Korisničko ime je već zauzeto.'
-              : 'Registracija nije uspela. Pokušajte ponovo.';
-          this.ucitava = false;
+              : 'Registracija nije uspela. Pokušajte ponovo.',
+          );
+          this.ucitava.set(false);
         },
       });
   }

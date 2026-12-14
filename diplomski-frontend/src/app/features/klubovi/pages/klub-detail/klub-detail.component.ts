@@ -59,6 +59,7 @@ export class KlubDetailComponent implements OnInit {
       error: () => {
         this.greska = true;
         this.ucitava = false;
+        this.cdr.markForCheck();
       }
     });
   }
@@ -73,6 +74,7 @@ export class KlubDetailComponent implements OnInit {
       error: () => {
         this.ucitava = false;
         this.toast.show('Greška pri učitavanju takmičara.', 'error');
+        this.cdr.markForCheck();
       }
     });
   }

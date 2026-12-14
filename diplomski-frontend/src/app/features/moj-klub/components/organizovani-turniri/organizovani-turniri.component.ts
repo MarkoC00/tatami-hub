@@ -38,7 +38,7 @@ export class OrganizovaniTurniriComponent implements OnInit {
     this.greskaTurnira = '';
     this.turnirService.getOrganizovaniTurniri().pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: t => { this.turniri = t; this.ucitavanjeTurnira = false; this.cdr.markForCheck(); },
-      error: () => { this.greskaTurnira = 'Greška pri učitavanju turnira.'; this.ucitavanjeTurnira = false; }
+      error: () => { this.greskaTurnira = 'Greška pri učitavanju turnira.'; this.ucitavanjeTurnira = false; this.cdr.markForCheck(); }
     });
   }
 
@@ -60,7 +60,7 @@ export class OrganizovaniTurniriComponent implements OnInit {
         this.ucitavanjePrijava = false;
         this.cdr.markForCheck();
       },
-      error: () => { this.greskaPrijava = 'Greška pri učitavanju prijava.'; this.ucitavanjePrijava = false; }
+      error: () => { this.greskaPrijava = 'Greška pri učitavanju prijava.'; this.ucitavanjePrijava = false; this.cdr.markForCheck(); }
     });
   }
 

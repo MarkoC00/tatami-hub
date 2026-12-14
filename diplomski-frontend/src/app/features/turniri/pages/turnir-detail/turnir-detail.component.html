@@ -16,7 +16,10 @@
           <app-prijava-forma [turnir]="turnir"></app-prijava-forma>
           <app-ekipe-prikaz [turnir]="turnir"></app-ekipe-prikaz>
         }
-        <app-zreb-prikaz [turnir]="turnir"></app-zreb-prikaz>
+        <!-- Izvlačenje se prikazuje (i učitava) samo ako postoji -->
+        @if (turnir.imaZreb) {
+          <app-zreb-prikaz [turnir]="turnir"></app-zreb-prikaz>
+        }
       </div>
     }
     @if (!turnir && !greska) {

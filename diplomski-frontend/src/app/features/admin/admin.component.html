@@ -284,58 +284,6 @@
                         {{ t.brojPrijavljenih }}</span
                       >
                     </div>
-                    <div class="draw-status-row">
-                      @if (ucitavanjeStatusaZreba) {
-                        <span class="draw-status-badge draw-loading">
-                          Proverava status izvlačenja...
-                        </span>
-                      }
-                      @if (!ucitavanjeStatusaZreba && imaZreb(t.id)) {
-                        <span class="draw-status-badge draw-done">
-                          Izvlačenje generisano: {{ datumZreba(t.id) | date: 'dd/MM/yyyy' }}
-                        </span>
-                      }
-                      @if (!ucitavanjeStatusaZreba && !imaZreb(t.id) && prijaveSuZavrsene(t)) {
-                        <span class="draw-status-badge draw-ready">
-                          Nema izvlačenja — može se generisati
-                        </span>
-                      }
-                      @if (!ucitavanjeStatusaZreba && !imaZreb(t.id) && !prijaveSuZavrsene(t)) {
-                        <span class="draw-status-badge draw-locked">
-                          Prijave još traju — izvlačenje nedostupno
-                        </span>
-                      }
-                    </div>
-                  </div>
-                  <div class="request-actions draw-actions">
-                    @if (mozePokrenutiTurnir(t)) {
-                      <button
-                        class="btn btn-success btn-sm"
-                        [disabled]="pokreniAkcijaUToku"
-                        (click)="zapocniPokreni(t)"
-                      >
-                        Pokreni turnir
-                      </button>
-                    }
-                    <button
-                      class="btn btn-primary btn-sm"
-                      [disabled]="!mozeGenerisati(t) || zrebAkcijaUToku"
-                      (click)="zapocniZrebAkciju(t, 'generisi')"
-                    >
-                      Generiši izvlačenje
-                    </button>
-                    <button
-                      class="btn btn-danger btn-sm"
-                      [disabled]="
-                        ucitavanjeStatusaZreba ||
-                        !imaZreb(t.id) ||
-                        zrebAkcijaUToku ||
-                        t.status === StatusTurnira.UToku
-                      "
-                      (click)="zapocniZrebAkciju(t, 'obrisi')"
-                    >
-                      Obriši izvlačenje
-                    </button>
                   </div>
                 </div>
               }

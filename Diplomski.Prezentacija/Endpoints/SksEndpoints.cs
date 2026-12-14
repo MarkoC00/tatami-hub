@@ -13,6 +13,21 @@ namespace Diplomski.Prezentacija.Endpoints
         {
             var grupa = app.MapGroup("/sezone").RequireAuthorization(p => p.RequireRole("Admin"));
 
+            // Uzrasne kategorije sezone turnira (ili aktivne sezone ako turnir nema sezonu).
+            // Dostupno svakom prijavljenom korisniku — klubu treba za registraciju ekipa,
+            // dok je /sezone/{id} samo za admina.
+            app.MapGet("/turniri/{turnirId:int}/uzrasne-kategorije", async (int turnirId,
+                ITurnirRepozitorijum turnirRepo, ISezonaRepozitorijum sezonaRepo) =>
+            {
+                var turnir = await turnirRepo.DajPoIdAsync(turnirId);
+                if (turnir == null) return Results.NotFound();
+                var sezonaId = turnir.SezonaId ?? (await sezonaRepo.DajAktivnuAsync())?.Id;
+                var sezona = sezonaId == null ? null : await sezonaRepo.DajSaKonfiguracijomAsync(sezonaId.Value);
+                var uzrasne = (sezona?.UzrasneKategorije ?? Enumerable.Empty<UzrasnaKategorija>())
+                    .OrderBy(u => u.Disciplina).ThenBy(u => u.Redosled).Select(MapUzrasna).ToList();
+                return Results.Ok(uzrasne);
+            }).RequireAuthorization();
+
             // ===== Sezone =====
             grupa.MapGet("/", async (ISezonaRepozitorijum repo) =>
             {

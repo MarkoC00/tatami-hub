@@ -7,7 +7,7 @@ import { PraznoStanjeComponent } from '../../../../shared/components/prazno-stan
 import { TurnirService } from '../../../../core/services/turnir.service';
 import { AuthService } from '../../../../core/services/auth.service';
 import { DatePipe } from '@angular/common';
-import { prikazStatusaTurnira } from '../../../../core/utils/status-turnira';
+import { prikazStatusaTurnira, sortirajTurnireZaListu } from '../../../../core/utils/status-turnira';
 
 const VELICINA_STRANE = 20;
 
@@ -29,10 +29,13 @@ export class TurniriListComponent implements OnInit {
 
   readonly ucitava = computed(() => this.turnirService.ucitavanje());
 
+  /** Pretraga, pa redosled: mogu da se pokrenu → prijave aktivne → prijave od … → završeni. */
   readonly filtriraniTurniri = computed(() => {
     const q = this.termPretraga().toLowerCase();
-    return this.turnirService.turniri().filter(t =>
-      t.naziv.toLowerCase().includes(q) || t.grad.toLowerCase().includes(q)
+    return sortirajTurnireZaListu(
+      this.turnirService.turniri().filter(t =>
+        t.naziv.toLowerCase().includes(q) || t.grad.toLowerCase().includes(q)
+      )
     );
   });
 

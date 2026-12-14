@@ -1,19 +1,186 @@
-.ekipa-form { padding: 1rem; border: 1px solid #ddd; border-radius: 6px; background: #fafafa; }
-.ekipa-form h3 { margin-top: 0; }
-.greska { color: #b00020; padding: 0.5rem; border: 1px solid #b00020; background: #fff0f0; border-radius: 4px; margin-bottom: 0.75rem; }
-.korak { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; }
-.korak label { font-weight: 600; }
-.korak select, .korak input[type="text"] { padding: 0.4rem; border: 1px solid #ccc; border-radius: 4px; }
-.opcije { display: flex; gap: 1rem; }
-.opcije label { font-weight: 400; display: flex; align-items: center; gap: 0.3rem; }
-.lista { list-style: none; padding: 0; max-height: 240px; overflow-y: auto; border: 1px solid #ddd; border-radius: 4px; }
-.lista li { padding: 0.4rem 0.6rem; border-bottom: 1px solid #eee; }
+/* Forma za registraciju ekipe — tamna tema kao ostatak stranice turnira */
+:host { display: block; }
+
+.ekipa-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(196, 30, 58, 0.25);
+  border-radius: var(--border-radius-lg);
+  color: var(--text-primary);
+}
+
+.zaglavlje {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+.ekipa-form h3 {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.korak-oznaka {
+  padding: 2px 12px;
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--primary-red-light);
+  background: rgba(196, 30, 58, 0.12);
+  border: 1px solid rgba(196, 30, 58, 0.3);
+  border-radius: var(--radius-full);
+}
+
+/* Napredak kroz korake */
+.koraci {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.koraci li {
+  flex: 1;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-full);
+}
+.koraci li.zavrsen { background: var(--primary-red); }
+
+.greska {
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: var(--font-size-sm);
+  color: #ffb4b4;
+  background: rgba(244, 67, 54, 0.1);
+  border: 1px solid rgba(244, 67, 54, 0.4);
+  border-radius: var(--border-radius-md);
+}
+
+.korak { display: flex; flex-direction: column; gap: var(--spacing-sm); }
+
+.korak-naslov {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-disabled);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.korak select,
+.korak input[type="text"] {
+  width: 100%;
+  max-width: 420px;
+  padding: 0.65rem 0.875rem;
+  font-size: var(--font-size-sm);
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.korak select:focus,
+.korak input[type="text"]:focus { border-color: rgba(196, 30, 58, 0.5); }
+
+.opis { margin: 0; font-size: var(--font-size-sm); color: var(--text-secondary); }
+.opis strong { color: var(--text-primary); }
+
+/* Izbor pola (kumite) */
+.opcije { display: flex; gap: var(--spacing-sm); flex-wrap: wrap; }
+.opcija {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: 0.5rem 1rem;
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+.opcija:hover { border-color: rgba(255, 255, 255, 0.2); color: var(--text-primary); }
+.opcija:has(input:checked) {
+  color: var(--text-primary);
+  background: rgba(196, 30, 58, 0.15);
+  border-color: var(--primary-red);
+}
+
+.ekipa-form input[type="radio"],
+.ekipa-form input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--primary-red);
+  cursor: pointer;
+}
+
+/* Lista takmičara */
+.lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 280px;
+  overflow-y: auto;
+  background: rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--border-radius-md);
+}
+.lista li { border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
 .lista li:last-child { border-bottom: none; }
-.lista li.aktivan { background: #e8f4ff; }
-.lista li.prazno { color: #888; font-style: italic; }
-.info { background: #f0f7ff; padding: 0.5rem; border-radius: 4px; }
-.akcije { display: flex; gap: 0.5rem; justify-content: flex-end; }
-.akcije button { padding: 0.4rem 0.9rem; border: 1px solid #ccc; background: #fff; border-radius: 4px; cursor: pointer; }
-.akcije button.primarno { background: #007a44; color: #fff; border-color: #007a44; }
-.akcije button:hover { background: #f0f0f0; }
-.akcije button.primarno:hover { background: #006338; }
+.lista li label {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: 0.6rem var(--spacing-md);
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+.lista li label:hover { background: rgba(255, 255, 255, 0.04); color: var(--text-primary); }
+.lista li.aktivan label {
+  color: var(--text-primary);
+  background: rgba(196, 30, 58, 0.12);
+}
+.lista li label:has(input:disabled) { cursor: not-allowed; opacity: 0.5; }
+.lista li .pol {
+  margin-left: auto;
+  font-size: var(--font-size-xs);
+  color: var(--text-disabled);
+}
+.lista li.prazno {
+  padding: var(--spacing-md);
+  font-size: var(--font-size-sm);
+  font-style: italic;
+  color: var(--text-disabled);
+}
+
+.info {
+  margin: 0;
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  background: rgba(33, 150, 243, 0.08);
+  border: 1px solid rgba(33, 150, 243, 0.3);
+  border-radius: var(--border-radius-md);
+}
+.info strong { color: var(--text-primary); }
+
+.akcije {
+  display: flex;
+  gap: var(--spacing-sm);
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  padding-top: var(--spacing-md);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.akcije .otkazi { margin-right: auto; }

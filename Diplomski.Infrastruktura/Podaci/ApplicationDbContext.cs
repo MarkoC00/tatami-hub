@@ -174,6 +174,15 @@ namespace Diplomski.Infrastruktura.Podaci
                 eb.Property(tt => tt.TipPrijave).IsRequired();
                 eb.HasIndex(tt => tt.TurnirId);
                 eb.HasIndex(tt => tt.TakmicarId);
+                // Brisanje kategorije u konfiguraciji sezone ne brise prijavu — zreb se vraca na automatski izbor
+                eb.HasOne(tt => tt.KataKategorija)
+                  .WithMany()
+                  .HasForeignKey(tt => tt.KataKategorijaId)
+                  .OnDelete(DeleteBehavior.SetNull);
+                eb.HasOne(tt => tt.TezinskaKategorija)
+                  .WithMany()
+                  .HasForeignKey(tt => tt.TezinskaKategorijaId)
+                  .OnDelete(DeleteBehavior.SetNull);
             });
 
             modelBuilder.Entity<Diplomski.Domen.Entiteti.Sezona>(eb =>

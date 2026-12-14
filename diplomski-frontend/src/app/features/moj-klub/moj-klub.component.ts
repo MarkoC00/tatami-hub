@@ -129,6 +129,7 @@ export class MojKlubComponent implements OnInit {
       error: () => {
         this.ucitavanjeKluba = false;
         this.toast.show('Greška pri učitavanju podataka kluba.', 'error');
+        this.cdr.markForCheck();
       }
     });
   }
@@ -180,6 +181,7 @@ export class MojKlubComponent implements OnInit {
       error: () => {
         this.greskaKluba = 'Greška pri čuvanju. Pokušajte ponovo.';
         this.cuvanjeKluba = false;
+        this.cdr.markForCheck();
       }
     });
   }
@@ -208,6 +210,7 @@ export class MojKlubComponent implements OnInit {
       error: () => {
         this.ucitavanjeTakmicara = false;
         this.toast.show('Greška pri učitavanju takmičara.', 'error');
+        this.cdr.markForCheck();
       }
     });
   }
@@ -266,7 +269,7 @@ export class MojKlubComponent implements OnInit {
         this.ucitajTakmicara();
         this.cdr.markForCheck();
       },
-      error: () => { this.brisanjeTakmicaraId = null; this.greskaTakmicara = 'Greška pri brisanju.'; }
+      error: () => { this.brisanjeTakmicaraId = null; this.greskaTakmicara = 'Greška pri brisanju.'; this.cdr.markForCheck(); }
     });
   }
 
@@ -285,6 +288,7 @@ export class MojKlubComponent implements OnInit {
       error: () => {
         this.ucitavanjeTurnira = false;
         this.toast.show('Greška pri učitavanju turnira.', 'error');
+        this.cdr.markForCheck();
       }
     });
   }
@@ -324,6 +328,7 @@ export class MojKlubComponent implements OnInit {
       error: () => {
         this.greskaTurnira = 'Greška pri slanju zahteva. Pokušajte ponovo.';
         this.cuvanjeTurnira = false;
+        this.cdr.markForCheck();
       }
     });
   }
@@ -338,7 +343,7 @@ export class MojKlubComponent implements OnInit {
         this.ucitajTurnire();
         this.cdr.markForCheck();
       },
-      error: () => { this.brisanjeTurniraId = null; this.greskaTurnira = 'Greška pri brisanju.'; }
+      error: () => { this.brisanjeTurniraId = null; this.greskaTurnira = 'Greška pri brisanju.'; this.cdr.markForCheck(); }
     });
   }
 
@@ -349,6 +354,7 @@ export class MojKlubComponent implements OnInit {
       error: () => {
         this.ucitavanjePrijavljenih = false;
         this.toast.show('Greška pri učitavanju prijavljenih turnira.', 'error');
+        this.cdr.markForCheck();
       }
     });
   }

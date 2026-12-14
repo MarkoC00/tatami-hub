@@ -119,7 +119,7 @@ MecZrebanja.Noga
 | `Korisnik` | Id, KorisnikIme, LozinkaHash, Uloga, KlubId | → Klub |
 | `Takmicar` | Id, KlubId, Ime, Prezime, DatumRodjenja, Pol, Tezina, Pojas | → TurnirTakmicar |
 | `Turnir` | Id, Naziv, Grad, Status, TipTakmicenja, DatumOdrzavanja, SezonaId, PodnosilacKlubId | → TurnirTakmicar, → Zreb |
-| `TurnirTakmicar` | Id, TurnirId, TakmicarId, TipPrijave | join table |
+| `TurnirTakmicar` | Id, TurnirId, TakmicarId, TipPrijave, KataKategorijaId?, TezinskaKategorijaId? | join table; optional chosen category (FK, `SetNull` on delete) |
 | `Sezona` | Id, Naziv, Aktivna | → UzrasnaKategorija, TezinskaKategorija, KataKategorija |
 | `Zreb` | Id, TurnirId, NapravljenoU | → ZrebKategorija |
 | `ZrebKategorija` | Id, ZrebId, Naziv | → PrijavaZrebanja, MecZrebanja |

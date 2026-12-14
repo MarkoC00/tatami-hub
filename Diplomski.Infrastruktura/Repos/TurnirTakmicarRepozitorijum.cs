@@ -25,6 +25,8 @@ namespace Diplomski.Infrastruktura.Repos
                 .AsNoTracking()
                 .Include(tt => tt.Takmicar)
                     .ThenInclude(t => t!.Klub)
+                .Include(tt => tt.KataKategorija)
+                .Include(tt => tt.TezinskaKategorija)
                 .ToListAsync();
         }
 

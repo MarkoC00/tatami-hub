@@ -49,7 +49,10 @@ namespace Diplomski.Prezentacija.Endpoints
                         ime = pt.Takmicar?.Ime ?? "",
                         prezime = pt.Takmicar?.Prezime ?? "",
                         klubId = pt.Takmicar?.KlubId,
-                        klubNaziv = pt.Takmicar?.Klub?.Naziv ?? ""
+                        klubNaziv = pt.Takmicar?.Klub?.Naziv ?? "",
+                        kataKategorijaId = pt.KataKategorijaId,
+                        tezinskaKategorijaId = pt.TezinskaKategorijaId,
+                        kategorijaOznaka = pt.KataKategorija?.Oznaka ?? pt.TezinskaKategorija?.Oznaka
                     });
                     return Results.Ok(new { stavke, ukupno = lista.Count, stranica, velicinaStranice });
                 }
@@ -62,7 +65,10 @@ namespace Diplomski.Prezentacija.Endpoints
                         takmicarId = pt.TakmicarId,
                         tipPrijave = pt.TipPrijave,
                         ime = pt.Takmicar?.Ime ?? "",
-                        prezime = pt.Takmicar?.Prezime ?? ""
+                        prezime = pt.Takmicar?.Prezime ?? "",
+                        kataKategorijaId = pt.KataKategorijaId,
+                        tezinskaKategorijaId = pt.TezinskaKategorijaId,
+                        kategorijaOznaka = pt.KataKategorija?.Oznaka ?? pt.TezinskaKategorija?.Oznaka
                     });
                     return Results.Ok(new { stavke, ukupno = lista.Count, stranica, velicinaStranice });
                 }
@@ -110,7 +116,8 @@ namespace Diplomski.Prezentacija.Endpoints
                 ITurnirRepozitorijum turnirRepozitorijum,
                 ITakmicarRepozitorijum takmicarRepozitorijum,
                 ITurnirTakmicarRepozitorijum prijavaRepozitorijum,
-                ITurnirServis turnirServis) =>
+                ITurnirServis turnirServis,
+                ITurnirServisZrebanja zrebServis) =>
             {
                 if (prijava.TipoviPrijave == null || prijava.TipoviPrijave.Count == 0)
                     return Results.BadRequest("Morate odabrati barem jednu kategoriju.");
@@ -134,28 +141,69 @@ namespace Diplomski.Prezentacija.Endpoints
                 var moze = await turnirServis.MozeLiTakmicarDaSePrijavi(turnirId, prijava.TakmicarId);
                 if (!moze) return Results.BadRequest("Prijave za ovaj turnir nisu otvorene.");
 
-                var svePrijave = await prijavaRepozitorijum.DajSveAsync();
-                var postojeciTipovi = svePrijave
-                    .Where(p => p.TurnirId == turnirId && p.TakmicarId == prijava.TakmicarId)
-                    .Select(p => p.TipPrijave)
-                    .ToHashSet();
+                var tipovi = prijava.TipoviPrijave.Distinct().ToList();
+                var biraKate = tipovi.Contains(TipPrijave.PojedinacneKate) && prijava.KataKategorijeIds != null;
+                var biraBorbe = tipovi.Contains(TipPrijave.PojedinacneBorbe) && prijava.TezinskaKategorijaId != null;
+                var biraEkipnuKatu = tipovi.Contains(TipPrijave.EkipnoKate) && prijava.EkipnaKataKategorijaId != null;
 
-                var noviTipovi = prijava.TipoviPrijave.Where(t => !postojeciTipovi.Contains(t)).ToList();
-                if (noviTipovi.Count == 0)
-                    return Results.BadRequest("Takmicar je već prijavljen u svim odabranim kategorijama.");
-
-                foreach (var tip in noviTipovi)
+                // Izbor konkretne kategorije (kata klasa / tezinska) mora biti medju dozvoljenim po SKS pravilima.
+                if (biraKate || biraBorbe || biraEkipnuKatu)
                 {
-                    await prijavaRepozitorijum.DodajAsync(new TurnirTakmicar
+                    var dostupne = await zrebServis.DostupneKategorijeAsync(turnirId, prijava.TakmicarId);
+                    if (biraKate)
+                    {
+                        if (prijava.KataKategorijeIds!.Count == 0)
+                            return Results.BadRequest("Izaberite barem jednu kata kategoriju.");
+                        var dozvoljene = dostupne.Kate.Select(k => k.Id).ToHashSet();
+                        if (prijava.KataKategorijeIds.Any(id => !dozvoljene.Contains(id)))
+                            return Results.BadRequest("Takmičar ne može nastupiti u izabranoj kata kategoriji.");
+                    }
+                    if (biraBorbe && !dostupne.Borbe.Any(b => b.Id == prijava.TezinskaKategorijaId))
+                        return Results.BadRequest("Takmičar ne može nastupiti u izabranoj težinskoj kategoriji.");
+                    if (biraEkipnuKatu && !dostupne.EkipnoKate.Any(k => k.Id == prijava.EkipnaKataKategorijaId))
+                        return Results.BadRequest("Takmičar ne može nastupiti u izabranoj ekipnoj kata kategoriji.");
+                }
+
+                var svePrijave = await prijavaRepozitorijum.DajSveAsync();
+                var postojece = svePrijave
+                    .Where(p => p.TurnirId == turnirId && p.TakmicarId == prijava.TakmicarId)
+                    .ToList();
+                var postojeciTipovi = postojece.Select(p => p.TipPrijave).ToHashSet();
+
+                var nove = new List<TurnirTakmicar>();
+                foreach (var tip in tipovi)
+                {
+                    if (tip == TipPrijave.PojedinacneKate && biraKate)
+                    {
+                        // Vise kata kategorija (npr. C klasa i APS) — po jedan red za svaku.
+                        // Stara prijava bez izabrane kategorije znaci da je takmicar vec u katama.
+                        var staraBezKategorije = postojece.Any(p => p.TipPrijave == tip && p.KataKategorijaId == null);
+                        if (staraBezKategorije) continue;
+                        var vecIzabrane = postojece.Where(p => p.TipPrijave == tip).Select(p => p.KataKategorijaId).ToHashSet();
+                        foreach (var kataId in prijava.KataKategorijeIds!.Distinct().Where(id => !vecIzabrane.Contains(id)))
+                            nove.Add(new TurnirTakmicar { TurnirId = turnirId, TakmicarId = prijava.TakmicarId, TipPrijave = tip, KataKategorijaId = kataId });
+                        continue;
+                    }
+
+                    if (postojeciTipovi.Contains(tip)) continue;
+                    nove.Add(new TurnirTakmicar
                     {
                         TurnirId = turnirId,
                         TakmicarId = prijava.TakmicarId,
-                        TipPrijave = tip
+                        TipPrijave = tip,
+                        TezinskaKategorijaId = tip == TipPrijave.PojedinacneBorbe && biraBorbe ? prijava.TezinskaKategorijaId : null,
+                        KataKategorijaId = tip == TipPrijave.EkipnoKate && biraEkipnuKatu ? prijava.EkipnaKataKategorijaId : null
                     });
                 }
 
+                if (nove.Count == 0)
+                    return Results.BadRequest("Takmicar je već prijavljen u svim odabranim kategorijama.");
+
+                foreach (var nova in nove)
+                    await prijavaRepozitorijum.DodajAsync(nova);
+
                 await prijavaRepozitorijum.SnimiPromeneAsync();
-                return Results.Ok(new { prijavljenoKategorija = noviTipovi.Count });
+                return Results.Ok(new { prijavljenoKategorija = nove.Count });
             }).RequireAuthorization();
 
             // Eligibilne kategorije: SKS pravila (uzrast, APS pojas, pol, tezinska) → lista TipPrijave.
@@ -164,6 +212,14 @@ namespace Diplomski.Prezentacija.Endpoints
             {
                 var lista = await zrebServis.EligibilneKategorijeAsync(turnirId, takmicarId);
                 return Results.Ok(lista);
+            }).RequireAuthorization();
+
+            // Dostupne kategorije: konkretne kata kategorije (vise izbora) i tezinske (jedan izbor).
+            app.MapGet("/turniri/{turnirId:int}/dostupne-kategorije", async (int turnirId, int takmicarId,
+                ITurnirServisZrebanja zrebServis) =>
+            {
+                var dto = await zrebServis.DostupneKategorijeAsync(turnirId, takmicarId);
+                return Results.Ok(dto);
             }).RequireAuthorization();
 
             // Brisanje prijave: vlasnik kluba ili admin. Omogucava ispravku pogresno cekirane

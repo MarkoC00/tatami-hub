@@ -1,9 +1,13 @@
 <div class="ekipa-form">
-  <h3>
-    Registracija {{ tip() === 'kata' ? 'kata' : 'kumite' }} ekipe — korak {{ korak }}/{{
-      tip() === 'kumite' ? 4 : 3
-    }}
-  </h3>
+  <div class="zaglavlje">
+    <h3>Registracija {{ tip() === 'kata' ? 'kata' : 'kumite' }} ekipe</h3>
+    <span class="korak-oznaka">Korak {{ redniKorak }}/{{ koraciPrikaz.length }}</span>
+  </div>
+  <ol class="koraci" aria-hidden="true">
+    @for (k of koraciPrikaz; track k) {
+      <li [class.zavrsen]="k <= korak"></li>
+    }
+  </ol>
 
   @if (greska) {
     <div class="greska">{{ greska }}</div>
@@ -12,15 +16,12 @@
   <!-- Korak 1: uzrasna kategorija -->
   @if (korak === 1) {
     <div class="korak">
-      <label>Uzrasna kategorija</label>
-      <select [(ngModel)]="uzrasnaKategorijaId">
+      <label class="korak-naslov" for="ekipa-uzrast">Uzrasna kategorija</label>
+      <select id="ekipa-uzrast" [(ngModel)]="uzrasnaKategorijaId">
         <option [ngValue]="null" disabled>-- odaberi --</option>
         @for (u of uzrasneZaDisciplinu; track u) {
           <option [ngValue]="u.id">
-            {{ u.naziv }}
-            @if (u.godisteMin || u.godisteMax) {
-              <span> ({{ u.godisteMin ?? '?' }}–{{ u.godisteMax ?? '?' }}) </span>
-            }
+            {{ u.naziv }}{{ u.godisteMin || u.godisteMax ? ' (' + (u.godisteMin ?? '?') + '–' + (u.godisteMax ?? '?') + ')' : '' }}
           </option>
         }
       </select>
@@ -30,16 +31,16 @@
   <!-- Korak 2: pol (samo kumite) -->
   @if (korak === 2 && tip() === 'kumite') {
     <div class="korak">
-      <label>Pol ekipe</label>
-      <div class="opcije">
-        <label
-          ><input type="radio" name="pol" [value]="Pol.muski" [(ngModel)]="polKumite" />
-          Muški</label
-        >
-        <label
-          ><input type="radio" name="pol" [value]="Pol.zenski" [(ngModel)]="polKumite" />
-          Ženski</label
-        >
+      <span class="korak-naslov">Pol ekipe</span>
+      <div class="opcije" role="radiogroup" aria-label="Pol ekipe">
+        <label class="opcija">
+          <input type="radio" name="pol" [value]="Pol.muski" [(ngModel)]="polKumite" />
+          Muški
+        </label>
+        <label class="opcija">
+          <input type="radio" name="pol" [value]="Pol.zenski" [(ngModel)]="polKumite" />
+          Ženski
+        </label>
       </div>
     </div>
   }
@@ -47,7 +48,8 @@
   <!-- Korak 3: izbor clanova -->
   @if (korak === 3) {
     <div class="korak">
-      <p>Odaberi tačno 3 takmičara ({{ izabraniIds.length }}/3 izabrano).</p>
+      <span class="korak-naslov">Članovi ekipe</span>
+      <p class="opis">Odaberi tačno 3 takmičara — izabrano <strong>{{ izabraniIds.length }}/3</strong>.</p>
       <ul class="lista">
         @for (t of podobni; track t) {
           <li [class.aktivan]="jeIzabran(t.id)">
@@ -58,7 +60,8 @@
                 (change)="preklopi(t.id)"
                 [disabled]="!jeIzabran(t.id) && izabraniIds.length >= 3"
               />
-              {{ t.ime }} {{ t.prezime }} ({{ t.pol === 'muski' ? 'M' : 'Ž' }})
+              {{ t.ime }} {{ t.prezime }}
+              <span class="pol">{{ t.pol === 'muski' ? 'M' : 'Ž' }}</span>
             </label>
           </li>
         }
@@ -69,7 +72,7 @@
       @if (tip() === 'kata' && izabraniTakmicari.length === 3) {
         <p class="info">
           Pol ekipe (po većini):
-          {{ izvedeniPol === Pol.muski ? 'Muški' : izvedeniPol === Pol.zenski ? 'Ženski' : '?' }} —
+          <strong>{{ izvedeniPol === Pol.muski ? 'Muški' : izvedeniPol === Pol.zenski ? 'Ženski' : '?' }}</strong> —
           sastav {{ brM }}M / {{ brZ }}Ž
         </p>
       }
@@ -79,21 +82,21 @@
   <!-- Korak 4: naziv -->
   @if (korak === 4) {
     <div class="korak">
-      <label>Naziv ekipe</label>
-      <input type="text" [(ngModel)]="naziv" maxlength="100" placeholder="npr. Ekipa A" />
+      <label class="korak-naslov" for="ekipa-naziv">Naziv ekipe</label>
+      <input id="ekipa-naziv" type="text" [(ngModel)]="naziv" maxlength="100" placeholder="npr. Ekipa A" />
     </div>
   }
 
   <div class="akcije">
-    <button type="button" (click)="otkazi()">Otkaži</button>
+    <button type="button" class="btn btn-secondary otkazi" (click)="otkazi()">Otkaži</button>
     @if (korak > 1) {
-      <button type="button" (click)="nazad()">Nazad</button>
+      <button type="button" class="btn btn-secondary" (click)="nazad()">Nazad</button>
     }
     @if (korak < 4) {
-      <button type="button" (click)="napred()">Dalje</button>
+      <button type="button" class="btn btn-primary" (click)="napred()">Dalje</button>
     }
     @if (korak === 4) {
-      <button type="button" (click)="sacuvaj()" class="primarno">Registruj ekipu</button>
+      <button type="button" class="btn btn-primary" (click)="sacuvaj()">Registruj ekipu</button>
     }
   </div>
 </div>

@@ -67,9 +67,10 @@ All protected routes require `Authorization: Bearer <token>`.
 
 | Method | Route | Auth | Description |
 |--------|-------|------|-------------|
-| GET | `/turniri` | None | List tournaments (public sees Aktivan + Zavrsen; Admin sees all) |
-| GET | `/turniri/{id}` | None | Get tournament details (404 for non-Aktivan/non-Zavrsen to non-admins) |
-| POST | `/turniri` | Authenticated | Create tournament (Klub → NaCekanju; Admin → Aktivan) |
+| GET | `/turniri` | None | List tournaments, paged (`stranica`, `velicinaStranice` max 100 — larger values fall back to 20). Public sees Aktivan + UToku + Zavrsen; Admin sees all |
+| GET | `/turniri/{id}` | None | Get tournament details (404 to non-admins unless Aktivan, UToku or Zavrsen); sets `imaZreb` via a cheap existence check |
+| POST | `/turniri` | Authenticated | Create tournament (Klub → NaCekanju; Admin → Aktivan). Always gets a season: the active one (Admin may pass `SezonaId`). No active season → 400 |
+| GET | `/turniri/{turnirId}/uzrasne-kategorije` | Authenticated | Age groups (`UzrasnaKategorijaDto[]`) of the tournament's season, or the active season if it has none. Used by clubs for team registration (`/sezone/{id}` is Admin-only) |
 | PUT | `/turniri/{id}` | Admin or club owner | Update tournament |
 | DELETE | `/turniri/{id}` | Admin or club owner | Delete tournament |
 | PUT | `/turniri/{id}/status` | Admin | Change tournament status |
@@ -101,17 +102,44 @@ All protected routes require `Authorization: Bearer <token>`.
 | GET | `/turniri/{turnirId}/prijave` | None | List competitor enrollments for tournament |
 | GET | `/turniri/{turnirId}/ucesnici` | None | Participant summary (total competitors and clubs) |
 | POST | `/turniri/{turnirId}/prijava` | Authenticated | Enroll competitor in tournament categories |
+| GET | `/turniri/{turnirId}/eligibilne-kategorije?takmicarId=` | Authenticated | `TipPrijave[]` the competitor may enroll in (SKS rules) |
+| GET | `/turniri/{turnirId}/dostupne-kategorije?takmicarId=` | Authenticated | Concrete kata and weight categories the competitor may choose (`DostupneKategorijeDto`) |
+| DELETE | `/prijave/{id}` | Authenticated (club owner or Admin) | Remove one enrollment row |
 
 **POST `/turniri/{turnirId}/prijava` body:**
 
 ```json
 {
   "TakmicarId": 1,
-  "TipoviPrijave": ["PojedinacneBorbe", "PojedinacneKate"]
+  "TipoviPrijave": ["PojedinacneBorbe", "PojedinacneKate"],
+  "KataKategorijeIds": [11, 12],
+  "TezinskaKategorijaId": 22,
+  "EkipnaKataKategorijaId": 31
 }
 ```
 
 `TipPrijave` values: `PojedinacneKate`, `PojedinacneBorbe`, `EkipnoKate`, `EkipnoBorbe`
+
+- `KataKategorijeIds` (optional, with `PojedinacneKate`): one or more kata categories (e.g. C class and APS). Must be non-empty and every id must be in `dostupne-kategorije` → `kate`, otherwise 400. One `TurnirTakmicar` row is created per category not yet enrolled.
+- `TezinskaKategorijaId` (optional, with `PojedinacneBorbe`): exactly one weight category from `dostupne-kategorije` → `borbe`, otherwise 400. Only one individual kumite enrollment per competitor.
+- `EkipnaKataKategorijaId` (optional, with `EkipnoKate`): one team kata category from `dostupne-kategorije` → `ekipnoKate`, otherwise 400. Stored in `TurnirTakmicar.KataKategorijaId` of the `EkipnoKate` row.
+- `EkipnoBorbe` has no category choice (group = age group + gender).
+- All omitted → legacy behaviour: the draw picks the category automatically.
+
+**GET `/turniri/{turnirId}/prijave`** items also carry `kataKategorijaId`, `tezinskaKategorijaId` and `kategorijaOznaka` (e.g. `"C"`, `"APS"`, `"-34"`; null for legacy rows and team enrollments).
+
+**GET `/turniri/{turnirId}/dostupne-kategorije` response:**
+
+```json
+{
+  "kate":  [ { "id": 11, "oznaka": "C", "naziv": "Kate • Deca • C", "apsolutno": false },
+             { "id": 12, "oznaka": "APS", "naziv": "Kate • Deca • APS", "apsolutno": true } ],
+  "borbe": [ { "id": 21, "oznaka": "-30", "naziv": "Borbe • Deca • M • -30", "podrazumevana": true },
+             { "id": 22, "oznaka": "-34", "naziv": "Borbe • Deca • M • -34", "podrazumevana": false } ],
+  "ekipnoKate":  [ { "id": 31, "oznaka": "Ekipno", "naziv": "Ekipno kate • Deca", "apsolutno": false } ],
+  "ekipnoBorbe": [ { "oznaka": "Deca • M", "naziv": "Ekipno borbe • Deca • M" } ]
+}
+```
 
 ---
 
@@ -145,6 +173,8 @@ All SKS endpoints require Admin role.
 |--------|-------|-------------|
 | GET | `/sezone` | List all seasons |
 | GET | `/sezone/{id}` | Get season with full category config |
+
+`PUT /turniri/{id}`: Admin's `SezonaId` is applied only when non-null — the edit form does not send it, so the existing season is kept.
 | POST | `/sezone` | Create season |
 | PUT | `/sezone/{id}` | Update season |
 | DELETE | `/sezone/{id}` | Delete season |
@@ -220,8 +250,9 @@ Team (Ekipa) = 3 competitors registered as a unit for `EkipnoKate` or `EkipnoBor
 | `RegistracijaDto` | KorisnikIme, Lozinka, KlubNaziv, Grad, Drzava, Adresa, PostanskiBroj, BrojTelefona, Email?, Trener? |
 | `PrijavaDto` | KorisnikIme, Lozinka |
 | `TokenOdgovorDto` | Token, KorisnikIme, Uloga, KlubId? |
-| `TurnirDto` | Id, Naziv, Opis?, Grad, Drzava, Adresa?, MestoOdrzavanja, DatumPocetkaPrijave, DatumZavrsetkaPrijave, DatumOdrzavanja, DuzinaTrajanja, Organizator, OrganizatorKlub?, Email, KontaktTelefon, KotizacijaPojedinacneRsd, KotizacijaEkipneRsd, KotizacijaPojedinacneEur, KotizacijaEkipneEur, BrojPrijavljenih, Status, PodnosilacKlubId?, SezonaId?, TipTakmicenja |
-| `TurnirPrijavaDto` | TakmicarId, TipoviPrijave (List\<TipPrijave\>) |
+| `TurnirDto` | Id, Naziv, Opis?, Grad, Drzava, Adresa?, MestoOdrzavanja, DatumPocetkaPrijave, DatumZavrsetkaPrijave, DatumOdrzavanja, DuzinaTrajanja, Organizator, OrganizatorKlub?, Email, KontaktTelefon, KotizacijaPojedinacneRsd, KotizacijaEkipneRsd, KotizacijaPojedinacneEur, KotizacijaEkipneEur, BrojPrijavljenih, Status, PodnosilacKlubId?, SezonaId?, TipTakmicenja, ImaZreb (read-only: `true` only from `GET /turniri/{id}` when a draw exists; `false` elsewhere, ignored on save) |
+| `TurnirPrijavaDto` | TakmicarId, TipoviPrijave (List\<TipPrijave\>), KataKategorijeIds (List\<int\>?), TezinskaKategorijaId (int?), EkipnaKataKategorijaId (int?) |
+| `DostupneKategorijeDto` | Kate (List\<KataOpcijaDto\>: Id, Oznaka, Naziv, Apsolutno), Borbe (List\<BorbeOpcijaDto\>: Id, Oznaka, Naziv, Podrazumevana), EkipnoKate (List\<KataOpcijaDto\>), EkipnoBorbe (List\<EkipneBorbeOpcijaDto\>: Oznaka, Naziv) |
 | `KlubDto` | Id, Naziv, Grad, Drzava, Adresa, PostanskiBroj, Email?, BrojTelefona, Trener? |
 | `TakmicarDto` | Id, KlubId, Ime, Prezime, DatumRodjenja, Pol, Tezina, Pojas, KlubNaziv? |
 | `SezonaDto` | Id, Naziv, Aktivna |

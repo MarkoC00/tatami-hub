@@ -42,8 +42,7 @@ export class EkipePrikazComponent implements OnInit {
 
   ngOnInit(): void {
     this.ucitajEkipe();
-    const sezonaId = this.turnir().sezonaId;
-    if (sezonaId) this.ucitajUzrasne(sezonaId);
+    this.ucitajUzrasne();
     const klubId = this.auth.klubId();
     if (klubId) this.ucitajMojeTakmicara(klubId);
   }
@@ -57,11 +56,11 @@ export class EkipePrikazComponent implements OnInit {
       });
   }
 
-  private ucitajUzrasne(sezonaId: number): void {
-    this.sezonaService.uzmiKonfiguraciju(sezonaId)
+  private ucitajUzrasne(): void {
+    this.sezonaService.uzmiUzrasneZaTurnir(this.turnir().id)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: k => { this.uzrasneKategorije = k.uzrasneKategorije; this.cdr.markForCheck(); },
+        next: u => { this.uzrasneKategorije = u; this.cdr.markForCheck(); },
         error: () => {}
       });
   }
@@ -97,6 +96,7 @@ export class EkipePrikazComponent implements OnInit {
         this.prikaziEkipaForm = null;
         this.toast.show(`${tip === 'kata' ? 'Kata' : 'Kumite'} ekipa je registrovana.`, 'success');
         this.ucitajEkipe();
+        this.cdr.markForCheck();
       },
       error: err => {
         this.snimanjeEkipe = false;

@@ -80,6 +80,17 @@ internal static class AplikiacijaExtenzije
             {
                 await DemoZrebSeed.SeedAsync(app.Services);
                 log.LogInformation("Demo žreb seedovan");
+
+                // Turniri kreirani pre uvodjenja obavezne sezone dobijaju aktivnu sezonu.
+                var aktivna = await proveraBaza.Sezone.FirstOrDefaultAsync(s => s.Aktivna);
+                if (aktivna != null)
+                {
+                    var dodeljeno = await proveraBaza.Turniri
+                        .Where(t => t.SezonaId == null)
+                        .ExecuteUpdateAsync(s => s.SetProperty(t => t.SezonaId, aktivna.Id));
+                    if (dodeljeno > 0)
+                        log.LogInformation("Aktivna sezona dodeljena turnirima bez sezone: {Broj}", dodeljeno);
+                }
             }
         }
     }

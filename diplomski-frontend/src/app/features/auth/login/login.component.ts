@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, DestroyRef, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
@@ -17,8 +17,9 @@ import { UnosLozinkeComponent } from '../../../shared/components/unos-lozinke/un
 export class LoginComponent {
   private destroyRef = inject(DestroyRef);
   forma: FormGroup;
-  greska: string | null = null;
-  ucitava = false;
+  /** Signali: menjaju se posle odgovora servera, pa sami osvežavaju OnPush prikaz. */
+  readonly greska = signal<string | null>(null);
+  readonly ucitava = signal(false);
 
   constructor(
     private fb: FormBuilder,
@@ -38,8 +39,8 @@ export class LoginComponent {
 
   prijavaSe(): void {
     if (this.forma.invalid) return;
-    this.ucitava = true;
-    this.greska = null;
+    this.ucitava.set(true);
+    this.greska.set(null);
 
     this.auth
       .prijavi(this.forma.value)
@@ -47,8 +48,8 @@ export class LoginComponent {
       .subscribe({
         next: () => this.router.navigate(['/']),
         error: () => {
-          this.greska = 'Pogrešno korisničko ime ili lozinka.';
-          this.ucitava = false;
+          this.greska.set('Pogrešno korisničko ime ili lozinka.');
+          this.ucitava.set(false);
         },
       });
   }
