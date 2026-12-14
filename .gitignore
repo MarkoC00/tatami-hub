@@ -43,6 +43,8 @@ coverage/
 # ASP.NET Core / EF
 appsettings.Development.json
 *.db
+*.db-shm
+*.db-wal
 *.mdf
 *.ldf
 
